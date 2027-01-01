@@ -22,7 +22,7 @@ items:
   type: Class
   source:
     id: ProgressTrail
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -1399,7 +1399,7 @@ items:
   type: Property
   source:
     id: ClipDependsOnlyOnShape
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1440,7 +1440,7 @@ items:
   type: Field
   source:
     id: XPosProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1463,7 +1463,7 @@ items:
   type: Property
   source:
     id: XPos
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1490,7 +1490,7 @@ items:
   type: Field
   source:
     id: XPosEndProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1513,7 +1513,7 @@ items:
   type: Property
   source:
     id: XPosEnd
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -1540,7 +1540,7 @@ items:
   type: Field
   source:
     id: SideOffsetProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -1563,7 +1563,7 @@ items:
   type: Property
   source:
     id: SideOffset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui
@@ -1590,7 +1590,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui

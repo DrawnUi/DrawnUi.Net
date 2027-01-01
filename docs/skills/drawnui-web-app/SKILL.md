@@ -9,7 +9,7 @@ tags: [drawnui, web, webassembly, wasm, shared-project, scaffolding]
 
 # DrawnUi.Web App Scaffolding
 
-Works with: DrawnUI for .NET 1.11.0.8 (.NET 11) and 1.10.9.14 (.NET 9 and 10).
+Works with: DrawnUI for .NET 1.11.0.16 (.NET 11) and 1.10.9.20 (.NET 9 and 10).
 
 Create or extend a **pure-WebAssembly DrawnUI app** (`DrawnUi.Web` package — NO Blazor, NO Razor, only `[JSImport]`/`[JSExport]`). Built on the `DRAWNUI_NET` base (SharedNet + Net shims), same base as OpenTK.
 
@@ -61,7 +61,7 @@ Put in shared: scenes, controls, game logic, view models, the `Canvas`/scene fac
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DrawnUi.Web" Version="1.11.0.15" />
+    <PackageReference Include="DrawnUi.Web" Version="1.11.0.16" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.*" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.*" PrivateAssets="all" />
   </ItemGroup>

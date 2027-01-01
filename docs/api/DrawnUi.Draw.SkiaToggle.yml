@@ -50,7 +50,7 @@ items:
   type: Class
   source:
     id: SkiaToggle
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -1360,7 +1360,7 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1388,7 +1388,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1419,7 +1419,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -1444,7 +1444,7 @@ items:
   type: Method
   source:
     id: OnToggledChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -1468,7 +1468,7 @@ items:
   type: Field
   source:
     id: IsInternalCall
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -1491,7 +1491,7 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityIsPressed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1518,7 +1518,7 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityCanInteract
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1545,7 +1545,7 @@ items:
   type: Method
   source:
     id: AcceptsInput
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -1572,7 +1572,7 @@ items:
   type: Method
   source:
     id: ChangeDefaultValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -1594,7 +1594,7 @@ items:
   type: Method
   source:
     id: NotifyWasToggled
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1616,7 +1616,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui
@@ -1641,7 +1641,7 @@ items:
   type: Event
   source:
     id: Toggled
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -1664,7 +1664,7 @@ items:
   type: Method
   source:
     id: ApplyProperties
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -1688,7 +1688,7 @@ items:
   type: Field
   source:
     id: CommandToggledProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui
@@ -1711,7 +1711,7 @@ items:
   type: Property
   source:
     id: CommandToggled
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -1738,7 +1738,7 @@ items:
   type: Field
   source:
     id: IsToggledProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 109
   assemblies:
   - DrawnUi.Maui
@@ -1761,7 +1761,7 @@ items:
   type: Property
   source:
     id: IsToggled
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 125
   assemblies:
   - DrawnUi.Maui
@@ -1788,7 +1788,7 @@ items:
   type: Field
   source:
     id: DefaultValueProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -1811,7 +1811,7 @@ items:
   type: Property
   source:
     id: DefaultValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 143
   assemblies:
   - DrawnUi.Maui
@@ -1836,7 +1836,7 @@ items:
   type: Field
   source:
     id: RespondsToGesturesProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 149
   assemblies:
   - DrawnUi.Maui
@@ -1859,7 +1859,7 @@ items:
   type: Property
   source:
     id: RespondsToGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 158
   assemblies:
   - DrawnUi.Maui
@@ -1886,7 +1886,7 @@ items:
   type: Field
   source:
     id: CommandTappedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 164
   assemblies:
   - DrawnUi.Maui
@@ -1909,7 +1909,7 @@ items:
   type: Property
   source:
     id: CommandTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 170
   assemblies:
   - DrawnUi.Maui
@@ -1934,7 +1934,7 @@ items:
   type: Field
   source:
     id: CommandTappedParameterProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 176
   assemblies:
   - DrawnUi.Maui
@@ -1957,7 +1957,7 @@ items:
   type: Property
   source:
     id: CommandTappedParameter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 182
   assemblies:
   - DrawnUi.Maui
@@ -1982,7 +1982,7 @@ items:
   type: Method
   source:
     id: NeedUpdateProperties
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 188
   assemblies:
   - DrawnUi.Maui
@@ -2014,7 +2014,7 @@ items:
   type: Field
   source:
     id: ColorThumbOnProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 195
   assemblies:
   - DrawnUi.Maui
@@ -2037,7 +2037,7 @@ items:
   type: Property
   source:
     id: ColorThumbOn
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 204
   assemblies:
   - DrawnUi.Maui
@@ -2064,7 +2064,7 @@ items:
   type: Field
   source:
     id: ColorFrameOnProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 210
   assemblies:
   - DrawnUi.Maui
@@ -2087,7 +2087,7 @@ items:
   type: Property
   source:
     id: ColorFrameOn
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 219
   assemblies:
   - DrawnUi.Maui
@@ -2114,7 +2114,7 @@ items:
   type: Field
   source:
     id: ColorThumbOffProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 225
   assemblies:
   - DrawnUi.Maui
@@ -2137,7 +2137,7 @@ items:
   type: Property
   source:
     id: ColorThumbOff
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 234
   assemblies:
   - DrawnUi.Maui
@@ -2164,7 +2164,7 @@ items:
   type: Field
   source:
     id: ColorFrameOffProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 240
   assemblies:
   - DrawnUi.Maui
@@ -2187,7 +2187,7 @@ items:
   type: Property
   source:
     id: ColorFrameOff
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 249
   assemblies:
   - DrawnUi.Maui
@@ -2214,7 +2214,7 @@ items:
   type: Field
   source:
     id: IsAnimatedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 255
   assemblies:
   - DrawnUi.Maui
@@ -2237,7 +2237,7 @@ items:
   type: Property
   source:
     id: IsAnimated
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaToggle.cs
     startLine: 261
   assemblies:
   - DrawnUi.Maui

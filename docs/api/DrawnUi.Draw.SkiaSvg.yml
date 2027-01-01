@@ -82,7 +82,7 @@ items:
   type: Class
   source:
     id: SkiaSvg
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1162,7 +1162,7 @@ items:
   type: Field
   source:
     id: TintColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1185,7 +1185,7 @@ items:
   type: Property
   source:
     id: TintColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -1212,7 +1212,7 @@ items:
   type: Field
   source:
     id: ShadowColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui
@@ -1235,7 +1235,7 @@ items:
   type: Property
   source:
     id: ShadowColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui
@@ -1260,7 +1260,7 @@ items:
   type: Field
   source:
     id: ShadowXProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -1283,7 +1283,7 @@ items:
   type: Property
   source:
     id: ShadowX
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1308,7 +1308,7 @@ items:
   type: Field
   source:
     id: ShadowYProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 62
   assemblies:
   - DrawnUi.Maui
@@ -1331,7 +1331,7 @@ items:
   type: Property
   source:
     id: ShadowY
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 67
   assemblies:
   - DrawnUi.Maui
@@ -1356,7 +1356,7 @@ items:
   type: Field
   source:
     id: ShadowBlurProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 75
   assemblies:
   - DrawnUi.Maui
@@ -1379,7 +1379,7 @@ items:
   type: Property
   source:
     id: ShadowBlur
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui
@@ -1404,7 +1404,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 99
   assemblies:
   - DrawnUi.Maui
@@ -1429,7 +1429,7 @@ items:
   type: Method
   source:
     id: NeedUpdateIcon
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 104
   assemblies:
   - DrawnUi.Maui
@@ -1461,7 +1461,7 @@ items:
   type: Field
   source:
     id: AspectProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 115
   assemblies:
   - DrawnUi.Maui
@@ -1484,7 +1484,7 @@ items:
   type: Property
   source:
     id: Aspect
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 125
   assemblies:
   - DrawnUi.Maui
@@ -1511,7 +1511,7 @@ items:
   type: Field
   source:
     id: FontAwesomePrimaryColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -1534,7 +1534,7 @@ items:
   type: Property
   source:
     id: FontAwesomePrimaryColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 137
   assemblies:
   - DrawnUi.Maui
@@ -1559,7 +1559,7 @@ items:
   type: Field
   source:
     id: FontAwesomeSecondaryColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 143
   assemblies:
   - DrawnUi.Maui
@@ -1582,7 +1582,7 @@ items:
   type: Property
   source:
     id: FontAwesomeSecondaryColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 149
   assemblies:
   - DrawnUi.Maui
@@ -1607,7 +1607,7 @@ items:
   type: Field
   source:
     id: GradientBlendModeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 155
   assemblies:
   - DrawnUi.Maui
@@ -1630,7 +1630,7 @@ items:
   type: Property
   source:
     id: GradientBlendMode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 162
   assemblies:
   - DrawnUi.Maui
@@ -1655,7 +1655,7 @@ items:
   type: Field
   source:
     id: SvgHorizontalOptionsProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 168
   assemblies:
   - DrawnUi.Maui
@@ -1678,7 +1678,7 @@ items:
   type: Property
   source:
     id: SvgHorizontalOptions
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 174
   assemblies:
   - DrawnUi.Maui
@@ -1703,7 +1703,7 @@ items:
   type: Field
   source:
     id: SvgVerticalOptionsProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 180
   assemblies:
   - DrawnUi.Maui
@@ -1726,7 +1726,7 @@ items:
   type: Property
   source:
     id: SvgVerticalOptions
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 186
   assemblies:
   - DrawnUi.Maui
@@ -1751,7 +1751,7 @@ items:
   type: Field
   source:
     id: SvgStringProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -1774,7 +1774,7 @@ items:
   type: Property
   source:
     id: SvgString
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 203
   assemblies:
   - DrawnUi.Maui
@@ -1801,7 +1801,7 @@ items:
   type: Field
   source:
     id: ZoomXProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 209
   assemblies:
   - DrawnUi.Maui
@@ -1824,7 +1824,7 @@ items:
   type: Property
   source:
     id: ZoomX
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 216
   assemblies:
   - DrawnUi.Maui
@@ -1849,7 +1849,7 @@ items:
   type: Field
   source:
     id: ZoomYProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 222
   assemblies:
   - DrawnUi.Maui
@@ -1872,7 +1872,7 @@ items:
   type: Property
   source:
     id: ZoomY
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 229
   assemblies:
   - DrawnUi.Maui
@@ -1897,7 +1897,7 @@ items:
   type: Field
   source:
     id: InflateAmountProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 235
   assemblies:
   - DrawnUi.Maui
@@ -1920,7 +1920,7 @@ items:
   type: Property
   source:
     id: InflateAmount
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 242
   assemblies:
   - DrawnUi.Maui
@@ -1945,7 +1945,7 @@ items:
   type: Field
   source:
     id: VerticalAlignmentProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 248
   assemblies:
   - DrawnUi.Maui
@@ -1968,7 +1968,7 @@ items:
   type: Property
   source:
     id: VerticalAlignment
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 255
   assemblies:
   - DrawnUi.Maui
@@ -1993,7 +1993,7 @@ items:
   type: Field
   source:
     id: HorizontalAlignmentProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 261
   assemblies:
   - DrawnUi.Maui
@@ -2016,7 +2016,7 @@ items:
   type: Property
   source:
     id: HorizontalAlignment
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 268
   assemblies:
   - DrawnUi.Maui
@@ -2041,7 +2041,7 @@ items:
   type: Field
   source:
     id: HorizontalOffsetProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 274
   assemblies:
   - DrawnUi.Maui
@@ -2064,7 +2064,7 @@ items:
   type: Property
   source:
     id: HorizontalOffset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 281
   assemblies:
   - DrawnUi.Maui
@@ -2089,7 +2089,7 @@ items:
   type: Field
   source:
     id: VerticalOffsetProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 287
   assemblies:
   - DrawnUi.Maui
@@ -2112,7 +2112,7 @@ items:
   type: Property
   source:
     id: VerticalOffset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 294
   assemblies:
   - DrawnUi.Maui
@@ -2137,7 +2137,7 @@ items:
   type: Field
   source:
     id: HasContentProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 302
   assemblies:
   - DrawnUi.Maui
@@ -2160,7 +2160,7 @@ items:
   type: Property
   source:
     id: HasContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 312
   assemblies:
   - DrawnUi.Maui
@@ -2187,7 +2187,7 @@ items:
   type: Field
   source:
     id: IconFilePathProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 318
   assemblies:
   - DrawnUi.Maui
@@ -2210,7 +2210,7 @@ items:
   type: Property
   source:
     id: IconFilePath
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 330
   assemblies:
   - DrawnUi.Maui
@@ -2244,7 +2244,7 @@ items:
   type: Property
   source:
     id: LoadedString
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 340
   assemblies:
   - DrawnUi.Maui
@@ -2269,7 +2269,7 @@ items:
   type: Property
   source:
     id: RenderingPaint
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 354
   assemblies:
   - DrawnUi.Maui
@@ -2294,7 +2294,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 356
   assemblies:
   - DrawnUi.Maui
@@ -2319,7 +2319,7 @@ items:
   type: Property
   source:
     id: Svg
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 371
   assemblies:
   - DrawnUi.Maui
@@ -2344,7 +2344,7 @@ items:
   type: Method
   source:
     id: Clear
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 373
   assemblies:
   - DrawnUi.Maui
@@ -2366,7 +2366,7 @@ items:
   type: Method
   source:
     id: UpdateIcon
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 470
   assemblies:
   - DrawnUi.Maui
@@ -2388,7 +2388,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 485
   assemblies:
   - DrawnUi.Maui
@@ -2420,7 +2420,7 @@ items:
   type: Method
   source:
     id: UpdateImageFromString
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 496
   assemblies:
   - DrawnUi.Maui
@@ -2448,7 +2448,7 @@ items:
   type: Field
   source:
     id: SourceProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 546
   assemblies:
   - DrawnUi.Maui
@@ -2471,7 +2471,7 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 555
   assemblies:
   - DrawnUi.Maui
@@ -2498,7 +2498,7 @@ items:
   type: Property
   source:
     id: Initialized
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 577
   assemblies:
   - DrawnUi.Maui
@@ -2523,7 +2523,7 @@ items:
   type: Method
   source:
     id: RegisterSource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 653
   assemblies:
   - DrawnUi.Maui
@@ -2551,7 +2551,7 @@ items:
   type: Method
   source:
     id: RegisterSource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 664
   assemblies:
   - DrawnUi.Maui
@@ -2581,7 +2581,7 @@ items:
   type: Method
   source:
     id: InitializeAsync
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 679
   assemblies:
   - DrawnUi.Maui
@@ -2608,7 +2608,7 @@ items:
   type: Method
   source:
     id: LoadSource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 747
   assemblies:
   - DrawnUi.Maui
@@ -2638,7 +2638,7 @@ items:
   type: Event
   source:
     id: Success
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 782
   assemblies:
   - DrawnUi.Maui
@@ -2661,7 +2661,7 @@ items:
   type: Event
   source:
     id: Error
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 783
   assemblies:
   - DrawnUi.Maui
@@ -2684,7 +2684,7 @@ items:
   type: Method
   source:
     id: CalculateDisplayRect
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 785
   assemblies:
   - DrawnUi.Maui
@@ -2722,7 +2722,7 @@ items:
   type: Method
   source:
     id: DrawPicture
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 821
   assemblies:
   - DrawnUi.Maui
@@ -2759,7 +2759,7 @@ items:
   type: Field
   source:
     id: ZoomProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 879
   assemblies:
   - DrawnUi.Maui
@@ -2782,7 +2782,7 @@ items:
   type: Property
   source:
     id: Zoom
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 886
   assemblies:
   - DrawnUi.Maui
@@ -2809,7 +2809,7 @@ items:
   type: Method
   source:
     id: LoadSvgFromBytes
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 892
   assemblies:
   - DrawnUi.Maui
@@ -2839,7 +2839,7 @@ items:
   type: Method
   source:
     id: CreateSvg
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 917
   assemblies:
   - DrawnUi.Maui
@@ -2869,7 +2869,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 1067
   assemblies:
   - DrawnUi.Maui

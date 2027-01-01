@@ -18,7 +18,7 @@ items:
   type: Class
   source:
     id: InstancedMesh3D
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -59,7 +59,7 @@ items:
   type: Property
   source:
     id: Count
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 62
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -84,7 +84,7 @@ items:
   type: Property
   source:
     id: this[]
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -114,7 +114,7 @@ items:
   type: Method
   source:
     id: SetTransforms
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -144,7 +144,7 @@ items:
   type: Method
   source:
     id: PanX
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui.Add3d

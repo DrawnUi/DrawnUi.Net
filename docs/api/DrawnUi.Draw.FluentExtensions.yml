@@ -154,7 +154,7 @@ items:
   type: Class
   source:
     id: FluentExtensions
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
     startLine: 79
   assemblies:
   - DrawnUi.Maui
@@ -188,7 +188,7 @@ items:
   type: Method
   source:
     id: AssignNative
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -223,7 +223,7 @@ items:
   type: Method
   source:
     id: WithRow
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -264,7 +264,7 @@ items:
   type: Method
   source:
     id: WithColumn
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui
@@ -305,7 +305,7 @@ items:
   type: Method
   source:
     id: WithRowSpan
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -346,7 +346,7 @@ items:
   type: Method
   source:
     id: WithColumnSpan
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 67
   assemblies:
   - DrawnUi.Maui
@@ -387,7 +387,7 @@ items:
   type: Method
   source:
     id: WithColumnDefinitions
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui
@@ -429,7 +429,7 @@ items:
   type: Method
   source:
     id: WithPoints
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 102
   assemblies:
   - DrawnUi.Maui
@@ -471,7 +471,7 @@ items:
   type: Method
   source:
     id: WithRowDefinitions
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 124
   assemblies:
   - DrawnUi.Maui
@@ -513,7 +513,7 @@ items:
   type: Method
   source:
     id: SetGrid
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 147
   assemblies:
   - DrawnUi.Maui
@@ -557,7 +557,7 @@ items:
   type: Method
   source:
     id: SetGrid
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 164
   assemblies:
   - DrawnUi.Maui
@@ -607,7 +607,7 @@ items:
   type: Method
   source:
     id: BindProperty
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 189
   assemblies:
   - DrawnUi.Maui
@@ -653,7 +653,7 @@ items:
   type: Method
   source:
     id: BindProperty
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 206
   assemblies:
   - DrawnUi.Maui
@@ -703,7 +703,7 @@ items:
   type: Method
   source:
     id: BindProperty
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 230
   assemblies:
   - DrawnUi.Maui
@@ -758,7 +758,7 @@ items:
   type: Method
   source:
     id: WithTop
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 240
   assemblies:
   - DrawnUi.Maui
@@ -791,7 +791,7 @@ items:
   type: Method
   source:
     id: WithBottom
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 250
   assemblies:
   - DrawnUi.Maui
@@ -824,7 +824,7 @@ items:
   type: Method
   source:
     id: WithLeft
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 260
   assemblies:
   - DrawnUi.Maui
@@ -857,7 +857,7 @@ items:
   type: Method
   source:
     id: WithRight
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 270
   assemblies:
   - DrawnUi.Maui
@@ -890,7 +890,7 @@ items:
   type: Method
   source:
     id: OnTextChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 291
   assemblies:
   - DrawnUi.Maui
@@ -928,7 +928,7 @@ items:
   type: Method
   source:
     id: OnTextChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 304
   assemblies:
   - DrawnUi.Maui
@@ -966,7 +966,7 @@ items:
   type: Method
   source:
     id: OnLongPressing
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 315
   assemblies:
   - DrawnUi.Maui
@@ -1001,7 +1001,7 @@ items:
   type: Method
   source:
     id: OnToggled
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Internals\Extensions\FluentExtensions.Maui.cs
     startLine: 336
   assemblies:
   - DrawnUi.Maui
@@ -1042,7 +1042,7 @@ items:
   type: Method
   source:
     id: Assign
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1083,7 +1083,7 @@ items:
   type: Method
   source:
     id: AssignParent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui
@@ -1124,7 +1124,7 @@ items:
   type: Method
   source:
     id: Adapt
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1165,7 +1165,7 @@ items:
   type: Method
   source:
     id: WithAccessibility
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1215,7 +1215,7 @@ items:
   type: Method
   source:
     id: WithAccessibility
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -1254,7 +1254,7 @@ items:
   type: Method
   source:
     id: WithAccessibilityModal
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 96
   assemblies:
   - DrawnUi.Maui
@@ -1294,7 +1294,7 @@ items:
   type: Method
   source:
     id: WithKeyboardWrap
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 106
   assemblies:
   - DrawnUi.Maui
@@ -1334,7 +1334,7 @@ items:
   type: Method
   source:
     id: WithAccessibilityButton
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 112
   assemblies:
   - DrawnUi.Maui
@@ -1371,7 +1371,7 @@ items:
   type: Method
   source:
     id: WithAccessibilityButton
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 119
   assemblies:
   - DrawnUi.Maui
@@ -1404,7 +1404,7 @@ items:
   type: Method
   source:
     id: WithAccessibilityButton
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 124
   assemblies:
   - DrawnUi.Maui
@@ -1439,7 +1439,7 @@ items:
   type: Method
   source:
     id: WithAccessibilityLive
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 135
   assemblies:
   - DrawnUi.Maui
@@ -1481,7 +1481,7 @@ items:
   type: Method
   source:
     id: WithAccessibilityText
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 141
   assemblies:
   - DrawnUi.Maui
@@ -1516,7 +1516,7 @@ items:
   type: Method
   source:
     id: WithAccessibilityText
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -1549,7 +1549,7 @@ items:
   type: Method
   source:
     id: WithAccessibilityPressed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 156
   assemblies:
   - DrawnUi.Maui
@@ -1586,7 +1586,7 @@ items:
   type: Method
   source:
     id: WithAccessibilityExpanded
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 166
   assemblies:
   - DrawnUi.Maui
@@ -1626,7 +1626,7 @@ items:
   type: Method
   source:
     id: WithAccessibilityToggle
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 176
   assemblies:
   - DrawnUi.Maui
@@ -1668,7 +1668,7 @@ items:
   type: Method
   source:
     id: WithGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 187
   assemblies:
   - DrawnUi.Maui
@@ -1703,7 +1703,7 @@ items:
   type: Method
   source:
     id: Initialize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 205
   assemblies:
   - DrawnUi.Maui
@@ -1749,7 +1749,7 @@ items:
   type: Method
   source:
     id: WhenPaint
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 229
   assemblies:
   - DrawnUi.Maui
@@ -1793,7 +1793,7 @@ items:
   type: Method
   source:
     id: WhenPainted
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 247
   assemblies:
   - DrawnUi.Maui
@@ -1845,7 +1845,7 @@ items:
   type: Method
   source:
     id: Animate
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 272
   assemblies:
   - DrawnUi.Maui
@@ -1912,7 +1912,7 @@ items:
   type: Method
   source:
     id: AnimateRotation
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 333
   assemblies:
   - DrawnUi.Maui
@@ -1961,7 +1961,7 @@ items:
   type: Method
   source:
     id: AnimateScale
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 338
   assemblies:
   - DrawnUi.Maui
@@ -2010,7 +2010,7 @@ items:
   type: Method
   source:
     id: AnimateOpacity
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 343
   assemblies:
   - DrawnUi.Maui
@@ -2059,7 +2059,7 @@ items:
   type: Method
   source:
     id: AnimateTranslationX
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 348
   assemblies:
   - DrawnUi.Maui
@@ -2108,7 +2108,7 @@ items:
   type: Method
   source:
     id: AnimateTranslationY
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 353
   assemblies:
   - DrawnUi.Maui
@@ -2157,7 +2157,7 @@ items:
   type: Method
   source:
     id: UpdateNonStop
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 367
   assemblies:
   - DrawnUi.Maui
@@ -2207,7 +2207,7 @@ items:
   type: Method
   source:
     id: OnKeyDown
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 380
   assemblies:
   - DrawnUi.Maui
@@ -2251,7 +2251,7 @@ items:
   type: Method
   source:
     id: OnKeyUp
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 394
   assemblies:
   - DrawnUi.Maui
@@ -2288,7 +2288,7 @@ items:
   type: Method
   source:
     id: OnShaderError
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 413
   assemblies:
   - DrawnUi.Maui
@@ -2334,7 +2334,7 @@ items:
   type: Method
   source:
     id: WhenBindingContextSet
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 431
   assemblies:
   - DrawnUi.Maui
@@ -2381,7 +2381,7 @@ items:
   type: Method
   source:
     id: WhenItemsSourceChangesApplied
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 459
   assemblies:
   - DrawnUi.Maui
@@ -2425,7 +2425,7 @@ items:
   type: Method
   source:
     id: ObserveSelf
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 487
   assemblies:
   - DrawnUi.Maui
@@ -2464,7 +2464,7 @@ items:
   type: Method
   source:
     id: Observe
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 503
   assemblies:
   - DrawnUi.Maui
@@ -2516,7 +2516,7 @@ items:
   type: Method
   source:
     id: ObservePropertiesOn
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 560
   assemblies:
   - DrawnUi.Maui
@@ -2580,7 +2580,7 @@ items:
   type: Method
   source:
     id: ObservePropertyOn
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 601
   assemblies:
   - DrawnUi.Maui
@@ -2642,7 +2642,7 @@ items:
   type: Method
   source:
     id: ObserveOn
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 643
   assemblies:
   - DrawnUi.Maui
@@ -2706,7 +2706,7 @@ items:
   type: Method
   source:
     id: ObserveProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 754
   assemblies:
   - DrawnUi.Maui
@@ -2758,7 +2758,7 @@ items:
   type: Method
   source:
     id: ObserveProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 797
   assemblies:
   - DrawnUi.Maui
@@ -2814,7 +2814,7 @@ items:
   type: Method
   source:
     id: ObservePropertyTwoWay
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 823
   assemblies:
   - DrawnUi.Maui
@@ -2876,7 +2876,7 @@ items:
   type: Method
   source:
     id: ObservePropertyTwoWay
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 902
   assemblies:
   - DrawnUi.Maui
@@ -2940,7 +2940,7 @@ items:
   type: Method
   source:
     id: ObserveProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 931
   assemblies:
   - DrawnUi.Maui
@@ -2992,7 +2992,7 @@ items:
   type: Method
   source:
     id: ObserveProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1025
   assemblies:
   - DrawnUi.Maui
@@ -3046,7 +3046,7 @@ items:
   type: Method
   source:
     id: ObserveProperties
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1048
   assemblies:
   - DrawnUi.Maui
@@ -3099,7 +3099,7 @@ items:
   type: Method
   source:
     id: ObserveProperties
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1082
   assemblies:
   - DrawnUi.Maui
@@ -3156,7 +3156,7 @@ items:
   type: Method
   source:
     id: ObserveProperties
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1106
   assemblies:
   - DrawnUi.Maui
@@ -3208,7 +3208,7 @@ items:
   type: Method
   source:
     id: ObserveProperties
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1209
   assemblies:
   - DrawnUi.Maui
@@ -3265,7 +3265,7 @@ items:
   type: Method
   source:
     id: Observe
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1232
   assemblies:
   - DrawnUi.Maui
@@ -3314,7 +3314,7 @@ items:
   type: Method
   source:
     id: Observe
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1328
   assemblies:
   - DrawnUi.Maui
@@ -3366,7 +3366,7 @@ items:
   type: Method
   source:
     id: Observe
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1350
   assemblies:
   - DrawnUi.Maui
@@ -3418,7 +3418,7 @@ items:
   type: Method
   source:
     id: ObserveBindingContext
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1379
   assemblies:
   - DrawnUi.Maui
@@ -3478,7 +3478,7 @@ items:
   type: Method
   source:
     id: ObserveBindingContextOn
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1488
   assemblies:
   - DrawnUi.Maui
@@ -3535,7 +3535,7 @@ items:
   type: Method
   source:
     id: WithTooltip
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1581
   assemblies:
   - DrawnUi.Maui
@@ -3575,7 +3575,7 @@ items:
   type: Method
   source:
     id: OnHovered
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1594
   assemblies:
   - DrawnUi.Maui
@@ -3620,7 +3620,7 @@ items:
   type: Method
   source:
     id: OnTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1608
   assemblies:
   - DrawnUi.Maui
@@ -3655,7 +3655,7 @@ items:
   type: Method
   source:
     id: OnTextChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1643
   assemblies:
   - DrawnUi.Maui
@@ -3699,7 +3699,7 @@ items:
   type: Method
   source:
     id: OnFocusChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1673
   assemblies:
   - DrawnUi.Maui
@@ -3740,7 +3740,7 @@ items:
   type: Method
   source:
     id: OnTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1707
   assemblies:
   - DrawnUi.Maui
@@ -3793,7 +3793,7 @@ items:
   type: Method
   source:
     id: OnTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1714
   assemblies:
   - DrawnUi.Maui
@@ -3846,7 +3846,7 @@ items:
   type: Method
   source:
     id: OnTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1728
   assemblies:
   - DrawnUi.Maui
@@ -3881,7 +3881,7 @@ items:
   type: Method
   source:
     id: OnContextMenu
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1756
   assemblies:
   - DrawnUi.Maui
@@ -3921,7 +3921,7 @@ items:
   type: Method
   source:
     id: WithChildren
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1773
   assemblies:
   - DrawnUi.Maui
@@ -3962,7 +3962,7 @@ items:
   type: Method
   source:
     id: WithContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1790
   assemblies:
   - DrawnUi.Maui
@@ -4003,7 +4003,7 @@ items:
   type: Method
   source:
     id: WithParent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1803
   assemblies:
   - DrawnUi.Maui
@@ -4044,7 +4044,7 @@ items:
   type: Method
   source:
     id: CenterX
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1817
   assemblies:
   - DrawnUi.Maui
@@ -4082,7 +4082,7 @@ items:
   type: Method
   source:
     id: CenterY
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1829
   assemblies:
   - DrawnUi.Maui
@@ -4120,7 +4120,7 @@ items:
   type: Method
   source:
     id: Fill
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1841
   assemblies:
   - DrawnUi.Maui
@@ -4158,7 +4158,7 @@ items:
   type: Method
   source:
     id: FillX
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1854
   assemblies:
   - DrawnUi.Maui
@@ -4196,7 +4196,7 @@ items:
   type: Method
   source:
     id: EndX
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1860
   assemblies:
   - DrawnUi.Maui
@@ -4229,7 +4229,7 @@ items:
   type: Method
   source:
     id: EndY
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1866
   assemblies:
   - DrawnUi.Maui
@@ -4262,7 +4262,7 @@ items:
   type: Method
   source:
     id: StartX
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1872
   assemblies:
   - DrawnUi.Maui
@@ -4295,7 +4295,7 @@ items:
   type: Method
   source:
     id: StartY
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1878
   assemblies:
   - DrawnUi.Maui
@@ -4328,7 +4328,7 @@ items:
   type: Method
   source:
     id: FillY
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1891
   assemblies:
   - DrawnUi.Maui
@@ -4366,7 +4366,7 @@ items:
   type: Method
   source:
     id: Center
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1903
   assemblies:
   - DrawnUi.Maui
@@ -4404,7 +4404,7 @@ items:
   type: Method
   source:
     id: CenterTextX
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1914
   assemblies:
   - DrawnUi.Maui
@@ -4442,7 +4442,7 @@ items:
   type: Method
   source:
     id: CenterTextY
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1924
   assemblies:
   - DrawnUi.Maui
@@ -4480,7 +4480,7 @@ items:
   type: Method
   source:
     id: CenterText
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1933
   assemblies:
   - DrawnUi.Maui
@@ -4515,7 +4515,7 @@ items:
   type: Method
   source:
     id: WithMargin
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1949
   assemblies:
   - DrawnUi.Maui
@@ -4556,7 +4556,7 @@ items:
   type: Method
   source:
     id: WithMargin
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1963
   assemblies:
   - DrawnUi.Maui
@@ -4600,7 +4600,7 @@ items:
   type: Method
   source:
     id: WithMargin
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1979
   assemblies:
   - DrawnUi.Maui
@@ -4650,7 +4650,7 @@ items:
   type: Method
   source:
     id: WithPadding
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 1993
   assemblies:
   - DrawnUi.Maui
@@ -4691,7 +4691,7 @@ items:
   type: Method
   source:
     id: WithPadding
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2007
   assemblies:
   - DrawnUi.Maui
@@ -4735,7 +4735,7 @@ items:
   type: Method
   source:
     id: WithPadding
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2023
   assemblies:
   - DrawnUi.Maui
@@ -4785,7 +4785,7 @@ items:
   type: Method
   source:
     id: WithTag
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2037
   assemblies:
   - DrawnUi.Maui
@@ -4826,7 +4826,7 @@ items:
   type: Method
   source:
     id: WithCache
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2054
   assemblies:
   - DrawnUi.Maui
@@ -4867,7 +4867,7 @@ items:
   type: Method
   source:
     id: WithBackgroundColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2067
   assemblies:
   - DrawnUi.Maui
@@ -4908,7 +4908,7 @@ items:
   type: Method
   source:
     id: WithHorizontalOptions
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2080
   assemblies:
   - DrawnUi.Maui
@@ -4949,7 +4949,7 @@ items:
   type: Method
   source:
     id: WithVerticalOptions
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2093
   assemblies:
   - DrawnUi.Maui
@@ -4990,7 +4990,7 @@ items:
   type: Method
   source:
     id: WithHeight
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2106
   assemblies:
   - DrawnUi.Maui
@@ -5031,7 +5031,7 @@ items:
   type: Method
   source:
     id: WithWidth
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2119
   assemblies:
   - DrawnUi.Maui
@@ -5072,7 +5072,7 @@ items:
   type: Method
   source:
     id: WithMargin
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2132
   assemblies:
   - DrawnUi.Maui
@@ -5113,7 +5113,7 @@ items:
   type: Method
   source:
     id: WithVisibility
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2138
   assemblies:
   - DrawnUi.Maui
@@ -5148,7 +5148,7 @@ items:
   type: Method
   source:
     id: WithShapeType
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2155
   assemblies:
   - DrawnUi.Maui
@@ -5189,7 +5189,7 @@ items:
   type: Method
   source:
     id: Shape
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2168
   assemblies:
   - DrawnUi.Maui
@@ -5230,7 +5230,7 @@ items:
   type: Method
   source:
     id: WithAspect
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2185
   assemblies:
   - DrawnUi.Maui
@@ -5271,7 +5271,7 @@ items:
   type: Method
   source:
     id: WithFontSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2202
   assemblies:
   - DrawnUi.Maui
@@ -5312,7 +5312,7 @@ items:
   type: Method
   source:
     id: WithTextColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2215
   assemblies:
   - DrawnUi.Maui
@@ -5353,7 +5353,7 @@ items:
   type: Method
   source:
     id: WithHorizontalTextAlignment
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2228
   assemblies:
   - DrawnUi.Maui
@@ -5394,7 +5394,7 @@ items:
   type: Method
   source:
     id: OnTextChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2243
   assemblies:
   - DrawnUi.Maui
@@ -5432,7 +5432,7 @@ items:
   type: Method
   source:
     id: WithText
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2260
   assemblies:
   - DrawnUi.Maui
@@ -5469,7 +5469,7 @@ items:
   type: Method
   source:
     id: WithItemsSource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2269
   assemblies:
   - DrawnUi.Maui
@@ -5506,7 +5506,7 @@ items:
   type: Method
   source:
     id: WithEnabled
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2281
   assemblies:
   - DrawnUi.Maui
@@ -5543,7 +5543,7 @@ items:
   type: Method
   source:
     id: WithOpacity
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2290
   assemblies:
   - DrawnUi.Maui
@@ -5580,7 +5580,7 @@ items:
   type: Method
   source:
     id: WithRotation
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2299
   assemblies:
   - DrawnUi.Maui
@@ -5617,7 +5617,7 @@ items:
   type: Method
   source:
     id: WithScale
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2308
   assemblies:
   - DrawnUi.Maui
@@ -5654,7 +5654,7 @@ items:
   type: Method
   source:
     id: WithScale
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2317
   assemblies:
   - DrawnUi.Maui
@@ -5693,7 +5693,7 @@ items:
   type: Method
   source:
     id: WithType
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2327
   assemblies:
   - DrawnUi.Maui
@@ -5730,7 +5730,7 @@ items:
   type: Method
   source:
     id: WithSpacing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2336
   assemblies:
   - DrawnUi.Maui
@@ -5767,7 +5767,7 @@ items:
   type: Method
   source:
     id: WithColumnSpacing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2345
   assemblies:
   - DrawnUi.Maui
@@ -5804,7 +5804,7 @@ items:
   type: Method
   source:
     id: WithRowSpacing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\FluentExtensions.Shared.cs
     startLine: 2354
   assemblies:
   - DrawnUi.Maui
@@ -5841,7 +5841,7 @@ items:
   type: Method
   source:
     id: BuildDomFromRenderTree
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
     startLine: 88
   assemblies:
   - DrawnUi.Maui
@@ -5879,7 +5879,7 @@ items:
   type: Method
   source:
     id: GetDomTree
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
     startLine: 230
   assemblies:
   - DrawnUi.Maui
@@ -5912,7 +5912,7 @@ items:
   type: Method
   source:
     id: DumpDom
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
     startLine: 246
   assemblies:
   - DrawnUi.Maui
@@ -5945,7 +5945,7 @@ items:
   type: Method
   source:
     id: FindNodes
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
     startLine: 257
   assemblies:
   - DrawnUi.Maui
@@ -5980,7 +5980,7 @@ items:
   type: Method
   source:
     id: FindByTag
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
     startLine: 277
   assemblies:
   - DrawnUi.Maui
@@ -6015,7 +6015,7 @@ items:
   type: Method
   source:
     id: FindByType
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
     startLine: 285
   assemblies:
   - DrawnUi.Maui
@@ -6050,7 +6050,7 @@ items:
   type: Method
   source:
     id: FindButtonByText
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
     startLine: 294
   assemblies:
   - DrawnUi.Maui
@@ -6087,7 +6087,7 @@ items:
   type: Method
   source:
     id: FindInteractive
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
     startLine: 306
   assemblies:
   - DrawnUi.Maui
@@ -6120,7 +6120,7 @@ items:
   type: Method
   source:
     id: GetCenter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Extensions\RenderTreeDomExtensions.cs
     startLine: 314
   assemblies:
   - DrawnUi.Maui

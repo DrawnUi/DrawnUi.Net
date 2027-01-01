@@ -51,7 +51,7 @@ items:
   type: Class
   source:
     id: SkiaPicker
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -1354,7 +1354,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1379,7 +1379,7 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui
@@ -1411,7 +1411,7 @@ items:
   type: Method
   source:
     id: RebuildDefaultContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1436,7 +1436,7 @@ items:
   type: Method
   source:
     id: OnAccessibilityActivated
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1461,7 +1461,7 @@ items:
   type: Event
   source:
     id: SelectedIndexChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 172
   assemblies:
   - DrawnUi.Maui
@@ -1484,7 +1484,7 @@ items:
   type: Event
   source:
     id: SelectedItemChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 173
   assemblies:
   - DrawnUi.Maui
@@ -1507,7 +1507,7 @@ items:
   type: Method
   source:
     id: OpenSelectionAsync
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 175
   assemblies:
   - DrawnUi.Maui
@@ -1531,7 +1531,7 @@ items:
   type: Field
   source:
     id: ItemsProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 810
   assemblies:
   - DrawnUi.Maui
@@ -1554,7 +1554,7 @@ items:
   type: Property
   source:
     id: Items
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 817
   assemblies:
   - DrawnUi.Maui
@@ -1579,7 +1579,7 @@ items:
   type: Field
   source:
     id: SelectedIndexProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 823
   assemblies:
   - DrawnUi.Maui
@@ -1602,7 +1602,7 @@ items:
   type: Property
   source:
     id: SelectedIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 831
   assemblies:
   - DrawnUi.Maui
@@ -1627,7 +1627,7 @@ items:
   type: Field
   source:
     id: SelectedItemProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 837
   assemblies:
   - DrawnUi.Maui
@@ -1650,7 +1650,7 @@ items:
   type: Property
   source:
     id: SelectedItem
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 845
   assemblies:
   - DrawnUi.Maui
@@ -1675,7 +1675,7 @@ items:
   type: Field
   source:
     id: TitleProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 851
   assemblies:
   - DrawnUi.Maui
@@ -1698,7 +1698,7 @@ items:
   type: Property
   source:
     id: Title
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 857
   assemblies:
   - DrawnUi.Maui
@@ -1723,7 +1723,7 @@ items:
   type: Field
   source:
     id: PlaceholderProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 863
   assemblies:
   - DrawnUi.Maui
@@ -1746,7 +1746,7 @@ items:
   type: Property
   source:
     id: Placeholder
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 870
   assemblies:
   - DrawnUi.Maui
@@ -1771,7 +1771,7 @@ items:
   type: Field
   source:
     id: CancelTextProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 876
   assemblies:
   - DrawnUi.Maui
@@ -1794,7 +1794,7 @@ items:
   type: Property
   source:
     id: CancelText
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 882
   assemblies:
   - DrawnUi.Maui
@@ -1819,7 +1819,7 @@ items:
   type: Field
   source:
     id: FillColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 888
   assemblies:
   - DrawnUi.Maui
@@ -1842,7 +1842,7 @@ items:
   type: Property
   source:
     id: FillColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 895
   assemblies:
   - DrawnUi.Maui
@@ -1867,7 +1867,7 @@ items:
   type: Field
   source:
     id: StrokeColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 901
   assemblies:
   - DrawnUi.Maui
@@ -1890,7 +1890,7 @@ items:
   type: Property
   source:
     id: StrokeColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 908
   assemblies:
   - DrawnUi.Maui
@@ -1915,7 +1915,7 @@ items:
   type: Field
   source:
     id: StrokeWidthProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 914
   assemblies:
   - DrawnUi.Maui
@@ -1938,7 +1938,7 @@ items:
   type: Property
   source:
     id: StrokeWidth
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 921
   assemblies:
   - DrawnUi.Maui
@@ -1963,7 +1963,7 @@ items:
   type: Field
   source:
     id: CornerRadiusProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 927
   assemblies:
   - DrawnUi.Maui
@@ -1986,7 +1986,7 @@ items:
   type: Property
   source:
     id: CornerRadius
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 934
   assemblies:
   - DrawnUi.Maui
@@ -2011,7 +2011,7 @@ items:
   type: Field
   source:
     id: TextColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 940
   assemblies:
   - DrawnUi.Maui
@@ -2034,7 +2034,7 @@ items:
   type: Property
   source:
     id: TextColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 947
   assemblies:
   - DrawnUi.Maui
@@ -2059,7 +2059,7 @@ items:
   type: Field
   source:
     id: PlaceholderColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 953
   assemblies:
   - DrawnUi.Maui
@@ -2082,7 +2082,7 @@ items:
   type: Property
   source:
     id: PlaceholderColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 960
   assemblies:
   - DrawnUi.Maui
@@ -2107,7 +2107,7 @@ items:
   type: Field
   source:
     id: ChevronColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 966
   assemblies:
   - DrawnUi.Maui
@@ -2130,7 +2130,7 @@ items:
   type: Property
   source:
     id: ChevronColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 973
   assemblies:
   - DrawnUi.Maui
@@ -2155,7 +2155,7 @@ items:
   type: Field
   source:
     id: FontSizeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 979
   assemblies:
   - DrawnUi.Maui
@@ -2178,7 +2178,7 @@ items:
   type: Property
   source:
     id: FontSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 986
   assemblies:
   - DrawnUi.Maui
@@ -2203,7 +2203,7 @@ items:
   type: Field
   source:
     id: PlaceholderFontSizeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 992
   assemblies:
   - DrawnUi.Maui
@@ -2226,7 +2226,7 @@ items:
   type: Property
   source:
     id: PlaceholderFontSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 999
   assemblies:
   - DrawnUi.Maui

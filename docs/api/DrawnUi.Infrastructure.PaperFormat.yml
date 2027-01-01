@@ -20,7 +20,7 @@ items:
   type: Enum
   source:
     id: PaperFormat
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -45,7 +45,7 @@ items:
   type: Field
   source:
     id: Custom
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -67,7 +67,7 @@ items:
   type: Field
   source:
     id: A4
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -89,7 +89,7 @@ items:
   type: Field
   source:
     id: A5
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -111,7 +111,7 @@ items:
   type: Field
   source:
     id: A6
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -133,7 +133,7 @@ items:
   type: Field
   source:
     id: Letter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -155,7 +155,7 @@ items:
   type: Field
   source:
     id: Legal
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui

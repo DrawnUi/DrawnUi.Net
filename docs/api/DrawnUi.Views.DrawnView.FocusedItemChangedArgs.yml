@@ -17,7 +17,7 @@ items:
   type: Class
   source:
     id: FocusedItemChangedArgs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3362
   assemblies:
   - DrawnUi.Maui
@@ -52,7 +52,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3364
   assemblies:
   - DrawnUi.Maui
@@ -82,7 +82,7 @@ items:
   type: Property
   source:
     id: IsFocused
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3370
   assemblies:
   - DrawnUi.Maui
@@ -107,7 +107,7 @@ items:
   type: Property
   source:
     id: Item
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 3371
   assemblies:
   - DrawnUi.Maui

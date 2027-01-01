@@ -84,7 +84,7 @@ items:
   type: Class
   source:
     id: SkiaShaderEffect
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -166,7 +166,7 @@ items:
   type: Property
   source:
     id: Engine
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -196,7 +196,7 @@ items:
   type: Property
   source:
     id: CompiledShader
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -223,7 +223,7 @@ items:
   type: Method
   source:
     id: CreateEngine
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -249,7 +249,7 @@ items:
   type: Method
   source:
     id: GetEngine
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -273,7 +273,7 @@ items:
   type: Method
   source:
     id: CompareTo
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui
@@ -316,7 +316,7 @@ items:
   type: Method
   source:
     id: CompareTo
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -352,7 +352,7 @@ items:
   type: Method
   source:
     id: Equals
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 141
   assemblies:
   - DrawnUi.Maui
@@ -385,7 +385,7 @@ items:
   type: Method
   source:
     id: Equals
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 149
   assemblies:
   - DrawnUi.Maui
@@ -420,7 +420,7 @@ items:
   type: Method
   source:
     id: GetHashCode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 154
   assemblies:
   - DrawnUi.Maui
@@ -448,7 +448,7 @@ items:
   type: Operator
   source:
     id: op_Equality
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 176
   assemblies:
   - DrawnUi.Maui
@@ -480,7 +480,7 @@ items:
   type: Operator
   source:
     id: op_Inequality
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 181
   assemblies:
   - DrawnUi.Maui
@@ -512,7 +512,7 @@ items:
   type: Property
   source:
     id: UseBackground
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 200
   assemblies:
   - DrawnUi.Maui
@@ -541,7 +541,7 @@ items:
   type: Property
   source:
     id: AquiredBackground
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 203
   assemblies:
   - DrawnUi.Maui
@@ -570,7 +570,7 @@ items:
   type: Method
   source:
     id: ReleaseFrozenSnapshot
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 209
   assemblies:
   - DrawnUi.Maui
@@ -592,7 +592,7 @@ items:
   type: Field
   source:
     id: UseContextProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 227
   assemblies:
   - DrawnUi.Maui
@@ -615,7 +615,7 @@ items:
   type: Property
   source:
     id: UseContext
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 236
   assemblies:
   - DrawnUi.Maui
@@ -642,7 +642,7 @@ items:
   type: Field
   source:
     id: AutoCreateInputTextureProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 242
   assemblies:
   - DrawnUi.Maui
@@ -665,7 +665,7 @@ items:
   type: Property
   source:
     id: AutoCreateInputTexture
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 253
   assemblies:
   - DrawnUi.Maui
@@ -695,7 +695,7 @@ items:
   type: Field
   source:
     id: ShouldInvalidateParentCacheProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 261
   assemblies:
   - DrawnUi.Maui
@@ -718,7 +718,7 @@ items:
   type: Property
   source:
     id: ShouldInvalidateParentCache
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 275
   assemblies:
   - DrawnUi.Maui
@@ -756,7 +756,7 @@ items:
   type: Method
   source:
     id: UpdateUniforms
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 286
   assemblies:
   - DrawnUi.Maui
@@ -785,7 +785,7 @@ items:
   type: Property
   source:
     id: BlendMode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 302
   assemblies:
   - DrawnUi.Maui
@@ -815,7 +815,7 @@ items:
   type: Method
   source:
     id: Flush
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 306
   assemblies:
   - DrawnUi.Maui
@@ -840,7 +840,7 @@ items:
   type: Method
   source:
     id: CreateSnapshot
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 321
   assemblies:
   - DrawnUi.Maui
@@ -871,7 +871,7 @@ items:
   type: Method
   source:
     id: GetPrimaryTexture
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 348
   assemblies:
   - DrawnUi.Maui
@@ -909,7 +909,7 @@ items:
   type: Property
   source:
     id: ControlArea
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 399
   assemblies:
   - DrawnUi.Maui
@@ -941,7 +941,7 @@ items:
   type: Method
   source:
     id: ControlAreaOr
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 402
   assemblies:
   - DrawnUi.Maui
@@ -970,7 +970,7 @@ items:
   type: Method
   source:
     id: ParentCache
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 406
   assemblies:
   - DrawnUi.Maui
@@ -999,7 +999,7 @@ items:
   type: Method
   source:
     id: CacheAt
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 413
   assemblies:
   - DrawnUi.Maui
@@ -1035,7 +1035,7 @@ items:
   type: Method
   source:
     id: SyncEngineState
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 437
   assemblies:
   - DrawnUi.Maui
@@ -1064,7 +1064,7 @@ items:
   type: Method
   source:
     id: Render
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 453
   assemblies:
   - DrawnUi.Maui
@@ -1093,7 +1093,7 @@ items:
   type: Method
   source:
     id: ShouldDisposePreviousTexture
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 499
   assemblies:
   - DrawnUi.Maui
@@ -1125,7 +1125,7 @@ items:
   type: Method
   source:
     id: CreateShader
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 510
   assemblies:
   - DrawnUi.Maui
@@ -1156,7 +1156,7 @@ items:
   type: Property
   source:
     id: NeedApply
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 586
   assemblies:
   - DrawnUi.Maui
@@ -1185,7 +1185,7 @@ items:
   type: Property
   source:
     id: TimeSeconds
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 594
   assemblies:
   - DrawnUi.Maui
@@ -1212,7 +1212,7 @@ items:
   type: Property
   source:
     id: ShaderTimeOriginNanos
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 604
   assemblies:
   - DrawnUi.Maui
@@ -1246,7 +1246,7 @@ items:
   type: Method
   source:
     id: GetShaderTime
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 616
   assemblies:
   - DrawnUi.Maui
@@ -1281,7 +1281,7 @@ items:
   type: Property
   source:
     id: MouseCurrent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 627
   assemblies:
   - DrawnUi.Maui
@@ -1308,7 +1308,7 @@ items:
   type: Property
   source:
     id: MouseInitial
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 632
   assemblies:
   - DrawnUi.Maui
@@ -1335,7 +1335,7 @@ items:
   type: Property
   source:
     id: Uniforms
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 641
   assemblies:
   - DrawnUi.Maui
@@ -1371,7 +1371,7 @@ items:
   type: Method
   source:
     id: SetUniform
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 644
   assemblies:
   - DrawnUi.Maui
@@ -1405,7 +1405,7 @@ items:
   type: Method
   source:
     id: SetUniform
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 648
   assemblies:
   - DrawnUi.Maui
@@ -1441,7 +1441,7 @@ items:
   type: Method
   source:
     id: SetUniform
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 652
   assemblies:
   - DrawnUi.Maui
@@ -1479,7 +1479,7 @@ items:
   type: Method
   source:
     id: SetUniform
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 656
   assemblies:
   - DrawnUi.Maui
@@ -1519,7 +1519,7 @@ items:
   type: Method
   source:
     id: SetUniform
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 660
   assemblies:
   - DrawnUi.Maui
@@ -1553,7 +1553,7 @@ items:
   type: Method
   source:
     id: CreateUniforms
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 674
   assemblies:
   - DrawnUi.Maui
@@ -1585,7 +1585,7 @@ items:
   type: Method
   source:
     id: CreateTexturesUniforms
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 724
   assemblies:
   - DrawnUi.Maui
@@ -1618,7 +1618,7 @@ items:
   type: Field
   source:
     id: _template
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 736
   assemblies:
   - DrawnUi.Maui
@@ -1641,7 +1641,7 @@ items:
   type: Field
   source:
     id: _templatePlacehodler
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 737
   assemblies:
   - DrawnUi.Maui
@@ -1664,7 +1664,7 @@ items:
   type: Property
   source:
     id: LoadedCode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 739
   assemblies:
   - DrawnUi.Maui
@@ -1689,7 +1689,7 @@ items:
   type: Method
   source:
     id: CompileShader
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 744
   assemblies:
   - DrawnUi.Maui
@@ -1713,7 +1713,7 @@ items:
   type: Event
   source:
     id: OnCompilationError
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 787
   assemblies:
   - DrawnUi.Maui
@@ -1736,7 +1736,7 @@ items:
   type: Method
   source:
     id: SendError
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 789
   assemblies:
   - DrawnUi.Maui
@@ -1764,7 +1764,7 @@ items:
   type: Method
   source:
     id: CompileShader
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 798
   assemblies:
   - DrawnUi.Maui
@@ -1796,7 +1796,7 @@ items:
   type: Method
   source:
     id: ApplyShaderSource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 824
   assemblies:
   - DrawnUi.Maui
@@ -1818,7 +1818,7 @@ items:
   type: Method
   source:
     id: NeedChangeSource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 840
   assemblies:
   - DrawnUi.Maui
@@ -1850,7 +1850,7 @@ items:
   type: Field
   source:
     id: ShaderCodeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 850
   assemblies:
   - DrawnUi.Maui
@@ -1873,7 +1873,7 @@ items:
   type: Property
   source:
     id: ShaderCode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 858
   assemblies:
   - DrawnUi.Maui
@@ -1900,7 +1900,7 @@ items:
   type: Field
   source:
     id: ShaderSourceProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 864
   assemblies:
   - DrawnUi.Maui
@@ -1923,7 +1923,7 @@ items:
   type: Property
   source:
     id: ShaderSource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 872
   assemblies:
   - DrawnUi.Maui
@@ -1950,7 +1950,7 @@ items:
   type: Field
   source:
     id: ShaderTemplateProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 878
   assemblies:
   - DrawnUi.Maui
@@ -1973,7 +1973,7 @@ items:
   type: Property
   source:
     id: ShaderTemplate
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 883
   assemblies:
   - DrawnUi.Maui
@@ -1998,7 +1998,7 @@ items:
   type: Field
   source:
     id: FilterModeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 889
   assemblies:
   - DrawnUi.Maui
@@ -2021,7 +2021,7 @@ items:
   type: Field
   source:
     id: MipmapModeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 896
   assemblies:
   - DrawnUi.Maui
@@ -2044,7 +2044,7 @@ items:
   type: Property
   source:
     id: FilterMode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 903
   assemblies:
   - DrawnUi.Maui
@@ -2069,7 +2069,7 @@ items:
   type: Property
   source:
     id: MipmapMode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 909
   assemblies:
   - DrawnUi.Maui
@@ -2094,7 +2094,7 @@ items:
   type: Field
   source:
     id: TileModeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 915
   assemblies:
   - DrawnUi.Maui
@@ -2117,7 +2117,7 @@ items:
   type: Property
   source:
     id: TileMode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 923
   assemblies:
   - DrawnUi.Maui
@@ -2144,7 +2144,7 @@ items:
   type: Method
   source:
     id: Dettach
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 935
   assemblies:
   - DrawnUi.Maui
@@ -2174,7 +2174,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
     startLine: 962
   assemblies:
   - DrawnUi.Maui

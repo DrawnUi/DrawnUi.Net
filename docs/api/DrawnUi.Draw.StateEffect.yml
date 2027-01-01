@@ -15,7 +15,7 @@ items:
   type: Class
   source:
     id: StateEffect
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\StateEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\StateEffect.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -90,7 +90,7 @@ items:
   type: Method
   source:
     id: UpdateState
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\StateEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\StateEffect.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui

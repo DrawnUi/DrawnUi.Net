@@ -259,6 +259,7 @@ You do not need the .NET SDK inside WSL. Publish a self-contained Linux build on
 1. Reference the Linux Skia natives in the app (harmless on Windows):
 
    ```xml
+   <!-- on .NET 9 it is 4.148.0 -->
    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0" />
    ```
 

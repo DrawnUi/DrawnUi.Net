@@ -67,7 +67,7 @@ items:
   type: Class
   source:
     id: SkiaDrawer
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1417,7 +1417,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1442,7 +1442,7 @@ items:
   type: Method
   source:
     id: ApplyBindingContext
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -1467,7 +1467,7 @@ items:
   type: Property
   source:
     id: CommandClose
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -1494,7 +1494,7 @@ items:
   type: Property
   source:
     id: CommandOpen
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui
@@ -1521,7 +1521,7 @@ items:
   type: Property
   source:
     id: CommandToggle
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 62
   assemblies:
   - DrawnUi.Maui
@@ -1548,7 +1548,7 @@ items:
   type: Method
   source:
     id: OnAppeared
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 76
   assemblies:
   - DrawnUi.Maui
@@ -1575,7 +1575,7 @@ items:
   type: Method
   source:
     id: OnDisappearing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 86
   assemblies:
   - DrawnUi.Maui
@@ -1601,7 +1601,7 @@ items:
   type: Method
   source:
     id: OnDisappeared
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 96
   assemblies:
   - DrawnUi.Maui
@@ -1627,7 +1627,7 @@ items:
   type: Method
   source:
     id: OnAppearing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 106
   assemblies:
   - DrawnUi.Maui
@@ -1654,7 +1654,7 @@ items:
   type: Method
   source:
     id: OnScrollingStateChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui
@@ -1682,7 +1682,7 @@ items:
   type: Method
   source:
     id: OnAutoCacheChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -1707,7 +1707,7 @@ items:
   type: Method
   source:
     id: ApplyAutoCache
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui
@@ -1729,7 +1729,7 @@ items:
   type: Method
   source:
     id: OnTransitionChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui
@@ -1757,7 +1757,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui
@@ -1785,7 +1785,7 @@ items:
   type: Method
   source:
     id: SendStateTransitionComplete
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 179
   assemblies:
   - DrawnUi.Maui
@@ -1807,7 +1807,7 @@ items:
   type: Event
   source:
     id: StateTransitionComplete
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 184
   assemblies:
   - DrawnUi.Maui
@@ -1830,7 +1830,7 @@ items:
   type: Event
   source:
     id: IsOpenChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 186
   assemblies:
   - DrawnUi.Maui
@@ -1853,7 +1853,7 @@ items:
   type: Event
   source:
     id: Stopped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 187
   assemblies:
   - DrawnUi.Maui
@@ -1876,7 +1876,7 @@ items:
   type: Field
   source:
     id: AmplitudeSizeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 200
   assemblies:
   - DrawnUi.Maui
@@ -1899,7 +1899,7 @@ items:
   type: Property
   source:
     id: AmplitudeSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 209
   assemblies:
   - DrawnUi.Maui
@@ -1926,7 +1926,7 @@ items:
   type: Field
   source:
     id: HeaderSizeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 215
   assemblies:
   - DrawnUi.Maui
@@ -1949,7 +1949,7 @@ items:
   type: Property
   source:
     id: HeaderSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 224
   assemblies:
   - DrawnUi.Maui
@@ -1976,7 +1976,7 @@ items:
   type: Field
   source:
     id: DirectionProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 230
   assemblies:
   - DrawnUi.Maui
@@ -1999,7 +1999,7 @@ items:
   type: Property
   source:
     id: Direction
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 239
   assemblies:
   - DrawnUi.Maui
@@ -2026,7 +2026,7 @@ items:
   type: Field
   source:
     id: IsOpenProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 245
   assemblies:
   - DrawnUi.Maui
@@ -2049,7 +2049,7 @@ items:
   type: Property
   source:
     id: IsOpen
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 263
   assemblies:
   - DrawnUi.Maui
@@ -2076,7 +2076,7 @@ items:
   type: Field
   source:
     id: ContentProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 269
   assemblies:
   - DrawnUi.Maui
@@ -2099,7 +2099,7 @@ items:
   type: Property
   source:
     id: Content
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 286
   assemblies:
   - DrawnUi.Maui
@@ -2126,7 +2126,7 @@ items:
   type: Method
   source:
     id: SetContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 294
   assemblies:
   - DrawnUi.Maui
@@ -2153,7 +2153,7 @@ items:
   type: Method
   source:
     id: Close
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 319
   assemblies:
   - DrawnUi.Maui
@@ -2175,7 +2175,7 @@ items:
   type: Method
   source:
     id: Open
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 324
   assemblies:
   - DrawnUi.Maui
@@ -2197,7 +2197,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 355
   assemblies:
   - DrawnUi.Maui
@@ -2222,7 +2222,7 @@ items:
   type: Method
   source:
     id: GetOffsetToHide
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 384
   assemblies:
   - DrawnUi.Maui
@@ -2249,7 +2249,7 @@ items:
   type: Property
   source:
     id: AutoVelocity
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 436
   assemblies:
   - DrawnUi.Maui
@@ -2281,7 +2281,7 @@ items:
   type: Method
   source:
     id: GetAutoVelocity
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 438
   assemblies:
   - DrawnUi.Maui
@@ -2313,7 +2313,7 @@ items:
   type: Method
   source:
     id: GetContentOffsetBounds
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 456
   assemblies:
   - DrawnUi.Maui
@@ -2340,7 +2340,7 @@ items:
   type: Method
   source:
     id: ApplyPosition
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 496
   assemblies:
   - DrawnUi.Maui
@@ -2367,7 +2367,7 @@ items:
   type: Method
   source:
     id: ApplyOptions
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 504
   assemblies:
   - DrawnUi.Maui
@@ -2397,7 +2397,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 560
   assemblies:
   - DrawnUi.Maui
@@ -2431,7 +2431,7 @@ items:
   type: Method
   source:
     id: CheckNeedToSnap
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 581
   assemblies:
   - DrawnUi.Maui
@@ -2455,7 +2455,7 @@ items:
   type: Method
   source:
     id: SetIsOpen
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 589
   assemblies:
   - DrawnUi.Maui
@@ -2477,7 +2477,7 @@ items:
   type: Method
   source:
     id: ScrollToOffset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 606
   assemblies:
   - DrawnUi.Maui
@@ -2515,7 +2515,7 @@ items:
   type: Method
   source:
     id: UpdateReportedPosition
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 619
   assemblies:
   - DrawnUi.Maui
@@ -2539,7 +2539,7 @@ items:
   type: Method
   source:
     id: GetClosestSidePoint
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 635
   assemblies:
   - DrawnUi.Maui
@@ -2576,7 +2576,7 @@ items:
   type: Property
   source:
     id: IsUserFocused
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 681
   assemblies:
   - DrawnUi.Maui
@@ -2601,7 +2601,7 @@ items:
   type: Property
   source:
     id: IsUserPanning
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 682
   assemblies:
   - DrawnUi.Maui
@@ -2626,7 +2626,7 @@ items:
   type: Field
   source:
     id: _panningOffset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 683
   assemblies:
   - DrawnUi.Maui
@@ -2649,7 +2649,7 @@ items:
   type: Property
   source:
     id: VelocityAccumulator
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 685
   assemblies:
   - DrawnUi.Maui
@@ -2674,7 +2674,7 @@ items:
   type: Field
   source:
     id: ChildWasTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 687
   assemblies:
   - DrawnUi.Maui
@@ -2697,7 +2697,7 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 698
   assemblies:
   - DrawnUi.Maui
@@ -2725,7 +2725,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 700
   assemblies:
   - DrawnUi.Maui
@@ -2756,7 +2756,7 @@ items:
   type: Property
   source:
     id: AutoClose
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 1077
   assemblies:
   - DrawnUi.Maui
@@ -2781,7 +2781,7 @@ items:
   type: Method
   source:
     id: ClampOffsetWithRubberBand
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Drawer\SkiaDrawer.cs
     startLine: 1085
   assemblies:
   - DrawnUi.Maui

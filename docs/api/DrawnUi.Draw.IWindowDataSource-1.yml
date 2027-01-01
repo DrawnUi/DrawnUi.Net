@@ -16,7 +16,7 @@ items:
   type: Interface
   source:
     id: IWindowDataSource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowDataSource.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowDataSource.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -56,7 +56,7 @@ items:
   type: Method
   source:
     id: GetCountAsync
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowDataSource.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowDataSource.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -87,7 +87,7 @@ items:
   type: Method
   source:
     id: GetRangeAsync
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowDataSource.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\Windowing\IWindowDataSource.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui

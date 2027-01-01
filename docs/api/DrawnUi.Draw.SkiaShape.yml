@@ -93,7 +93,7 @@ items:
   type: Class
   source:
     id: SkiaShape
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -1416,7 +1416,7 @@ items:
   type: Field
   source:
     id: StrokePathProperty
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1439,7 +1439,7 @@ items:
   type: Property
   source:
     id: StrokePath
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -1494,7 +1494,7 @@ items:
   type: Field
   source:
     id: PointsProperty
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -1517,7 +1517,7 @@ items:
   type: Property
   source:
     id: Points
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Draw\SkiaShape.Maui.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1554,7 +1554,7 @@ items:
   type: Field
   source:
     id: BevelTypeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1577,7 +1577,7 @@ items:
   type: Property
   source:
     id: BevelType
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -1613,7 +1613,7 @@ items:
   type: Field
   source:
     id: BevelProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -1636,7 +1636,7 @@ items:
   type: Property
   source:
     id: Bevel
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -1679,7 +1679,7 @@ items:
   type: Method
   source:
     id: PaintBevelEffect
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Bevel.cs
     startLine: 87
   assemblies:
   - DrawnUi.Maui
@@ -1715,7 +1715,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1740,7 +1740,7 @@ items:
   type: Method
   source:
     id: ApplyBindingContext
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1765,7 +1765,7 @@ items:
   type: Field
   source:
     id: StrokeGradientProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -1788,7 +1788,7 @@ items:
   type: Property
   source:
     id: StrokeGradient
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 118
   assemblies:
   - DrawnUi.Maui
@@ -1833,7 +1833,7 @@ items:
   type: Field
   source:
     id: ClipBackgroundColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -1856,7 +1856,7 @@ items:
   type: Property
   source:
     id: ClipBackgroundColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 166
   assemblies:
   - DrawnUi.Maui
@@ -1899,7 +1899,7 @@ items:
   type: Field
   source:
     id: StrokeCapProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 172
   assemblies:
   - DrawnUi.Maui
@@ -1922,7 +1922,7 @@ items:
   type: Property
   source:
     id: StrokeCap
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 195
   assemblies:
   - DrawnUi.Maui
@@ -1969,7 +1969,7 @@ items:
   type: Field
   source:
     id: StrokeBlendModeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 201
   assemblies:
   - DrawnUi.Maui
@@ -1992,7 +1992,7 @@ items:
   type: Property
   source:
     id: StrokeBlendMode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 226
   assemblies:
   - DrawnUi.Maui
@@ -2045,7 +2045,7 @@ items:
   type: Method
   source:
     id: GetDashArray
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 236
   assemblies:
   - DrawnUi.Maui
@@ -2077,7 +2077,7 @@ items:
   type: Method
   source:
     id: CalculateSizeForStrokeFromContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 257
   assemblies:
   - DrawnUi.Maui
@@ -2109,7 +2109,7 @@ items:
   type: Method
   source:
     id: GetMeasuringRectForChildren
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 288
   assemblies:
   - DrawnUi.Maui
@@ -2149,7 +2149,7 @@ items:
   type: Method
   source:
     id: GetContentSizeForAutosizeInPixels
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 298
   assemblies:
   - DrawnUi.Maui
@@ -2177,7 +2177,7 @@ items:
   type: Method
   source:
     id: MeasureContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 314
   assemblies:
   - DrawnUi.Maui
@@ -2218,7 +2218,7 @@ items:
   type: Property
   source:
     id: BorderWithPixels
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 324
   assemblies:
   - DrawnUi.Maui
@@ -2243,7 +2243,7 @@ items:
   type: Property
   source:
     id: RenderingPaint
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 329
   assemblies:
   - DrawnUi.Maui
@@ -2268,7 +2268,7 @@ items:
   type: Property
   source:
     id: DrawPathShape
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 334
   assemblies:
   - DrawnUi.Maui
@@ -2293,7 +2293,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 350
   assemblies:
   - DrawnUi.Maui
@@ -2318,7 +2318,7 @@ items:
   type: Method
   source:
     id: CreateClip
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 369
   assemblies:
   - DrawnUi.Maui
@@ -2360,7 +2360,7 @@ items:
   type: Method
   source:
     id: PaintBackground
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 438
   assemblies:
   - DrawnUi.Maui
@@ -2398,7 +2398,7 @@ items:
   type: Method
   source:
     id: MapStrokeCapToStrokeJoin
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 482
   assemblies:
   - DrawnUi.Maui
@@ -2425,7 +2425,7 @@ items:
   type: Method
   source:
     id: PaintWithShadows
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 496
   assemblies:
   - DrawnUi.Maui
@@ -2454,7 +2454,7 @@ items:
   type: Property
   source:
     id: ClipDependsOnlyOnShape
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 562
   assemblies:
   - DrawnUi.Maui
@@ -2494,7 +2494,7 @@ items:
   type: Method
   source:
     id: AddPaintArguments
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 615
   assemblies:
   - DrawnUi.Maui
@@ -2523,7 +2523,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 638
   assemblies:
   - DrawnUi.Maui
@@ -2557,7 +2557,7 @@ items:
   type: Method
   source:
     id: ComputeEffectsMargin
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 989
   assemblies:
   - DrawnUi.Maui
@@ -2595,7 +2595,7 @@ items:
   type: Field
   source:
     id: ShadowsProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 1072
   assemblies:
   - DrawnUi.Maui
@@ -2618,7 +2618,7 @@ items:
   type: Property
   source:
     id: FoldsOpacity
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 1089
   assemblies:
   - DrawnUi.Maui
@@ -2646,7 +2646,7 @@ items:
   type: Property
   source:
     id: Shadows
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 1095
   assemblies:
   - DrawnUi.Maui
@@ -2671,7 +2671,7 @@ items:
   type: Property
   source:
     id: PolygonStar
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 1128
   assemblies:
   - DrawnUi.Maui
@@ -2696,7 +2696,7 @@ items:
   type: Field
   source:
     id: SmoothPointsProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 1193
   assemblies:
   - DrawnUi.Maui
@@ -2719,7 +2719,7 @@ items:
   type: Property
   source:
     id: SmoothPoints
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 1223
   assemblies:
   - DrawnUi.Maui
@@ -2767,7 +2767,7 @@ items:
   type: Method
   source:
     id: CreateStarPoints
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 1370
   assemblies:
   - DrawnUi.Maui
@@ -2799,7 +2799,7 @@ items:
   type: Method
   source:
     id: CreateStarPointsCrossed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 1418
   assemblies:
   - DrawnUi.Maui
@@ -2829,7 +2829,7 @@ items:
   type: Method
   source:
     id: GetCompensatedStrokeWidth
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.cs
     startLine: 1476
   assemblies:
   - DrawnUi.Maui
@@ -2866,7 +2866,7 @@ items:
   type: Property
   source:
     id: MeasuredStrokeAwareChildrenSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -2891,7 +2891,7 @@ items:
   type: Property
   source:
     id: MeasuredStrokeAwareClipSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -2916,7 +2916,7 @@ items:
   type: Property
   source:
     id: MeasuredStrokeAwareSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -2941,7 +2941,7 @@ items:
   type: Field
   source:
     id: PathDataProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -2964,7 +2964,7 @@ items:
   type: Field
   source:
     id: TypeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -2987,7 +2987,7 @@ items:
   type: Field
   source:
     id: StrokeWidthProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -3010,7 +3010,7 @@ items:
   type: Field
   source:
     id: StrokeColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -3033,7 +3033,7 @@ items:
   type: Field
   source:
     id: CornerRadiusProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -3056,7 +3056,7 @@ items:
   type: Property
   source:
     id: PathData
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -3083,7 +3083,7 @@ items:
   type: Property
   source:
     id: Type
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -3110,7 +3110,7 @@ items:
   type: Property
   source:
     id: StrokeWidth
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -3137,7 +3137,7 @@ items:
   type: Property
   source:
     id: StrokeColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -3164,7 +3164,7 @@ items:
   type: Property
   source:
     id: CornerRadius
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 86
   assemblies:
   - DrawnUi.Maui
@@ -3191,7 +3191,7 @@ items:
   type: Property
   source:
     id: DrawPathResized
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -3216,7 +3216,7 @@ items:
   type: Property
   source:
     id: DrawPathAligned
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 94
   assemblies:
   - DrawnUi.Maui
@@ -3241,7 +3241,7 @@ items:
   type: Property
   source:
     id: DrawPath
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 96
   assemblies:
   - DrawnUi.Maui
@@ -3266,7 +3266,7 @@ items:
   type: Property
   source:
     id: DrawRoundedRect
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui
@@ -3291,7 +3291,7 @@ items:
   type: Method
   source:
     id: SetupType
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 117
   assemblies:
   - DrawnUi.Maui
@@ -3313,7 +3313,7 @@ items:
   type: Property
   source:
     id: WillStroke
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -3338,7 +3338,7 @@ items:
   type: Method
   source:
     id: GetHalfStroke
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 150
   assemblies:
   - DrawnUi.Maui
@@ -3368,7 +3368,7 @@ items:
   type: Method
   source:
     id: GetSmallUnderStroke
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 159
   assemblies:
   - DrawnUi.Maui
@@ -3398,7 +3398,7 @@ items:
   type: Method
   source:
     id: GetStrokePixels
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 168
   assemblies:
   - DrawnUi.Maui
@@ -3428,7 +3428,7 @@ items:
   type: Method
   source:
     id: GetInflationForStroke
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 177
   assemblies:
   - DrawnUi.Maui
@@ -3458,7 +3458,7 @@ items:
   type: Method
   source:
     id: CalculateContentSizeForStroke
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 189
   assemblies:
   - DrawnUi.Maui
@@ -3490,7 +3490,7 @@ items:
   type: Method
   source:
     id: CalculateClipSizeForStroke
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 199
   assemblies:
   - DrawnUi.Maui
@@ -3522,7 +3522,7 @@ items:
   type: Method
   source:
     id: CalculateShapeSizeForStroke
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 210
   assemblies:
   - DrawnUi.Maui
@@ -3554,7 +3554,7 @@ items:
   type: Method
   source:
     id: CalculateSizeForStroke
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 228
   assemblies:
   - DrawnUi.Maui
@@ -3584,7 +3584,7 @@ items:
   type: Method
   source:
     id: Arrange
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 263
   assemblies:
   - DrawnUi.Maui
@@ -3625,7 +3625,7 @@ items:
   type: Method
   source:
     id: DisposeSharedShapeResources
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 269
   assemblies:
   - DrawnUi.Maui
@@ -3647,7 +3647,7 @@ items:
   type: Method
   source:
     id: GetCorrectedBackgroundRadii
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 278
   assemblies:
   - DrawnUi.Maui
@@ -3681,7 +3681,7 @@ items:
   type: Method
   source:
     id: CreateScaledRadii
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 309
   assemblies:
   - DrawnUi.Maui
@@ -3711,7 +3711,7 @@ items:
   type: Method
   source:
     id: AlignResizedPath
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 335
   assemblies:
   - DrawnUi.Maui
@@ -3736,7 +3736,7 @@ items:
   type: Method
   source:
     id: TryCreateBasicClip
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 347
   assemblies:
   - DrawnUi.Maui
@@ -3770,7 +3770,7 @@ items:
   type: Method
   source:
     id: TryPaintBasicShape
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaShape.Shared.cs
     startLine: 413
   assemblies:
   - DrawnUi.Maui

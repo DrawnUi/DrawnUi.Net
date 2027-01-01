@@ -21,7 +21,7 @@ items:
   type: Struct
   source:
     id: Camera3D
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -60,7 +60,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -103,7 +103,7 @@ items:
   type: Property
   source:
     id: Position
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -128,7 +128,7 @@ items:
   type: Property
   source:
     id: LookAt
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -153,7 +153,7 @@ items:
   type: Property
   source:
     id: FovDeg
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -178,7 +178,7 @@ items:
   type: Property
   source:
     id: Near
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -203,7 +203,7 @@ items:
   type: Property
   source:
     id: Far
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -228,7 +228,7 @@ items:
   type: Method
   source:
     id: Follow
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 218
   assemblies:
   - DrawnUi.Maui.Add3d

@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: ModalWrapper
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -1336,7 +1336,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1372,7 +1372,7 @@ items:
   type: Method
   source:
     id: WrapContent
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1397,7 +1397,7 @@ items:
   type: Property
   source:
     id: Drawer
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1422,7 +1422,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -1450,7 +1450,7 @@ items:
   type: Property
   source:
     id: Backdrop
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
     startLine: 69
   assemblies:
   - DrawnUi.Maui
@@ -1475,7 +1475,7 @@ items:
   type: Method
   source:
     id: SetContent
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1502,7 +1502,7 @@ items:
   type: Method
   source:
     id: DrawViews
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
     startLine: 112
   assemblies:
   - DrawnUi.Maui
@@ -1537,7 +1537,7 @@ items:
   type: Method
   source:
     id: SetupAppearingAnimation
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -1562,7 +1562,7 @@ items:
   type: Property
   source:
     id: IsFrozen
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
     startLine: 161
   assemblies:
   - DrawnUi.Maui
@@ -1587,7 +1587,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.ModalWrapper.cs
     startLine: 163
   assemblies:
   - DrawnUi.Maui

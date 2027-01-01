@@ -17,7 +17,7 @@ items:
   type: Class
   source:
     id: VelocityAccumulator
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -50,7 +50,7 @@ items:
   type: Method
   source:
     id: Clear
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -72,7 +72,7 @@ items:
   type: Method
   source:
     id: CaptureVelocity
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -118,7 +118,7 @@ items:
   type: Method
   source:
     id: CalculateFinalVelocity
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\ScrollToIndexOrder.cs
     startLine: 75
   assemblies:
   - DrawnUi.Maui

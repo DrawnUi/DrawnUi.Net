@@ -75,7 +75,7 @@ items:
   type: Class
   source:
     id: SkiaSprite
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -1174,7 +1174,7 @@ items:
   type: Field
   source:
     id: CachedSpriteSheets
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1199,7 +1199,7 @@ items:
   type: Property
   source:
     id: Display
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -1226,7 +1226,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1253,7 +1253,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1287,7 +1287,7 @@ items:
   type: Method
   source:
     id: CreateAnimationSequence
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 88
   assemblies:
   - DrawnUi.Maui
@@ -1324,7 +1324,7 @@ items:
   type: Field
   source:
     id: RegisteredAnimations
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui
@@ -1349,7 +1349,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 104
   assemblies:
   - DrawnUi.Maui
@@ -1380,7 +1380,7 @@ items:
   type: Property
   source:
     id: RenderWidthUnits
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 110
   assemblies:
   - DrawnUi.Maui
@@ -1405,7 +1405,7 @@ items:
   type: Property
   source:
     id: RenderHeightUnits
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 112
   assemblies:
   - DrawnUi.Maui
@@ -1430,7 +1430,7 @@ items:
   type: Property
   source:
     id: RenderUnitsPerPixel
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 114
   assemblies:
   - DrawnUi.Maui
@@ -1455,7 +1455,7 @@ items:
   type: Property
   source:
     id: RenderAnchorX
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui
@@ -1480,7 +1480,7 @@ items:
   type: Property
   source:
     id: RenderAnchorY
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 118
   assemblies:
   - DrawnUi.Maui
@@ -1505,7 +1505,7 @@ items:
   type: Property
   source:
     id: RenderOffsetXUnits
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 120
   assemblies:
   - DrawnUi.Maui
@@ -1530,7 +1530,7 @@ items:
   type: Property
   source:
     id: RenderOffsetYUnits
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 122
   assemblies:
   - DrawnUi.Maui
@@ -1555,7 +1555,7 @@ items:
   type: Method
   source:
     id: ApplyPlacementConfig
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 124
   assemblies:
   - DrawnUi.Maui
@@ -1580,7 +1580,7 @@ items:
   type: Method
   source:
     id: LayoutDisplay
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 167
   assemblies:
   - DrawnUi.Maui
@@ -1604,7 +1604,7 @@ items:
   type: Method
   source:
     id: InvalidateMeasure
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 176
   assemblies:
   - DrawnUi.Maui
@@ -1629,7 +1629,7 @@ items:
   type: Method
   source:
     id: GetAnimatorParent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 190
   assemblies:
   - DrawnUi.Maui
@@ -1657,7 +1657,7 @@ items:
   type: Method
   source:
     id: RenderFrame
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 204
   assemblies:
   - DrawnUi.Maui
@@ -1686,7 +1686,7 @@ items:
   type: Method
   source:
     id: OnAnimatorUpdated
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 213
   assemblies:
   - DrawnUi.Maui
@@ -1718,7 +1718,7 @@ items:
   type: Method
   source:
     id: OnAnimatorSeeking
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 224
   assemblies:
   - DrawnUi.Maui
@@ -1750,7 +1750,7 @@ items:
   type: Method
   source:
     id: GetFrameNumberFromTime
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 243
   assemblies:
   - DrawnUi.Maui
@@ -1784,7 +1784,7 @@ items:
   type: Method
   source:
     id: OnAnimatorInitializing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 261
   assemblies:
   - DrawnUi.Maui
@@ -1809,7 +1809,7 @@ items:
   type: Method
   source:
     id: ApplySpeed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 277
   assemblies:
   - DrawnUi.Maui
@@ -1834,7 +1834,7 @@ items:
   type: Method
   source:
     id: ApplyDefaultFrame
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 288
   assemblies:
   - DrawnUi.Maui
@@ -1859,7 +1859,7 @@ items:
   type: Method
   source:
     id: OnFinished
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 297
   assemblies:
   - DrawnUi.Maui
@@ -1884,7 +1884,7 @@ items:
   type: Method
   source:
     id: CheckCanStartAnimator
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 309
   assemblies:
   - DrawnUi.Maui
@@ -1912,7 +1912,7 @@ items:
   type: Method
   source:
     id: ReloadSource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 360
   assemblies:
   - DrawnUi.Maui
@@ -1936,7 +1936,7 @@ items:
   type: Event
   source:
     id: Success
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 395
   assemblies:
   - DrawnUi.Maui
@@ -1961,7 +1961,7 @@ items:
   type: Event
   source:
     id: Error
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 400
   assemblies:
   - DrawnUi.Maui
@@ -1986,7 +1986,7 @@ items:
   type: Method
   source:
     id: LoadSourceAsync
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 407
   assemblies:
   - DrawnUi.Maui
@@ -2020,7 +2020,7 @@ items:
   type: Method
   source:
     id: LoadLocalImageAsync
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 468
   assemblies:
   - DrawnUi.Maui
@@ -2054,7 +2054,7 @@ items:
   type: Method
   source:
     id: SetSpriteSheet
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 478
   assemblies:
   - DrawnUi.Maui
@@ -2088,7 +2088,7 @@ items:
   type: Method
   source:
     id: RecalculateFrames
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 536
   assemblies:
   - DrawnUi.Maui
@@ -2112,7 +2112,7 @@ items:
   type: Method
   source:
     id: SetCurrentFrame
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 586
   assemblies:
   - DrawnUi.Maui
@@ -2143,7 +2143,7 @@ items:
   type: Method
   source:
     id: Update
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 726
   assemblies:
   - DrawnUi.Maui
@@ -2168,7 +2168,7 @@ items:
   type: Property
   source:
     id: SpriteSheet
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 742
   assemblies:
   - DrawnUi.Maui
@@ -2195,7 +2195,7 @@ items:
   type: Method
   source:
     id: ClearCache
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 759
   assemblies:
   - DrawnUi.Maui
@@ -2219,7 +2219,7 @@ items:
   type: Method
   source:
     id: RemoveFromCache
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 773
   assemblies:
   - DrawnUi.Maui
@@ -2250,7 +2250,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 784
   assemblies:
   - DrawnUi.Maui
@@ -2275,7 +2275,7 @@ items:
   type: Field
   source:
     id: FrameSequenceProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 807
   assemblies:
   - DrawnUi.Maui
@@ -2300,7 +2300,7 @@ items:
   type: Field
   source:
     id: AnimationNameProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 817
   assemblies:
   - DrawnUi.Maui
@@ -2325,7 +2325,7 @@ items:
   type: Property
   source:
     id: FrameSequence
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 828
   assemblies:
   - DrawnUi.Maui
@@ -2355,7 +2355,7 @@ items:
   type: Property
   source:
     id: AnimationName
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 837
   assemblies:
   - DrawnUi.Maui
@@ -2382,7 +2382,7 @@ items:
   type: Field
   source:
     id: SourceProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 846
   assemblies:
   - DrawnUi.Maui
@@ -2407,7 +2407,7 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 856
   assemblies:
   - DrawnUi.Maui
@@ -2434,7 +2434,7 @@ items:
   type: Field
   source:
     id: ColumnsProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 865
   assemblies:
   - DrawnUi.Maui
@@ -2459,7 +2459,7 @@ items:
   type: Property
   source:
     id: Columns
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 875
   assemblies:
   - DrawnUi.Maui
@@ -2486,7 +2486,7 @@ items:
   type: Field
   source:
     id: RowsProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 884
   assemblies:
   - DrawnUi.Maui
@@ -2511,7 +2511,7 @@ items:
   type: Property
   source:
     id: Rows
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 894
   assemblies:
   - DrawnUi.Maui
@@ -2538,7 +2538,7 @@ items:
   type: Field
   source:
     id: MaxFramesProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 903
   assemblies:
   - DrawnUi.Maui
@@ -2563,7 +2563,7 @@ items:
   type: Property
   source:
     id: MaxFrames
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 913
   assemblies:
   - DrawnUi.Maui
@@ -2590,7 +2590,7 @@ items:
   type: Field
   source:
     id: FramesPerSecondProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 922
   assemblies:
   - DrawnUi.Maui
@@ -2615,7 +2615,7 @@ items:
   type: Property
   source:
     id: FramesPerSecond
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 932
   assemblies:
   - DrawnUi.Maui
@@ -2642,7 +2642,7 @@ items:
   type: Field
   source:
     id: CurrentFrameProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 941
   assemblies:
   - DrawnUi.Maui
@@ -2667,7 +2667,7 @@ items:
   type: Property
   source:
     id: CurrentFrame
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 957
   assemblies:
   - DrawnUi.Maui
@@ -2697,7 +2697,7 @@ items:
   type: Property
   source:
     id: FrameWidth
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 966
   assemblies:
   - DrawnUi.Maui
@@ -2724,7 +2724,7 @@ items:
   type: Property
   source:
     id: FrameHeight
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 971
   assemblies:
   - DrawnUi.Maui
@@ -2751,7 +2751,7 @@ items:
   type: Property
   source:
     id: TotalFrames
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 976
   assemblies:
   - DrawnUi.Maui
@@ -2778,7 +2778,7 @@ items:
   type: Property
   source:
     id: DurationMs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 981
   assemblies:
   - DrawnUi.Maui
@@ -2805,7 +2805,7 @@ items:
   type: Property
   source:
     id: FrameDurationMs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSprite.cs
     startLine: 986
   assemblies:
   - DrawnUi.Maui

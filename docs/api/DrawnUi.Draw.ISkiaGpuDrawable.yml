@@ -15,7 +15,7 @@ items:
   type: Interface
   source:
     id: ISkiaGpuDrawable
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGpuDrawable.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGpuDrawable.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -45,7 +45,7 @@ items:
   type: Property
   source:
     id: GRContext
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGpuDrawable.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaGpuDrawable.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui

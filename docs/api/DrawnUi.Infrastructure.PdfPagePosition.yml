@@ -17,7 +17,7 @@ items:
   type: Struct
   source:
     id: PdfPagePosition
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -47,7 +47,7 @@ items:
   type: Property
   source:
     id: Index
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -74,7 +74,7 @@ items:
   type: Property
   source:
     id: Position
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -101,7 +101,7 @@ items:
   type: Property
   source:
     id: Height
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Pdf\Pdf.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui

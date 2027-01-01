@@ -27,7 +27,7 @@ items:
   type: Class
   source:
     id: SliderTrail
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -1398,7 +1398,7 @@ items:
   type: Property
   source:
     id: ClipDependsOnlyOnShape
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1439,7 +1439,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1470,7 +1470,7 @@ items:
   type: Field
   source:
     id: XPosProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -1493,7 +1493,7 @@ items:
   type: Property
   source:
     id: XPos
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -1518,7 +1518,7 @@ items:
   type: Field
   source:
     id: XPosEndProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -1541,7 +1541,7 @@ items:
   type: Property
   source:
     id: XPosEnd
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1566,7 +1566,7 @@ items:
   type: Field
   source:
     id: ModifyXPosEndProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -1589,7 +1589,7 @@ items:
   type: Property
   source:
     id: ModifyXPosEnd
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -1614,7 +1614,7 @@ items:
   type: Field
   source:
     id: ModifyXPosStartProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -1637,7 +1637,7 @@ items:
   type: Property
   source:
     id: ModifyXPosStart
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1662,7 +1662,7 @@ items:
   type: Field
   source:
     id: SideOffsetProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -1685,7 +1685,7 @@ items:
   type: Property
   source:
     id: SideOffset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui
@@ -1710,7 +1710,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SliderTrail.cs
     startLine: 52
   assemblies:
   - DrawnUi.Maui

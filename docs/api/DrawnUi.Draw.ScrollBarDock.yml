@@ -16,7 +16,7 @@ items:
   type: Enum
   source:
     id: ScrollBarDock
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -41,7 +41,7 @@ items:
   type: Field
   source:
     id: End
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -65,7 +65,7 @@ items:
   type: Field
   source:
     id: Start
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui

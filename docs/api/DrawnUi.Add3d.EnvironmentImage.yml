@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: EnvironmentImage
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -53,7 +53,7 @@ items:
   type: Method
   source:
     id: FromHdr
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 65
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -87,7 +87,7 @@ items:
   type: Method
   source:
     id: FromHdr
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui.Add3d

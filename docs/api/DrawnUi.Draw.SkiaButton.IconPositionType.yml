@@ -16,7 +16,7 @@ items:
   type: Enum
   source:
     id: IconPositionType
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 992
   assemblies:
   - DrawnUi.Maui
@@ -41,7 +41,7 @@ items:
   type: Field
   source:
     id: Left
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 997
   assemblies:
   - DrawnUi.Maui
@@ -65,7 +65,7 @@ items:
   type: Field
   source:
     id: Right
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 1002
   assemblies:
   - DrawnUi.Maui

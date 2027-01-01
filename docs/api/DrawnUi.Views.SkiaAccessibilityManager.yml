@@ -58,7 +58,7 @@ items:
   type: Class
   source:
     id: SkiaAccessibilityManager
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 47
   assemblies:
   - DrawnUi.Maui
@@ -91,7 +91,7 @@ items:
   type: Property
   source:
     id: MinUpdateIntervalMs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -118,7 +118,7 @@ items:
   type: Property
   source:
     id: Snapshot
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -143,7 +143,7 @@ items:
   type: Event
   source:
     id: Changed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 62
   assemblies:
   - DrawnUi.Maui
@@ -166,7 +166,7 @@ items:
   type: Event
   source:
     id: RebuildSkipped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -200,7 +200,7 @@ items:
   type: Event
   source:
     id: FocusChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 72
   assemblies:
   - DrawnUi.Maui
@@ -223,7 +223,7 @@ items:
   type: Event
   source:
     id: LiveRegionUpdated
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui
@@ -251,7 +251,7 @@ items:
   type: Property
   source:
     id: FocusedNode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui
@@ -276,7 +276,7 @@ items:
   type: Property
   source:
     id: ReaderNode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 86
   assemblies:
   - DrawnUi.Maui
@@ -306,7 +306,7 @@ items:
   type: Event
   source:
     id: ReaderRefocusRequested
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 93
   assemblies:
   - DrawnUi.Maui
@@ -336,7 +336,7 @@ items:
   type: Method
   source:
     id: NotifyReaderFocused
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 96
   assemblies:
   - DrawnUi.Maui
@@ -366,7 +366,7 @@ items:
   type: Method
   source:
     id: Activate
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 102
   assemblies:
   - DrawnUi.Maui
@@ -401,7 +401,7 @@ items:
   type: Method
   source:
     id: Adjust
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -440,7 +440,7 @@ items:
   type: Method
   source:
     id: SetValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 134
   assemblies:
   - DrawnUi.Maui
@@ -474,7 +474,7 @@ items:
   type: Method
   source:
     id: ScrollIntoView
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 147
   assemblies:
   - DrawnUi.Maui
@@ -507,7 +507,7 @@ items:
   type: Method
   source:
     id: ScrollIntoReach
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 160
   assemblies:
   - DrawnUi.Maui
@@ -540,7 +540,7 @@ items:
   type: Method
   source:
     id: IsSilentGroup
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 170
   assemblies:
   - DrawnUi.Maui
@@ -572,7 +572,7 @@ items:
   type: Method
   source:
     id: Page
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 178
   assemblies:
   - DrawnUi.Maui
@@ -613,7 +613,7 @@ items:
   type: Method
   source:
     id: PageNearest
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 194
   assemblies:
   - DrawnUi.Maui
@@ -652,7 +652,7 @@ items:
   type: Method
   source:
     id: Key
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 228
   assemblies:
   - DrawnUi.Maui
@@ -691,7 +691,7 @@ items:
   type: Event
   source:
     id: KeyboardFocusRequested
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 265
   assemblies:
   - DrawnUi.Maui
@@ -719,7 +719,7 @@ items:
   type: Method
   source:
     id: Reveal
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 312
   assemblies:
   - DrawnUi.Maui
@@ -753,7 +753,7 @@ items:
   type: Property
   source:
     id: KeyboardScope
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 431
   assemblies:
   - DrawnUi.Maui
@@ -783,7 +783,7 @@ items:
   type: Property
   source:
     id: ActiveModal
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 444
   assemblies:
   - DrawnUi.Maui
@@ -813,7 +813,7 @@ items:
   type: Property
   source:
     id: ActiveModalNode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 451
   assemblies:
   - DrawnUi.Maui
@@ -845,7 +845,7 @@ items:
   type: Property
   source:
     id: IsScreenReaderRunning
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 577
   assemblies:
   - DrawnUi.Maui
@@ -879,7 +879,7 @@ items:
   type: Method
   source:
     id: IsOutsideModal
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 601
   assemblies:
   - DrawnUi.Maui
@@ -914,7 +914,7 @@ items:
   type: Method
   source:
     id: HandOffKeyboardFocus
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 661
   assemblies:
   - DrawnUi.Maui
@@ -946,7 +946,7 @@ items:
   type: Method
   source:
     id: StopAfterGone
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 675
   assemblies:
   - DrawnUi.Maui
@@ -980,7 +980,7 @@ items:
   type: Method
   source:
     id: RequestAccessibilityFocus
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 715
   assemblies:
   - DrawnUi.Maui
@@ -1016,7 +1016,7 @@ items:
   type: Method
   source:
     id: TryFindGroup
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 824
   assemblies:
   - DrawnUi.Maui
@@ -1057,7 +1057,7 @@ items:
   type: Method
   source:
     id: MoveFromLostRow
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1071
   assemblies:
   - DrawnUi.Maui
@@ -1091,7 +1091,7 @@ items:
   type: Method
   source:
     id: TabStart
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1091
   assemblies:
   - DrawnUi.Maui
@@ -1134,7 +1134,7 @@ items:
   type: Method
   source:
     id: IsTabStop
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1127
   assemblies:
   - DrawnUi.Maui
@@ -1173,7 +1173,7 @@ items:
   type: Method
   source:
     id: NextTabStop
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1165
   assemblies:
   - DrawnUi.Maui
@@ -1214,7 +1214,7 @@ items:
   type: Method
   source:
     id: TabThroughList
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1190
   assemblies:
   - DrawnUi.Maui
@@ -1259,7 +1259,7 @@ items:
   type: Method
   source:
     id: MoveInGroup
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1274
   assemblies:
   - DrawnUi.Maui
@@ -1303,7 +1303,7 @@ items:
   type: Method
   source:
     id: FocusFirstTabStop
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1610
   assemblies:
   - DrawnUi.Maui
@@ -1344,7 +1344,7 @@ items:
   type: Method
   source:
     id: NotifyFocused
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1647
   assemblies:
   - DrawnUi.Maui
@@ -1372,7 +1372,7 @@ items:
   type: Method
   source:
     id: Register
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1657
   assemblies:
   - DrawnUi.Maui
@@ -1397,7 +1397,7 @@ items:
   type: Method
   source:
     id: NotifyUpdated
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1663
   assemblies:
   - DrawnUi.Maui
@@ -1422,7 +1422,7 @@ items:
   type: Method
   source:
     id: ForceRebuildOnNextFrame
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1676
   assemblies:
   - DrawnUi.Maui
@@ -1444,7 +1444,7 @@ items:
   type: Method
   source:
     id: Unregister
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1682
   assemblies:
   - DrawnUi.Maui
@@ -1469,7 +1469,7 @@ items:
   type: Method
   source:
     id: UnregisterSubtree
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1691
   assemblies:
   - DrawnUi.Maui
@@ -1494,7 +1494,7 @@ items:
   type: Method
   source:
     id: RefreshIfStale
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 1761
   assemblies:
   - DrawnUi.Maui

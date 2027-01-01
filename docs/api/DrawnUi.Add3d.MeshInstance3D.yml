@@ -21,7 +21,7 @@ items:
   type: Struct
   source:
     id: MeshInstance3D
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -57,7 +57,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -97,7 +97,7 @@ items:
   type: Property
   source:
     id: X
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -122,7 +122,7 @@ items:
   type: Property
   source:
     id: Y
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -147,7 +147,7 @@ items:
   type: Property
   source:
     id: Size
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -172,7 +172,7 @@ items:
   type: Property
   source:
     id: Facing
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -197,7 +197,7 @@ items:
   type: Property
   source:
     id: Color
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -222,7 +222,7 @@ items:
   type: Method
   source:
     id: World
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui.Add3d

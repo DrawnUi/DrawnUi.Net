@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: SceneHit
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 482
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -56,7 +56,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 482
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -93,7 +93,7 @@ items:
   type: Property
   source:
     id: Object
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 482
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -120,7 +120,7 @@ items:
   type: Property
   source:
     id: Node
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 482
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -147,7 +147,7 @@ items:
   type: Property
   source:
     id: Material
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 482
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -174,7 +174,7 @@ items:
   type: Property
   source:
     id: Normal
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 485
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -201,7 +201,7 @@ items:
   type: Property
   source:
     id: Uv
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 488
   assemblies:
   - DrawnUi.Maui.Add3d

@@ -76,7 +76,7 @@ items:
   type: Class
   source:
     id: Canvas
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -644,7 +644,7 @@ items:
   type: Method
   source:
     id: LayoutVisibilityChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 27
   assemblies:
   - DrawnUi.Maui
@@ -666,7 +666,7 @@ items:
   type: Method
   source:
     id: SetChildren
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -696,7 +696,7 @@ items:
   type: Method
   source:
     id: DumpDebug
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -718,7 +718,7 @@ items:
   type: Method
   source:
     id: OnChildAdded
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -745,7 +745,7 @@ items:
   type: Method
   source:
     id: SetContent
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -772,7 +772,7 @@ items:
   type: Method
   source:
     id: OnSizeChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 87
   assemblies:
   - DrawnUi.Maui
@@ -796,7 +796,7 @@ items:
   type: Method
   source:
     id: InvalidateMeasure
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 99
   assemblies:
   - DrawnUi.Maui
@@ -821,7 +821,7 @@ items:
   type: Method
   source:
     id: AdaptSizeToContentIfNeeded
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui
@@ -855,7 +855,7 @@ items:
   type: Method
   source:
     id: ArrangeOverride
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 138
   assemblies:
   - DrawnUi.Maui
@@ -890,7 +890,7 @@ items:
   type: Method
   source:
     id: MeasureOverride
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 153
   assemblies:
   - DrawnUi.Maui
@@ -928,7 +928,7 @@ items:
   type: Method
   source:
     id: Invalidate
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 216
   assemblies:
   - DrawnUi.Maui
@@ -953,7 +953,7 @@ items:
   type: Method
   source:
     id: AdaptWidthContraintToRequest
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 235
   assemblies:
   - DrawnUi.Maui
@@ -983,7 +983,7 @@ items:
   type: Method
   source:
     id: AdaptHeightContraintToRequest
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 243
   assemblies:
   - DrawnUi.Maui
@@ -1013,7 +1013,7 @@ items:
   type: Method
   source:
     id: Measure
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 251
   assemblies:
   - DrawnUi.Maui
@@ -1047,7 +1047,7 @@ items:
   type: Method
   source:
     id: GetMeasuringRectForChildren
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 323
   assemblies:
   - DrawnUi.Maui
@@ -1087,7 +1087,7 @@ items:
   type: Method
   source:
     id: AdaptWidthContraintToContentRequest
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 338
   assemblies:
   - DrawnUi.Maui
@@ -1121,7 +1121,7 @@ items:
   type: Method
   source:
     id: AdaptHeightContraintToContentRequest
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 351
   assemblies:
   - DrawnUi.Maui
@@ -1155,7 +1155,7 @@ items:
   type: Method
   source:
     id: AdaptSizeRequestToContent
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 370
   assemblies:
   - DrawnUi.Maui
@@ -1192,7 +1192,7 @@ items:
   type: Property
   source:
     id: ContentSize
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 391
   assemblies:
   - DrawnUi.Maui
@@ -1219,7 +1219,7 @@ items:
   type: Method
   source:
     id: MeasureChild
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 412
   assemblies:
   - DrawnUi.Maui
@@ -1262,7 +1262,7 @@ items:
   type: Method
   source:
     id: OnHandlerChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 425
   assemblies:
   - DrawnUi.Maui
@@ -1288,7 +1288,7 @@ items:
   type: Method
   source:
     id: OnHandlerChanging
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 439
   assemblies:
   - DrawnUi.Maui
@@ -1318,7 +1318,7 @@ items:
   type: Method
   source:
     id: DetachGestures
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 456
   assemblies:
   - DrawnUi.Maui
@@ -1340,7 +1340,7 @@ items:
   type: Method
   source:
     id: OnDestroyingVew
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 463
   assemblies:
   - DrawnUi.Maui
@@ -1364,7 +1364,7 @@ items:
   type: Method
   source:
     id: OnGesturesAttachChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 470
   assemblies:
   - DrawnUi.Maui
@@ -1386,7 +1386,7 @@ items:
   type: Property
   source:
     id: AttachedTouchEffect
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 497
   assemblies:
   - DrawnUi.Maui
@@ -1411,7 +1411,7 @@ items:
   type: Method
   source:
     id: CreateDebugPointer
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 499
   assemblies:
   - DrawnUi.Maui
@@ -1435,7 +1435,7 @@ items:
   type: Property
   source:
     id: DebugPointer
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 512
   assemblies:
   - DrawnUi.Maui
@@ -1460,7 +1460,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 514
   assemblies:
   - DrawnUi.Maui
@@ -1484,7 +1484,7 @@ items:
   type: Field
   source:
     id: Context
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 525
   assemblies:
   - DrawnUi.Maui
@@ -1507,7 +1507,7 @@ items:
   type: Property
   source:
     id: ReceivedInput
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 530
   assemblies:
   - DrawnUi.Maui
@@ -1534,7 +1534,7 @@ items:
   type: Property
   source:
     id: HadInput
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 535
   assemblies:
   - DrawnUi.Maui
@@ -1561,7 +1561,7 @@ items:
   type: Method
   source:
     id: IsSavedGesture
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 542
   assemblies:
   - DrawnUi.Maui
@@ -1592,7 +1592,7 @@ items:
   type: Method
   source:
     id: OnGestureListenerUnregistered
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 582
   assemblies:
   - DrawnUi.Maui
@@ -1623,7 +1623,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 592
   assemblies:
   - DrawnUi.Maui
@@ -1648,7 +1648,7 @@ items:
   type: Method
   source:
     id: OnHoverCheck
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 829
   assemblies:
   - DrawnUi.Maui
@@ -1676,7 +1676,7 @@ items:
   type: Method
   source:
     id: SignalInput
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 837
   assemblies:
   - DrawnUi.Maui
@@ -1707,7 +1707,7 @@ items:
   type: Event
   source:
     id: Tapped
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 856
   assemblies:
   - DrawnUi.Maui
@@ -1730,7 +1730,7 @@ items:
   type: Method
   source:
     id: OnGestureEvent
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 873
   assemblies:
   - DrawnUi.Maui
@@ -1767,7 +1767,7 @@ items:
   type: Method
   source:
     id: BreakLine
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1016
   assemblies:
   - DrawnUi.Maui
@@ -1789,7 +1789,7 @@ items:
   type: Field
   source:
     id: LineBreaks
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1021
   assemblies:
   - DrawnUi.Maui
@@ -1812,7 +1812,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1023
   assemblies:
   - DrawnUi.Maui
@@ -1837,7 +1837,7 @@ items:
   type: Method
   source:
     id: PlayRippleAnimation
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1028
   assemblies:
   - DrawnUi.Maui
@@ -1871,7 +1871,7 @@ items:
   type: Method
   source:
     id: PlayShimmerAnimation
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1034
   assemblies:
   - DrawnUi.Maui
@@ -1907,7 +1907,7 @@ items:
   type: Property
   source:
     id: TimeLastGC
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1047
   assemblies:
   - DrawnUi.Maui
@@ -1932,7 +1932,7 @@ items:
   type: Property
   source:
     id: DelayNanosBetweenGC
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1048
   assemblies:
   - DrawnUi.Maui
@@ -1957,7 +1957,7 @@ items:
   type: Method
   source:
     id: CollectGarbage
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1050
   assemblies:
   - DrawnUi.Maui
@@ -1985,7 +1985,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1067
   assemblies:
   - DrawnUi.Maui
@@ -2017,7 +2017,7 @@ items:
   type: Field
   source:
     id: GesturesDebugColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1080
   assemblies:
   - DrawnUi.Maui
@@ -2040,7 +2040,7 @@ items:
   type: Property
   source:
     id: GesturesDebugColor
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1086
   assemblies:
   - DrawnUi.Maui
@@ -2065,7 +2065,7 @@ items:
   type: Field
   source:
     id: ReserveSpaceAroundProperty
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1092
   assemblies:
   - DrawnUi.Maui
@@ -2088,7 +2088,7 @@ items:
   type: Property
   source:
     id: ReserveSpaceAround
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1098
   assemblies:
   - DrawnUi.Maui
@@ -2113,7 +2113,7 @@ items:
   type: Field
   source:
     id: GesturesProperty
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1112
   assemblies:
   - DrawnUi.Maui
@@ -2136,7 +2136,7 @@ items:
   type: Property
   source:
     id: Gestures
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1121
   assemblies:
   - DrawnUi.Maui
@@ -2163,7 +2163,7 @@ items:
   type: Field
   source:
     id: ContentProperty
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1129
   assemblies:
   - DrawnUi.Maui
@@ -2186,7 +2186,7 @@ items:
   type: Property
   source:
     id: Content
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1148
   assemblies:
   - DrawnUi.Maui
@@ -2213,7 +2213,7 @@ items:
   type: Method
   source:
     id: OnParentChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1158
   assemblies:
   - DrawnUi.Maui
@@ -2239,7 +2239,7 @@ items:
   type: Method
   source:
     id: EnableUpdates
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1168
   assemblies:
   - DrawnUi.Maui
@@ -2263,7 +2263,7 @@ items:
   type: Method
   source:
     id: DisableUpdates
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1178
   assemblies:
   - DrawnUi.Maui
@@ -2287,7 +2287,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1183
   assemblies:
   - DrawnUi.Maui
@@ -2314,7 +2314,7 @@ items:
   type: Method
   source:
     id: GetGesturePositionInsideControl
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1288
   assemblies:
   - DrawnUi.Maui
@@ -2357,7 +2357,7 @@ items:
   type: Method
   source:
     id: FindViewCoordinatesRecursive
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Views\Canvas.cs
     startLine: 1333
   assemblies:
   - DrawnUi.Maui

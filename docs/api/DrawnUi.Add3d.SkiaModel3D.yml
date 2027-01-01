@@ -121,7 +121,7 @@ items:
   type: Class
   source:
     id: SkiaModel3D
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1203,8 +1203,8 @@ items:
   type: Method
   source:
     id: FromGltf
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Finishes3D.cs
-    startLine: 46
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Finishes3D.cs
+    startLine: 44
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1239,8 +1239,8 @@ items:
   type: Method
   source:
     id: VariantNames
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Finishes3D.cs
-    startLine: 50
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Finishes3D.cs
+    startLine: 48
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1271,8 +1271,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Finishes3D.cs
-    startLine: 52
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Finishes3D.cs
+    startLine: 50
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1303,8 +1303,8 @@ items:
   type: Method
   source:
     id: SetMaterialTransmission
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Finishes3D.cs
-    startLine: 55
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Finishes3D.cs
+    startLine: 53
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1337,8 +1337,8 @@ items:
   type: Method
   source:
     id: SetMaterialClearcoat
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Finishes3D.cs
-    startLine: 66
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Finishes3D.cs
+    startLine: 64
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1371,8 +1371,8 @@ items:
   type: Method
   source:
     id: SetMaterialAnisotropy
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Finishes3D.cs
-    startLine: 78
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Finishes3D.cs
+    startLine: 75
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1405,8 +1405,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 88
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 89
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1438,8 +1438,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 93
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 94
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1468,8 +1468,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 98
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 99
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -1495,7 +1495,7 @@ items:
   type: Property
   source:
     id: Error
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 137
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1522,7 +1522,7 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 145
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1556,7 +1556,7 @@ items:
   type: Property
   source:
     id: LoadState
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 157
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1585,7 +1585,7 @@ items:
   type: Event
   source:
     id: LoadStateChanged
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 160
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1610,7 +1610,7 @@ items:
   type: Property
   source:
     id: TiltToPointer
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 274
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1642,7 +1642,7 @@ items:
   type: Property
   source:
     id: Animations
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 288
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1669,7 +1669,7 @@ items:
   type: Property
   source:
     id: NodeNames
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 291
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1696,7 +1696,7 @@ items:
   type: Property
   source:
     id: MaterialNames
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 294
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1723,7 +1723,7 @@ items:
   type: Property
   source:
     id: CurrentAnimation
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 297
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1750,7 +1750,7 @@ items:
   type: Property
   source:
     id: Animation
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 306
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1780,7 +1780,7 @@ items:
   type: Property
   source:
     id: IsPlaying
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 328
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1807,7 +1807,7 @@ items:
   type: Property
   source:
     id: Speed
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 339
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1834,7 +1834,7 @@ items:
   type: Property
   source:
     id: CrossfadeMs
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 346
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1861,7 +1861,7 @@ items:
   type: Property
   source:
     id: AutoRotate
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 353
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1888,7 +1888,7 @@ items:
   type: Property
   source:
     id: Yaw
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 364
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1915,7 +1915,7 @@ items:
   type: Property
   source:
     id: Pitch
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 375
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1942,7 +1942,7 @@ items:
   type: Property
   source:
     id: Zoom
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 386
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1969,7 +1969,7 @@ items:
   type: Property
   source:
     id: FrameMargin
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 402
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -1999,7 +1999,7 @@ items:
   type: Property
   source:
     id: Orbit
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 413
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2026,7 +2026,7 @@ items:
   type: Property
   source:
     id: Fling
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 423
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2056,7 +2056,7 @@ items:
   type: Property
   source:
     id: PinchZoom
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 457
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2086,7 +2086,7 @@ items:
   type: Property
   source:
     id: MinZoom
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 464
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2113,7 +2113,7 @@ items:
   type: Property
   source:
     id: MaxZoom
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 471
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2140,7 +2140,7 @@ items:
   type: Property
   source:
     id: ResetOnDoubleTap
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 478
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2167,7 +2167,7 @@ items:
   type: Property
   source:
     id: LockPitch
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 489
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2199,7 +2199,7 @@ items:
   type: Property
   source:
     id: Look
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 496
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2226,7 +2226,7 @@ items:
   type: Property
   source:
     id: Antialias
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 512
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2260,7 +2260,7 @@ items:
   type: Property
   source:
     id: OutlineWidth
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 525
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2287,7 +2287,7 @@ items:
   type: Property
   source:
     id: OutlineColor
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 536
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2314,7 +2314,7 @@ items:
   type: Event
   source:
     id: AnimationEnded
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 551
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2339,7 +2339,7 @@ items:
   type: Event
   source:
     id: ViewChanged
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 557
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2367,7 +2367,7 @@ items:
   type: Event
   source:
     id: Tapped3D
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 562
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2392,7 +2392,7 @@ items:
   type: Method
   source:
     id: Play
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 572
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2424,7 +2424,7 @@ items:
   type: Method
   source:
     id: PlayOnce
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 579
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2461,7 +2461,7 @@ items:
   type: Method
   source:
     id: Hold
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 582
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2493,7 +2493,7 @@ items:
   type: Method
   source:
     id: PlayLayer
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 588
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2528,7 +2528,7 @@ items:
   type: Method
   source:
     id: StopLayer
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 591
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2558,7 +2558,7 @@ items:
   type: Method
   source:
     id: SetLayerMask
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 598
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2597,7 +2597,7 @@ items:
   type: Method
   source:
     id: SetLayerWeight
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 624
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2631,7 +2631,7 @@ items:
   type: Method
   source:
     id: SetLayerAdditive
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 630
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2668,7 +2668,7 @@ items:
   type: Method
   source:
     id: ResetView
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 646
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2695,7 +2695,7 @@ items:
   type: Method
   source:
     id: ScreenPosition
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 661
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2731,7 +2731,7 @@ items:
   type: Method
   source:
     id: SetNodeVisible
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 682
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2765,7 +2765,7 @@ items:
   type: Method
   source:
     id: SetNodeTranslation
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 694
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2803,7 +2803,7 @@ items:
   type: Method
   source:
     id: SetNodeRotation
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 706
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2841,7 +2841,7 @@ items:
   type: Method
   source:
     id: SetNodeRotation
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 718
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2875,7 +2875,7 @@ items:
   type: Method
   source:
     id: SetNodeScale
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 730
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2913,7 +2913,7 @@ items:
   type: Method
   source:
     id: ResetNode
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 742
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2945,7 +2945,7 @@ items:
   type: Method
   source:
     id: SetMaterialColor
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 757
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -2982,7 +2982,7 @@ items:
   type: Method
   source:
     id: SetMaterialImage
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 773
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3021,7 +3021,7 @@ items:
   type: Method
   source:
     id: SetMaterialRoughness
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 787
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3058,7 +3058,7 @@ items:
   type: Method
   source:
     id: SetMaterialVisible
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 799
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3092,7 +3092,7 @@ items:
   type: Property
   source:
     id: IsAnimating
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 940
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3119,7 +3119,7 @@ items:
   type: Property
   source:
     id: FrameAnimations
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 1053
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3151,7 +3151,7 @@ items:
   type: Method
   source:
     id: HitTest
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 1066
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3185,7 +3185,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 1122
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3216,7 +3216,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
     startLine: 1282
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3250,8 +3250,8 @@ items:
   type: Method
   source:
     id: OnMeasured
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 1383
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1389
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -3274,8 +3274,8 @@ items:
   type: Method
   source:
     id: OnHover
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 1392
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1398
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -3316,8 +3316,8 @@ items:
   type: Method
   source:
     id: Update
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 1404
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1410
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -3341,8 +3341,8 @@ items:
   type: Method
   source:
     id: SuperViewChanged
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 1413
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1419
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -3365,8 +3365,8 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
-    startLine: 1422
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.cs
+    startLine: 1428
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -3390,7 +3390,7 @@ items:
   type: Property
   source:
     id: GlowShader
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3422,7 +3422,7 @@ items:
   type: Property
   source:
     id: ColorShader
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 104
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3449,7 +3449,7 @@ items:
   type: Property
   source:
     id: NormalShader
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 107
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3476,7 +3476,7 @@ items:
   type: Property
   source:
     id: MovementShader
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 110
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3503,7 +3503,7 @@ items:
   type: Property
   source:
     id: AlphaShader
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 113
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3530,7 +3530,7 @@ items:
   type: Property
   source:
     id: ShaderWidth
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3557,7 +3557,7 @@ items:
   type: Property
   source:
     id: ShaderHeight
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 119
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3584,7 +3584,7 @@ items:
   type: Method
   source:
     id: SetShaderUniform
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 122
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3616,7 +3616,7 @@ items:
   type: Method
   source:
     id: SetShaderImage
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 129
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3648,7 +3648,7 @@ items:
   type: Method
   source:
     id: SetMaterialGlowShader
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 135
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3680,7 +3680,7 @@ items:
   type: Method
   source:
     id: SetMaterialColorShader
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3712,7 +3712,7 @@ items:
   type: Method
   source:
     id: SetMaterialNormalShader
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 137
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3744,7 +3744,7 @@ items:
   type: Method
   source:
     id: SetMaterialMovementShader
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 138
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3776,7 +3776,7 @@ items:
   type: Method
   source:
     id: SetMaterialAlphaShader
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 139
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3808,7 +3808,7 @@ items:
   type: Property
   source:
     id: ShaderError
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 154
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3835,7 +3835,7 @@ items:
   type: Property
   source:
     id: Particles
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 161
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3862,7 +3862,7 @@ items:
   type: Property
   source:
     id: Lights
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 182
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3892,7 +3892,7 @@ items:
   type: Property
   source:
     id: UseAppLights
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 185
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3919,7 +3919,7 @@ items:
   type: Property
   source:
     id: Shadows
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 188
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3946,7 +3946,7 @@ items:
   type: Property
   source:
     id: GroundShadow
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 191
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -3973,7 +3973,7 @@ items:
   type: Property
   source:
     id: ShadowSamples
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 200
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -4009,7 +4009,7 @@ items:
   type: Property
   source:
     id: ShadowSoftness
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 203
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -4036,7 +4036,7 @@ items:
   type: Property
   source:
     id: ShadowReach
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 211
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -4070,7 +4070,7 @@ items:
   type: Property
   source:
     id: ToneMapping
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 214
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -4097,7 +4097,7 @@ items:
   type: Property
   source:
     id: Exposure
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 217
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -4124,7 +4124,7 @@ items:
   type: Property
   source:
     id: Fog
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 220
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -4151,7 +4151,7 @@ items:
   type: Property
   source:
     id: Bloom
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
     startLine: 223
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -4178,12 +4178,14 @@ items:
   type: Property
   source:
     id: MotionBlur
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
-    startLine: 226
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 227
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
-  summary: Motion blur on what moves between frames; null = none (the default). Drawn on GL, Vulkan and Metal.
+  summary: >-
+    Motion blur on what moves between frames; null = none (the default). Drawn on GL, Vulkan and Metal. On Windows
+        through ANGLE (MAUI, WPF, browsers) the first frame with it takes longer: switch it on while the scene loads.
   example: []
   syntax:
     content: public MotionBlur? MotionBlur { get; set; }
@@ -4205,8 +4207,8 @@ items:
   type: Property
   source:
     id: AmbientOcclusion
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
-    startLine: 229
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 230
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -4232,8 +4234,8 @@ items:
   type: Property
   source:
     id: LightShafts
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
-    startLine: 232
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 233
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -4259,8 +4261,8 @@ items:
   type: Property
   source:
     id: PostChain
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
-    startLine: 235
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 236
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -4286,8 +4288,8 @@ items:
   type: Property
   source:
     id: DepthOfField
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
-    startLine: 238
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 239
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -4313,8 +4315,8 @@ items:
   type: Property
   source:
     id: MirrorFloor
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
-    startLine: 241
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 242
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -4340,8 +4342,8 @@ items:
   type: Property
   source:
     id: Environment
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
-    startLine: 247
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 248
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -4370,8 +4372,8 @@ items:
   type: Property
   source:
     id: Camera
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
-    startLine: 253
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 254
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -4400,8 +4402,8 @@ items:
   type: Method
   source:
     id: NodePosition
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
-    startLine: 264
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\SkiaModel3D.Daylight.cs
+    startLine: 265
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d

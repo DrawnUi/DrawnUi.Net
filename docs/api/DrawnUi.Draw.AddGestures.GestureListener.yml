@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: GestureListener
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -1088,7 +1088,7 @@ items:
   type: Property
   source:
     id: Tag
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1116,7 +1116,7 @@ items:
   type: Property
   source:
     id: CanDraw
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1145,7 +1145,7 @@ items:
   type: Method
   source:
     id: GetTopParentView
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1173,7 +1173,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -1201,7 +1201,7 @@ items:
   type: Method
   source:
     id: HitIsInside
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 47
   assemblies:
   - DrawnUi.Maui
@@ -1238,7 +1238,7 @@ items:
   type: Property
   source:
     id: HitBoxAuto
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -1273,7 +1273,7 @@ items:
   type: Method
   source:
     id: TranslateInputCoords
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 61
   assemblies:
   - DrawnUi.Maui
@@ -1313,7 +1313,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1344,7 +1344,7 @@ items:
   type: Method
   source:
     id: OnFocusChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -1374,7 +1374,7 @@ items:
   type: Method
   source:
     id: PlayTouchAnimation
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 153
   assemblies:
   - DrawnUi.Maui

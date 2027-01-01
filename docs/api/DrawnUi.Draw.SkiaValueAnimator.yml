@@ -44,7 +44,7 @@ items:
   type: Class
   source:
     id: SkiaValueAnimator
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -109,7 +109,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -134,7 +134,7 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -158,7 +158,7 @@ items:
   type: Method
   source:
     id: RunAsync
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -192,7 +192,7 @@ items:
   type: Method
   source:
     id: OnRunningStateChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -222,7 +222,7 @@ items:
   type: Method
   source:
     id: Seek
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -250,7 +250,7 @@ items:
   type: Property
   source:
     id: CycleFInished
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 86
   assemblies:
   - DrawnUi.Maui
@@ -277,7 +277,7 @@ items:
   type: Property
   source:
     id: Finished
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -304,7 +304,7 @@ items:
   type: Method
   source:
     id: FinishedRunning
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 93
   assemblies:
   - DrawnUi.Maui
@@ -328,7 +328,7 @@ items:
   type: Field
   source:
     id: FrameTimeInterpolator
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -351,7 +351,7 @@ items:
   type: Property
   source:
     id: UseInterpolator
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -376,7 +376,7 @@ items:
   type: Method
   source:
     id: TickFrame
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 125
   assemblies:
   - DrawnUi.Maui
@@ -411,7 +411,7 @@ items:
   type: Property
   source:
     id: Repeat
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 204
   assemblies:
   - DrawnUi.Maui
@@ -438,7 +438,7 @@ items:
   type: Property
   source:
     id: mValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 218
   assemblies:
   - DrawnUi.Maui
@@ -463,7 +463,7 @@ items:
   type: Property
   source:
     id: mStartValueIsSet
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 233
   assemblies:
   - DrawnUi.Maui
@@ -488,7 +488,7 @@ items:
   type: Property
   source:
     id: mMaxValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 234
   assemblies:
   - DrawnUi.Maui
@@ -513,7 +513,7 @@ items:
   type: Property
   source:
     id: mMinValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 235
   assemblies:
   - DrawnUi.Maui
@@ -538,7 +538,7 @@ items:
   type: Property
   source:
     id: Easing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 236
   assemblies:
   - DrawnUi.Maui
@@ -563,7 +563,7 @@ items:
   type: Property
   source:
     id: Speed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 237
   assemblies:
   - DrawnUi.Maui
@@ -588,7 +588,7 @@ items:
   type: Method
   source:
     id: TransformReportedValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 244
   assemblies:
   - DrawnUi.Maui
@@ -622,7 +622,7 @@ items:
   type: Field
   source:
     id: Debug
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 249
   assemblies:
   - DrawnUi.Maui
@@ -645,7 +645,7 @@ items:
   type: Method
   source:
     id: GetNanoseconds
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 252
   assemblies:
   - DrawnUi.Maui
@@ -669,7 +669,7 @@ items:
   type: Method
   source:
     id: UpdateValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 266
   assemblies:
   - DrawnUi.Maui
@@ -708,7 +708,7 @@ items:
   type: Property
   source:
     id: ElapsedMs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 301
   assemblies:
   - DrawnUi.Maui
@@ -733,7 +733,7 @@ items:
   type: Property
   source:
     id: Progress
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 306
   assemblies:
   - DrawnUi.Maui
@@ -760,7 +760,7 @@ items:
   type: Property
   source:
     id: OnUpdated
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 308
   assemblies:
   - DrawnUi.Maui
@@ -785,7 +785,7 @@ items:
   type: Method
   source:
     id: ClampOnStart
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 310
   assemblies:
   - DrawnUi.Maui
@@ -807,7 +807,7 @@ items:
   type: Method
   source:
     id: Start
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 325
   assemblies:
   - DrawnUi.Maui
@@ -837,7 +837,7 @@ items:
   type: Method
   source:
     id: SetValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 339
   assemblies:
   - DrawnUi.Maui
@@ -867,7 +867,7 @@ items:
   type: Method
   source:
     id: SetSpeed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 345
   assemblies:
   - DrawnUi.Maui
@@ -897,7 +897,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\SkiaValueAnimator.cs
     startLine: 353
   assemblies:
   - DrawnUi.Maui

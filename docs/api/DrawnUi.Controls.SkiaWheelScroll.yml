@@ -69,7 +69,7 @@ items:
   type: Class
   source:
     id: SkiaWheelScroll
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -1444,7 +1444,7 @@ items:
   type: Method
   source:
     id: AvoidRemeasuring
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1473,7 +1473,7 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1501,7 +1501,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1532,7 +1532,7 @@ items:
   type: Property
   source:
     id: DebugWheel
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1557,7 +1557,7 @@ items:
   type: Field
   source:
     id: Helper3dChildren
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1580,7 +1580,7 @@ items:
   type: Property
   source:
     id: CellsPool
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -1605,7 +1605,7 @@ items:
   type: Field
   source:
     id: DataSource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -1628,7 +1628,7 @@ items:
   type: Field
   source:
     id: ItemsWrapper
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -1651,7 +1651,7 @@ items:
   type: Event
   source:
     id: SelectedIndexChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1676,7 +1676,7 @@ items:
   type: Method
   source:
     id: OnSelectedIndexChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1706,7 +1706,7 @@ items:
   type: Property
   source:
     id: HorizontalChildAlignement
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -1731,7 +1731,7 @@ items:
   type: Property
   source:
     id: Use3d
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -1756,7 +1756,7 @@ items:
   type: Field
   source:
     id: HapticEnabledProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -1779,7 +1779,7 @@ items:
   type: Property
   source:
     id: HapticEnabled
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -1804,7 +1804,7 @@ items:
   type: Field
   source:
     id: FadeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui
@@ -1827,7 +1827,7 @@ items:
   type: Property
   source:
     id: Fade
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -1852,7 +1852,7 @@ items:
   type: Field
   source:
     id: IsLoopedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 109
   assemblies:
   - DrawnUi.Maui
@@ -1875,7 +1875,7 @@ items:
   type: Property
   source:
     id: IsLooped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 115
   assemblies:
   - DrawnUi.Maui
@@ -1900,7 +1900,7 @@ items:
   type: Field
   source:
     id: LinesColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -1923,7 +1923,7 @@ items:
   type: Property
   source:
     id: LinesColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 127
   assemblies:
   - DrawnUi.Maui
@@ -1948,7 +1948,7 @@ items:
   type: Field
   source:
     id: FadeStrengthProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 133
   assemblies:
   - DrawnUi.Maui
@@ -1971,7 +1971,7 @@ items:
   type: Property
   source:
     id: FadeStrength
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 142
   assemblies:
   - DrawnUi.Maui
@@ -1998,7 +1998,7 @@ items:
   type: Field
   source:
     id: FadeMinProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -2021,7 +2021,7 @@ items:
   type: Property
   source:
     id: FadeMin
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 157
   assemblies:
   - DrawnUi.Maui
@@ -2048,7 +2048,7 @@ items:
   type: Property
   source:
     id: WheelScrollingOffset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui
@@ -2073,7 +2073,7 @@ items:
   type: Property
   source:
     id: ItemHeight
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 180
   assemblies:
   - DrawnUi.Maui
@@ -2098,7 +2098,7 @@ items:
   type: Field
   source:
     id: SelectedIndexProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -2121,7 +2121,7 @@ items:
   type: Property
   source:
     id: SelectedIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 220
   assemblies:
   - DrawnUi.Maui
@@ -2148,7 +2148,7 @@ items:
   type: Field
   source:
     id: VisibleItemCountProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 226
   assemblies:
   - DrawnUi.Maui
@@ -2171,7 +2171,7 @@ items:
   type: Property
   source:
     id: VisibleItemCount
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 240
   assemblies:
   - DrawnUi.Maui
@@ -2196,7 +2196,7 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 263
   assemblies:
   - DrawnUi.Maui
@@ -2228,7 +2228,7 @@ items:
   type: Method
   source:
     id: MeasureContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 270
   assemblies:
   - DrawnUi.Maui
@@ -2269,7 +2269,7 @@ items:
   type: Method
   source:
     id: SetContentSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 277
   assemblies:
   - DrawnUi.Maui
@@ -2293,7 +2293,7 @@ items:
   type: Method
   source:
     id: OnLayoutPositionChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 290
   assemblies:
   - DrawnUi.Maui
@@ -2318,7 +2318,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 303
   assemblies:
   - DrawnUi.Maui
@@ -2343,7 +2343,7 @@ items:
   type: Method
   source:
     id: DrawVirtual
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 316
   assemblies:
   - DrawnUi.Maui
@@ -2374,7 +2374,7 @@ items:
   type: Method
   source:
     id: ApplyVisibleItemCount
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 385
   assemblies:
   - DrawnUi.Maui
@@ -2396,7 +2396,7 @@ items:
   type: Method
   source:
     id: PaintSelectionIndicator
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 633
   assemblies:
   - DrawnUi.Maui
@@ -2424,7 +2424,7 @@ items:
   type: Method
   source:
     id: StartToFlingFrom
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 667
   assemblies:
   - DrawnUi.Maui
@@ -2461,7 +2461,7 @@ items:
   type: Method
   source:
     id: PositionViewport
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 708
   assemblies:
   - DrawnUi.Maui
@@ -2514,7 +2514,7 @@ items:
   type: Method
   source:
     id: CheckNeedToSnap
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 747
   assemblies:
   - DrawnUi.Maui
@@ -2540,7 +2540,7 @@ items:
   type: Method
   source:
     id: Snap
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 757
   assemblies:
   - DrawnUi.Maui
@@ -2570,7 +2570,7 @@ items:
   type: Method
   source:
     id: OnScrollCompleted
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 783
   assemblies:
   - DrawnUi.Maui
@@ -2595,7 +2595,7 @@ items:
   type: Method
   source:
     id: ActualizeSelectedIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 795
   assemblies:
   - DrawnUi.Maui
@@ -2619,7 +2619,7 @@ items:
   type: Method
   source:
     id: GetContentOffsetBounds
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 850
   assemblies:
   - DrawnUi.Maui
@@ -2649,7 +2649,7 @@ items:
   type: Method
   source:
     id: ScrollToIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 930
   assemblies:
   - DrawnUi.Maui
@@ -2681,7 +2681,7 @@ items:
   type: Property
   source:
     id: CellsCount
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 976
   assemblies:
   - DrawnUi.Maui
@@ -2706,7 +2706,7 @@ items:
   type: Property
   source:
     id: VisibleCellsCountHalf
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 977
   assemblies:
   - DrawnUi.Maui
@@ -2731,7 +2731,7 @@ items:
   type: Property
   source:
     id: WheelHalfHeight
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 978
   assemblies:
   - DrawnUi.Maui
@@ -2756,7 +2756,7 @@ items:
   type: Property
   source:
     id: WheelVerticalCenter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 979
   assemblies:
   - DrawnUi.Maui
@@ -2781,7 +2781,7 @@ items:
   type: Property
   source:
     id: UseSpacing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 981
   assemblies:
   - DrawnUi.Maui
@@ -2806,7 +2806,7 @@ items:
   type: Method
   source:
     id: IsIndexValid
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 995
   assemblies:
   - DrawnUi.Maui
@@ -2836,7 +2836,7 @@ items:
   type: Property
   source:
     id: ItemsSourceCount
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 1008
   assemblies:
   - DrawnUi.Maui
@@ -2861,7 +2861,7 @@ items:
   type: Method
   source:
     id: GetCellPositionForIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 1057
   assemblies:
   - DrawnUi.Maui
@@ -2891,7 +2891,7 @@ items:
   type: Method
   source:
     id: GetIndexAtCellPosition
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 1072
   assemblies:
   - DrawnUi.Maui

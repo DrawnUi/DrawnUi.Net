@@ -18,7 +18,7 @@ items:
   type: Class
   source:
     id: SkiaWheelPickerCell
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -1324,7 +1324,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -1354,7 +1354,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1382,7 +1382,7 @@ items:
   type: Method
   source:
     id: OnBindingContextChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -1407,7 +1407,7 @@ items:
   type: Method
   source:
     id: UpdateContext
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelPickerCell.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui

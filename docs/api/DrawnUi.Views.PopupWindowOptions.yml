@@ -5,6 +5,7 @@ items:
   id: PopupWindowOptions
   parent: DrawnUi.Views
   children:
+  - DrawnUi.Views.PopupWindowOptions.Beside
   - DrawnUi.Views.PopupWindowOptions.CloseOnPointerLeave
   - DrawnUi.Views.PopupWindowOptions.Cpu
   - DrawnUi.Views.PopupWindowOptions.OnCanvas
@@ -19,7 +20,7 @@ items:
   type: Class
   source:
     id: PopupWindowOptions
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 270
   assemblies:
   - DrawnUi.Maui
@@ -57,7 +58,7 @@ items:
   type: Property
   source:
     id: Size
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 273
   assemblies:
   - DrawnUi.Maui
@@ -84,7 +85,7 @@ items:
   type: Property
   source:
     id: CloseOnPointerLeave
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 276
   assemblies:
   - DrawnUi.Maui
@@ -111,7 +112,7 @@ items:
   type: Property
   source:
     id: OnCanvas
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 279
   assemblies:
   - DrawnUi.Maui
@@ -138,7 +139,7 @@ items:
   type: Property
   source:
     id: Cpu
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 282
   assemblies:
   - DrawnUi.Maui
@@ -165,7 +166,7 @@ items:
   type: Property
   source:
     id: Passive
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
     startLine: 288
   assemblies:
   - DrawnUi.Maui
@@ -182,6 +183,40 @@ items:
       type: System.Boolean
     content.vb: Public Property Passive As Boolean
   overload: DrawnUi.Views.PopupWindowOptions.Passive*
+- uid: DrawnUi.Views.PopupWindowOptions.Beside
+  commentId: P:DrawnUi.Views.PopupWindowOptions.Beside
+  id: Beside
+  parent: DrawnUi.Views.PopupWindowOptions
+  langs:
+  - csharp
+  - vb
+  name: Beside
+  nameWithType: PopupWindowOptions.Beside
+  fullName: DrawnUi.Views.PopupWindowOptions.Beside
+  type: Property
+  source:
+    id: Beside
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.Popups.cs
+    startLine: 296
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Views
+  summary: >-
+    Opens beside the anchor, as a submenu does: its left edge at the anchor's right edge, tops level. Without
+
+    room there it goes to the other side, its right edge at the anchor's left edge. An anchor inside another
+
+    popup window (a menu line, or a point in it) counts with that popup's edges, so the two never overlap. A
+
+    left or right <code>Margin</code> of the content is the gap between them.
+  example: []
+  syntax:
+    content: public bool Beside { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property Beside As Boolean
+  overload: DrawnUi.Views.PopupWindowOptions.Beside*
 references:
 - uid: DrawnUi.Views.DrawnView.OpenPopupWindow(DrawnUi.Draw.SkiaControl,DrawnUi.Views.PopupAnchor,DrawnUi.Views.PopupWindowOptions)
   commentId: M:DrawnUi.Views.DrawnView.OpenPopupWindow(DrawnUi.Draw.SkiaControl,DrawnUi.Views.PopupAnchor,DrawnUi.Views.PopupWindowOptions)
@@ -673,3 +708,9 @@ references:
   name: Passive
   nameWithType: PopupWindowOptions.Passive
   fullName: DrawnUi.Views.PopupWindowOptions.Passive
+- uid: DrawnUi.Views.PopupWindowOptions.Beside*
+  commentId: Overload:DrawnUi.Views.PopupWindowOptions.Beside
+  href: DrawnUi.Views.PopupWindowOptions.html#DrawnUi_Views_PopupWindowOptions_Beside
+  name: Beside
+  nameWithType: PopupWindowOptions.Beside
+  fullName: DrawnUi.Views.PopupWindowOptions.Beside

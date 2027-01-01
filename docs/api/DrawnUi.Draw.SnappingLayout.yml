@@ -65,7 +65,7 @@ items:
   type: Class
   source:
     id: SnappingLayout
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -1371,7 +1371,7 @@ items:
   type: Event
   source:
     id: ViewportReady
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -1394,7 +1394,7 @@ items:
   type: Event
   source:
     id: TransitionChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1417,7 +1417,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -1445,7 +1445,7 @@ items:
   type: Property
   source:
     id: ContentOffsetBounds
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -1472,7 +1472,7 @@ items:
   type: Method
   source:
     id: ClampOffset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -1506,7 +1506,7 @@ items:
   type: Method
   source:
     id: ClampOffsetWithRubberBand
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1543,7 +1543,7 @@ items:
   type: Property
   source:
     id: Viewport
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 63
   assemblies:
   - DrawnUi.Maui
@@ -1570,7 +1570,7 @@ items:
   type: Method
   source:
     id: GetContentOffsetBounds
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -1596,7 +1596,7 @@ items:
   type: Property
   source:
     id: SnapPoints
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -1621,7 +1621,7 @@ items:
   type: Method
   source:
     id: FindNearestAnchor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -1648,7 +1648,7 @@ items:
   type: Method
   source:
     id: FindNearestAnchorInternal
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -1677,7 +1677,7 @@ items:
   type: Method
   source:
     id: SelectNextAnchor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 111
   assemblies:
   - DrawnUi.Maui
@@ -1711,7 +1711,7 @@ items:
   type: Property
   source:
     id: SnapDistanceRatio
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 139
   assemblies:
   - DrawnUi.Maui
@@ -1738,7 +1738,7 @@ items:
   type: Property
   source:
     id: SnapVelocityThreshold
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -1770,7 +1770,7 @@ items:
   type: Method
   source:
     id: ScrollToNearestAnchor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -1797,7 +1797,7 @@ items:
   type: Property
   source:
     id: CanAnimate
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 175
   assemblies:
   - DrawnUi.Maui
@@ -1822,7 +1822,7 @@ items:
   type: Property
   source:
     id: ScrollLocked
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 183
   assemblies:
   - DrawnUi.Maui
@@ -1847,7 +1847,7 @@ items:
   type: Field
   source:
     id: VectorAnimatorSpring
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 185
   assemblies:
   - DrawnUi.Maui
@@ -1870,7 +1870,7 @@ items:
   type: Field
   source:
     id: AnimatorRange
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 187
   assemblies:
   - DrawnUi.Maui
@@ -1893,7 +1893,7 @@ items:
   type: Property
   source:
     id: CurrentSnap
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 191
   assemblies:
   - DrawnUi.Maui
@@ -1918,7 +1918,7 @@ items:
   type: Method
   source:
     id: GetAutoVelocity
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 208
   assemblies:
   - DrawnUi.Maui
@@ -1949,7 +1949,7 @@ items:
   type: Method
   source:
     id: ScrollToOffset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 221
   assemblies:
   - DrawnUi.Maui
@@ -1986,7 +1986,7 @@ items:
   type: Method
   source:
     id: ApplyPosition
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 318
   assemblies:
   - DrawnUi.Maui
@@ -2011,7 +2011,7 @@ items:
   type: Method
   source:
     id: Render
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 329
   assemblies:
   - DrawnUi.Maui
@@ -2038,7 +2038,7 @@ items:
   type: Method
   source:
     id: SendScrolled
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 336
   assemblies:
   - DrawnUi.Maui
@@ -2060,7 +2060,7 @@ items:
   type: Event
   source:
     id: Scrolled
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 341
   assemblies:
   - DrawnUi.Maui
@@ -2083,7 +2083,7 @@ items:
   type: Method
   source:
     id: CheckTransitionEnded
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 343
   assemblies:
   - DrawnUi.Maui
@@ -2107,7 +2107,7 @@ items:
   type: Property
   source:
     id: CurrentPosition
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 350
   assemblies:
   - DrawnUi.Maui
@@ -2132,7 +2132,7 @@ items:
   type: Method
   source:
     id: UpdateReportedPosition
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 362
   assemblies:
   - DrawnUi.Maui
@@ -2154,7 +2154,7 @@ items:
   type: Method
   source:
     id: ApplyOptions
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 371
   assemblies:
   - DrawnUi.Maui
@@ -2182,7 +2182,7 @@ items:
   type: Field
   source:
     id: AnimatedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 376
   assemblies:
   - DrawnUi.Maui
@@ -2205,7 +2205,7 @@ items:
   type: Property
   source:
     id: Animated
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 382
   assemblies:
   - DrawnUi.Maui
@@ -2230,7 +2230,7 @@ items:
   type: Method
   source:
     id: NeedApplyOptions
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 389
   assemblies:
   - DrawnUi.Maui
@@ -2262,7 +2262,7 @@ items:
   type: Field
   source:
     id: RespondsToGesturesProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 397
   assemblies:
   - DrawnUi.Maui
@@ -2285,7 +2285,7 @@ items:
   type: Property
   source:
     id: RespondsToGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 406
   assemblies:
   - DrawnUi.Maui
@@ -2312,7 +2312,7 @@ items:
   type: Method
   source:
     id: AcceptsInput
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 413
   assemblies:
   - DrawnUi.Maui
@@ -2339,7 +2339,7 @@ items:
   type: Field
   source:
     id: IgnoreWrongDirectionProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 415
   assemblies:
   - DrawnUi.Maui
@@ -2362,7 +2362,7 @@ items:
   type: Property
   source:
     id: IgnoreWrongDirection
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 424
   assemblies:
   - DrawnUi.Maui
@@ -2389,7 +2389,7 @@ items:
   type: Field
   source:
     id: BouncesProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 431
   assemblies:
   - DrawnUi.Maui
@@ -2412,7 +2412,7 @@ items:
   type: Property
   source:
     id: Bounces
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 437
   assemblies:
   - DrawnUi.Maui
@@ -2437,7 +2437,7 @@ items:
   type: Field
   source:
     id: TransitionDirectionProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 444
   assemblies:
   - DrawnUi.Maui
@@ -2460,7 +2460,7 @@ items:
   type: Property
   source:
     id: TransitionDirection
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 450
   assemblies:
   - DrawnUi.Maui
@@ -2485,7 +2485,7 @@ items:
   type: Field
   source:
     id: InTransitionProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 456
   assemblies:
   - DrawnUi.Maui
@@ -2508,7 +2508,7 @@ items:
   type: Property
   source:
     id: InTransition
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 470
   assemblies:
   - DrawnUi.Maui
@@ -2533,7 +2533,7 @@ items:
   type: Method
   source:
     id: OnTransitionChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 480
   assemblies:
   - DrawnUi.Maui
@@ -2560,7 +2560,7 @@ items:
   type: Field
   source:
     id: RubberDampingProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 490
   assemblies:
   - DrawnUi.Maui
@@ -2583,7 +2583,7 @@ items:
   type: Property
   source:
     id: RubberDamping
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 499
   assemblies:
   - DrawnUi.Maui
@@ -2610,7 +2610,7 @@ items:
   type: Field
   source:
     id: AutoVelocityMultiplyPtsProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 505
   assemblies:
   - DrawnUi.Maui
@@ -2633,7 +2633,7 @@ items:
   type: Property
   source:
     id: AutoVelocityMultiplyPts
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 515
   assemblies:
   - DrawnUi.Maui
@@ -2663,7 +2663,7 @@ items:
   type: Field
   source:
     id: RubberEffectProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 521
   assemblies:
   - DrawnUi.Maui
@@ -2686,7 +2686,7 @@ items:
   type: Property
   source:
     id: RubberEffect
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SnappingLayout.cs
     startLine: 530
   assemblies:
   - DrawnUi.Maui

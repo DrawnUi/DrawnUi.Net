@@ -19,7 +19,7 @@ items:
   type: Enum
   source:
     id: SkiaEditorKeyboard
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 2114
   assemblies:
   - DrawnUi.Maui
@@ -42,7 +42,7 @@ items:
   type: Field
   source:
     id: Default
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 2116
   assemblies:
   - DrawnUi.Maui
@@ -64,7 +64,7 @@ items:
   type: Field
   source:
     id: Numeric
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 2117
   assemblies:
   - DrawnUi.Maui
@@ -86,7 +86,7 @@ items:
   type: Field
   source:
     id: Decimal
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 2118
   assemblies:
   - DrawnUi.Maui
@@ -108,7 +108,7 @@ items:
   type: Field
   source:
     id: Phone
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 2119
   assemblies:
   - DrawnUi.Maui
@@ -130,7 +130,7 @@ items:
   type: Field
   source:
     id: Email
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditor.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditor.cs
     startLine: 2120
   assemblies:
   - DrawnUi.Maui

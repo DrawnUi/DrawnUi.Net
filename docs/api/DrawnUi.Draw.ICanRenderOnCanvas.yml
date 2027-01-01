@@ -15,7 +15,7 @@ items:
   type: Interface
   source:
     id: ICanRenderOnCanvas
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animations\Interfaces\ICanRenderOnCanvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animations\Interfaces\ICanRenderOnCanvas.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -38,7 +38,7 @@ items:
   type: Method
   source:
     id: Render
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animations\Interfaces\ICanRenderOnCanvas.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animations\Interfaces\ICanRenderOnCanvas.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui

@@ -36,7 +36,7 @@ items:
   type: Class
   source:
     id: SkiaScrollBar
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1349,7 +1349,7 @@ items:
   type: Property
   source:
     id: Dock
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -1379,7 +1379,7 @@ items:
   type: Property
   source:
     id: ThumbColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1406,7 +1406,7 @@ items:
   type: Property
   source:
     id: TrackColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1433,7 +1433,7 @@ items:
   type: Property
   source:
     id: Thickness
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -1460,7 +1460,7 @@ items:
   type: Property
   source:
     id: EdgeMargin
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui
@@ -1487,7 +1487,7 @@ items:
   type: Property
   source:
     id: MinThumbSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 118
   assemblies:
   - DrawnUi.Maui
@@ -1514,7 +1514,7 @@ items:
   type: Property
   source:
     id: AutoHide
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 124
   assemblies:
   - DrawnUi.Maui
@@ -1544,7 +1544,7 @@ items:
   type: Property
   source:
     id: HideDelaySecs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 147
   assemblies:
   - DrawnUi.Maui
@@ -1571,7 +1571,7 @@ items:
   type: Property
   source:
     id: HideDurationSecs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui
@@ -1598,7 +1598,7 @@ items:
   type: Property
   source:
     id: IsDraggable
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 159
   assemblies:
   - DrawnUi.Maui
@@ -1630,7 +1630,7 @@ items:
   type: Property
   source:
     id: GrabPadding
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui
@@ -1660,7 +1660,7 @@ items:
   type: Field
   source:
     id: _thumb
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 167
   assemblies:
   - DrawnUi.Maui
@@ -1683,7 +1683,7 @@ items:
   type: Field
   source:
     id: _track
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 168
   assemblies:
   - DrawnUi.Maui
@@ -1706,7 +1706,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 176
   assemblies:
   - DrawnUi.Maui
@@ -1731,7 +1731,7 @@ items:
   type: Method
   source:
     id: InitializeDefaultContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 201
   assemblies:
   - DrawnUi.Maui
@@ -1766,7 +1766,7 @@ items:
   type: Method
   source:
     id: ApplyOrientation
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 211
   assemblies:
   - DrawnUi.Maui
@@ -1790,7 +1790,7 @@ items:
   type: Method
   source:
     id: SetScrollProgress
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 263
   assemblies:
   - DrawnUi.Maui
@@ -1835,7 +1835,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 283
   assemblies:
   - DrawnUi.Maui
@@ -1860,7 +1860,7 @@ items:
   type: Method
   source:
     id: SetKeepVisible
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 371
   assemblies:
   - DrawnUi.Maui
@@ -1897,7 +1897,7 @@ items:
   type: Method
   source:
     id: BeginDrag
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 407
   assemblies:
   - DrawnUi.Maui
@@ -1936,7 +1936,7 @@ items:
   type: Method
   source:
     id: GetDragProgress
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 439
   assemblies:
   - DrawnUi.Maui
@@ -1973,7 +1973,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Scroll\SkiaScrollBar.cs
     startLine: 449
   assemblies:
   - DrawnUi.Maui

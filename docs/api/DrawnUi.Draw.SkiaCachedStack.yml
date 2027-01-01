@@ -38,7 +38,7 @@ items:
   type: Class
   source:
     id: SkiaCachedStack
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -1351,7 +1351,7 @@ items:
   type: Field
   source:
     id: UseDoubleBuffering
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui
@@ -1404,7 +1404,7 @@ items:
   type: Field
   source:
     id: AutoDoubleBuffering
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1450,7 +1450,7 @@ items:
   type: Field
   source:
     id: PlaneRefreshRatio
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 62
   assemblies:
   - DrawnUi.Maui
@@ -1488,7 +1488,7 @@ items:
   type: Property
   source:
     id: UsePreparedViews
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -1533,7 +1533,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 73
   assemblies:
   - DrawnUi.Maui
@@ -1558,7 +1558,7 @@ items:
   type: Field
   source:
     id: ScrollOffset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -1583,7 +1583,7 @@ items:
   type: Method
   source:
     id: OnViewportWasChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 100
   assemblies:
   - DrawnUi.Maui
@@ -1614,7 +1614,7 @@ items:
   type: Field
   source:
     id: _contentChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -1637,7 +1637,7 @@ items:
   type: Method
   source:
     id: OnCellPreparedOffthread
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -1667,7 +1667,7 @@ items:
   type: Method
   source:
     id: OnItemsSourceCollectionChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 157
   assemblies:
   - DrawnUi.Maui
@@ -1700,7 +1700,7 @@ items:
   type: Method
   source:
     id: OnItemsWindowEngagedInPlace
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 184
   assemblies:
   - DrawnUi.Maui
@@ -1734,7 +1734,7 @@ items:
   type: Method
   source:
     id: OnStructureChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 212
   assemblies:
   - DrawnUi.Maui
@@ -1758,7 +1758,7 @@ items:
   type: Method
   source:
     id: ApplyBackgroundMeasurementChange
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 220
   assemblies:
   - DrawnUi.Maui
@@ -1789,7 +1789,7 @@ items:
   type: Method
   source:
     id: OnHeadInsertCommitted
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 228
   assemblies:
   - DrawnUi.Maui
@@ -1819,7 +1819,7 @@ items:
   type: Method
   source:
     id: OnTemplatesAvailable
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 236
   assemblies:
   - DrawnUi.Maui
@@ -1843,7 +1843,7 @@ items:
   type: Method
   source:
     id: UpdateByChild
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 243
   assemblies:
   - DrawnUi.Maui
@@ -1871,7 +1871,7 @@ items:
   type: Method
   source:
     id: DrawDirectInternal
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 303
   assemblies:
   - DrawnUi.Maui
@@ -1903,7 +1903,7 @@ items:
   type: Method
   source:
     id: GetStackStructure
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 979
   assemblies:
   - DrawnUi.Maui
@@ -1930,7 +1930,7 @@ items:
   type: Method
   source:
     id: OnContentTranslatedVertically
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 1228
   assemblies:
   - DrawnUi.Maui
@@ -1972,7 +1972,7 @@ items:
   type: Property
   source:
     id: DebugString
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 1259
   assemblies:
   - DrawnUi.Maui
@@ -1999,7 +1999,7 @@ items:
   type: Property
   source:
     id: ForegroundPlane
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 1273
   assemblies:
   - DrawnUi.Maui
@@ -2026,7 +2026,7 @@ items:
   type: Property
   source:
     id: IsCaching
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 1276
   assemblies:
   - DrawnUi.Maui
@@ -2053,7 +2053,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 1278
   assemblies:
   - DrawnUi.Maui
@@ -2081,7 +2081,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\SkiaCachedStack.cs
     startLine: 1287
   assemblies:
   - DrawnUi.Maui

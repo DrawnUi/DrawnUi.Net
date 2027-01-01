@@ -17,7 +17,7 @@ items:
   type: Enum
   source:
     id: UpdateModeType
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\UpdateMode.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\UpdateMode.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -40,7 +40,7 @@ items:
   type: Field
   source:
     id: Dynamic
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\UpdateMode.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\UpdateMode.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -64,7 +64,7 @@ items:
   type: Field
   source:
     id: Constant
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\UpdateMode.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\UpdateMode.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -88,7 +88,7 @@ items:
   type: Field
   source:
     id: Manual
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\UpdateMode.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\UpdateMode.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui

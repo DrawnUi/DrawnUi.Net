@@ -15,7 +15,7 @@ items:
   type: Class
   source:
     id: RotationEventArgs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Models\RotationEventArgs.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Models\RotationEventArgs.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -50,7 +50,7 @@ items:
   type: Property
   source:
     id: Orientation
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Models\RotationEventArgs.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Models\RotationEventArgs.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui

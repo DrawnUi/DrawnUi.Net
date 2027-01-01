@@ -21,7 +21,7 @@ items:
   type: Class
   source:
     id: Add3dSettings
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 283
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -54,7 +54,7 @@ items:
   type: Field
   source:
     id: LogEnabled
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 289
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -82,7 +82,7 @@ items:
   type: Property
   source:
     id: Shadows
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 301
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -112,7 +112,7 @@ items:
   type: Property
   source:
     id: RenderScale
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 330
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -144,7 +144,7 @@ items:
   type: Property
   source:
     id: Antialias
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 361
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -176,7 +176,7 @@ items:
   type: Property
   source:
     id: HdrAntialias
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 390
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -208,7 +208,7 @@ items:
   type: Method
   source:
     id: SnapShadowSamples
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 409
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -240,7 +240,7 @@ items:
   type: Property
   source:
     id: ShadowSamples
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 423
   assemblies:
   - DrawnUi.Maui.Add3d

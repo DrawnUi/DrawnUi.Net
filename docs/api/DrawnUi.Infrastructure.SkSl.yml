@@ -28,7 +28,7 @@ items:
   type: Class
   source:
     id: SkSl
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -59,7 +59,7 @@ items:
   type: Method
   source:
     id: OpenPackageFileAsync
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -94,7 +94,7 @@ items:
   type: Method
   source:
     id: LoadFromResourcesAsync
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -124,7 +124,7 @@ items:
   type: Method
   source:
     id: TryLoadFromResources
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -163,7 +163,7 @@ items:
   type: Method
   source:
     id: LoadFromResources
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -193,7 +193,7 @@ items:
   type: Method
   source:
     id: Precompile
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 104
   assemblies:
   - DrawnUi.Maui
@@ -223,7 +223,7 @@ items:
   type: Method
   source:
     id: Precompile
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui
@@ -251,7 +251,7 @@ items:
   type: Method
   source:
     id: PrecompileAsync
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -283,7 +283,7 @@ items:
   type: Method
   source:
     id: PrecompileAsync
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 146
   assemblies:
   - DrawnUi.Maui
@@ -313,7 +313,7 @@ items:
   type: Field
   source:
     id: LoadedCache
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 161
   assemblies:
   - DrawnUi.Maui
@@ -338,7 +338,7 @@ items:
   type: Field
   source:
     id: CompiledCache
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 169
   assemblies:
   - DrawnUi.Maui
@@ -367,7 +367,7 @@ items:
   type: Method
   source:
     id: Compile
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 176
   assemblies:
   - DrawnUi.Maui
@@ -401,7 +401,7 @@ items:
   type: Method
   source:
     id: Compile
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 188
   assemblies:
   - DrawnUi.Maui
@@ -445,7 +445,7 @@ items:
   type: Method
   source:
     id: ThrowCompilationError
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 237
   assemblies:
   - DrawnUi.Maui
@@ -477,7 +477,7 @@ items:
   type: Method
   source:
     id: CreateShader
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Shaders\SKSL.cs
     startLine: 276
   assemblies:
   - DrawnUi.Maui

@@ -47,7 +47,7 @@ items:
   type: Class
   source:
     id: ZoomContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1365,7 +1365,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1390,7 +1390,7 @@ items:
   type: Method
   source:
     id: OnBindingContextChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1415,7 +1415,7 @@ items:
   type: Field
   source:
     id: PanningModeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -1438,7 +1438,7 @@ items:
   type: Property
   source:
     id: PanningMode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 32
   assemblies:
   - DrawnUi.Maui
@@ -1463,7 +1463,7 @@ items:
   type: Field
   source:
     id: ZoomMinProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1486,7 +1486,7 @@ items:
   type: Property
   source:
     id: ZoomMin
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui
@@ -1511,7 +1511,7 @@ items:
   type: Field
   source:
     id: ZoomMaxProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -1534,7 +1534,7 @@ items:
   type: Property
   source:
     id: ZoomMax
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1559,7 +1559,7 @@ items:
   type: Field
   source:
     id: ViewportZoomProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui
@@ -1582,7 +1582,7 @@ items:
   type: Property
   source:
     id: ViewportZoom
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 65
   assemblies:
   - DrawnUi.Maui
@@ -1607,7 +1607,7 @@ items:
   type: Field
   source:
     id: ZoomSpeedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1630,7 +1630,7 @@ items:
   type: Property
   source:
     id: ZoomSpeed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui
@@ -1657,7 +1657,7 @@ items:
   type: Field
   source:
     id: ZoomLockedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -1680,7 +1680,7 @@ items:
   type: Property
   source:
     id: ZoomLocked
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -1705,7 +1705,7 @@ items:
   type: Field
   source:
     id: PanSpeedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -1728,7 +1728,7 @@ items:
   type: Property
   source:
     id: PanSpeed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui
@@ -1753,7 +1753,7 @@ items:
   type: Field
   source:
     id: InvertPanProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 107
   assemblies:
   - DrawnUi.Maui
@@ -1776,7 +1776,7 @@ items:
   type: Property
   source:
     id: InvertPan
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 117
   assemblies:
   - DrawnUi.Maui
@@ -1806,7 +1806,7 @@ items:
   type: Method
   source:
     id: ScalePixels
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 144
   assemblies:
   - DrawnUi.Maui
@@ -1836,7 +1836,7 @@ items:
   type: Method
   source:
     id: ScalePoints
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui
@@ -1866,7 +1866,7 @@ items:
   type: Field
   source:
     id: ContentScaledRect
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 159
   assemblies:
   - DrawnUi.Maui
@@ -1889,7 +1889,7 @@ items:
   type: Method
   source:
     id: ComputeContentScale
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui
@@ -1928,7 +1928,7 @@ items:
   type: Method
   source:
     id: DrawViews
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 285
   assemblies:
   - DrawnUi.Maui
@@ -1963,7 +1963,7 @@ items:
   type: Field
   source:
     id: _pinchCenter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 307
   assemblies:
   - DrawnUi.Maui
@@ -1986,7 +1986,7 @@ items:
   type: Field
   source:
     id: OffsetImage
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 314
   assemblies:
   - DrawnUi.Maui
@@ -2011,7 +2011,7 @@ items:
   type: Field
   source:
     id: _panStarted
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 316
   assemblies:
   - DrawnUi.Maui
@@ -2034,7 +2034,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 324
   assemblies:
   - DrawnUi.Maui
@@ -2065,7 +2065,7 @@ items:
   type: Method
   source:
     id: Reset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 499
   assemblies:
   - DrawnUi.Maui
@@ -2087,7 +2087,7 @@ items:
   type: Method
   source:
     id: SetZoom
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 510
   assemblies:
   - DrawnUi.Maui
@@ -2117,7 +2117,7 @@ items:
   type: Field
   source:
     id: _animatorValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 572
   assemblies:
   - DrawnUi.Maui
@@ -2140,7 +2140,7 @@ items:
   type: Field
   source:
     id: LastValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 577
   assemblies:
   - DrawnUi.Maui
@@ -2165,7 +2165,7 @@ items:
   type: Field
   source:
     id: Value
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 579
   assemblies:
   - DrawnUi.Maui
@@ -2188,7 +2188,7 @@ items:
   type: Method
   source:
     id: InitializeAnimator
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Zoom\ZoomContent.cs
     startLine: 581
   assemblies:
   - DrawnUi.Maui

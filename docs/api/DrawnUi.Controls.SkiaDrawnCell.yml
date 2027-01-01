@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: SkiaDrawnCell
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -1332,7 +1332,7 @@ items:
   type: Method
   source:
     id: SetContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -1360,7 +1360,7 @@ items:
   type: Method
   source:
     id: OnParentChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -1390,7 +1390,7 @@ items:
   type: Method
   source:
     id: OnScrolled
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -1415,7 +1415,7 @@ items:
   type: Method
   source:
     id: Remeasure
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
     startLine: 63
   assemblies:
   - DrawnUi.Maui
@@ -1437,7 +1437,7 @@ items:
   type: Property
   source:
     id: LongPressingHandler
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -1462,7 +1462,7 @@ items:
   type: Property
   source:
     id: Context
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -1487,7 +1487,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
     startLine: 86
   assemblies:
   - DrawnUi.Maui
@@ -1512,7 +1512,7 @@ items:
   type: Method
   source:
     id: FreeContext
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -1534,7 +1534,7 @@ items:
   type: Method
   source:
     id: AttachContext
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui
@@ -1562,7 +1562,7 @@ items:
   type: Method
   source:
     id: ApplyBindingContext
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\RecycledCells\SkiaDrawnCell.cs
     startLine: 112
   assemblies:
   - DrawnUi.Maui

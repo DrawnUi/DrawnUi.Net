@@ -21,7 +21,7 @@ items:
   type: Class
   source:
     id: SkiaTouchShockwaveEffect
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -176,7 +176,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui
@@ -201,7 +201,7 @@ items:
   type: Property
   source:
     id: WaveDurationMs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -228,7 +228,7 @@ items:
   type: Property
   source:
     id: Initialized
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 86
   assemblies:
   - DrawnUi.Maui
@@ -253,7 +253,7 @@ items:
   type: Method
   source:
     id: UpdateState
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 88
   assemblies:
   - DrawnUi.Maui
@@ -279,7 +279,7 @@ items:
   type: Method
   source:
     id: Attach
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 96
   assemblies:
   - DrawnUi.Maui
@@ -308,7 +308,7 @@ items:
   type: Method
   source:
     id: CreateUniforms
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 102
   assemblies:
   - DrawnUi.Maui
@@ -341,7 +341,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaTouchShockwaveEffect.cs
     startLine: 143
   assemblies:
   - DrawnUi.Maui

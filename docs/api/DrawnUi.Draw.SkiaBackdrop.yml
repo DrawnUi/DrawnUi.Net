@@ -40,7 +40,7 @@ items:
   type: Class
   source:
     id: SkiaBackdrop
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1358,7 +1358,7 @@ items:
   type: Method
   source:
     id: OnMeasuring
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1399,7 +1399,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -1430,7 +1430,7 @@ items:
   type: Field
   source:
     id: ImagePaint
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -1453,7 +1453,7 @@ items:
   type: Field
   source:
     id: PaintImageFilter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1476,7 +1476,7 @@ items:
   type: Field
   source:
     id: PaintColorFilter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -1499,7 +1499,7 @@ items:
   type: Property
   source:
     id: NeedInvalidateImageFilter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1524,7 +1524,7 @@ items:
   type: Property
   source:
     id: NeedInvalidateColorFilter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -1549,7 +1549,7 @@ items:
   type: Method
   source:
     id: InvalidateImageFilter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -1571,7 +1571,7 @@ items:
   type: Method
   source:
     id: InvalidateColorFilter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -1593,7 +1593,7 @@ items:
   type: Field
   source:
     id: BlurProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -1616,7 +1616,7 @@ items:
   type: Property
   source:
     id: Blur
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1643,7 +1643,7 @@ items:
   type: Field
   source:
     id: BrightnessProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 72
   assemblies:
   - DrawnUi.Maui
@@ -1666,7 +1666,7 @@ items:
   type: Property
   source:
     id: Brightness
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 82
   assemblies:
   - DrawnUi.Maui
@@ -1693,7 +1693,7 @@ items:
   type: Field
   source:
     id: UseContextProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 88
   assemblies:
   - DrawnUi.Maui
@@ -1716,7 +1716,7 @@ items:
   type: Property
   source:
     id: UseContext
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 94
   assemblies:
   - DrawnUi.Maui
@@ -1741,7 +1741,7 @@ items:
   type: Property
   source:
     id: HasEffects
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 100
   assemblies:
   - DrawnUi.Maui
@@ -1766,7 +1766,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui
@@ -1791,7 +1791,7 @@ items:
   type: Property
   source:
     id: CanUseCacheDoubleBuffering
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -1819,7 +1819,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 139
   assemblies:
   - DrawnUi.Maui
@@ -1853,7 +1853,7 @@ items:
   type: Property
   source:
     id: Snapshot
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 272
   assemblies:
   - DrawnUi.Maui
@@ -1878,7 +1878,7 @@ items:
   type: Field
   source:
     id: CacheSourceProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 276
   assemblies:
   - DrawnUi.Maui
@@ -1901,7 +1901,7 @@ items:
   type: Property
   source:
     id: CacheSource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 284
   assemblies:
   - DrawnUi.Maui
@@ -1926,7 +1926,7 @@ items:
   type: Method
   source:
     id: AttachSource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 300
   assemblies:
   - DrawnUi.Maui
@@ -1948,7 +1948,7 @@ items:
   type: Method
   source:
     id: GetImage
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 313
   assemblies:
   - DrawnUi.Maui
@@ -1972,7 +1972,7 @@ items:
   type: Method
   source:
     id: OnScaleChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 325
   assemblies:
   - DrawnUi.Maui
@@ -1996,7 +1996,7 @@ items:
   type: Method
   source:
     id: BuildPaint
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\SkiaBackdrop.cs
     startLine: 333
   assemblies:
   - DrawnUi.Maui

@@ -23,7 +23,7 @@ items:
   type: Class
   source:
     id: SkiaSpriteSet
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -1343,7 +1343,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1368,7 +1368,7 @@ items:
   type: Method
   source:
     id: MeasureSelf
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1409,7 +1409,7 @@ items:
   type: Field
   source:
     id: StateProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1432,7 +1432,7 @@ items:
   type: Property
   source:
     id: State
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -1459,7 +1459,7 @@ items:
   type: Method
   source:
     id: InvalidateInternal
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 61
   assemblies:
   - DrawnUi.Maui
@@ -1484,7 +1484,7 @@ items:
   type: Method
   source:
     id: Define
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 76
   assemblies:
   - DrawnUi.Maui
@@ -1533,7 +1533,7 @@ items:
   type: Property
   source:
     id: CurrentSprite
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 106
   assemblies:
   - DrawnUi.Maui
@@ -1560,7 +1560,7 @@ items:
   type: Property
   source:
     id: HitBoxAuto
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui
@@ -1595,7 +1595,7 @@ items:
   type: Method
   source:
     id: OnChangeState
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\SkiaSpriteSet.cs
     startLine: 158
   assemblies:
   - DrawnUi.Maui

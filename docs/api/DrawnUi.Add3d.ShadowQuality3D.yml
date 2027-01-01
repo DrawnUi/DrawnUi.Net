@@ -17,7 +17,7 @@ items:
   type: Enum
   source:
     id: ShadowQuality3D
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 272
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -47,7 +47,7 @@ items:
   type: Field
   source:
     id: Off
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 275
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -71,7 +71,7 @@ items:
   type: Field
   source:
     id: Blob
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 277
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -95,7 +95,7 @@ items:
   type: Field
   source:
     id: Maps
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 279
   assemblies:
   - DrawnUi.Maui.Add3d

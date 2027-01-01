@@ -60,7 +60,7 @@ items:
   type: Class
   source:
     id: AddGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -93,7 +93,7 @@ items:
   type: Field
   source:
     id: CommandDelayMs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 187
   assemblies:
   - DrawnUi.Maui
@@ -118,7 +118,7 @@ items:
   type: Field
   source:
     id: AttachedListeners
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 209
   assemblies:
   - DrawnUi.Maui
@@ -146,7 +146,7 @@ items:
   type: Method
   source:
     id: ManageRegistration
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 254
   assemblies:
   - DrawnUi.Maui
@@ -171,7 +171,7 @@ items:
   type: Method
   source:
     id: IsActive
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 281
   assemblies:
   - DrawnUi.Maui
@@ -198,7 +198,7 @@ items:
   type: Field
   source:
     id: CommandTappedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 300
   assemblies:
   - DrawnUi.Maui
@@ -221,7 +221,7 @@ items:
   type: Method
   source:
     id: GetCommandTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 308
   assemblies:
   - DrawnUi.Maui
@@ -248,7 +248,7 @@ items:
   type: Method
   source:
     id: SetCommandTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 313
   assemblies:
   - DrawnUi.Maui
@@ -275,7 +275,7 @@ items:
   type: Field
   source:
     id: CommandTappedParameterProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 320
   assemblies:
   - DrawnUi.Maui
@@ -298,7 +298,7 @@ items:
   type: Method
   source:
     id: GetCommandTappedParameter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 327
   assemblies:
   - DrawnUi.Maui
@@ -325,7 +325,7 @@ items:
   type: Method
   source:
     id: SetCommandTappedParameter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 332
   assemblies:
   - DrawnUi.Maui
@@ -355,7 +355,7 @@ items:
   type: Field
   source:
     id: CommandMultiTappedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 343
   assemblies:
   - DrawnUi.Maui
@@ -383,7 +383,7 @@ items:
   type: Method
   source:
     id: GetCommandMultiTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 351
   assemblies:
   - DrawnUi.Maui
@@ -410,7 +410,7 @@ items:
   type: Method
   source:
     id: SetCommandMultiTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 356
   assemblies:
   - DrawnUi.Maui
@@ -437,7 +437,7 @@ items:
   type: Field
   source:
     id: CommandMultiTappedParameterProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 362
   assemblies:
   - DrawnUi.Maui
@@ -462,7 +462,7 @@ items:
   type: Method
   source:
     id: GetCommandMultiTappedParameter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 369
   assemblies:
   - DrawnUi.Maui
@@ -489,7 +489,7 @@ items:
   type: Method
   source:
     id: SetCommandMultiTappedParameter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 374
   assemblies:
   - DrawnUi.Maui
@@ -519,7 +519,7 @@ items:
   type: Field
   source:
     id: MultiTapCountProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 380
   assemblies:
   - DrawnUi.Maui
@@ -544,7 +544,7 @@ items:
   type: Method
   source:
     id: GetMultiTapCount
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 387
   assemblies:
   - DrawnUi.Maui
@@ -571,7 +571,7 @@ items:
   type: Method
   source:
     id: SetMultiTapCount
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 392
   assemblies:
   - DrawnUi.Maui
@@ -601,7 +601,7 @@ items:
   type: Field
   source:
     id: MultiTapGapMsProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 400
   assemblies:
   - DrawnUi.Maui
@@ -626,7 +626,7 @@ items:
   type: Method
   source:
     id: GetMultiTapGapMs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 407
   assemblies:
   - DrawnUi.Maui
@@ -653,7 +653,7 @@ items:
   type: Method
   source:
     id: SetMultiTapGapMs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 412
   assemblies:
   - DrawnUi.Maui
@@ -683,7 +683,7 @@ items:
   type: Field
   source:
     id: CommandLongPressingProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 417
   assemblies:
   - DrawnUi.Maui
@@ -706,7 +706,7 @@ items:
   type: Method
   source:
     id: GetCommandLongPressing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 425
   assemblies:
   - DrawnUi.Maui
@@ -733,7 +733,7 @@ items:
   type: Method
   source:
     id: SetCommandLongPressing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 430
   assemblies:
   - DrawnUi.Maui
@@ -760,7 +760,7 @@ items:
   type: Field
   source:
     id: CommandLongPressingParameterProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 436
   assemblies:
   - DrawnUi.Maui
@@ -783,7 +783,7 @@ items:
   type: Method
   source:
     id: GetCommandLongPressingParameter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 443
   assemblies:
   - DrawnUi.Maui
@@ -810,7 +810,7 @@ items:
   type: Method
   source:
     id: SetCommandLongPressingParameter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 448
   assemblies:
   - DrawnUi.Maui
@@ -840,7 +840,7 @@ items:
   type: Field
   source:
     id: TransformViewProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 453
   assemblies:
   - DrawnUi.Maui
@@ -863,7 +863,7 @@ items:
   type: Method
   source:
     id: GetTransformView
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 460
   assemblies:
   - DrawnUi.Maui
@@ -890,7 +890,7 @@ items:
   type: Method
   source:
     id: SetTransformView
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 465
   assemblies:
   - DrawnUi.Maui
@@ -920,7 +920,7 @@ items:
   type: Field
   source:
     id: AnimationTappedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 472
   assemblies:
   - DrawnUi.Maui
@@ -943,7 +943,7 @@ items:
   type: Method
   source:
     id: GetAnimationTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 480
   assemblies:
   - DrawnUi.Maui
@@ -970,7 +970,7 @@ items:
   type: Method
   source:
     id: SetAnimationTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 491
   assemblies:
   - DrawnUi.Maui
@@ -997,7 +997,7 @@ items:
   type: Field
   source:
     id: CommandPressedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 498
   assemblies:
   - DrawnUi.Maui
@@ -1020,7 +1020,7 @@ items:
   type: Method
   source:
     id: GetCommandPressed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 506
   assemblies:
   - DrawnUi.Maui
@@ -1047,7 +1047,7 @@ items:
   type: Method
   source:
     id: SetCommandPressed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 511
   assemblies:
   - DrawnUi.Maui
@@ -1074,7 +1074,7 @@ items:
   type: Field
   source:
     id: AnimationPressedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 518
   assemblies:
   - DrawnUi.Maui
@@ -1097,7 +1097,7 @@ items:
   type: Method
   source:
     id: GetAnimationPressed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 526
   assemblies:
   - DrawnUi.Maui
@@ -1124,7 +1124,7 @@ items:
   type: Method
   source:
     id: SetAnimationPressed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 531
   assemblies:
   - DrawnUi.Maui
@@ -1151,7 +1151,7 @@ items:
   type: Field
   source:
     id: TouchEffectColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 536
   assemblies:
   - DrawnUi.Maui
@@ -1174,7 +1174,7 @@ items:
   type: Method
   source:
     id: GetTouchEffectColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 543
   assemblies:
   - DrawnUi.Maui
@@ -1201,7 +1201,7 @@ items:
   type: Method
   source:
     id: SetTouchEffectColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 555
   assemblies:
   - DrawnUi.Maui
@@ -1228,7 +1228,7 @@ items:
   type: Field
   source:
     id: LockPanningProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 561
   assemblies:
   - DrawnUi.Maui
@@ -1251,7 +1251,7 @@ items:
   type: Method
   source:
     id: GetLockPanning
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 569
   assemblies:
   - DrawnUi.Maui
@@ -1278,7 +1278,7 @@ items:
   type: Method
   source:
     id: SetLockPanning
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Gestures\AddGestures.cs
     startLine: 574
   assemblies:
   - DrawnUi.Maui

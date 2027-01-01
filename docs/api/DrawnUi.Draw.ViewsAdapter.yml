@@ -71,7 +71,7 @@ items:
   type: Class
   source:
     id: ViewsAdapter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -108,7 +108,7 @@ items:
   type: Field
   source:
     id: LogEnabled
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -131,7 +131,7 @@ items:
   type: Method
   source:
     id: FillPoolInBackgroundAsync
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -165,7 +165,7 @@ items:
   type: Method
   source:
     id: CancelBackgroundPoolFilling
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 122
   assemblies:
   - DrawnUi.Maui
@@ -189,7 +189,7 @@ items:
   type: Method
   source:
     id: FillPool
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 137
   assemblies:
   - DrawnUi.Maui
@@ -226,7 +226,7 @@ items:
   type: Method
   source:
     id: CaptureContextsSnapshot
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 181
   assemblies:
   - DrawnUi.Maui
@@ -264,7 +264,7 @@ items:
   type: Method
   source:
     id: LatestCapturedSnapshotFor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -296,7 +296,7 @@ items:
   type: Method
   source:
     id: GetContextAt
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 207
   assemblies:
   - DrawnUi.Maui
@@ -331,7 +331,7 @@ items:
   type: Method
   source:
     id: InitializeTemplates
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 258
   assemblies:
   - DrawnUi.Maui
@@ -375,7 +375,7 @@ items:
   type: Method
   source:
     id: InitializeSoft
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 387
   assemblies:
   - DrawnUi.Maui
@@ -409,7 +409,7 @@ items:
   type: Method
   source:
     id: ApplyInsertShift
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 528
   assemblies:
   - DrawnUi.Maui
@@ -462,7 +462,7 @@ items:
   type: Method
   source:
     id: ApplyRemoveShift
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 543
   assemblies:
   - DrawnUi.Maui
@@ -511,7 +511,7 @@ items:
   type: Method
   source:
     id: IsViewRealizedForIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 638
   assemblies:
   - DrawnUi.Maui
@@ -552,7 +552,7 @@ items:
   type: Method
   source:
     id: PeekRealizedViewForIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 650
   assemblies:
   - DrawnUi.Maui
@@ -591,7 +591,7 @@ items:
   type: Method
   source:
     id: IsViewPrepared
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 712
   assemblies:
   - DrawnUi.Maui
@@ -621,7 +621,7 @@ items:
   type: Method
   source:
     id: GetViewForPreparation
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 747
   assemblies:
   - DrawnUi.Maui
@@ -668,7 +668,7 @@ items:
   type: Method
   source:
     id: _HandleSmartCollectionChange
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 868
   assemblies:
   - DrawnUi.Maui
@@ -706,7 +706,7 @@ items:
   type: Method
   source:
     id: ReleaseViewInUse
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1216
   assemblies:
   - DrawnUi.Maui
@@ -731,7 +731,7 @@ items:
   type: Method
   source:
     id: ReleaseViewInUseForIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1224
   assemblies:
   - DrawnUi.Maui
@@ -761,7 +761,7 @@ items:
   type: Method
   source:
     id: ReleaseMeasuringView
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1260
   assemblies:
   - DrawnUi.Maui
@@ -795,7 +795,7 @@ items:
   type: Method
   source:
     id: GetCellInUseOrNull
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1280
   assemblies:
   - DrawnUi.Maui
@@ -832,7 +832,7 @@ items:
   type: Method
   source:
     id: GetCellsInUse
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1294
   assemblies:
   - DrawnUi.Maui
@@ -863,7 +863,7 @@ items:
   type: Method
   source:
     id: ReleaseCellByIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1303
   assemblies:
   - DrawnUi.Maui
@@ -893,7 +893,7 @@ items:
   type: Method
   source:
     id: GetViewForIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1326
   assemblies:
   - DrawnUi.Maui
@@ -941,7 +941,7 @@ items:
   type: Method
   source:
     id: GetOrCreateViewForIndexInternal
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1427
   assemblies:
   - DrawnUi.Maui
@@ -977,7 +977,7 @@ items:
   type: Method
   source:
     id: ReleaseViewToPool
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1486
   assemblies:
   - DrawnUi.Maui
@@ -1011,7 +1011,7 @@ items:
   type: Field
   source:
     id: IsDisposed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1549
   assemblies:
   - DrawnUi.Maui
@@ -1034,7 +1034,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1552
   assemblies:
   - DrawnUi.Maui
@@ -1062,7 +1062,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1557
   assemblies:
   - DrawnUi.Maui
@@ -1088,7 +1088,7 @@ items:
   type: Method
   source:
     id: UpdateVisibleViews
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1574
   assemblies:
   - DrawnUi.Maui
@@ -1110,7 +1110,7 @@ items:
   type: Method
   source:
     id: DisposeVisibleViews
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1588
   assemblies:
   - DrawnUi.Maui
@@ -1132,7 +1132,7 @@ items:
   type: Method
   source:
     id: DisposeViews
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1604
   assemblies:
   - DrawnUi.Maui
@@ -1154,7 +1154,7 @@ items:
   type: Method
   source:
     id: AttachView
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1613
   assemblies:
   - DrawnUi.Maui
@@ -1186,7 +1186,7 @@ items:
   type: Method
   source:
     id: SetPoolMaxSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1699
   assemblies:
   - DrawnUi.Maui
@@ -1221,7 +1221,7 @@ items:
   type: Property
   source:
     id: PoolCreatedCount
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1708
   assemblies:
   - DrawnUi.Maui
@@ -1248,7 +1248,7 @@ items:
   type: Property
   source:
     id: PoolMaxSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1710
   assemblies:
   - DrawnUi.Maui
@@ -1273,7 +1273,7 @@ items:
   type: Property
   source:
     id: PoolSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1723
   assemblies:
   - DrawnUi.Maui
@@ -1298,7 +1298,7 @@ items:
   type: Method
   source:
     id: MarkAllViewsAsHidden
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1742
   assemblies:
   - DrawnUi.Maui
@@ -1320,7 +1320,7 @@ items:
   type: Method
   source:
     id: MarkViewAsHidden
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1754
   assemblies:
   - DrawnUi.Maui
@@ -1348,7 +1348,7 @@ items:
   type: Property
   source:
     id: AddedMore
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1782
   assemblies:
   - DrawnUi.Maui
@@ -1373,7 +1373,7 @@ items:
   type: Method
   source:
     id: AddMoreToPool
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1789
   assemblies:
   - DrawnUi.Maui
@@ -1407,7 +1407,7 @@ items:
   type: Method
   source:
     id: FillPool
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1813
   assemblies:
   - DrawnUi.Maui
@@ -1443,7 +1443,7 @@ items:
   type: Method
   source:
     id: FillPool
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1833
   assemblies:
   - DrawnUi.Maui
@@ -1477,7 +1477,7 @@ items:
   type: Method
   source:
     id: InvalidateAllPooledCells
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1852
   assemblies:
   - DrawnUi.Maui
@@ -1504,7 +1504,7 @@ items:
   type: Property
   source:
     id: TotalCellsCount
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1871
   assemblies:
   - DrawnUi.Maui
@@ -1529,7 +1529,7 @@ items:
   type: Method
   source:
     id: GetDebugInfo
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1879
   assemblies:
   - DrawnUi.Maui
@@ -1553,7 +1553,7 @@ items:
   type: Method
   source:
     id: GetChildrenCount
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1890
   assemblies:
   - DrawnUi.Maui
@@ -1577,7 +1577,7 @@ items:
   type: Field
   source:
     id: _lockTemplates
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1929
   assemblies:
   - DrawnUi.Maui
@@ -1600,7 +1600,7 @@ items:
   type: Field
   source:
     id: TemplesInvalidating
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1934
   assemblies:
   - DrawnUi.Maui
@@ -1623,7 +1623,7 @@ items:
   type: Property
   source:
     id: TemplatesInvalidated
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1938
   assemblies:
   - DrawnUi.Maui
@@ -1648,7 +1648,7 @@ items:
   type: Field
   source:
     id: TemplatesBusy
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1951
   assemblies:
   - DrawnUi.Maui
@@ -1671,7 +1671,7 @@ items:
   type: Method
   source:
     id: UpdateViews
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1958
   assemblies:
   - DrawnUi.Maui
@@ -1699,7 +1699,7 @@ items:
   type: Property
   source:
     id: TemplatesAvailable
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1970
   assemblies:
   - DrawnUi.Maui
@@ -1726,7 +1726,7 @@ items:
   type: Method
   source:
     id: GetViewsIterator
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 1980
   assemblies:
   - DrawnUi.Maui
@@ -1750,7 +1750,7 @@ items:
   type: Method
   source:
     id: DisposeWrapper
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 2027
   assemblies:
   - DrawnUi.Maui
@@ -1772,7 +1772,7 @@ items:
   type: Method
   source:
     id: PrintDebugVisible
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 2039
   assemblies:
   - DrawnUi.Maui
@@ -1794,7 +1794,7 @@ items:
   type: Method
   source:
     id: GetTemplateInstance
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 2053
   assemblies:
   - DrawnUi.Maui
@@ -1818,7 +1818,7 @@ items:
   type: Method
   source:
     id: ReleaseTemplateInstance
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Layout\ViewsAdapter.cs
     startLine: 2087
   assemblies:
   - DrawnUi.Maui

@@ -15,7 +15,7 @@ items:
   type: Class
   source:
     id: ButtonLabel
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 33
   assemblies:
   - DrawnUi.Maui
@@ -1324,7 +1324,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Button\SkiaButton.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui

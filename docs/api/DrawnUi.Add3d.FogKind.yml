@@ -17,7 +17,7 @@ items:
   type: Enum
   source:
     id: FogKind
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -42,7 +42,7 @@ items:
   type: Field
   source:
     id: None
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -64,7 +64,7 @@ items:
   type: Field
   source:
     id: Linear
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -86,7 +86,7 @@ items:
   type: Field
   source:
     id: Exp2
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui.Add3d

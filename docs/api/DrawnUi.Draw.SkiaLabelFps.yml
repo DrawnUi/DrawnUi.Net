@@ -32,7 +32,7 @@ items:
   type: Class
   source:
     id: SkiaLabelFps
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -1283,7 +1283,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -1308,7 +1308,7 @@ items:
   type: Property
   source:
     id: IsDeactivated
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -1337,7 +1337,7 @@ items:
   type: Property
   source:
     id: IsPaused
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -1366,7 +1366,7 @@ items:
   type: Property
   source:
     id: IsHiddenInViewTree
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1395,7 +1395,7 @@ items:
   type: Method
   source:
     id: Pause
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -1421,7 +1421,7 @@ items:
   type: Method
   source:
     id: Resume
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui
@@ -1447,7 +1447,7 @@ items:
   type: Method
   source:
     id: OnParentChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui
@@ -1476,7 +1476,7 @@ items:
   type: Method
   source:
     id: OnBindingContextChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1501,7 +1501,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 69
   assemblies:
   - DrawnUi.Maui
@@ -1533,7 +1533,7 @@ items:
   type: Field
   source:
     id: ForceRefreshProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 79
   assemblies:
   - DrawnUi.Maui
@@ -1556,7 +1556,7 @@ items:
   type: Property
   source:
     id: ForceRefresh
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 87
   assemblies:
   - DrawnUi.Maui
@@ -1586,7 +1586,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 93
   assemblies:
   - DrawnUi.Maui
@@ -1613,7 +1613,7 @@ items:
   type: Method
   source:
     id: TickFrame
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 119
   assemblies:
   - DrawnUi.Maui
@@ -1649,7 +1649,7 @@ items:
   type: Property
   source:
     id: IsRunning
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 124
   assemblies:
   - DrawnUi.Maui
@@ -1677,7 +1677,7 @@ items:
   type: Property
   source:
     id: WasStarted
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 125
   assemblies:
   - DrawnUi.Maui
@@ -1705,7 +1705,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 127
   assemblies:
   - DrawnUi.Maui
@@ -1733,7 +1733,7 @@ items:
   type: Method
   source:
     id: Stop
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 134
   assemblies:
   - DrawnUi.Maui
@@ -1758,7 +1758,7 @@ items:
   type: Method
   source:
     id: Start
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaLabelFps.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui

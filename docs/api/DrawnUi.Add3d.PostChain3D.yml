@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: PostChain3D
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\PostChain3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -52,7 +52,7 @@ items:
   type: Property
   source:
     id: TargetCount
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\PostChain3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -77,7 +77,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\PostChain3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui.Add3d

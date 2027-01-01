@@ -31,7 +31,7 @@ items:
   type: Class
   source:
     id: Particles3D
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -81,7 +81,7 @@ items:
   type: Method
   source:
     id: Snow
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -113,7 +113,7 @@ items:
   type: Method
   source:
     id: Rain
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -145,7 +145,7 @@ items:
   type: Method
   source:
     id: Confetti
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 60
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -177,7 +177,7 @@ items:
   type: Method
   source:
     id: Fire
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -212,7 +212,7 @@ items:
   type: Method
   source:
     id: Smoke
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 72
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -247,7 +247,7 @@ items:
   type: Property
   source:
     id: Kind
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 76
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -272,7 +272,7 @@ items:
   type: Property
   source:
     id: Count
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -297,7 +297,7 @@ items:
   type: Method
   source:
     id: Area
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 87
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -328,7 +328,7 @@ items:
   type: Method
   source:
     id: Speed
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -360,7 +360,7 @@ items:
   type: Method
   source:
     id: Wind
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 93
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -394,7 +394,7 @@ items:
   type: Method
   source:
     id: Size
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 96
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -426,7 +426,7 @@ items:
   type: Method
   source:
     id: Color
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -453,7 +453,7 @@ items:
   type: Method
   source:
     id: Opacity
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -485,7 +485,7 @@ items:
   type: Field
   source:
     id: MaxKinds
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 104
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -510,7 +510,7 @@ items:
   type: Method
   source:
     id: And
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -544,7 +544,7 @@ items:
   type: Method
   source:
     id: Equals
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -577,7 +577,7 @@ items:
   type: Method
   source:
     id: GetHashCode
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Particles3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 135
   assemblies:
   - DrawnUi.Maui.Add3d

@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: SkiaEditorSelection
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -1093,7 +1093,7 @@ items:
   type: Property
   source:
     id: SourceLabel
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1118,7 +1118,7 @@ items:
   type: Property
   source:
     id: GetLineGlyphsOverride
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1145,7 +1145,7 @@ items:
   type: Property
   source:
     id: LayoutText
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1175,7 +1175,7 @@ items:
   type: Property
   source:
     id: SelectionStart
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1200,7 +1200,7 @@ items:
   type: Property
   source:
     id: SelectionLength
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui
@@ -1225,7 +1225,7 @@ items:
   type: Property
   source:
     id: SelectionColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1250,7 +1250,7 @@ items:
   type: Property
   source:
     id: LeftHandleCenter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1275,7 +1275,7 @@ items:
   type: Property
   source:
     id: RightHandleCenter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -1300,7 +1300,7 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -1334,7 +1334,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\EditText\SkiaEditorSelection.cs
     startLine: 129
   assemblies:
   - DrawnUi.Maui

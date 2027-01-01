@@ -34,7 +34,7 @@ items:
   type: Class
   source:
     id: SkiaHotspotZoom
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -1129,7 +1129,7 @@ items:
   type: Field
   source:
     id: LastValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1154,7 +1154,7 @@ items:
   type: Field
   source:
     id: Value
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -1177,7 +1177,7 @@ items:
   type: Method
   source:
     id: ReportZoom
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1199,7 +1199,7 @@ items:
   type: Method
   source:
     id: Reset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1221,7 +1221,7 @@ items:
   type: Method
   source:
     id: SetZoom
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 34
   assemblies:
   - DrawnUi.Maui
@@ -1251,7 +1251,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1282,7 +1282,7 @@ items:
   type: Field
   source:
     id: ZoomSpeedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui
@@ -1305,7 +1305,7 @@ items:
   type: Property
   source:
     id: ZoomSpeed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 123
   assemblies:
   - DrawnUi.Maui
@@ -1332,7 +1332,7 @@ items:
   type: Event
   source:
     id: Zoomed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 129
   assemblies:
   - DrawnUi.Maui
@@ -1355,7 +1355,7 @@ items:
   type: Field
   source:
     id: CommandZoomedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -1378,7 +1378,7 @@ items:
   type: Property
   source:
     id: CommandZoomed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 134
   assemblies:
   - DrawnUi.Maui
@@ -1403,7 +1403,7 @@ items:
   type: Field
   source:
     id: ZoomMinProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -1426,7 +1426,7 @@ items:
   type: Property
   source:
     id: ZoomMin
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui
@@ -1451,7 +1451,7 @@ items:
   type: Field
   source:
     id: ZoomMaxProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 158
   assemblies:
   - DrawnUi.Maui
@@ -1474,7 +1474,7 @@ items:
   type: Property
   source:
     id: ZoomMax
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 162
   assemblies:
   - DrawnUi.Maui
@@ -1499,7 +1499,7 @@ items:
   type: Field
   source:
     id: ViewportZoomProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 168
   assemblies:
   - DrawnUi.Maui
@@ -1522,7 +1522,7 @@ items:
   type: Property
   source:
     id: ViewportZoom
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 173
   assemblies:
   - DrawnUi.Maui
@@ -1547,7 +1547,7 @@ items:
   type: Field
   source:
     id: ZoomLockedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 179
   assemblies:
   - DrawnUi.Maui
@@ -1570,7 +1570,7 @@ items:
   type: Property
   source:
     id: ZoomLocked
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 183
   assemblies:
   - DrawnUi.Maui
@@ -1595,7 +1595,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspotZoom.cs
     startLine: 189
   assemblies:
   - DrawnUi.Maui

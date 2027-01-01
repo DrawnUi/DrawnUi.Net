@@ -15,7 +15,7 @@ items:
   type: Class
   source:
     id: PerpetualPendulum
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -72,7 +72,7 @@ items:
   type: Method
   source:
     id: Update
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Helpers\Pendulum.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui

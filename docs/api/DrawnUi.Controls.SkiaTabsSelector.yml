@@ -34,7 +34,7 @@ items:
   type: Class
   source:
     id: SkiaTabsSelector
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -1337,7 +1337,7 @@ items:
   type: Method
   source:
     id: ApplySelectedIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1382,7 +1382,7 @@ items:
   type: Method
   source:
     id: ApplySelectedIndexInternal
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1404,7 +1404,7 @@ items:
   type: Field
   source:
     id: TabTypeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 56
   assemblies:
   - DrawnUi.Maui
@@ -1427,7 +1427,7 @@ items:
   type: Property
   source:
     id: TabType
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 73
   assemblies:
   - DrawnUi.Maui
@@ -1454,7 +1454,7 @@ items:
   type: Field
   source:
     id: CommandTabReselectedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui
@@ -1477,7 +1477,7 @@ items:
   type: Property
   source:
     id: CommandTabReselected
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -1502,7 +1502,7 @@ items:
   type: Field
   source:
     id: CommandTabSelectedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -1525,7 +1525,7 @@ items:
   type: Property
   source:
     id: CommandTabSelected
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -1550,7 +1550,7 @@ items:
   type: Field
   source:
     id: SelectedIndexProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui
@@ -1573,7 +1573,7 @@ items:
   type: Property
   source:
     id: SelectedIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 105
   assemblies:
   - DrawnUi.Maui
@@ -1598,7 +1598,7 @@ items:
   type: Method
   source:
     id: Rebuild
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -1620,7 +1620,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 164
   assemblies:
   - DrawnUi.Maui
@@ -1645,7 +1645,7 @@ items:
   type: Method
   source:
     id: OnChildAdded
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 171
   assemblies:
   - DrawnUi.Maui
@@ -1672,7 +1672,7 @@ items:
   type: Method
   source:
     id: OnChildRemoved
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 178
   assemblies:
   - DrawnUi.Maui
@@ -1699,7 +1699,7 @@ items:
   type: Field
   source:
     id: SelectableTabs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 191
   assemblies:
   - DrawnUi.Maui
@@ -1722,7 +1722,7 @@ items:
   type: Property
   source:
     id: LastSelectedIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 198
   assemblies:
   - DrawnUi.Maui
@@ -1747,7 +1747,7 @@ items:
   type: Property
   source:
     id: CommandTappedTab
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 216
   assemblies:
   - DrawnUi.Maui
@@ -1772,7 +1772,7 @@ items:
   type: Method
   source:
     id: ApplySelectedIndex
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 236
   assemblies:
   - DrawnUi.Maui
@@ -1804,7 +1804,7 @@ items:
   type: Method
   source:
     id: OnTabSelectionChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 287
   assemblies:
   - DrawnUi.Maui
@@ -1836,7 +1836,7 @@ items:
   type: Method
   source:
     id: OnTabReselected
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaTabsSelector.cs
     startLine: 292
   assemblies:
   - DrawnUi.Maui

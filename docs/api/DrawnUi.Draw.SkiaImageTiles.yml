@@ -42,7 +42,7 @@ items:
   type: Class
   source:
     id: SkiaImageTiles
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -1235,7 +1235,7 @@ items:
   type: Property
   source:
     id: WillClipBounds
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1263,7 +1263,7 @@ items:
   type: Field
   source:
     id: TileAspectProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1286,7 +1286,7 @@ items:
   type: Property
   source:
     id: TileAspect
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui
@@ -1316,7 +1316,7 @@ items:
   type: Field
   source:
     id: TileWidthProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1339,7 +1339,7 @@ items:
   type: Property
   source:
     id: TileWidth
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 40
   assemblies:
   - DrawnUi.Maui
@@ -1369,7 +1369,7 @@ items:
   type: Field
   source:
     id: TileHeightProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui
@@ -1392,7 +1392,7 @@ items:
   type: Property
   source:
     id: TileHeight
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -1422,7 +1422,7 @@ items:
   type: Field
   source:
     id: TileOffsetYProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 63
   assemblies:
   - DrawnUi.Maui
@@ -1445,7 +1445,7 @@ items:
   type: Property
   source:
     id: TileOffsetY
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 74
   assemblies:
   - DrawnUi.Maui
@@ -1475,7 +1475,7 @@ items:
   type: Field
   source:
     id: TileOffsetXProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui
@@ -1498,7 +1498,7 @@ items:
   type: Property
   source:
     id: TileOffsetX
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -1528,7 +1528,7 @@ items:
   type: Field
   source:
     id: TileCacheTypeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui
@@ -1551,7 +1551,7 @@ items:
   type: Property
   source:
     id: TileCacheType
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 109
   assemblies:
   - DrawnUi.Maui
@@ -1576,7 +1576,7 @@ items:
   type: Method
   source:
     id: OnMeasured
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 118
   assemblies:
   - DrawnUi.Maui
@@ -1600,7 +1600,7 @@ items:
   type: Property
   source:
     id: Tile
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 128
   assemblies:
   - DrawnUi.Maui
@@ -1627,7 +1627,7 @@ items:
   type: Property
   source:
     id: DrawTiles
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 138
   assemblies:
   - DrawnUi.Maui
@@ -1654,7 +1654,7 @@ items:
   type: Method
   source:
     id: OnSuccess
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 143
   assemblies:
   - DrawnUi.Maui
@@ -1685,7 +1685,7 @@ items:
   type: Method
   source:
     id: CreateTile
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 150
   assemblies:
   - DrawnUi.Maui
@@ -1719,7 +1719,7 @@ items:
   type: Method
   source:
     id: SetupTiles
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 172
   assemblies:
   - DrawnUi.Maui
@@ -1741,7 +1741,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 207
   assemblies:
   - DrawnUi.Maui
@@ -1773,7 +1773,7 @@ items:
   type: Method
   source:
     id: CalculateTileSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 221
   assemblies:
   - DrawnUi.Maui
@@ -1809,7 +1809,7 @@ items:
   type: Property
   source:
     id: TileWidthPixels
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 247
   assemblies:
   - DrawnUi.Maui
@@ -1834,7 +1834,7 @@ items:
   type: Property
   source:
     id: TileHeightPixels
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 248
   assemblies:
   - DrawnUi.Maui
@@ -1859,7 +1859,7 @@ items:
   type: Field
   source:
     id: CalculatedForDest
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 250
   assemblies:
   - DrawnUi.Maui
@@ -1882,7 +1882,7 @@ items:
   type: Field
   source:
     id: CalculatedForTile
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 251
   assemblies:
   - DrawnUi.Maui
@@ -1905,7 +1905,7 @@ items:
   type: Method
   source:
     id: InvalidateMeasure
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 253
   assemblies:
   - DrawnUi.Maui
@@ -1930,7 +1930,7 @@ items:
   type: Method
   source:
     id: DrawSource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 260
   assemblies:
   - DrawnUi.Maui
@@ -1968,7 +1968,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImageTiles.cs
     startLine: 359
   assemblies:
   - DrawnUi.Maui

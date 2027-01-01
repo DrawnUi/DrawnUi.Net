@@ -44,7 +44,7 @@ items:
   type: Class
   source:
     id: SkiaHotspot
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1115,7 +1115,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1140,7 +1140,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1167,7 +1167,7 @@ items:
   type: Field
   source:
     id: PanThreshold
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -1190,7 +1190,7 @@ items:
   type: Property
   source:
     id: TouchDown
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui
@@ -1215,7 +1215,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 63
   assemblies:
   - DrawnUi.Maui
@@ -1246,7 +1246,7 @@ items:
   type: Property
   source:
     id: TotalTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 152
   assemblies:
   - DrawnUi.Maui
@@ -1271,7 +1271,7 @@ items:
   type: Property
   source:
     id: TotalDown
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 169
   assemblies:
   - DrawnUi.Maui
@@ -1296,7 +1296,7 @@ items:
   type: Field
   source:
     id: DelayCallbackMs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 188
   assemblies:
   - DrawnUi.Maui
@@ -1321,7 +1321,7 @@ items:
   type: Event
   source:
     id: Up
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 190
   assemblies:
   - DrawnUi.Maui
@@ -1344,7 +1344,7 @@ items:
   type: Event
   source:
     id: Down
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -1367,7 +1367,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 195
   assemblies:
   - DrawnUi.Maui
@@ -1395,7 +1395,7 @@ items:
   type: Method
   source:
     id: SetFrameworkFocus
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 207
   assemblies:
   - DrawnUi.Maui
@@ -1434,7 +1434,7 @@ items:
   type: Field
   source:
     id: ShimmerEffectColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 212
   assemblies:
   - DrawnUi.Maui
@@ -1457,7 +1457,7 @@ items:
   type: Property
   source:
     id: ShimmerEffectColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 216
   assemblies:
   - DrawnUi.Maui
@@ -1482,7 +1482,7 @@ items:
   type: Field
   source:
     id: ShimmerEffectAngleProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 222
   assemblies:
   - DrawnUi.Maui
@@ -1505,7 +1505,7 @@ items:
   type: Property
   source:
     id: ShimmerEffectAngle
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 226
   assemblies:
   - DrawnUi.Maui
@@ -1530,7 +1530,7 @@ items:
   type: Field
   source:
     id: ShimmerEffectWidthProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 232
   assemblies:
   - DrawnUi.Maui
@@ -1553,7 +1553,7 @@ items:
   type: Property
   source:
     id: ShimmerEffectWidth
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 236
   assemblies:
   - DrawnUi.Maui
@@ -1578,7 +1578,7 @@ items:
   type: Field
   source:
     id: ShimmerEffectSpeedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 242
   assemblies:
   - DrawnUi.Maui
@@ -1601,7 +1601,7 @@ items:
   type: Property
   source:
     id: ShimmerEffectSpeed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 246
   assemblies:
   - DrawnUi.Maui
@@ -1626,7 +1626,7 @@ items:
   type: Field
   source:
     id: CommandTappedProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 254
   assemblies:
   - DrawnUi.Maui
@@ -1649,7 +1649,7 @@ items:
   type: Property
   source:
     id: CommandTapped
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 261
   assemblies:
   - DrawnUi.Maui
@@ -1679,7 +1679,7 @@ items:
   type: Field
   source:
     id: CommandTappedParameterProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 267
   assemblies:
   - DrawnUi.Maui
@@ -1702,7 +1702,7 @@ items:
   type: Property
   source:
     id: CommandTappedParameter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 273
   assemblies:
   - DrawnUi.Maui
@@ -1729,7 +1729,7 @@ items:
   type: Field
   source:
     id: CommandLongPressingProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 279
   assemblies:
   - DrawnUi.Maui
@@ -1752,7 +1752,7 @@ items:
   type: Property
   source:
     id: CommandLongPressing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 282
   assemblies:
   - DrawnUi.Maui
@@ -1777,7 +1777,7 @@ items:
   type: Field
   source:
     id: CommandLongPressingParameterProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 288
   assemblies:
   - DrawnUi.Maui
@@ -1800,7 +1800,7 @@ items:
   type: Property
   source:
     id: CommandLongPressingParameter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 291
   assemblies:
   - DrawnUi.Maui
@@ -1825,7 +1825,7 @@ items:
   type: Field
   source:
     id: LockPanningProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 297
   assemblies:
   - DrawnUi.Maui
@@ -1848,7 +1848,7 @@ items:
   type: Property
   source:
     id: LockPanning
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Touch\SkiaHotspot.cs
     startLine: 305
   assemblies:
   - DrawnUi.Maui

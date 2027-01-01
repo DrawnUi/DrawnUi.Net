@@ -17,7 +17,7 @@ items:
   type: Class
   source:
     id: OffscreenCommand
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2538
   assemblies:
   - DrawnUi.Maui
@@ -52,7 +52,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2538
   assemblies:
   - DrawnUi.Maui
@@ -82,7 +82,7 @@ items:
   type: Property
   source:
     id: Control
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2538
   assemblies:
   - DrawnUi.Maui
@@ -107,7 +107,7 @@ items:
   type: Property
   source:
     id: Cancel
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\DrawnView.cs
     startLine: 2538
   assemblies:
   - DrawnUi.Maui

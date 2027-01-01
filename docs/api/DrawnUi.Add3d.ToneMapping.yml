@@ -16,7 +16,7 @@ items:
   type: Enum
   source:
     id: ToneMapping
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 23
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -41,7 +41,7 @@ items:
   type: Field
   source:
     id: None
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -65,7 +65,7 @@ items:
   type: Field
   source:
     id: AcesFilmic
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui.Add3d

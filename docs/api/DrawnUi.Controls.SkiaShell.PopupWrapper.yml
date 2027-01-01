@@ -22,7 +22,7 @@ items:
   type: Class
   source:
     id: PopupWrapper
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -1336,7 +1336,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -1372,7 +1372,7 @@ items:
   type: Method
   source:
     id: SetContent
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -1399,7 +1399,7 @@ items:
   type: Method
   source:
     id: SetupAppearingAnimation
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1424,7 +1424,7 @@ items:
   type: Method
   source:
     id: CloseAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -1448,7 +1448,7 @@ items:
   type: Method
   source:
     id: OnLayoutReady
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -1473,7 +1473,7 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
     startLine: 111
   assemblies:
   - DrawnUi.Maui
@@ -1500,7 +1500,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
     startLine: 129
   assemblies:
   - DrawnUi.Maui
@@ -1528,7 +1528,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui

@@ -19,7 +19,7 @@ items:
   type: Enum
   source:
     id: SourceType
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -42,7 +42,7 @@ items:
   type: Field
   source:
     id: Unknown
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -64,7 +64,7 @@ items:
   type: Field
   source:
     id: Url
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -86,7 +86,7 @@ items:
   type: Field
   source:
     id: LocalFile
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -108,7 +108,7 @@ items:
   type: Field
   source:
     id: PackageFile
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -130,7 +130,7 @@ items:
   type: Field
   source:
     id: NativeStream
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\SourceType.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui

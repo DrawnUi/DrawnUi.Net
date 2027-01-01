@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: Mesh3D
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -63,7 +63,7 @@ items:
   type: Method
   source:
     id: FromIndexed
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -101,7 +101,7 @@ items:
   type: Method
   source:
     id: Lathe
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 98
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -140,7 +140,7 @@ items:
   type: Method
   source:
     id: LatheSmooth
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 145
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -176,7 +176,7 @@ items:
   type: Method
   source:
     id: Cylinder
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 169
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -210,7 +210,7 @@ items:
   type: Method
   source:
     id: Sphere
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 176
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -242,7 +242,7 @@ items:
   type: Method
   source:
     id: Torus
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -276,7 +276,7 @@ items:
   type: Method
   source:
     id: Cuboid
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 223
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -312,7 +312,7 @@ items:
   type: Method
   source:
     id: RoundedCuboid
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 243
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -359,7 +359,7 @@ items:
   type: Method
   source:
     id: Extrude
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 309
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -402,7 +402,7 @@ items:
   type: Property
   source:
     id: TriangleCount
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 549
   assemblies:
   - DrawnUi.Maui.Add3d

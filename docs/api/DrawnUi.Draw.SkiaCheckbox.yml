@@ -38,7 +38,7 @@ items:
   type: Class
   source:
     id: SkiaCheckbox
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1378,7 +1378,7 @@ items:
   type: Field
   source:
     id: DefaultAccessibilityRole
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -1403,7 +1403,7 @@ items:
   type: Method
   source:
     id: GetDefaultAccessibilityRole
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1430,7 +1430,7 @@ items:
   type: Field
   source:
     id: SvgCupertinoCheck
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1453,7 +1453,7 @@ items:
   type: Field
   source:
     id: SvgMaterialCheck
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1476,7 +1476,7 @@ items:
   type: Field
   source:
     id: SvgWindowsCheck
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1499,7 +1499,7 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1531,7 +1531,7 @@ items:
   type: Method
   source:
     id: CreateDefaultStyleContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -1553,7 +1553,7 @@ items:
   type: Method
   source:
     id: CreateCupertinoStyleContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 105
   assemblies:
   - DrawnUi.Maui
@@ -1575,7 +1575,7 @@ items:
   type: Method
   source:
     id: CreateMaterialStyleContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 155
   assemblies:
   - DrawnUi.Maui
@@ -1597,7 +1597,7 @@ items:
   type: Method
   source:
     id: CreateMaterial3StyleContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 209
   assemblies:
   - DrawnUi.Maui
@@ -1624,7 +1624,7 @@ items:
   type: Method
   source:
     id: CreateWindowsStyleContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 258
   assemblies:
   - DrawnUi.Maui
@@ -1646,7 +1646,7 @@ items:
   type: Method
   source:
     id: ApplyOn
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 310
   assemblies:
   - DrawnUi.Maui
@@ -1668,7 +1668,7 @@ items:
   type: Method
   source:
     id: ApplyOff
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 362
   assemblies:
   - DrawnUi.Maui
@@ -1690,7 +1690,7 @@ items:
   type: Field
   source:
     id: FrameOff
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 385
   assemblies:
   - DrawnUi.Maui
@@ -1713,7 +1713,7 @@ items:
   type: Field
   source:
     id: FrameOn
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 386
   assemblies:
   - DrawnUi.Maui
@@ -1736,7 +1736,7 @@ items:
   type: Field
   source:
     id: ViewCheckOn
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 387
   assemblies:
   - DrawnUi.Maui
@@ -1759,7 +1759,7 @@ items:
   type: Method
   source:
     id: OnChildrenChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 389
   assemblies:
   - DrawnUi.Maui
@@ -1784,7 +1784,7 @@ items:
   type: Method
   source:
     id: FindViews
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 396
   assemblies:
   - DrawnUi.Maui
@@ -1806,7 +1806,7 @@ items:
   type: Method
   source:
     id: ApplyProperties
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 414
   assemblies:
   - DrawnUi.Maui
@@ -1831,7 +1831,7 @@ items:
   type: Field
   source:
     id: ColorCheckOnProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 427
   assemblies:
   - DrawnUi.Maui
@@ -1854,7 +1854,7 @@ items:
   type: Property
   source:
     id: ColorCheckOn
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 436
   assemblies:
   - DrawnUi.Maui
@@ -1881,7 +1881,7 @@ items:
   type: Method
   source:
     id: CanAnimate
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 442
   assemblies:
   - DrawnUi.Maui
@@ -1905,7 +1905,7 @@ items:
   type: Field
   source:
     id: AnimationSpeed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 447
   assemblies:
   - DrawnUi.Maui
@@ -1928,7 +1928,7 @@ items:
   type: Method
   source:
     id: OnToggledChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Switches\SkiaCheckbox.cs
     startLine: 451
   assemblies:
   - DrawnUi.Maui

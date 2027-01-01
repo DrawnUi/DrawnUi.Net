@@ -42,7 +42,7 @@ items:
   type: Class
   source:
     id: SkiaRangeBase
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -1351,7 +1351,7 @@ items:
   type: Field
   source:
     id: ValueProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1374,7 +1374,7 @@ items:
   type: Property
   source:
     id: Value
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1401,7 +1401,7 @@ items:
   type: Field
   source:
     id: MinProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -1424,7 +1424,7 @@ items:
   type: Property
   source:
     id: Min
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui
@@ -1451,7 +1451,7 @@ items:
   type: Field
   source:
     id: MaxProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -1474,7 +1474,7 @@ items:
   type: Property
   source:
     id: Max
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 48
   assemblies:
   - DrawnUi.Maui
@@ -1501,7 +1501,7 @@ items:
   type: Field
   source:
     id: StepProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1524,7 +1524,7 @@ items:
   type: Property
   source:
     id: Step
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -1549,7 +1549,7 @@ items:
   type: Field
   source:
     id: TrackColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 75
   assemblies:
   - DrawnUi.Maui
@@ -1572,7 +1572,7 @@ items:
   type: Property
   source:
     id: TrackColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 82
   assemblies:
   - DrawnUi.Maui
@@ -1599,7 +1599,7 @@ items:
   type: Field
   source:
     id: ProgressColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 88
   assemblies:
   - DrawnUi.Maui
@@ -1622,7 +1622,7 @@ items:
   type: Property
   source:
     id: ProgressColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -1649,7 +1649,7 @@ items:
   type: Field
   source:
     id: TrackHeightProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui
@@ -1672,7 +1672,7 @@ items:
   type: Property
   source:
     id: TrackHeight
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 108
   assemblies:
   - DrawnUi.Maui
@@ -1699,7 +1699,7 @@ items:
   type: Field
   source:
     id: Track
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 118
   assemblies:
   - DrawnUi.Maui
@@ -1722,7 +1722,7 @@ items:
   type: Field
   source:
     id: ProgressTrail
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 119
   assemblies:
   - DrawnUi.Maui
@@ -1745,7 +1745,7 @@ items:
   type: Field
   source:
     id: lockInternal
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -1768,7 +1768,7 @@ items:
   type: Method
   source:
     id: AdjustToStepValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 127
   assemblies:
   - DrawnUi.Maui
@@ -1802,7 +1802,7 @@ items:
   type: Method
   source:
     id: ValueFromPosition
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 136
   assemblies:
   - DrawnUi.Maui
@@ -1834,7 +1834,7 @@ items:
   type: Method
   source:
     id: PositionFromValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 151
   assemblies:
   - DrawnUi.Maui
@@ -1866,7 +1866,7 @@ items:
   type: Event
   source:
     id: ValueChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 172
   assemblies:
   - DrawnUi.Maui
@@ -1889,7 +1889,7 @@ items:
   type: Method
   source:
     id: OnValueChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 174
   assemblies:
   - DrawnUi.Maui
@@ -1911,7 +1911,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 179
   assemblies:
   - DrawnUi.Maui
@@ -1936,7 +1936,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 210
   assemblies:
   - DrawnUi.Maui
@@ -1968,7 +1968,7 @@ items:
   type: Method
   source:
     id: FindViews
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 236
   assemblies:
   - DrawnUi.Maui
@@ -1992,7 +1992,7 @@ items:
   type: Method
   source:
     id: UpdateVisualState
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 241
   assemblies:
   - DrawnUi.Maui
@@ -2016,7 +2016,7 @@ items:
   type: Method
   source:
     id: OnChildrenChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 247
   assemblies:
   - DrawnUi.Maui
@@ -2041,7 +2041,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Progress\SkiaRangeBase.cs
     startLine: 253
   assemblies:
   - DrawnUi.Maui

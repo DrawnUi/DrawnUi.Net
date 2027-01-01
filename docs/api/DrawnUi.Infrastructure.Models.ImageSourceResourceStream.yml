@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: ImageSourceResourceStream
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\ImageSourceResourceStream.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\ImageSourceResourceStream.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -134,7 +134,7 @@ items:
   type: Property
   source:
     id: Resource
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\ImageSourceResourceStream.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\ImageSourceResourceStream.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -159,7 +159,7 @@ items:
   type: Property
   source:
     id: Url
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\ImageSourceResourceStream.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Draw\Images\ImageSourceResourceStream.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui

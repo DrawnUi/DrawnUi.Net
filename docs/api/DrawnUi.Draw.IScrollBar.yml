@@ -16,7 +16,7 @@ items:
   type: Interface
   source:
     id: IScrollBar
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\IScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\IScrollBar.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -91,7 +91,7 @@ items:
   type: Method
   source:
     id: SetScrollProgress
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\IScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\IScrollBar.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui
@@ -134,7 +134,7 @@ items:
   type: Method
   source:
     id: SetKeepVisible
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\IScrollBar.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\IScrollBar.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui

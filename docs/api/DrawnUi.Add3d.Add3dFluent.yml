@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: Add3dFluent
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -54,7 +54,7 @@ items:
   type: Method
   source:
     id: OnAnimationEnded
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -91,7 +91,7 @@ items:
   type: Method
   source:
     id: OnTapped3D
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -128,7 +128,7 @@ items:
   type: Method
   source:
     id: MaterialImage
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -167,7 +167,7 @@ items:
   type: Method
   source:
     id: OnAnimationEnded
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -204,7 +204,7 @@ items:
   type: Method
   source:
     id: OnTapped3D
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -241,17 +241,23 @@ items:
   type: Method
   source:
     id: PrepareShaders
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
-    startLine: 46
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
+    startLine: 49
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
-    Builds these 3D programs after the next frames, as games compile their shaders while loading: a model or object
+    Builds these 3D programs beside the next frames, as games compile their shaders while loading: a model or object
 
     that shows up later draws in its first frame. Opt-in: call it while the loading screen shows, then wait for
 
     <xref href="DrawnUi.Add3d.ShaderWarmup.IsDone" data-throw-if-not-resolved="false"></xref> (or go on). Same as DrawnUI for Rust's <code>prepare_shaders</code>.
+
+    Covers models without shadows and without a skeleton. A program not prepared is built beside the frames too when
+
+    something first needs it: that object shows a few frames later and nothing waits. Desktop OpenGL (not ANGLE)
+
+    builds it in that frame, which waits for it.
   example: []
   syntax:
     content: public static ShaderWarmup PrepareShaders(this DrawnView canvas, params ShaderSet[] sets)

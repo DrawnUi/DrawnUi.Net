@@ -15,7 +15,7 @@ items:
   type: Interface
   source:
     id: ICanBeUpdatedWithContext
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ICanBeUpdated.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ICanBeUpdated.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -40,7 +40,7 @@ items:
   type: Property
   source:
     id: BindingContext
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ICanBeUpdated.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ICanBeUpdated.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui

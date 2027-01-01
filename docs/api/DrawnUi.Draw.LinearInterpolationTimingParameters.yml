@@ -17,7 +17,7 @@ items:
   type: Struct
   source:
     id: LinearInterpolationTimingParameters
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\RangeVectorAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\RangeVectorAnimator.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -49,7 +49,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\RangeVectorAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\RangeVectorAnimator.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -83,7 +83,7 @@ items:
   type: Property
   source:
     id: DurationSecs
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\RangeVectorAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\RangeVectorAnimator.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -111,7 +111,7 @@ items:
   type: Method
   source:
     id: ValueAt
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Animators\RangeVectorAnimator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Features\Animators\RangeVectorAnimator.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui

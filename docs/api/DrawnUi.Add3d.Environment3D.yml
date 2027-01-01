@@ -19,7 +19,7 @@ items:
   type: Struct
   source:
     id: Environment3D
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -58,7 +58,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -99,7 +99,7 @@ items:
   type: Property
   source:
     id: Image
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -124,7 +124,7 @@ items:
   type: Property
   source:
     id: Intensity
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -149,7 +149,7 @@ items:
   type: Property
   source:
     id: Rotation
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -174,7 +174,7 @@ items:
   type: Property
   source:
     id: Background
-    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui.Add3d

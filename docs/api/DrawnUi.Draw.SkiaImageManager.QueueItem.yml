@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: QueueItem
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 338
   assemblies:
   - DrawnUi.Maui
@@ -56,7 +56,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 342
   assemblies:
   - DrawnUi.Maui
@@ -90,7 +90,7 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 350
   assemblies:
   - DrawnUi.Maui
@@ -115,7 +115,7 @@ items:
   type: Property
   source:
     id: Cancel
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 351
   assemblies:
   - DrawnUi.Maui
@@ -140,7 +140,7 @@ items:
   type: Property
   source:
     id: Task
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 352
   assemblies:
   - DrawnUi.Maui
@@ -165,7 +165,7 @@ items:
   type: Property
   source:
     id: Priority
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 357
   assemblies:
   - DrawnUi.Maui
@@ -192,7 +192,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Features\Images\SkiaImageManager.cs
     startLine: 369
   assemblies:
   - DrawnUi.Maui

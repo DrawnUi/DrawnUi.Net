@@ -158,7 +158,7 @@ items:
   type: Class
   source:
     id: SkiaShell
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.PopupWrapper.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -465,7 +465,7 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -495,7 +495,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 42
   assemblies:
   - DrawnUi.Maui
@@ -517,7 +517,7 @@ items:
   type: Method
   source:
     id: OnHandlerChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -543,7 +543,7 @@ items:
   type: Property
   source:
     id: FrozenLayers
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -568,7 +568,7 @@ items:
   type: Property
   source:
     id: Toasts
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 65
   assemblies:
   - DrawnUi.Maui
@@ -593,7 +593,7 @@ items:
   type: Property
   source:
     id: Popups
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -618,7 +618,7 @@ items:
   type: Property
   source:
     id: NavigationStackScreens
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 67
   assemblies:
   - DrawnUi.Maui
@@ -643,7 +643,7 @@ items:
   type: Property
   source:
     id: NavigationStackModals
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 68
   assemblies:
   - DrawnUi.Maui
@@ -668,7 +668,7 @@ items:
   type: Method
   source:
     id: OnModalStackChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 70
   assemblies:
   - DrawnUi.Maui
@@ -696,7 +696,7 @@ items:
   type: Method
   source:
     id: OnToastsStackChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 74
   assemblies:
   - DrawnUi.Maui
@@ -724,7 +724,7 @@ items:
   type: Method
   source:
     id: OnPopupsStackChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui
@@ -752,7 +752,7 @@ items:
   type: Method
   source:
     id: OnPagesStackChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 82
   assemblies:
   - DrawnUi.Maui
@@ -780,7 +780,7 @@ items:
   type: Event
   source:
     id: ModalStackChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -803,7 +803,7 @@ items:
   type: Event
   source:
     id: ToastsStackChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 90
   assemblies:
   - DrawnUi.Maui
@@ -826,7 +826,7 @@ items:
   type: Event
   source:
     id: PopupsStackChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -849,7 +849,7 @@ items:
   type: Event
   source:
     id: PagesStackChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 92
   assemblies:
   - DrawnUi.Maui
@@ -872,7 +872,7 @@ items:
   type: Event
   source:
     id: Navigated
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 94
   assemblies:
   - DrawnUi.Maui
@@ -895,7 +895,7 @@ items:
   type: Event
   source:
     id: Navigating
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -918,7 +918,7 @@ items:
   type: Event
   source:
     id: RouteChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 96
   assemblies:
   - DrawnUi.Maui
@@ -941,7 +941,7 @@ items:
   type: Method
   source:
     id: OnNavigated
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 102
   assemblies:
   - DrawnUi.Maui
@@ -966,7 +966,7 @@ items:
   type: Method
   source:
     id: OnNavigating
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 109
   assemblies:
   - DrawnUi.Maui
@@ -991,7 +991,7 @@ items:
   type: Method
   source:
     id: NotifyAndCheckCanNavigate
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui
@@ -1025,7 +1025,7 @@ items:
   type: Method
   source:
     id: OnCurrentRouteChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 125
   assemblies:
   - DrawnUi.Maui
@@ -1047,7 +1047,7 @@ items:
   type: Field
   source:
     id: ToastBackgroundColor
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 168
   assemblies:
   - DrawnUi.Maui
@@ -1070,7 +1070,7 @@ items:
   type: Field
   source:
     id: ToastTextColor
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 169
   assemblies:
   - DrawnUi.Maui
@@ -1093,7 +1093,7 @@ items:
   type: Field
   source:
     id: ToastTextFont
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 170
   assemblies:
   - DrawnUi.Maui
@@ -1116,7 +1116,7 @@ items:
   type: Field
   source:
     id: ToastTextFontWeight
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 171
   assemblies:
   - DrawnUi.Maui
@@ -1139,7 +1139,7 @@ items:
   type: Field
   source:
     id: ToastTextSize
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 172
   assemblies:
   - DrawnUi.Maui
@@ -1162,7 +1162,7 @@ items:
   type: Field
   source:
     id: ToastTextMargins
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 173
   assemblies:
   - DrawnUi.Maui
@@ -1185,7 +1185,7 @@ items:
   type: Field
   source:
     id: PopupBackgroundColor
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 178
   assemblies:
   - DrawnUi.Maui
@@ -1210,7 +1210,7 @@ items:
   type: Field
   source:
     id: PopupsBackgroundBlur
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 183
   assemblies:
   - DrawnUi.Maui
@@ -1235,7 +1235,7 @@ items:
   type: Field
   source:
     id: PopupsAnimationSpeed
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 185
   assemblies:
   - DrawnUi.Maui
@@ -1258,7 +1258,7 @@ items:
   type: Field
   source:
     id: PopupsCancelAnimationsAfterMs
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 186
   assemblies:
   - DrawnUi.Maui
@@ -1281,7 +1281,7 @@ items:
   type: Field
   source:
     id: LogEnabled
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 187
   assemblies:
   - DrawnUi.Maui
@@ -1304,7 +1304,7 @@ items:
   type: Field
   source:
     id: ZIndexModals
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 188
   assemblies:
   - DrawnUi.Maui
@@ -1327,7 +1327,7 @@ items:
   type: Field
   source:
     id: ZIndexPopups
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 189
   assemblies:
   - DrawnUi.Maui
@@ -1350,7 +1350,7 @@ items:
   type: Field
   source:
     id: ZIndexToasts
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 190
   assemblies:
   - DrawnUi.Maui
@@ -1373,7 +1373,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -1398,7 +1398,7 @@ items:
   type: Property
   source:
     id: ShellLayout
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 213
   assemblies:
   - DrawnUi.Maui
@@ -1425,7 +1425,7 @@ items:
   type: Property
   source:
     id: NavigationLayout
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 218
   assemblies:
   - DrawnUi.Maui
@@ -1452,7 +1452,7 @@ items:
   type: Property
   source:
     id: RootLayout
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 223
   assemblies:
   - DrawnUi.Maui
@@ -1479,7 +1479,7 @@ items:
   type: Method
   source:
     id: GetTopPopup
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 227
   assemblies:
   - DrawnUi.Maui
@@ -1503,7 +1503,7 @@ items:
   type: Method
   source:
     id: GetTopModal
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 241
   assemblies:
   - DrawnUi.Maui
@@ -1527,7 +1527,7 @@ items:
   type: Method
   source:
     id: GetTopmostViewInternal
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 266
   assemblies:
   - DrawnUi.Maui
@@ -1563,7 +1563,7 @@ items:
   type: Method
   source:
     id: GetTopmostView
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 302
   assemblies:
   - DrawnUi.Maui
@@ -1599,7 +1599,7 @@ items:
   type: Method
   source:
     id: RemoveAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 324
   assemblies:
   - DrawnUi.Maui
@@ -1633,7 +1633,7 @@ items:
   type: Method
   source:
     id: PresentAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 381
   assemblies:
   - DrawnUi.Maui
@@ -1667,7 +1667,7 @@ items:
   type: Method
   source:
     id: PushModalRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 440
   assemblies:
   - DrawnUi.Maui
@@ -1701,7 +1701,7 @@ items:
   type: Method
   source:
     id: PushRegisteredPageAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 446
   assemblies:
   - DrawnUi.Maui
@@ -1735,7 +1735,7 @@ items:
   type: Method
   source:
     id: PushAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 479
   assemblies:
   - DrawnUi.Maui
@@ -1774,7 +1774,7 @@ items:
   type: Method
   source:
     id: PushAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 516
   assemblies:
   - DrawnUi.Maui
@@ -1812,7 +1812,7 @@ items:
   type: Property
   source:
     id: OnShellGoBack
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 536
   assemblies:
   - DrawnUi.Maui
@@ -1837,7 +1837,7 @@ items:
   type: Method
   source:
     id: GoBack
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 541
   assemblies:
   - DrawnUi.Maui
@@ -1869,7 +1869,7 @@ items:
   type: Method
   source:
     id: GoBackDefault
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 558
   assemblies:
   - DrawnUi.Maui
@@ -1899,7 +1899,7 @@ items:
   type: Method
   source:
     id: GoBackInRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 592
   assemblies:
   - DrawnUi.Maui
@@ -1933,7 +1933,7 @@ items:
   type: Method
   source:
     id: PopAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 612
   assemblies:
   - DrawnUi.Maui
@@ -1967,7 +1967,7 @@ items:
   type: Method
   source:
     id: WrapScreenshot
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 670
   assemblies:
   - DrawnUi.Maui
@@ -2009,7 +2009,7 @@ items:
   type: Method
   source:
     id: CreateModalDrawer
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 731
   assemblies:
   - DrawnUi.Maui
@@ -2045,7 +2045,7 @@ items:
   type: Method
   source:
     id: PushModalAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 755
   assemblies:
   - DrawnUi.Maui
@@ -2091,7 +2091,7 @@ items:
   type: Method
   source:
     id: SetCurrentRouteNodes
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 962
   assemblies:
   - DrawnUi.Maui
@@ -2119,7 +2119,7 @@ items:
   type: Method
   source:
     id: AddToCurrentRouteNodes
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 969
   assemblies:
   - DrawnUi.Maui
@@ -2149,7 +2149,7 @@ items:
   type: Method
   source:
     id: RemoveFromCurrentRouteNodes
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 978
   assemblies:
   - DrawnUi.Maui
@@ -2176,7 +2176,7 @@ items:
   type: Property
   source:
     id: CurrentRouteAuto
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 996
   assemblies:
   - DrawnUi.Maui
@@ -2201,7 +2201,7 @@ items:
   type: Method
   source:
     id: PushModalAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1018
   assemblies:
   - DrawnUi.Maui
@@ -2241,7 +2241,7 @@ items:
   type: Method
   source:
     id: PopModalAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1036
   assemblies:
   - DrawnUi.Maui
@@ -2271,7 +2271,7 @@ items:
   type: Method
   source:
     id: PopModalAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1073
   assemblies:
   - DrawnUi.Maui
@@ -2303,7 +2303,7 @@ items:
   type: Event
   source:
     id: ModalRemoved
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1188
   assemblies:
   - DrawnUi.Maui
@@ -2333,7 +2333,7 @@ items:
   type: Method
   source:
     id: OnModalRemoved
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1194
   assemblies:
   - DrawnUi.Maui
@@ -2361,7 +2361,7 @@ items:
   type: Method
   source:
     id: PopModalAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1201
   assemblies:
   - DrawnUi.Maui
@@ -2393,7 +2393,7 @@ items:
   type: Method
   source:
     id: PopTabToRoot
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1257
   assemblies:
   - DrawnUi.Maui
@@ -2417,7 +2417,7 @@ items:
   type: Method
   source:
     id: CanFreezeLayout
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1266
   assemblies:
   - DrawnUi.Maui
@@ -2444,7 +2444,7 @@ items:
   type: Method
   source:
     id: CanUnfreezeLayout
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1275
   assemblies:
   - DrawnUi.Maui
@@ -2471,7 +2471,7 @@ items:
   type: Field
   source:
     id: LockLayers
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1280
   assemblies:
   - DrawnUi.Maui
@@ -2494,7 +2494,7 @@ items:
   type: Field
   source:
     id: LockNavigation
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1281
   assemblies:
   - DrawnUi.Maui
@@ -2517,7 +2517,7 @@ items:
   type: Method
   source:
     id: SetupFrozenLayersVisibility
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1283
   assemblies:
   - DrawnUi.Maui
@@ -2542,7 +2542,7 @@ items:
   type: Property
   source:
     id: FreezingModals
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1292
   assemblies:
   - DrawnUi.Maui
@@ -2567,7 +2567,7 @@ items:
   type: Method
   source:
     id: SetFrozenLayerVisibility
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1300
   assemblies:
   - DrawnUi.Maui
@@ -2603,7 +2603,7 @@ items:
   type: Method
   source:
     id: UnfreezeRootLayout
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1325
   assemblies:
   - DrawnUi.Maui
@@ -2640,7 +2640,7 @@ items:
   type: Method
   source:
     id: FreezeRootLayout
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1383
   assemblies:
   - DrawnUi.Maui
@@ -2678,7 +2678,7 @@ items:
   type: Method
   source:
     id: FreezeRootLayout
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1407
   assemblies:
   - DrawnUi.Maui
@@ -2716,7 +2716,7 @@ items:
   type: Method
   source:
     id: FreezeRootLayoutInternal
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1431
   assemblies:
   - DrawnUi.Maui
@@ -2750,7 +2750,7 @@ items:
   type: Method
   source:
     id: ShowModalsFrom
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1463
   assemblies:
   - DrawnUi.Maui
@@ -2786,7 +2786,7 @@ items:
   type: Method
   source:
     id: SetupModalsVisibility
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1482
   assemblies:
   - DrawnUi.Maui
@@ -2813,7 +2813,7 @@ items:
   type: Field
   source:
     id: _topmost
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1517
   assemblies:
   - DrawnUi.Maui
@@ -2836,7 +2836,7 @@ items:
   type: Field
   source:
     id: _lockLayers
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1518
   assemblies:
   - DrawnUi.Maui
@@ -2859,7 +2859,7 @@ items:
   type: Method
   source:
     id: OnLayersChanged
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1525
   assemblies:
   - DrawnUi.Maui
@@ -2891,7 +2891,7 @@ items:
   type: Method
   source:
     id: SetupAppeared
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1552
   assemblies:
   - DrawnUi.Maui
@@ -2916,7 +2916,7 @@ items:
   type: Method
   source:
     id: SetupDisappeared
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1564
   assemblies:
   - DrawnUi.Maui
@@ -2941,7 +2941,7 @@ items:
   type: Method
   source:
     id: CloseAllPopups
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1578
   assemblies:
   - DrawnUi.Maui
@@ -2965,7 +2965,7 @@ items:
   type: Method
   source:
     id: ClosePopupAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1595
   assemblies:
   - DrawnUi.Maui
@@ -2999,7 +2999,7 @@ items:
   type: Method
   source:
     id: ClosePopupAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1604
   assemblies:
   - DrawnUi.Maui
@@ -3031,7 +3031,7 @@ items:
   type: Method
   source:
     id: OpenPopupAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1652
   assemblies:
   - DrawnUi.Maui
@@ -3077,7 +3077,7 @@ items:
   type: Method
   source:
     id: CloseAllToasts
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1788
   assemblies:
   - DrawnUi.Maui
@@ -3101,7 +3101,7 @@ items:
   type: Method
   source:
     id: ShowToast
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1797
   assemblies:
   - DrawnUi.Maui
@@ -3133,7 +3133,7 @@ items:
   type: Method
   source:
     id: UnlockNavigation
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1855
   assemblies:
   - DrawnUi.Maui
@@ -3161,7 +3161,7 @@ items:
   type: Method
   source:
     id: AwaitNavigationLock
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1862
   assemblies:
   - DrawnUi.Maui
@@ -3191,7 +3191,7 @@ items:
   type: Method
   source:
     id: UnlockLayers
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1869
   assemblies:
   - DrawnUi.Maui
@@ -3219,7 +3219,7 @@ items:
   type: Method
   source:
     id: AwaitLayersLock
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1876
   assemblies:
   - DrawnUi.Maui
@@ -3249,7 +3249,7 @@ items:
   type: Method
   source:
     id: ShowToast
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1886
   assemblies:
   - DrawnUi.Maui
@@ -3281,7 +3281,7 @@ items:
   type: Method
   source:
     id: HasTopmostModalBindingContext
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1908
   assemblies:
   - DrawnUi.Maui
@@ -3310,7 +3310,7 @@ items:
   type: Method
   source:
     id: ApplyShellPropertiesToCanvas
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1922
   assemblies:
   - DrawnUi.Maui
@@ -3332,7 +3332,7 @@ items:
   type: Property
   source:
     id: Canvas
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1939
   assemblies:
   - DrawnUi.Maui
@@ -3357,7 +3357,7 @@ items:
   type: Method
   source:
     id: ReplaceShellLayout
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1944
   assemblies:
   - DrawnUi.Maui
@@ -3382,7 +3382,7 @@ items:
   type: Method
   source:
     id: ReplaceRootLayout
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1974
   assemblies:
   - DrawnUi.Maui
@@ -3407,7 +3407,7 @@ items:
   type: Method
   source:
     id: ImportRootLayout
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 1998
   assemblies:
   - DrawnUi.Maui
@@ -3435,7 +3435,7 @@ items:
   type: Method
   source:
     id: ImportNavigationLayout
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2035
   assemblies:
   - DrawnUi.Maui
@@ -3463,7 +3463,7 @@ items:
   type: Method
   source:
     id: Reset
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2048
   assemblies:
   - DrawnUi.Maui
@@ -3485,7 +3485,7 @@ items:
   type: Property
   source:
     id: Initialized
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2062
   assemblies:
   - DrawnUi.Maui
@@ -3510,7 +3510,7 @@ items:
   type: Method
   source:
     id: Initialize
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2064
   assemblies:
   - DrawnUi.Maui
@@ -3538,7 +3538,7 @@ items:
   type: Method
   source:
     id: OnStarted
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2097
   assemblies:
   - DrawnUi.Maui
@@ -3560,7 +3560,7 @@ items:
   type: Method
   source:
     id: RegisterActionRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2102
   assemblies:
   - DrawnUi.Maui
@@ -3590,7 +3590,7 @@ items:
   type: Method
   source:
     id: ExecuteActionRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2110
   assemblies:
   - DrawnUi.Maui
@@ -3620,7 +3620,7 @@ items:
   type: Method
   source:
     id: RegisterRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2127
   assemblies:
   - DrawnUi.Maui
@@ -3650,7 +3650,7 @@ items:
   type: Method
   source:
     id: GetOrCreateContent
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2132
   assemblies:
   - DrawnUi.Maui
@@ -3680,7 +3680,7 @@ items:
   type: Method
   source:
     id: SetRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2159
   assemblies:
   - DrawnUi.Maui
@@ -3710,7 +3710,7 @@ items:
   type: Field
   source:
     id: RouteProperty
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2164
   assemblies:
   - DrawnUi.Maui
@@ -3733,7 +3733,7 @@ items:
   type: Method
   source:
     id: FormatRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2275
   assemblies:
   - DrawnUi.Maui
@@ -3763,7 +3763,7 @@ items:
   type: Method
   source:
     id: FormatRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2281
   assemblies:
   - DrawnUi.Maui
@@ -3793,7 +3793,7 @@ items:
   type: Method
   source:
     id: RegisterRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2286
   assemblies:
   - DrawnUi.Maui
@@ -3823,7 +3823,7 @@ items:
   type: Method
   source:
     id: PopToRootAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2303
   assemblies:
   - DrawnUi.Maui
@@ -3847,7 +3847,7 @@ items:
   type: Property
   source:
     id: ModalStack
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2334
   assemblies:
   - DrawnUi.Maui
@@ -3872,7 +3872,7 @@ items:
   type: Property
   source:
     id: NavigationStack
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2343
   assemblies:
   - DrawnUi.Maui
@@ -3897,7 +3897,7 @@ items:
   type: Property
   source:
     id: OrderedRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2384
   assemblies:
   - DrawnUi.Maui
@@ -3922,7 +3922,7 @@ items:
   type: Method
   source:
     id: GoToAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2398
   assemblies:
   - DrawnUi.Maui
@@ -3951,7 +3951,7 @@ items:
   type: Field
   source:
     id: _rootRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2403
   assemblies:
   - DrawnUi.Maui
@@ -3974,7 +3974,7 @@ items:
   type: Field
   source:
     id: Services
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2404
   assemblies:
   - DrawnUi.Maui
@@ -3997,7 +3997,7 @@ items:
   type: Method
   source:
     id: BuildRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2407
   assemblies:
   - DrawnUi.Maui
@@ -4029,7 +4029,7 @@ items:
   type: Method
   source:
     id: SetupRoot
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2427
   assemblies:
   - DrawnUi.Maui
@@ -4057,7 +4057,7 @@ items:
   type: Method
   source:
     id: SetRoot
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2439
   assemblies:
   - DrawnUi.Maui
@@ -4101,7 +4101,7 @@ items:
   type: Method
   source:
     id: SetArguments
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2464
   assemblies:
   - DrawnUi.Maui
@@ -4131,7 +4131,7 @@ items:
   type: Method
   source:
     id: ParseState
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2496
   assemblies:
   - DrawnUi.Maui
@@ -4158,7 +4158,7 @@ items:
   type: Method
   source:
     id: ParseRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2507
   assemblies:
   - DrawnUi.Maui
@@ -4188,7 +4188,7 @@ items:
   type: Method
   source:
     id: GetOrCreateContentSetArguments
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2531
   assemblies:
   - DrawnUi.Maui
@@ -4222,7 +4222,7 @@ items:
   type: Property
   source:
     id: CurrentRoute
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2558
   assemblies:
   - DrawnUi.Maui
@@ -4249,7 +4249,7 @@ items:
   type: Method
   source:
     id: GoToAsync
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2568
   assemblies:
   - DrawnUi.Maui
@@ -4292,7 +4292,7 @@ items:
   type: Method
   source:
     id: UpdateLayout
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2737
   assemblies:
   - DrawnUi.Maui
@@ -4314,7 +4314,7 @@ items:
   type: Method
   source:
     id: OnLayoutInvalidated
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2742
   assemblies:
   - DrawnUi.Maui
@@ -4336,7 +4336,7 @@ items:
   type: Property
   source:
     id: BottomInsets
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2754
   assemblies:
   - DrawnUi.Maui
@@ -4361,7 +4361,7 @@ items:
   type: Property
   source:
     id: TopInsets
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2773
   assemblies:
   - DrawnUi.Maui
@@ -4391,7 +4391,7 @@ items:
   type: Property
   source:
     id: StatusBarHeight
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2788
   assemblies:
   - DrawnUi.Maui
@@ -4416,7 +4416,7 @@ items:
   type: Event
   source:
     id: OnRotation
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2801
   assemblies:
   - DrawnUi.Maui
@@ -4439,7 +4439,7 @@ items:
   type: Event
   source:
     id: TabReselected
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2802
   assemblies:
   - DrawnUi.Maui
@@ -4462,7 +4462,7 @@ items:
   type: Property
   source:
     id: MenuItems
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2803
   assemblies:
   - DrawnUi.Maui
@@ -4487,7 +4487,7 @@ items:
   type: Property
   source:
     id: Buffer
-    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    path: C:\dnx\docs16\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
     startLine: 2812
   assemblies:
   - DrawnUi.Maui

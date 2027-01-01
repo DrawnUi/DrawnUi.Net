@@ -17,7 +17,7 @@ items:
   type: Enum
   source:
     id: DirectionType
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\DirectionType.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\DirectionType.cs
     startLine: 2
   assemblies:
   - DrawnUi.Maui
@@ -40,7 +40,7 @@ items:
   type: Field
   source:
     id: Horizontal
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\DirectionType.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\DirectionType.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -62,7 +62,7 @@ items:
   type: Field
   source:
     id: Vertical
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\DirectionType.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\DirectionType.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -84,7 +84,7 @@ items:
   type: Field
   source:
     id: None
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Enums\DirectionType.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Internals\Enums\DirectionType.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui

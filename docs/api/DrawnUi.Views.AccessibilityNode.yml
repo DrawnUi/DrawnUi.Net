@@ -27,7 +27,7 @@ items:
   type: Class
   source:
     id: AccessibilityNode
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -62,7 +62,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -102,7 +102,7 @@ items:
   type: Property
   source:
     id: Label
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -127,7 +127,7 @@ items:
   type: Property
   source:
     id: Hint
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -152,7 +152,7 @@ items:
   type: Property
   source:
     id: Role
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -177,7 +177,7 @@ items:
   type: Property
   source:
     id: Rect
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -202,7 +202,7 @@ items:
   type: Property
   source:
     id: CanInteract
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -227,7 +227,7 @@ items:
   type: Property
   source:
     id: IsPressed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -252,7 +252,7 @@ items:
   type: Property
   source:
     id: Live
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -277,7 +277,7 @@ items:
   type: Property
   source:
     id: Id
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -304,7 +304,7 @@ items:
   type: Property
   source:
     id: Value
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -331,7 +331,7 @@ items:
   type: Property
   source:
     id: Text
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui
@@ -358,7 +358,7 @@ items:
   type: Property
   source:
     id: IsExpanded
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -385,7 +385,7 @@ items:
   type: Property
   source:
     id: NamedByChild
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Views\SkiaAccessibilityManager.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui

@@ -112,7 +112,7 @@ items:
   type: Class
   source:
     id: SkiaSlider
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -1406,7 +1406,7 @@ items:
   type: Field
   source:
     id: DefaultAccessibilityRole
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -1431,7 +1431,7 @@ items:
   type: Method
   source:
     id: GetDefaultAccessibilityRole
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -1458,7 +1458,7 @@ items:
   type: Method
   source:
     id: GetAccessibilityValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1488,7 +1488,7 @@ items:
   type: Method
   source:
     id: OnAccessibilitySetValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1521,7 +1521,7 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityCanInteract
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui
@@ -1548,7 +1548,7 @@ items:
   type: Method
   source:
     id: AcceptsInput
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 39
   assemblies:
   - DrawnUi.Maui
@@ -1575,7 +1575,7 @@ items:
   type: Method
   source:
     id: OnAccessibilityActivated
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 45
   assemblies:
   - DrawnUi.Maui
@@ -1603,7 +1603,7 @@ items:
   type: Method
   source:
     id: OnAccessibilityKey
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1638,7 +1638,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 95
   assemblies:
   - DrawnUi.Maui
@@ -1663,7 +1663,7 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -1695,7 +1695,7 @@ items:
   type: Method
   source:
     id: RebuildDefaultContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 129
   assemblies:
   - DrawnUi.Maui
@@ -1729,7 +1729,7 @@ items:
   type: Method
   source:
     id: FindViews
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 140
   assemblies:
   - DrawnUi.Maui
@@ -1751,7 +1751,7 @@ items:
   type: Method
   source:
     id: ApplyProperties
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 159
   assemblies:
   - DrawnUi.Maui
@@ -1778,7 +1778,7 @@ items:
   type: Field
   source:
     id: Trail
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 179
   assemblies:
   - DrawnUi.Maui
@@ -1801,7 +1801,7 @@ items:
   type: Property
   source:
     id: StyleContentCreated
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 190
   assemblies:
   - DrawnUi.Maui
@@ -1835,7 +1835,7 @@ items:
   type: Method
   source:
     id: CreateDefaultStyleContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 199
   assemblies:
   - DrawnUi.Maui
@@ -1857,7 +1857,7 @@ items:
   type: Method
   source:
     id: CreateCupertinoStyleContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 322
   assemblies:
   - DrawnUi.Maui
@@ -1884,7 +1884,7 @@ items:
   type: Property
   source:
     id: MaterialPalettePrimary
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 484
   assemblies:
   - DrawnUi.Maui
@@ -1911,7 +1911,7 @@ items:
   type: Property
   source:
     id: MaterialPaletteTrack
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 491
   assemblies:
   - DrawnUi.Maui
@@ -1938,7 +1938,7 @@ items:
   type: Method
   source:
     id: CreateMaterialStyleContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 507
   assemblies:
   - DrawnUi.Maui
@@ -1969,7 +1969,7 @@ items:
   type: Method
   source:
     id: CreateWindowsStyleContent
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 625
   assemblies:
   - DrawnUi.Maui
@@ -2000,7 +2000,7 @@ items:
   type: Method
   source:
     id: UpdateMaterialAppearance
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 753
   assemblies:
   - DrawnUi.Maui
@@ -2027,7 +2027,7 @@ items:
   type: Method
   source:
     id: UpdateWindowsAppearance
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 782
   assemblies:
   - DrawnUi.Maui
@@ -2054,7 +2054,7 @@ items:
   type: Method
   source:
     id: GetThumbCenterOffset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 832
   assemblies:
   - DrawnUi.Maui
@@ -2086,7 +2086,7 @@ items:
   type: Method
   source:
     id: UpdateTrailGeometry
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 851
   assemblies:
   - DrawnUi.Maui
@@ -2119,7 +2119,7 @@ items:
   type: Method
   source:
     id: UpdateDefaultAppearance
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 869
   assemblies:
   - DrawnUi.Maui
@@ -2148,7 +2148,7 @@ items:
   type: Method
   source:
     id: Darken
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 903
   assemblies:
   - DrawnUi.Maui
@@ -2185,7 +2185,7 @@ items:
   type: Method
   source:
     id: ApplyThumbColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 912
   assemblies:
   - DrawnUi.Maui
@@ -2215,7 +2215,7 @@ items:
   type: Field
   source:
     id: ThumbColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1000
   assemblies:
   - DrawnUi.Maui
@@ -2238,7 +2238,7 @@ items:
   type: Property
   source:
     id: ThumbColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1008
   assemblies:
   - DrawnUi.Maui
@@ -2268,7 +2268,7 @@ items:
   type: Field
   source:
     id: TrailStartOffsetProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1014
   assemblies:
   - DrawnUi.Maui
@@ -2291,7 +2291,7 @@ items:
   type: Property
   source:
     id: TrailStartOffset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1022
   assemblies:
   - DrawnUi.Maui
@@ -2323,7 +2323,7 @@ items:
   type: Field
   source:
     id: TrailEndOffsetProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1028
   assemblies:
   - DrawnUi.Maui
@@ -2346,7 +2346,7 @@ items:
   type: Property
   source:
     id: TrailEndOffset
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1036
   assemblies:
   - DrawnUi.Maui
@@ -2378,7 +2378,7 @@ items:
   type: Field
   source:
     id: CupertinoTrackHeightProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1044
   assemblies:
   - DrawnUi.Maui
@@ -2401,7 +2401,7 @@ items:
   type: Property
   source:
     id: CupertinoTrackHeight
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1050
   assemblies:
   - DrawnUi.Maui
@@ -2428,7 +2428,7 @@ items:
   type: Field
   source:
     id: CupertinoThumbDiameterProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1056
   assemblies:
   - DrawnUi.Maui
@@ -2451,7 +2451,7 @@ items:
   type: Property
   source:
     id: CupertinoThumbDiameter
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1062
   assemblies:
   - DrawnUi.Maui
@@ -2478,7 +2478,7 @@ items:
   type: Field
   source:
     id: TrackColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1068
   assemblies:
   - DrawnUi.Maui
@@ -2501,7 +2501,7 @@ items:
   type: Property
   source:
     id: TrackColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1075
   assemblies:
   - DrawnUi.Maui
@@ -2531,7 +2531,7 @@ items:
   type: Field
   source:
     id: TrackSelectedColorProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1081
   assemblies:
   - DrawnUi.Maui
@@ -2554,7 +2554,7 @@ items:
   type: Property
   source:
     id: TrackSelectedColor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1089
   assemblies:
   - DrawnUi.Maui
@@ -2584,7 +2584,7 @@ items:
   type: Field
   source:
     id: CupertinoThumbBorderWidthProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1095
   assemblies:
   - DrawnUi.Maui
@@ -2607,7 +2607,7 @@ items:
   type: Property
   source:
     id: CupertinoThumbBorderWidth
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1101
   assemblies:
   - DrawnUi.Maui
@@ -2634,7 +2634,7 @@ items:
   type: Property
   source:
     id: IsUserPanning
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1113
   assemblies:
   - DrawnUi.Maui
@@ -2659,7 +2659,7 @@ items:
   type: Field
   source:
     id: moreHotspotSize
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1118
   assemblies:
   - DrawnUi.Maui
@@ -2684,7 +2684,7 @@ items:
   type: Field
   source:
     id: lastTouchX
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1120
   assemblies:
   - DrawnUi.Maui
@@ -2707,7 +2707,7 @@ items:
   type: Field
   source:
     id: touchArea
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1125
   assemblies:
   - DrawnUi.Maui
@@ -2732,7 +2732,7 @@ items:
   type: Field
   source:
     id: _panningStartOffsetPts
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1130
   assemblies:
   - DrawnUi.Maui
@@ -2755,7 +2755,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1132
   assemblies:
   - DrawnUi.Maui
@@ -2780,7 +2780,7 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1140
   assemblies:
   - DrawnUi.Maui
@@ -2808,7 +2808,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1142
   assemblies:
   - DrawnUi.Maui
@@ -2839,7 +2839,7 @@ items:
   type: Field
   source:
     id: ClickOnTrailEnabledProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1371
   assemblies:
   - DrawnUi.Maui
@@ -2862,7 +2862,7 @@ items:
   type: Property
   source:
     id: ClickOnTrailEnabled
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1375
   assemblies:
   - DrawnUi.Maui
@@ -2887,7 +2887,7 @@ items:
   type: Field
   source:
     id: EnableRangeProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1381
   assemblies:
   - DrawnUi.Maui
@@ -2910,7 +2910,7 @@ items:
   type: Property
   source:
     id: EnableRange
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1387
   assemblies:
   - DrawnUi.Maui
@@ -2937,7 +2937,7 @@ items:
   type: Field
   source:
     id: RespondsToGesturesProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1393
   assemblies:
   - DrawnUi.Maui
@@ -2960,7 +2960,7 @@ items:
   type: Property
   source:
     id: RespondsToGestures
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1402
   assemblies:
   - DrawnUi.Maui
@@ -2987,7 +2987,7 @@ items:
   type: Field
   source:
     id: SliderHeightProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1408
   assemblies:
   - DrawnUi.Maui
@@ -3010,7 +3010,7 @@ items:
   type: Property
   source:
     id: SliderHeight
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1411
   assemblies:
   - DrawnUi.Maui
@@ -3035,7 +3035,7 @@ items:
   type: Field
   source:
     id: MinProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1417
   assemblies:
   - DrawnUi.Maui
@@ -3058,7 +3058,7 @@ items:
   type: Property
   source:
     id: Min
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1423
   assemblies:
   - DrawnUi.Maui
@@ -3085,7 +3085,7 @@ items:
   type: Field
   source:
     id: MaxProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1429
   assemblies:
   - DrawnUi.Maui
@@ -3108,7 +3108,7 @@ items:
   type: Property
   source:
     id: Max
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1435
   assemblies:
   - DrawnUi.Maui
@@ -3135,7 +3135,7 @@ items:
   type: Field
   source:
     id: StartProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1441
   assemblies:
   - DrawnUi.Maui
@@ -3158,7 +3158,7 @@ items:
   type: Property
   source:
     id: Start
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1449
   assemblies:
   - DrawnUi.Maui
@@ -3185,7 +3185,7 @@ items:
   type: Field
   source:
     id: EndProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1481
   assemblies:
   - DrawnUi.Maui
@@ -3208,7 +3208,7 @@ items:
   type: Property
   source:
     id: End
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1493
   assemblies:
   - DrawnUi.Maui
@@ -3235,7 +3235,7 @@ items:
   type: Field
   source:
     id: StartThumbXProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1507
   assemblies:
   - DrawnUi.Maui
@@ -3258,7 +3258,7 @@ items:
   type: Property
   source:
     id: StartThumbX
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1510
   assemblies:
   - DrawnUi.Maui
@@ -3283,7 +3283,7 @@ items:
   type: Field
   source:
     id: EndThumbXProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1516
   assemblies:
   - DrawnUi.Maui
@@ -3306,7 +3306,7 @@ items:
   type: Property
   source:
     id: EndThumbX
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1519
   assemblies:
   - DrawnUi.Maui
@@ -3331,7 +3331,7 @@ items:
   type: Field
   source:
     id: StepProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1525
   assemblies:
   - DrawnUi.Maui
@@ -3354,7 +3354,7 @@ items:
   type: Property
   source:
     id: Step
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1531
   assemblies:
   - DrawnUi.Maui
@@ -3381,7 +3381,7 @@ items:
   type: Field
   source:
     id: RangeMinProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1537
   assemblies:
   - DrawnUi.Maui
@@ -3404,7 +3404,7 @@ items:
   type: Property
   source:
     id: RangeMin
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1540
   assemblies:
   - DrawnUi.Maui
@@ -3429,7 +3429,7 @@ items:
   type: Field
   source:
     id: ValueStringFormatProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1546
   assemblies:
   - DrawnUi.Maui
@@ -3452,7 +3452,7 @@ items:
   type: Property
   source:
     id: ValueStringFormat
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1550
   assemblies:
   - DrawnUi.Maui
@@ -3477,7 +3477,7 @@ items:
   type: Field
   source:
     id: MinMaxStringFormatProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1556
   assemblies:
   - DrawnUi.Maui
@@ -3500,7 +3500,7 @@ items:
   type: Property
   source:
     id: MinMaxStringFormat
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1560
   assemblies:
   - DrawnUi.Maui
@@ -3525,7 +3525,7 @@ items:
   type: Field
   source:
     id: AvailableWidthAdjustmentProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1566
   assemblies:
   - DrawnUi.Maui
@@ -3548,7 +3548,7 @@ items:
   type: Property
   source:
     id: AvailableWidthAdjustment
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1572
   assemblies:
   - DrawnUi.Maui
@@ -3575,7 +3575,7 @@ items:
   type: Field
   source:
     id: OrientationProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1578
   assemblies:
   - DrawnUi.Maui
@@ -3598,7 +3598,7 @@ items:
   type: Property
   source:
     id: Orientation
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1587
   assemblies:
   - DrawnUi.Maui
@@ -3628,7 +3628,7 @@ items:
   type: Field
   source:
     id: IgnoreWrongDirectionProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1593
   assemblies:
   - DrawnUi.Maui
@@ -3651,7 +3651,7 @@ items:
   type: Property
   source:
     id: IgnoreWrongDirection
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1602
   assemblies:
   - DrawnUi.Maui
@@ -3678,7 +3678,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1612
   assemblies:
   - DrawnUi.Maui
@@ -3710,7 +3710,7 @@ items:
   type: Method
   source:
     id: OnEndChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1679
   assemblies:
   - DrawnUi.Maui
@@ -3732,7 +3732,7 @@ items:
   type: Method
   source:
     id: OnStartChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1684
   assemblies:
   - DrawnUi.Maui
@@ -3754,7 +3754,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1689
   assemblies:
   - DrawnUi.Maui
@@ -3779,7 +3779,7 @@ items:
   type: Event
   source:
     id: StartChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1697
   assemblies:
   - DrawnUi.Maui
@@ -3802,7 +3802,7 @@ items:
   type: Event
   source:
     id: EndChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1698
   assemblies:
   - DrawnUi.Maui
@@ -3825,7 +3825,7 @@ items:
   type: Method
   source:
     id: AdjustToStepValue
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1700
   assemblies:
   - DrawnUi.Maui
@@ -3859,7 +3859,7 @@ items:
   type: Method
   source:
     id: RecalculateValues
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1709
   assemblies:
   - DrawnUi.Maui
@@ -3881,7 +3881,7 @@ items:
   type: Method
   source:
     id: MoveEndThumbHere
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1725
   assemblies:
   - DrawnUi.Maui
@@ -3909,7 +3909,7 @@ items:
   type: Method
   source:
     id: MoveStartThumbHere
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1739
   assemblies:
   - DrawnUi.Maui
@@ -3937,7 +3937,7 @@ items:
   type: Property
   source:
     id: IsPressed
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1838
   assemblies:
   - DrawnUi.Maui
@@ -3962,7 +3962,7 @@ items:
   type: Method
   source:
     id: ConvertOffsetsToValues
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 1946
   assemblies:
   - DrawnUi.Maui

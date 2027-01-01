@@ -24,7 +24,7 @@ items:
   type: Class
   source:
     id: RefreshIndicator
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 101
   assemblies:
   - DrawnUi.Maui
@@ -1332,7 +1332,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -1357,7 +1357,7 @@ items:
   type: Field
   source:
     id: OrientationProperty
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 110
   assemblies:
   - DrawnUi.Maui
@@ -1380,7 +1380,7 @@ items:
   type: Property
   source:
     id: Orientation
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 129
   assemblies:
   - DrawnUi.Maui
@@ -1407,7 +1407,7 @@ items:
   type: Method
   source:
     id: UpdateOrientation
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 135
   assemblies:
   - DrawnUi.Maui
@@ -1432,7 +1432,7 @@ items:
   type: Method
   source:
     id: SetDragRatio
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 157
   assemblies:
   - DrawnUi.Maui
@@ -1471,7 +1471,7 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 234
   assemblies:
   - DrawnUi.Maui
@@ -1496,7 +1496,7 @@ items:
   type: Method
   source:
     id: SetAnimationState
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 242
   assemblies:
   - DrawnUi.Maui
@@ -1524,7 +1524,7 @@ items:
   type: Property
   source:
     id: VisibleRatio
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 247
   assemblies:
   - DrawnUi.Maui
@@ -1549,7 +1549,7 @@ items:
   type: Method
   source:
     id: OnIsRunningChanged
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 249
   assemblies:
   - DrawnUi.Maui
@@ -1577,7 +1577,7 @@ items:
   type: Property
   source:
     id: IsRunning
-    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
+    path: C:\dnx\docs16\DrawnUi\src\Shared\DrawnUi\Controls\PlayFrames\RefreshIndicator.cs
     startLine: 258
   assemblies:
   - DrawnUi.Maui
