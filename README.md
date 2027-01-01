@@ -1,6 +1,6 @@
 # DrawnUI for .NET
 
-![DrawnUI for .NET: the Hello app in WPF windows and in .NET MAUI on Android phones](.github/images/banner.png)
+![DrawnUI for .NET: the Hello app in WPF windows and in .NET MAUI on Android phones](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Net/main/.github/images/banner.png)
 
 ![NuGet DrawnUi.Net](https://img.shields.io/nuget/v/DrawnUi.Net.svg)
 ![License](https://img.shields.io/github/license/DrawnUi/DrawnUi.Net.svg)
@@ -17,9 +17,9 @@ XAML or Razor, the way you already work.
 
 <table>
 <tr>
-<td align="center"><a href="https://helloblazor.drawnui.net"><img src=".github/images/try-hello.jpg" width="260" alt="Hello app in DrawnUI for Blazor"></a><br><a href="https://helloblazor.drawnui.net"><b>Hello app</b></a><br><sub>Blazor sample, same app available for other frameworks</sub></td>
-<td align="center"><a href="https://dungeonblazor.drawnui.net"><img src=".github/images/try-dungeon.jpg" width="260" alt="Dungeon Run game in DrawnUI for Blazor"></a><br><a href="https://dungeonblazor.drawnui.net"><b>Game proto</b></a><br><sub>Blazor pseudo-3D runner</sub></td>
-<td align="center"><a href="https://drawfiddle.com"><img src=".github/images/try-fiddle.jpg" width="260" alt="DrawFiddle playground"></a><br><a href="https://drawfiddle.com"><b>Playground</b></a><br><sub>Write C#, TSX or Rust and run it</sub></td>
+<td align="center"><a href="https://helloblazor.drawnui.net"><img src="https://raw.githubusercontent.com/DrawnUi/DrawnUi.Net/main/.github/images/try-hello.jpg" width="260" alt="Hello app in DrawnUI for Blazor"></a><br><a href="https://helloblazor.drawnui.net"><b>Hello app</b></a><br><sub>Blazor sample, same app available for other frameworks</sub></td>
+<td align="center"><a href="https://dungeonblazor.drawnui.net"><img src="https://raw.githubusercontent.com/DrawnUi/DrawnUi.Net/main/.github/images/try-dungeon.jpg" width="260" alt="Dungeon Run game in DrawnUI for Blazor"></a><br><a href="https://dungeonblazor.drawnui.net"><b>Game proto</b></a><br><sub>Blazor pseudo-3D runner</sub></td>
+<td align="center"><a href="https://drawfiddle.com"><img src="https://raw.githubusercontent.com/DrawnUi/DrawnUi.Net/main/.github/images/try-fiddle.jpg" width="260" alt="DrawFiddle playground"></a><br><a href="https://drawfiddle.com"><b>Playground</b></a><br><sub>Write C#, TSX or Rust and run it</sub></td>
 </tr>
 </table>
 
@@ -102,7 +102,7 @@ Please star ⭐ if you like it!
 * Real 3D models inside your screens: `DrawnUi.Maui.Add3d`, `DrawnUi.Wpf.Add3d`, `DrawnUi.WinUI.Add3d`, `DrawnUi.Android.Add3d`, `DrawnUi.iOS.Add3d`, `DrawnUi.MacCatalyst.Add3d`, `DrawnUi.MacOS.Add3d`, `DrawnUi.OpenTk.Add3d`, `DrawnUi.Blazor.Add3d`, `DrawnUi.Web.Add3d` - see [3D](https://drawnui.net/articles/add3d.html). `DrawnUi.Add3d.Ktx2` adds KTX2 textures.
 * One MAUI XAML file with DrawnUI controls for several apps: `DrawnUi.Wpf.Xaml`, `DrawnUi.WinUI.Xaml`, `DrawnUi.Blazor.Xaml` - see [how to use it](https://github.com/DrawnUi/DrawnUi.Net/blob/main/src/SharedXaml/README.md).
 * .NET MAUI only: `DrawnUi.MauiGraphics`
-* .NET MAUI only: `DrawnUi.Maui.MapsUi` - maps with OpenStreetMap tiles, see its [README](src/Maui/Addons/DrawnUi.Maui.MapsUi/README.md).
+* .NET MAUI only: `DrawnUi.Maui.MapsUi` - maps with OpenStreetMap tiles, see its [README](https://github.com/DrawnUi/DrawnUi.Net/blob/main/src/Maui/Addons/DrawnUi.Maui.MapsUi/README.md).
 * .NET MAUI only: `DrawnUi.Maui.Camera` - [Separate repo](https://github.com/taublast/DrawnUi.Maui.Camera).
 
 ---
