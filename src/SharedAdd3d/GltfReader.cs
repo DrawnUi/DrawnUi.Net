@@ -69,7 +69,7 @@ internal sealed partial class Scene3D
 
     sealed class GltfReader
     {
-        const string Ext = "EXT_meshopt_compression", Khr = "KHR_meshopt_compression", Basis = "KHR_texture_basisu";
+        const string Ext = "EXT_meshopt_compression", Khr = "KHR_meshopt_compression", Basis = "KHR_texture_basisu", WebP = "EXT_texture_webp";
         const int Budget = 256 * 1024 * 1024;
         readonly Dictionary<int,byte[]> _expanded = new();
         readonly HashSet<int> _basisImages = new(), _unused = new();
@@ -179,26 +179,25 @@ internal sealed partial class Scene3D
             }
         }
 
-        int ImageIndex(JsonElement texture) => Extension(texture,Basis,out var ext) && NativeCodecs.Ktx2
+        int ImageIndex(JsonElement texture) => Extension(texture,Basis,out var ext) && NativeCodecs.Ktx2 || Extension(texture,WebP,out ext)
             ? Int(ext,"source") : Int(texture,"source");
 
         void SelectImages(int count)
         {
             foreach (var texture in _textures)
             {
-                if (!Extension(texture,Basis,out var ext)) continue;
-                int image=Int(ext,"source"), fallback=Int(texture,"source");
-                if ((uint)image >= count) throw new InvalidDataException("Invalid Basis image");
-                if (NativeCodecs.Ktx2)
-                {
+                bool basis = Extension(texture,Basis,out var ktx2), webp = Extension(texture,WebP,out var ext);
+                if (!basis && !webp) continue;
+                if (basis && (uint)Int(ktx2,"source") >= count) throw new InvalidDataException("Invalid Basis image");
+                if (webp && (uint)Int(ext,"source") >= count) throw new InvalidDataException("Invalid WebP image");
+                int image = ImageIndex(texture);
+                if (basis && NativeCodecs.Ktx2)
                     _basisImages.Add(image);
-                    _unused.Add(fallback);
-                }
-                else
-                {
-                    if (Required(Basis) || (uint)fallback >= count) throw new NotSupportedException(NativeCodecs.NoKtx2);
-                    _unused.Add(image);
-                }
+                else if (basis && Required(Basis) || (uint)image >= count)
+                    throw new NotSupportedException(NativeCodecs.NoKtx2);
+                _unused.Add(Int(texture,"source"));
+                if (basis) _unused.Add(Int(ktx2,"source"));
+                if (webp) _unused.Add(Int(ext,"source"));
             }
             foreach (var texture in _textures) _unused.Remove(ImageIndex(texture));
         }
@@ -789,41 +788,55 @@ internal sealed partial class Scene3D
     }
 
     /// <summary>PNG / JPEG / WebP through Skia's codecs, as unpremultiplied RGBA.</summary>
-    internal static Image3D DecodeImage(byte[] encoded)
+    internal static unsafe Image3D DecodeImage(byte[] encoded)
     {
         if (encoded == null || encoded.Length == 0)
             return null;
-        if (StraightPixels(encoded) is { } straight)
-            return straight;
-
-        using var image = SKImage.FromEncodedData(encoded);
-        return ImagePixels(image);
+        fixed (byte* file = encoded)
+        {
+            var size = stackalloc uint[2];
+            if (!DecodeImage(file, encoded.Length, null, 0, size))
+                return null;
+            var pixels = new Image3D((int)size[0], (int)size[1]);
+            bool read;
+            fixed (byte* p = pixels.Rgba)
+                read = DecodeImage(file, encoded.Length, p, size[0] * size[1] * 4, size);
+            GC.KeepAlive(pixels);
+            return read ? pixels : null;
+        }
     }
 
     /// <summary>
-    /// A picture with transparency, its colors as the file holds them: read through an image, a fully transparent pixel
-    /// turns black and darkens the edge next to it. Null for one without transparency, or turned by its camera
-    /// orientation, which only the image applies.
+    /// PNG, JPEG, WebP and what else Skia reads, as unpremultiplied RGBA into <paramref name="target"/>; with none, its
+    /// width and height only. False = not a picture. Any thread.
     /// </summary>
-    static Image3D StraightPixels(byte[] encoded)
+    internal static unsafe bool DecodeImage(byte* file, int length, byte* target, uint capacity, uint* size)
     {
-        using var data = SKData.CreateCopy(encoded);
+        if (length <= 0)
+            return false;
+        // The file stays where it is for the whole call: no copy.
+        using var data = SKData.Create((IntPtr)file, length);
         using var codec = SKCodec.Create(data);
-        if (codec == null || codec.Info.AlphaType == SKAlphaType.Opaque || codec.EncodedOrigin != SKEncodedOrigin.TopLeft)
-            return null;
-
-        var info = new SKImageInfo(codec.Info.Width, codec.Info.Height, SKColorType.Rgba8888, SKAlphaType.Unpremul);
-        var pixels = new Image3D(info.Width, info.Height);
-        SKCodecResult result;
-        unsafe
-        {
-            fixed (byte* p = pixels.Rgba)
-                result = codec.GetPixels(info, (IntPtr)p);
-        }
-
-        GC.KeepAlive(pixels);
-        // A cut-off file shows what it has, as the image does.
-        return result is SKCodecResult.Success or SKCodecResult.IncompleteInput or SKCodecResult.ErrorInInput ? pixels : null;
+        if (codec == null)
+            return false;
+        // A camera that was turned: its picture is shown turned.
+        var turned = codec.EncodedOrigin is SKEncodedOrigin.LeftTop or SKEncodedOrigin.RightTop or SKEncodedOrigin.RightBottom or SKEncodedOrigin.LeftBottom;
+        var (w, h) = turned ? (codec.Info.Height, codec.Info.Width) : (codec.Info.Width, codec.Info.Height);
+        if (w <= 0 || h <= 0)
+            return false;
+        (size[0], size[1]) = ((uint)w, (uint)h);
+        if (target == null)
+            return true;
+        if (capacity < (ulong)w * (ulong)h * 4)
+            return false;
+        var info = new SKImageInfo(w, h, SKColorType.Rgba8888, SKAlphaType.Unpremul);
+        // Transparency: the colors as the file holds them. Read through an image, a fully transparent pixel turns black
+        // and darkens the edge next to it. Only the image turns a picture, so a turned one is read through it.
+        if (codec.Info.AlphaType != SKAlphaType.Opaque && codec.EncodedOrigin == SKEncodedOrigin.TopLeft)
+            // A cut-off file shows what it has, as the image does.
+            return codec.GetPixels(info, (IntPtr)target) is SKCodecResult.Success or SKCodecResult.IncompleteInput or SKCodecResult.ErrorInInput;
+        using var image = SKImage.FromEncodedData(data);
+        return image != null && image.Width == w && image.Height == h && image.ReadPixels(info, (IntPtr)target, info.RowBytes);
     }
 
     /// <summary>An image's pixels as unpremultiplied RGBA; null when it has none on the CPU (a GPU-only image).</summary>

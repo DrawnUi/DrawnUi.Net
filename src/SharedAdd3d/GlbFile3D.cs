@@ -31,7 +31,7 @@ public sealed unsafe partial class GlbFile3D : IDisposable
 
     static GlbFile3D Open(byte[] glb)
     {
-        World3DGl.UseKtx2();
+        World3DGl.UsePictures();
         fixed (byte* p = glb)
             return new(World3DGl.dui_glb_open_v1(p, (uint)glb.Length));
     }
@@ -55,7 +55,7 @@ public sealed unsafe partial class GlbFile3D : IDisposable
     public static GlbFile3D Read(byte[] glb)
     {
         ArgumentNullException.ThrowIfNull(glb);
-        World3DGl.UseKtx2();
+        World3DGl.UsePictures();
         fixed (byte* p = glb)
             return new GlbFile3D(World3DGl.dui_glb_read_v1(p, (uint)glb.Length)).Checked();
     }
@@ -130,12 +130,19 @@ public sealed unsafe partial class World3DGl
     static extern void dui_world_transcoder_v1(nint transcode);
 #endif
 
-    static bool _ktx2;
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.SafeDirectories)]
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern void dui_world_decoder_v1(delegate* unmanaged[Cdecl]<byte*, uint, byte*, uint, uint*, uint> decode);
 
-    /// <summary>KTX2 pictures through the package DrawnUi.Add3d.Ktx2, where it is a library of its own.</summary>
-    internal static void UseKtx2()
+    static bool _pictures3D;
+
+    /// <summary>
+    /// Before the native library reads a file or a picture: PNG, JPEG and WebP come from the app's SkiaSharp, KTX2 from
+    /// the package DrawnUi.Add3d.Ktx2 where it is a library of its own.
+    /// </summary>
+    internal static void UsePictures()
     {
-        if (_ktx2)
+        if (_pictures3D)
             return;
 
 #if !(IOS || MACCATALYST || MACOS || BROWSER)
@@ -143,7 +150,25 @@ public sealed unsafe partial class World3DGl
             dui_world_transcoder_v1(transcode);
 #endif
 
-        _ktx2 = true;
+        dui_world_decoder_v1(&DecodePicture);
+        _pictures3D = true;
+    }
+
+    /// <summary>
+    /// The native library asks for a picture, from any thread: first for its size alone (<paramref name="target"/> null),
+    /// then for its unpremultiplied RGBA. 1 = done, 0 = not a picture; an exception never leaves it.
+    /// </summary>
+    [UnmanagedCallersOnly(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    static uint DecodePicture(byte* file, uint length, byte* target, uint capacity, uint* size)
+    {
+        try
+        {
+            return Scene3D.DecodeImage(file, (int)length, target, capacity, size) ? 1u : 0u;
+        }
+        catch
+        {
+            return 0;
+        }
     }
 
     /// <summary>ImportGlb of a file read ahead, which is used up.</summary>
@@ -161,13 +186,13 @@ public sealed unsafe partial class World3DGl
         return Imported(result, length, copies);
     }
 
-    /// <summary>A map from an image file: PNG, JPEG, or KTX2 with the package DrawnUi.Add3d.Ktx2,
+    /// <summary>A map from an image file: PNG, JPEG, WebP, or KTX2 with the package DrawnUi.Add3d.Ktx2,
     /// which stays compressed on the GPU with the mipmaps it brings. For a material without this map yet.</summary>
     public void SetMapFile(int index, Map slot, byte[] file, bool repeat = true)
     {
         CheckLive();
         ArgumentNullException.ThrowIfNull(file);
-        UseKtx2();
+        UsePictures();
         fixed (byte* p = file)
             if (index < 0 || dui_world_map_file_v1(_id, (uint)index, (uint)slot, p, (uint)file.Length, repeat ? 1u : 0u) == 0)
                 throw new ArgumentException(IsKtx2(file) && !NativeCodecs.Ktx2

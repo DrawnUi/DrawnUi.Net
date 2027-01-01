@@ -150,7 +150,7 @@ public sealed unsafe partial class World3DGl
         if (copies < 1 || copies > 1_000_000) throw new ArgumentOutOfRangeException(nameof(copies));
         CheckLive();
         if (glb.IsEmpty) throw new InvalidDataException("Cannot import GLB: file is empty.");
-        UseKtx2();
+        UsePictures();
         byte* result;
         uint length;
         fixed (byte* bytes = glb)
