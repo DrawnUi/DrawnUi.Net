@@ -99,12 +99,14 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 ## What's New 1.10.9.20
 
   * Double tap, or any number of taps, in one line: `OnTapped(2, ...)` in C#, `AddGestures.CommandMultiTapped` in MAUI XAML. A short tap stays a tap while your app is busy
+  * Taps react to a finger, a pen and the left mouse button; a right click is free for your context menu
   * A long press belongs to a finger that rests: once a finger has moved 16 points, it only scrolls or drags. Works the same on phones and in browser
   * Hold a row for a moment, then drag it: the drag stays with that row
   * Lists keep their place when rows are added or removed at the top, and rows take their right places at once after an insert, a replacement or a removal; snapping lists come to rest on an item, and ScrollToIndex works before the first frame too
   * `ScrollToTop` and `ScrollToBottom` go to the first and last item of lists of any size
   * Lists with rows of different heights reach their last row, also when a row changes its size on screen, and a list pulled past its edge springs back
   * SkiaScroll with a Header or Footer: a tap always goes to the control you see at that place
+  * SkiaRichLabel: numbered lists start at the number you write, and quotes and links with bold or italic words show all their text
   * SkiaEditor: drag the mouse to select text, and a click puts the caret at the nearest letter edge
   * Native text fields: on iOS a tap puts the caret under the finger; on Android the Enter key follows ReturnType and the field keeps the caret in view. The focused field moves above the phone keyboard
   * Screen readers read every text of a list row, walk whole lists, and read a text field with its name, text and hint
@@ -112,11 +114,17 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * SkiaButton in MAUI apps is blue until you set a color, same as on every other platform
   * SkiaCarousel follows slow drags, shows slides added while it is on screen, and turns with the arrow keys
   * SkiaWheelPicker rests on the chosen row at any height and shows your own ItemTemplate; pull-to-refresh started from code shows its indicator above the list
+  * Easing shapes TranslateToAsync, ScaleToAsync, RotateToAsync, FadeToAsync and color animations
   * SkiaImage effects: Brightness 1 shows a picture as it is, Darken and Lighten take a share from 0 to 1, and InvertColors inverts the colors
   * Shader effects give GPU memory of their pictures back as soon as their control goes away
+  * Path shapes with a stroke fill their box exactly, with the stroke inside, as rectangles do
   * Web (Blazor and pure WebAssembly): touch input stays exact when iPhone Safari takes a finger for its own page swipe
+  * Pure WebAssembly: two fingers pinch to zoom in zoom controls and scrolls
   * WPF: bindings use the mode each property declares, and Tab moves between native and drawn controls
+  * MAUI on Windows: closed canvases give their memory back at once
   * Mac Catalyst: MAUI apps open centered, at the size you set with `DesktopWindow`, fixed size included
+  * Mac Catalyst: KeyboardManager reports the Delete key
+  * Upgrading stroked path icons: a `SkiaShape` with `Type="Path"` and a `StrokeWidth` now fills its box, so icons can look slightly larger or smaller. Adjust `WidthRequest` / `HeightRequest` where you tuned them by eye
   * Upgrading: SkiaCarousel.LinearSpeedMs is real time on every screen. If you tuned it by eye on a phone, divide your value by that phone's density to keep the same speed
 
 ### 1.10.9.19
