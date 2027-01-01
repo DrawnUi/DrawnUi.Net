@@ -9,13 +9,13 @@ description: "Render glTF models with gestures, effects and animations inside yo
 
 Real 3D models, live, inside your DrawnUI screens: they scroll with the page, take taps, and share the GPU your UI already uses. No WebView, no native 3D view, no game engine.
 
-The 3D add-on runs everywhere DrawnUI runs: .NET MAUI (Android, iOS, Mac, Windows), WPF, OpenTK (Windows, Linux), Blazor, pure WebAssembly, React, and Rust (Windows, macOS, Linux, iOS, Android, web). It draws glTF models with their skeleton animations, shapes made in code and images on 3D surfaces, through the GPU context Skia already uses, so a 3D control lays out, scrolls, caches and takes gestures like any other control.
+The 3D add-on runs everywhere DrawnUI runs: .NET MAUI, WPF, WinUI 3, Android, iOS, Mac Catalyst and macOS without MAUI, OpenTK on Windows, Linux and macOS, Blazor, pure WebAssembly, React, and Rust (Windows, macOS, Linux, iOS, Android, web). It draws glTF models with their skeleton animations, shapes made in code, images on 3D surfaces and whole 3D worlds, through the GPU context Skia already uses, so a 3D control lays out, scrolls, caches and takes gestures like any other control.
 
 <a href="https://add3d.drawnui.net"><img src="../images/add3d-hero.jpg" alt="Real 3D, right in your UI: a shop list with 3D thumbnails, a globe with a pin on London, a loyalty card and dice, drawn by DrawnUI" width="100%" /></a>
 
 ## Try in browser
 
-One gallery, seven heads, same code shape. Open it in your browser:
+One gallery, same code shape in every framework. Open it in your browser:
 
 <p>
 <a class="btn btn-primary" href="https://add3dnet.drawnui.net">.NET · WebAssembly</a>
@@ -24,7 +24,7 @@ One gallery, seven heads, same code shape. Open it in your browser:
 <a class="btn btn-primary" href="https://add3d.drawnui.net">Rust</a>
 </p>
 
-MAUI, WPF and OpenTK run the same gallery as apps: see [Samples](#samples).
+The other hosts run the same gallery as apps: see [Samples](#samples).
 
 ## Hello 3D
 
@@ -72,13 +72,18 @@ SkiaModel3D::new(include_bytes!("assets/dragon.glb"))
 
 ## Install
 
-Add the package for your framework and head, then use the controls. There is no startup registration.
+Add the package for your framework and host, then use the controls. There is no startup registration.
 
-| Framework | Head | Package | Draws with |
+| Framework | Host | Package | Draws with |
 |---|---|---|---|
-| DrawnUI for .NET | .NET MAUI: Android, iOS, Mac Catalyst, Windows | `DrawnUi.Maui.Add3d` | Vulkan on Android, Metal on iOS and Mac, ANGLE on Windows |
+| DrawnUI for .NET | .NET MAUI: Android, iOS, Mac Catalyst, Windows | `DrawnUi.Maui.Add3d` | Vulkan or OpenGL ES on Android, Metal on iOS and Mac, ANGLE on Windows |
 | | WPF | `DrawnUi.Wpf.Add3d` | ANGLE |
-| | OpenTK: Windows, Linux | `DrawnUi.OpenTk.Add3d` | OpenGL 3.3 or newer |
+| | WinUI 3 | `DrawnUi.WinUI.Add3d` | ANGLE |
+| | Android | `DrawnUi.Android.Add3d` | Vulkan or OpenGL ES |
+| | iOS | `DrawnUi.iOS.Add3d` | Metal |
+| | Mac Catalyst | `DrawnUi.MacCatalyst.Add3d` | Metal |
+| | macOS | `DrawnUi.MacOS.Add3d` | Metal |
+| | OpenTK: Windows, Linux, macOS | `DrawnUi.OpenTk.Add3d` | OpenGL 3.3 or newer |
 | | Blazor WebAssembly | `DrawnUi.Blazor.Add3d` | WebGL2 |
 | | Pure WebAssembly | `DrawnUi.Web.Add3d` | WebGL2 |
 | DrawnUI for Rust | Windows, Linux, macOS, iOS, Android, Web | crate `drawnui-add3d` | OpenGL, Metal, Vulkan, WebGL2 |
@@ -93,9 +98,9 @@ The controls, properties and methods have the same names in every framework, in 
 | Method | `PlayOnce("Wave")` | `PlayOnce("Wave")` | `play_once("Wave")` |
 | Tap | `.OnTapped3D((me, hit) => ...)` | `Tapped3D={(me, hit) => ...}` | `.on_tapped_3d(\|me, app, cx, hit\| ...)` |
 
-The text below uses the C# names; every example comes in all three languages.
+The text below uses C# names.
 
-On .NET desktop heads the canvas draws with `RenderingMode = RenderingModeType.Accelerated`: the 3D pass uses the canvas's GPU context.
+On .NET desktop hosts the canvas draws with `RenderingMode = RenderingModeType.Accelerated`: the 3D pass uses the canvas's GPU context.
 
 ## Samples
 
@@ -109,11 +114,16 @@ The 3D gallery is the same app in every framework:
 | DrawnUI for .NET, Blazor WebAssembly | browser | [Add3dGallery](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Blazor/Samples/Add3dGallery) | [add3dblazor.drawnui.net](https://add3dblazor.drawnui.net) |
 | DrawnUI for .NET, MAUI | Android, iOS, Mac, Windows | [Add3dGalleryMaui](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Maui/Samples/Add3dGalleryMaui) | run the sample |
 | DrawnUI for .NET, WPF | Windows | [Add3dGalleryWpf](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wpf/Samples/Add3dGalleryWpf) | run the sample |
+| DrawnUI for .NET, WinUI 3 | Windows | [Add3dGalleryWinUI](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/WinUI/Samples/Add3dGalleryWinUI) | run the sample |
+| DrawnUI for .NET, native Android | Android | [Add3dGalleryAndroid](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Android/Samples/Add3dGalleryAndroid) | run the sample |
+| DrawnUI for .NET, native iOS | iOS | [Add3dGalleryIos](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/iOS/Samples/Add3dGalleryIos) | run the sample |
+| DrawnUI for .NET, Mac Catalyst | Mac | [Add3dGalleryMacCatalyst](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/MacCatalyst/Samples/Add3dGalleryMacCatalyst) | run the sample |
+| DrawnUI for .NET, native macOS | Mac | [Add3dGalleryMacOS](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/MacOS/Samples/Add3dGalleryMacOS) | run the sample |
 | DrawnUI for .NET, OpenTK | Windows, Linux | [Add3dGalleryOpenTk](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/OpenTk/Samples/Add3dGalleryOpenTk) | run the sample |
 | DrawnUI for Rust | Windows, macOS, Linux, iOS, Android, browser | [examples/gallery3d](https://github.com/DrawnUi/DrawnUi.Rust/tree/main/examples/gallery3d) | [add3d.drawnui.net](https://add3d.drawnui.net) |
 | DrawnUi.React | browser | [samples/add3d](https://github.com/DrawnUi/DrawnUi.React/tree/master/samples/add3d) | [add3dreact.drawnui.net](https://add3dreact.drawnui.net) |
 
-The five .NET versions share one gallery: [Add3dGallery.Shared](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Shared/Samples/Add3dGallery.Shared).
+All .NET versions share one gallery: [Add3dGallery.Shared](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Shared/Samples/Add3dGallery.Shared).
 
 ## Why it is different
 
@@ -147,13 +157,25 @@ Use `SKMesh` for effects. Use the 3D add-on for objects.
 - Product viewers: furniture, shoes, gadgets you turn with a finger, with fabric swatches and prices.
 - Model that answers a tap, avatar beside a form, reward chest, globe with pins, card that flips.
 - Games: 3D characters and elements inside a 2D game.
+- Whole places you move through, with your own camera, sun, weather and reflections: see [World3D](world3d.md).
 
-For a full 3D world with a free camera, physics and shadows, use a game engine. Vector illustrations and designer animations stay Lottie or SVG.
+Vector illustrations and designer animations stay Lottie or SVG.
 
-## Two controls
+## Three controls
 
 - **`SkiaModel3D`**: one model framed by its own camera.
 - **`SkiaScene3D`**: one 3D layer over 2D content. Objects are placed in the layer's points like sprites, each with its own animation, and the whole layer draws in one pass.
+- **`SkiaWorld3D`** (.NET; `World3D` in Rust): a whole place you move through, with its own camera, sun and weather, and your DrawnUI controls on top.
+
+In the Isles sample you steer a small boat between tropical islands. Navigation lights glow on the rails, buoys blink, the hull leaves a wake, and rain and fog roll in when the weather turns. The steering wheel and buttons over it are ordinary DrawnUI controls. [World3D](world3d.md) shows how to build a place like that.
+
+World3D ships inside the same packages. A .NET browser app switches it on with one property in its project file:
+
+```xml
+<PropertyGroup>
+  <Add3DEnableWorld>true</Add3DEnableWorld>
+</PropertyGroup>
+```
 
 ## Showing a model
 
@@ -373,9 +395,29 @@ if let Some(mut layer) = cx.get_mut(app.layer) {
 - `Play`, `PlayOnce`, `Hold`, `SetSpeed` and `AnimationEnded` work per object, `SetMaterialColor` and `SetMaterialImage` per object and material.
 - `Tapped3D` tells which object, node and material was hit.
 
-### Objects in full 3D
+### Outline the selected part
 
-> **In development** (DrawnUi.Net branch add3d-daylight, not in a release yet).
+Show what the user tapped: an outline around a whole object or around one of its parts. The names are the ones `Tapped3D` gives you.
+
+# [.NET](#tab/net)
+
+```csharp
+scene.SetSelectionOutline("car", "door_left", width: 3, Colors.Orange);
+scene.SetSelectionOutline(null, null, 0, Colors.Transparent); // back to the layer's own outline
+```
+
+# [Rust](#tab/rust)
+
+```rust
+scene.set_selection_outline(Some(("car", Some("door_left"))), 3.0, Color::ORANGE);
+scene.set_selection_outline(None, 0.0, Color::BLACK); // back to the layer's own outline
+```
+
+---
+
+Pass no part name to outline the whole object. Removing the object clears its outline.
+
+### Objects in full 3D
 
 Besides objects on the 2D field, `SkiaScene3D` places objects in world units (y up, as in glTF) with a camera the app sets:
 
@@ -404,7 +446,7 @@ scene.SetNodePose("case", "lid", translation: null, degrees: new(70, 0, 0)); // 
 | `Look.Toon` | two tones, lit and shade, like a cartoon |
 | `Look.Flat` | each color as it is: an illustration |
 
-`OutlineWidth` and `OutlineColor` draw an ink line around every shape; Toon or Flat with an outline gives a drawn look. Looks switch live: models, positions and animations stay. `Antialias = true` smooths edges per control; it costs GPU time, so keep it for large controls.
+`OutlineWidth` and `OutlineColor` draw an ink line around every shape; Toon or Flat with an outline gives a drawn look. Looks switch live: models, positions and animations stay. Edges are smooth from the start, with 4 samples a pixel. Set `Antialias = false` to turn that off for one control, or choose the level for every model and scene with `Add3dSettings.Antialias = Antialias3D.X2` (`Off`, `X2` or `X4`).
 
 ## SkSL shaders on 3D surfaces
 
@@ -465,8 +507,6 @@ model.GlowShader = """
 
 ### Post passes and depth of field
 
-> **In development** (DrawnUi.Net branch add3d-daylight; DrawnUI for Rust has same features in development). OpenGL and WebGL2 only for now.
-
 `PostChain` on `SkiaModel3D` and `SkiaScene3D` runs 1 to 16 SkSL passes over finished 3D image, in order:
 
 ```csharp
@@ -483,45 +523,113 @@ scene.DepthOfField = new DepthOfField(FocusDistance: 2.4f, FocusRange: .4f);
 - `Divisor` 1, 2 or 4 runs pass at lower resolution; last pass runs at full size.
 - Final color includes built-in effects, before bloom and tone mapping. `null` turns chain off.
 - `DepthOfField(FocusDistance, FocusRange = .36, Aperture = .087, MaxBlur = .035)`: focus distance and sharp range in scene units, aperture and maximum blur as fractions of image height. `null` turns it off. Sharp foreground over blurred background keeps hard edge.
-- Not on Vulkan or Metal yet.
 
-Watch sample (in development, add3d-daylight): `src/Shared/Samples/Atelier` with `src/OpenTk/Samples/AtelierOpenTk` and `src/Wasm/Samples/AtelierWeb` uses full 3D placement, attached animated parts, exploded inspection, depth of field and custom scan passes. Lacquer and brushed finishes are approximated; no physical refraction.
+Watch sample [Atelier](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Shared/Samples/Atelier), with a [desktop](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/OpenTk/Samples/AtelierOpenTk) and a [browser](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Wasm/Samples/AtelierWeb) app, uses full 3D placement, attached animated parts, exploded inspection, depth of field and custom scan passes.
 
-## In development: materials, loading and animation
+## Materials
 
-> [!NOTE]
-> In development, not in a released package yet. Rust names first, .NET names where the .NET side has them.
+These settings come from your glTF file, or you set them from code. In `SkiaScene3D` the same methods take the object name first.
 
-### Materials
+# [.NET](#tab/net)
 
-- **Glossy top coat**: `set_material_clearcoat(name, Some((strength, roughness)))` (Rust), `SetMaterialClearcoat` (.NET). Values 0..1, strength 0 = off, `None` restores the glTF values. Reads `KHR_materials_clearcoat` factors, no clearcoat maps.
-- **Brushed metal**: anisotropy strength and rotation (radians), `SetMaterialAnisotropy` in .NET. No maps.
-- **Glass**: `set_material_transmission(material, Some((amount, ior, thickness)))`, `SetMaterialTransmission` in .NET; reads `KHR_materials_transmission`, `KHR_materials_ior` and volume thickness. It refracts what is behind on screen, rough glass blurs it; glass seen through glass is not modeled. OpenGL and WebGL2.
-- **Vertex colors**: glTF `COLOR_0` multiplies the base color. Custom SkSL color slots ignore it.
-- **Product finishes**: glTF `KHR_materials_variants`: Rust `GltfAsset3D::variant_names` and `resolve_variant`; .NET `SkiaModel3D.VariantNames`, a constructor taking the variant name, and `SkiaScene3D.Model` overloads with a variant.
-- **Texture placement**: `KHR_texture_transform` per PBR map, Rust and .NET. Maps on different UV sets: OpenGL and WebGL2.
-- **Studio lights in reflections**: `EnvironmentImage::from_hdr_with_panels(bytes, max_width, &[StudioPanel { center, size, roll, feather, radiance }])` paints softboxes into the HDR before filtering, so they light the scene and show in reflections.
+```csharp
+model.SetMaterialClearcoat("paint", (Strength: 1f, Roughness: .05f));
+model.SetMaterialAnisotropy("dial", (Strength: .8f, RotationRadians: 0f));
+model.SetMaterialTransmission("window", (Amount: 1f, Ior: 1.5f, Thickness: .1f));
 
-### Shapes
+model.SetMaterialClearcoat("paint", null); // back to what the file had
+```
 
-- `Mesh3D::lathe_smooth(..)` / `Mesh3D.LatheSmooth`: turned shapes with smooth bands (lenses, crystals), brushed reflections run all the way around; `lathe(..)` keeps sharp corners.
+# [Rust](#tab/rust)
 
-### Loading
+```rust
+model.set_material_clearcoat("paint", Some((1.0, 0.05)));
+model.set_material_anisotropy("dial", Some((0.8, 0.0)));
+model.set_material_transmission("window", Some((1.0, 1.5, 0.1)));
 
-- **Files next to the model**: `GltfAsset3D::resolve(document_bytes, |uri| -> Option<&[u8]>)` hands over external buffers and images by exact URI from data you bundled or preloaded; no file or network access of its own. A missing or short file is an error naming the URI. Reuse one decoded asset with `SkiaModel3D::from_asset(&asset)` and `SkiaScene3D::new().model_asset("part", &asset)`.
-- **Sparse accessors** are read.
-- **Compressed geometry**: `EXT_meshopt_compression` and `KHR_meshopt_compression` v1. In .NET on Windows through the shared native library.
-- **Compressed textures**: Cargo feature `ktx2` loads `KHR_texture_basisu` (ETC1S, UASTC LDR, Zstd), decoded to RGBA8 on load. Without the feature, a model that lists it as optional loads its PNG/JPEG fallback. In .NET on Windows through the shared native library.
+model.set_material_clearcoat("paint", None); // back to what the file had
+```
 
-### Animation
+---
 
-- **Curved keyframes**: glTF `CUBICSPLINE` for translation, rotation and scale.
-- **Shape blends (morph targets)**: resting weights are applied on load; animated weights play on the GPU, up to 8 targets per mesh, before skinning.
-- **Freeze a moment**: `pose_at(clip, seconds)` on a model, `pose_at(object, clip, seconds)` on a scene: the main clip holds that time while other layers keep playing. `PoseAt` in .NET.
+- **Clear coat** is a glossy layer over the surface, as on car paint or lacquered wood: strength and roughness, from 0 to 1.
+- **Anisotropy** gives brushed metal its stretched highlights: strength, and direction in radians.
+- **Transmission** is glass. It refracts what is behind it on screen, and rough glass blurs it. Each pane shows the solid objects behind it.
+- **Vertex colors** of the file (`COLOR_0`) multiply the base color.
+- **Product finishes** (`KHR_materials_variants`): list them with `SkiaModel3D.VariantNames(glb)` and pass a name to the constructor, `new SkiaModel3D(glb, "walnut")`. In Rust use `GltfAsset3D::variant_names` and `resolve_variant`.
+- **Texture placement** (`KHR_texture_transform`) works for each map by itself.
+
+### Light it like a studio
+
+An HDR panorama lights your model and shows in its reflections. Add soft boxes to it, as a photographer would:
+
+# [.NET](#tab/net)
+
+```csharp
+model.Environment = new Environment3D(EnvironmentImage.FromHdr(studioHdr, 1024,
+[
+    new StudioPanel(Longitude: -40, Elevation: 35, Width: 50, Height: 20, Radiance: new(6, 6, 6), Feather: 4),
+    new StudioPanel(Longitude: 120, Elevation: 20, Width: 12, Height: 60, Radiance: new(3, 3.2f, 3.6f), Feather: 3),
+]));
+```
+
+---
+
+Sizes and angles are in degrees, seen from the model. `Radiance` is the light of the panel: 1 is white, more is brighter than white.
+
+### Soft shadows
+
+Turn on `Shadows` and choose how smooth their edges are with `ShadowSamples`: 1, 4, 9 or 16.
+
+### Smooth turned shapes
+
+`Mesh3D.LatheSmooth` (`Mesh3D::lathe_smooth` in Rust) turns a profile into a smooth shape, for lenses and crystals. `Lathe` keeps the corners of the profile sharp.
+
+## Loading details
+
+- **New models appear when they are ready.** The picture keeps moving while a model and its shaders load.
+- **Textures** can be JPEG, PNG or WebP in .NET, and JPEG or PNG in Rust. Transparent pictures keep their color at the edges.
+- **Files next to the model** (Rust): `GltfAsset3D::resolve(document_bytes, |uri| ...)` takes external buffers and images from data you bundled or loaded. Reuse one decoded asset with `SkiaModel3D::from_asset(&asset)` and `SkiaScene3D::new().model_asset("part", &asset)`.
+
+### Smaller downloads
+
+Models exported with compression load as they are, so a scene comes down faster.
+
+Compressed shapes and animations (meshopt) come with Add3D, about 10 KB of extra download. Rust apps and .NET phone and desktop apps have them with nothing to add; a .NET browser app adds one line to its project file, shown below. The KTX2 package turns that line on for you.
+
+Compressed textures (KTX2 / Basis) are optional, so only apps that use them carry them. They add about 0.5 MB to the download on Windows, Android and the browser.
+
+# [.NET](#tab/net)
+
+```xml
+<!-- browser apps: compressed shapes and animations -->
+<Add3DEnableWorld>true</Add3DEnableWorld>
+
+<!-- optional: compressed textures -->
+<PackageReference Include="DrawnUi.Add3d.Ktx2" Version="11.0.1" />
+```
+
+# [Rust](#tab/rust)
+
+```toml
+drawnui-add3d = { version = "1.1", features = ["ktx2"] }
+```
+
+---
+
+There is no code to write, and the step is the same on every host. Use the same version as Add3D: browser and Apple builds check it and stop with a message that names both versions. Without the package, a model that needs KTX2 stops with "This model's pictures are KTX2. Add the NuGet package DrawnUi.Add3d.Ktx2.", and a model that also carries JPEG or PNG textures loads with those.
+
+KTX2 reads 2D ETC1S and UASTC LDR textures with sides in multiples of 4, up to 8192. Textures are expanded to RGBA8 when they load, so KTX2 makes the download smaller, while GPU memory stays the same. To compress shapes, export with meshopt.
+
+### Animation details
+
+- **Curved keyframes** (`CUBICSPLINE`) play for translation, rotation and scale.
+- **Shape blends** (morph targets) play on the GPU, up to 8 targets per mesh, together with the skeleton.
+- **Freeze a moment**: `scene.PoseAt("watch", "Assemble", 1.5f)` holds the main clip at that second while other layers keep playing. In Rust models have it too: `pose_at(clip, seconds)`.
 
 ### Fewer draws
 
-- `Model3D::batch_static(|name| bool)` merges chosen opaque parts that share a material, parent and channels into one mesh. The first part's name and pivot stay; absorbed names are gone, so leave out parts that need picking, overrides by name or motion. Parts whose blended shape offsets are all zero batch too.
+In Rust, `Model3D::batch_static(|name| ...)` merges the solid parts you choose that share a material and a parent into one mesh. Keep parts you tap, move or change by name out of it.
 
 ## Performance
 

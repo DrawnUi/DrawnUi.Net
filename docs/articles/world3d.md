@@ -1,15 +1,56 @@
 ---
-description: "World3D for DrawnUI (alpha): whole 3D worlds inside a DrawnUI screen, with weather, time of day, reflections and lamps, in Rust and .NET."
+description: "World3D for DrawnUI: whole 3D worlds inside a DrawnUI screen, with sun, weather, reflections, lamps and animated models, in .NET and Rust."
 ---
 
-# World3D (alpha)
+# World3D
 
-> [!NOTE]
-> World3D is in alpha and not in a released package yet. Names can still change. For a single model or 3D characters on a 2D field, see [3D](add3d.md).
+Open [3D Cars](https://cars.drawnworks.com/?weather=rain&time=night). You get a coast road at night in the rain. Street lamps glow, wet asphalt reflects the headlights, and passing cars blur a little as they go by. That whole scene is one World3D inside an ordinary DrawnUI screen, so anything you put on top of it is plain DrawnUI.
 
-Open [3D cars](https://3dcars.drawnui.net/) and add `?weather=rain&time=night` to the address. You get a coast road at night in the rain. Street lamps glow, the wet asphalt reflects the headlights, and passing cars blur a little as they go by. That whole scene is one World3D inside an ordinary DrawnUI screen, so anything you put on top of it is plain DrawnUI.
+That is what World3D is for. `SkiaModel3D` and `SkiaScene3D` show models inside a 2D screen, see [3D](add3d.md). World3D draws a place you move through: a road, an island, a harbour.
 
-That is what World3D is for. The 3D add-on shows one model or a few characters. World3D draws a place you move through: a road, an island, a harbour.
+## Your first world
+
+A small harbour: water, a lighthouse and a boat that circles it. `Build` makes the scene once, `Frame` runs before each picture and moves things.
+
+```csharp
+using System.Numerics;
+using DrawnUi.Add3d;
+
+int lighthouse = 0, boat = 0;
+
+new SkiaWorld3D
+{
+    HorizontalOptions = LayoutOptions.Fill,
+    VerticalOptions = LayoutOptions.Fill,
+    Camera = new Camera3D(new(0, 5, 11), new(0, 1, 0), 45, .1f, 100),
+    Build = world =>
+    {
+        world.SetLighting(
+            sun: new(-.6f, .8f, .5f),              // where the sun is
+            radiance: new(2.2f, 1.9f, 1.6f),
+            sky: new(.5f, .7f, 1f),
+            ground: new(.25f, .25f, .3f),
+            clear: new(.35f, .6f, .85f),           // background
+            shadowSize: 1024,
+            span: 16);
+
+        world.Add(Mesh3D.Cylinder(8, .1f), new(.01f, .16f, .24f), roughness: .25f);
+        lighthouse = world.Add(Mesh3D.Cylinder(.5f, 3), new(.9f, .88f, .82f));
+        boat = world.Add(Mesh3D.RoundedCuboid(.6f, .4f, 1.4f, .15f), new(.8f, .08f, .04f));
+    },
+    Frame = (view, seconds) =>
+    {
+        view.Transforms[lighthouse] = Matrix4x4.CreateTranslation(0, 1.5f, 0);
+        view.Transforms[boat] = Matrix4x4.CreateTranslation(3.5f, .2f, 0)
+            * Matrix4x4.CreateRotationY(-seconds * .4f);
+    }
+}
+.UpdateNonStop()
+```
+
+`Add` returns the number of the object, and `Transforms[number]` is its place in the world. Colors are linear: 0 is black, 1 is full light. `seconds` counts from the moment the world was made.
+
+`UpdateNonStop` keeps the picture moving. Leave it out for a still scene, and call `Update()` when something changes. A browser app also needs `<Add3DEnableWorld>true</Add3DEnableWorld>` in its project file.
 
 ## One engine, two languages
 
@@ -33,6 +74,60 @@ world.volumetric_fog = Some(VolumetricFog3D { density: 0.036, distance: 135., ..
 
 Rain, lamps, reflections and the rest work the same way. You switch them on and give a few numbers, and the engine does the drawing.
 
+## Bring your own models
+
+Hand the bytes of a `.glb` file to `ImportGlb` in `Build`. Its materials, skeleton and animations come with it.
+
+```csharp
+// in Build
+fox = world.ImportGlb(foxGlb);
+fox.Animator!.Play(fox.Animator.Clip("Run")!.Value);
+
+// in Frame
+view.World!.AdvanceAnimations(elapsed);            // seconds since the last frame
+view.Transforms[fox.Root] = Matrix4x4.CreateTranslation(0, 0, -3);
+```
+
+`PlayOnce` plays a clip and returns, `Hold` stays on its last frame, and `Blend` mixes another clip in. `fox.Clips` lists the names in the file.
+
+For a herd, `ImportGlbCopies(foxGlb, 12)` reads the file once and gives you twelve foxes, each with its own place, pose and clip time.
+
+## Light from a photo of the sky
+
+A Radiance `.hdr` panorama lights the whole world and shows in its reflections. Add every sky of a level while it loads, and fade between them when the day goes on:
+
+```csharp
+// in Build
+morning = world.AddSky(morningHdr);
+evening = world.AddSky(eveningHdr);
+world.SetSky(morning);
+
+// later
+view.World!.SetSky(evening, fadeSeconds: 4);
+```
+
+The sun of `SetLighting` stays yours: choose a direction that fits the picture.
+
+## Rain, steam and dust
+
+```csharp
+// in Build
+rain = world.AddRain(Vector3.Zero, new Rain3D(Count: 4000, Wind: new Vector2(1.5f, 0)));
+world.AddParticles(new(0, 3.2f, 0), new ParticleSystem3D(
+    Count: 120,
+    Extent: new(.1f, 0, .1f),
+    Velocity: new(0, .6f, 0),
+    Spread: new(.15f, .1f, .15f),
+    Acceleration: Vector3.Zero,
+    Lifetime: 3,
+    StartSize: .1f,
+    EndSize: .7f,
+    Color: new(.9f, .9f, .9f, .25f)));
+
+// in Frame: rain follows the camera
+view.World!.SetRainState(rain, view.Camera.Position, seconds);
+```
+
 ## Parts that move together
 
 A boat is made of a hull, a deck, a mast. Hang the parts on one of them, and moving the hull moves the whole boat. Hiding it hides them all.
@@ -54,6 +149,29 @@ world.set_parent(deck, None); // detach again
 ---
 
 Each part keeps its own position relative to its parent. The parent has to be added to the world before its parts.
+
+## Light up a material
+
+Navigation lights, screens and neon signs shine by themselves. Give their material a color and a strength, and it glows even in the dark. Every copy that shares the material lights up together.
+
+# [.NET](#tab/net)
+
+```csharp
+world.SetEmissive(lamp, new Vector3(1f, .6f, .2f), strength: 5f);
+world.SetEmissive(lamp, Vector3.One, strength: 0f); // off
+```
+
+# [Rust](#tab/rust)
+
+```rust
+let lamp = world.material_mut(material_id);
+lamp.set_emissive(Vec3::new(1., 0.6, 0.2), 5.)?;
+lamp.set_emissive(Vec3::ONE, 0.)?; // off
+```
+
+---
+
+An emissive map picks which parts of the surface glow. A glowing material does not light what is around it: add bloom for a halo and a lamp for light.
 
 ## How far to draw
 
@@ -140,20 +258,231 @@ Use `Density3D` only when Min is below Max.
 
 # [.NET](#tab/net)
 
-For native **Off**, set `AdaptiveResolution = false` and global `RenderScale = 1`. Set both sliders to 100% yourself. Disabling adaptive resolution bypasses `MinimumScale` and `MaximumScale`. For **Fixed 70%**, keep `AdaptiveResolution = true`, set both bounds to `0.70f` and clear `Density`. Restore preset density when range opens again.
+To render at native resolution, set `AdaptiveResolution = false` and global `RenderScale = 1`. If your app has Min and Max sliders, set both to 100%. `MinimumScale`, `MaximumScale` and `Density` apply only when adaptive resolution is enabled. For **Fixed 70%**, keep `AdaptiveResolution = true`, set both bounds to `0.70f` and clear `Density`. Restore preset density when range opens again.
 
 # [Rust](#tab/rust)
 
-For native **Off**, set `world.resolution.target_ms = None` and `world.resolution.scale = 1.0`. Clearing target alone freezes current scale, which may still be below native resolution.
+To render at native resolution, set `world.resolution.target_ms = None` and `world.resolution.scale = 1.0`. Clearing target alone freezes current scale, which may still be below native resolution.
 
 ---
 
+## Shade, highlights and close shadows
+
+Three settings make a scene look deeper. Turn on the ones yours needs, in `Build`:
+
+```csharp
+world.SetAmbientOcclusion(new AmbientOcclusion3D(Radius: .6f)); // soft shade in corners
+world.SetHdr(true);                                             // a lamp is brighter than a white wall
+world.SetNearShadows(near: 12, middle: 50);                     // sharp shadows near the camera
+```
+
+They work on every platform, phones included. Each one costs the GPU some time, so try them on the slowest device you support. HDR shows its strength together with bloom: `world.SetPostProcessing(new PostProcessing3D(Bloom: .4f))`.
+
+`ShadowSamples` on the control makes shadow edges softer: 1, 4, 9 or 16.
+
+## More for your world
+
+Smaller pieces, each useful by itself. Pick what your scene needs.
+
+### Groups without a model
+
+Sometimes you want a handle and nothing to draw: a turret that turns, a flock that flies together. A group is an empty point in the world. Hang objects on it, then move, turn or hide the group.
+
+# [.NET](#tab/net)
+
+```csharp
+var flock = world.AddGroup();
+world.SetParent(bird, flock);
+world.SetVisible(flock, false); // hides every bird
+```
+
+# [Rust](#tab/rust)
+
+```rust
+let flock = world.group(None, Mat4::IDENTITY);
+world.set_parent(bird, Some(flock));
+```
+
+---
+
+### Trails and tire marks
+
+A ribbon is a strip that follows a path: skid marks behind a car, a wake behind a boat, a trail behind a spell. Each frame you hand it the points from tail to head, and it draws a smooth strip that gets wider toward the head.
+
+# [.NET](#tab/net)
+
+```csharp
+var marks = world.AddRibbon(capacity: 64, linearRgb: new Vector3(.05f, .05f, .05f));
+world.UpdateRibbon(marks, points, normal: Vector3.UnitY, tailWidth: .1f, headWidth: .3f);
+```
+
+# [Rust](#tab/rust)
+
+```rust
+let mut strip = world.ribbon(64);
+world.add(None, strip.mesh(), material, Mat4::IDENTITY);
+// each frame
+strip.update(&mut world, &points, Vec3::Y, [0.1, 0.3]);
+```
+
+---
+
+For marks on the ground, pass the ground's normal. For a line that always faces the camera, pass the direction from the target to the eye.
+
+### Local light and reflections
+
+Inside a garage or under a bridge the light is different from the open sky. A local zone gives a box of the world its own ground and sky light, fading at the edges, and can add a bright strip that shows in reflections, like a row of ceiling lamps on a car's paint.
+
+# [.NET](#tab/net)
+
+```csharp
+world.SetLocalEnvironment(new LocalEnvironment3D(center, halfSize, fade, ground, sky,
+    Strip0: new ReflectedStrip3D(stripCenter, halfU, halfV, radiance), Strip1: null));
+world.SetLocalEnvironment(null); // back to the open sky
+```
+
+# [Rust](#tab/rust)
+
+```rust
+let mut zone = LocalEnvironment::new(center, half_size, fade, ground, sky)?;
+zone.set_strip(0, Some(ReflectedStrip::new(strip_center, half_u, half_v, radiance)?))?;
+world.set_local_environment(Some(zone));
+world.set_local_environment(None); // back to the open sky
+```
+
+---
+
+### Leaves and grass
+
+Foliage is mostly flat cards with a leaf picture on them. Give the picture a mask, and the empty parts of the card disappear. Leaves stay full when seen from far away.
+
+# [.NET](#tab/net)
+
+```csharp
+var leaves = Texture3D.DecodeWithAlpha(colorBytes, maskBytes); // mask red = opacity
+world.SetSurface(leafMaterial, alphaCutoff: .39f);
+```
+
+# [Rust](#tab/rust)
+
+```rust
+let leaves = Texture::decode_with_alpha(color_jpg, mask_jpg, false)
+    .ok_or("bad images")?
+    .with_alpha_coverage(0.39);
+```
+
+---
+
+### Scatter rocks and trees
+
+Place trees, rocks or grass so they look natural: never too close together, never in a grid. Tell it where things may go, and the same seed gives the same layout every time, in .NET and in Rust alike.
+
+# [.NET](#tab/net)
+
+```csharp
+var points = new Scatter2D(seed: 7, min, max, minSpacing: 2f)
+    .Generate(attempts: 500, p => !IsOnRoad(p));
+```
+
+# [Rust](#tab/rust)
+
+```rust
+let points = Scatter2D::new(7, [-100., -50.], [100., 50.], 2.0)?
+    .generate(500, |p| !is_on_road(p));
+```
+
+---
+
+Each point carries its position and a few random values of its own, handy for size and rotation.
+
+### Change weather while you drive
+
+Clear sky turns to rain, day turns to night. The new look needs shaders the scene has not used yet, and building them takes time. Ask for the new look ahead: World3D gets it ready in the background while the current one keeps drawing, and you switch when it is there.
+
+Put your change in one method and use it twice, first to prepare, then for real.
+
+# [.NET](#tab/net)
+
+```csharp
+bool rainWanted;
+PreparedState3D? rain;
+
+void OnFrame(SkiaWorld3D view, float seconds)
+{
+    if (rainWanted && rain == null)
+        rain = view.PrepareState(ApplyRain);
+
+    if (rain == null || !view.IsStateReady(rain))
+        return;
+
+    ApplyRain(view.World!);
+    rain.Dispose();
+    rain = null;
+    rainWanted = false;
+}
+
+void ApplyRain(World3DGl world)
+{
+    world.SetVolumetricFog(new VolumetricFog3D(Density: .018f, Distance: 60));
+    world.SetEmissive(lamps, new Vector3(1f, .72f, .38f), strength: 2.2f);
+}
+```
+
+`OnFrame` is the `Frame` callback of your `SkiaWorld3D`. Set `rainWanted` whenever you like.
+
+# [Rust](#tab/rust)
+
+```rust
+// when the player asks for rain
+self.rain = Some(world.prepare_state(apply_rain));
+
+// in each frame
+if self.rain.as_ref().is_some_and(|state| world.is_state_ready(state)) {
+    apply_rain(world);
+    self.rain = None;
+}
+```
+
+---
+
+The first call changes only a copy, so the picture on screen stays as it is. It works the same for time of day or another quality level. The method can change lights, fog, effects, materials and what is visible. Add new objects, pictures and particles before it.
+
+In .NET, some settings live on the control itself, such as `DisabledFeatures` or `Smaa`. Inside the method set them on `world`, and when the look is ready set them on the control.
+
+Smooth edges come from one method at a time. `SkiaWorld3D` starts with MSAA. If you choose SMAA instead, turn MSAA off as well: `Msaa = false` and `Smaa = true` on the control, `world.msaa = false` and `world.smaa = true` in Rust. Both together make the picture softer and cost one more pass. In a settings panel, let turning one on turn the other off.
+
+Same code works on every platform. Vulkan, Metal and most OpenGL drivers and browsers build shaders in the background. An OpenGL driver that cannot do this builds them one per frame, and a big one can hold a frame. If your app has a loading screen, prepare the looks you know you will need there.
+
+There is one more switch, off by default: `SpecializedShaders = true` on the control, `world.specialized_shaders = true` in Rust. World3D then makes a smaller shader for each material while the scene draws. The picture stays the same, and each frame costs the GPU a little less.
+
+## Mistakes and weak devices
+
+In .NET, a mistake in your own code stops right away with a message that names it: a camera with a field of view or near and far planes that cannot work, a camera looking straight up or down, a transform that is not a number, an error inside your Build or Frame callback, an empty scene. You find these while you build the app.
+
+A device that cannot draw the scene, because of its driver, its GPU memory or a shader it cannot build, is handled for you. World3D writes one line to `Super.Log`, leaves its own area empty, and the rest of the screen keeps working. It tries again when the canvas gets a new GPU context. `WarmUpAsync` reports such a failure through its task, so you can choose what to show.
+
+A new GPU context always means a new world, on every platform: your `Build` callback runs again and makes the scene from the start. Keep game state, such as score and positions, outside of `Build`.
+
+If the page needs something in that place, put a picture under the 3D control: it shows wherever the scene does not.
+
 ## Where it runs
 
-In the browser it runs on WebGL2, with Rust, Blazor or DrawnUi.Web. On Windows it runs on OpenGL, in WPF, OpenTK, MAUI and Rust apps. Android uses Vulkan and Apple uses Metal. We have checked it in Chrome, on Windows PCs, on a real Android phone, on a Mac, and on a real iPhone.
+In the browser World3D draws with WebGL2, with Blazor, DrawnUi.Web or Rust. On Windows it runs in MAUI, WPF, WinUI 3, OpenTK and Rust apps. Linux uses OpenGL. Android uses Vulkan, or OpenGL ES where Vulkan is not available, and iPhone and Mac use Metal.
 
-On Android, World3D needs a Vulkan canvas (`UseVulkan = true`). Plan a 2D screen for phones that don't have one.
+On Android the choice between Vulkan and OpenGL ES is made for you, also when it has to change while your app runs.
 
-## Before it ships
+## Getting it
 
-World3D is still moving fast, and the full API lives in the `drawnui-3d` skill for now. If you want to build something with it, start from the 3D cars sample. Ask us when the package lands.
+In .NET, World3D is part of the 3D package for your app, listed on the [3D](add3d.md#install) page. For example, for MAUI:
+
+```bash
+dotnet add package DrawnUi.Maui.Add3d
+```
+
+In Rust it is part of the `drawnui-add3d` crate:
+
+```bash
+cargo add drawnui-add3d
+```
+
+For a whole scene to read, open [Isles](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Shared/Samples/Isles), a boat ride between tropical islands, with its [Blazor app](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Blazor/Samples/IslesBlazor).
