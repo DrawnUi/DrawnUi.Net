@@ -1,0 +1,711 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.WorldFeatures3D
+  commentId: T:DrawnUi.Add3d.WorldFeatures3D
+  id: WorldFeatures3D
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.WorldFeatures3D.All
+  - DrawnUi.Add3d.WorldFeatures3D.AmbientOcclusion
+  - DrawnUi.Add3d.WorldFeatures3D.Atmosphere
+  - DrawnUi.Add3d.WorldFeatures3D.Bloom
+  - DrawnUi.Add3d.WorldFeatures3D.Clearcoat
+  - DrawnUi.Add3d.WorldFeatures3D.DepthOfField
+  - DrawnUi.Add3d.WorldFeatures3D.Glow
+  - DrawnUi.Add3d.WorldFeatures3D.Grading
+  - DrawnUi.Add3d.WorldFeatures3D.Hdr
+  - DrawnUi.Add3d.WorldFeatures3D.NearShadows
+  - DrawnUi.Add3d.WorldFeatures3D.None
+  - DrawnUi.Add3d.WorldFeatures3D.ObjectMotion
+  - DrawnUi.Add3d.WorldFeatures3D.Particles
+  - DrawnUi.Add3d.WorldFeatures3D.Planar
+  - DrawnUi.Add3d.WorldFeatures3D.PointLights
+  - DrawnUi.Add3d.WorldFeatures3D.PostProcessing
+  - DrawnUi.Add3d.WorldFeatures3D.Probes
+  - DrawnUi.Add3d.WorldFeatures3D.Rain
+  - DrawnUi.Add3d.WorldFeatures3D.SeaMirror
+  - DrawnUi.Add3d.WorldFeatures3D.Shafts
+  - DrawnUi.Add3d.WorldFeatures3D.Smaa
+  - DrawnUi.Add3d.WorldFeatures3D.Ssr
+  - DrawnUi.Add3d.WorldFeatures3D.VolumetricFog
+  - DrawnUi.Add3d.WorldFeatures3D.Wetness
+  langs:
+  - csharp
+  - vb
+  name: WorldFeatures3D
+  nameWithType: WorldFeatures3D
+  fullName: DrawnUi.Add3d.WorldFeatures3D
+  type: Enum
+  source:
+    id: WorldFeatures3D
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 12
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: World3D render exclusions. Combine flags with |. None preserves configured effects.
+  example: []
+  syntax:
+    content: >-
+      [Flags]
+
+      public enum WorldFeatures3D : uint
+    content.vb: >-
+      <Flags>
+
+      Public Enum WorldFeatures3D As UInteger
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  attributes:
+  - type: System.FlagsAttribute
+    ctor: System.FlagsAttribute.#ctor
+    arguments: []
+- uid: DrawnUi.Add3d.WorldFeatures3D.None
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.None
+  id: None
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: None
+  nameWithType: WorldFeatures3D.None
+  fullName: DrawnUi.Add3d.WorldFeatures3D.None
+  type: Field
+  source:
+    id: None
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 15
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: None = 0
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Atmosphere
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Atmosphere
+  id: Atmosphere
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Atmosphere
+  nameWithType: WorldFeatures3D.Atmosphere
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Atmosphere
+  type: Field
+  source:
+    id: Atmosphere
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 16
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Atmosphere = 1
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Shafts
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Shafts
+  id: Shafts
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Shafts
+  nameWithType: WorldFeatures3D.Shafts
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Shafts
+  type: Field
+  source:
+    id: Shafts
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 17
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Shafts = 2
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.VolumetricFog
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.VolumetricFog
+  id: VolumetricFog
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: VolumetricFog
+  nameWithType: WorldFeatures3D.VolumetricFog
+  fullName: DrawnUi.Add3d.WorldFeatures3D.VolumetricFog
+  type: Field
+  source:
+    id: VolumetricFog
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 18
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: VolumetricFog = 4
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Clearcoat
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Clearcoat
+  id: Clearcoat
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Clearcoat
+  nameWithType: WorldFeatures3D.Clearcoat
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Clearcoat
+  type: Field
+  source:
+    id: Clearcoat
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 19
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Clearcoat = 8
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Ssr
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Ssr
+  id: Ssr
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Ssr
+  nameWithType: WorldFeatures3D.Ssr
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Ssr
+  type: Field
+  source:
+    id: Ssr
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 20
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Ssr = 16
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Planar
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Planar
+  id: Planar
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Planar
+  nameWithType: WorldFeatures3D.Planar
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Planar
+  type: Field
+  source:
+    id: Planar
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 21
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Planar = 32
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Probes
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Probes
+  id: Probes
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Probes
+  nameWithType: WorldFeatures3D.Probes
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Probes
+  type: Field
+  source:
+    id: Probes
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 22
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Probes = 64
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.ObjectMotion
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.ObjectMotion
+  id: ObjectMotion
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: ObjectMotion
+  nameWithType: WorldFeatures3D.ObjectMotion
+  fullName: DrawnUi.Add3d.WorldFeatures3D.ObjectMotion
+  type: Field
+  source:
+    id: ObjectMotion
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 23
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: ObjectMotion = 128
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.PostProcessing
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.PostProcessing
+  id: PostProcessing
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: PostProcessing
+  nameWithType: WorldFeatures3D.PostProcessing
+  fullName: DrawnUi.Add3d.WorldFeatures3D.PostProcessing
+  type: Field
+  source:
+    id: PostProcessing
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 24
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: PostProcessing = 256
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Bloom
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Bloom
+  id: Bloom
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Bloom
+  nameWithType: WorldFeatures3D.Bloom
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Bloom
+  type: Field
+  source:
+    id: Bloom
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 25
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Bloom = 512
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.DepthOfField
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.DepthOfField
+  id: DepthOfField
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: DepthOfField
+  nameWithType: WorldFeatures3D.DepthOfField
+  fullName: DrawnUi.Add3d.WorldFeatures3D.DepthOfField
+  type: Field
+  source:
+    id: DepthOfField
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 26
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: DepthOfField = 1024
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Grading
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Grading
+  id: Grading
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Grading
+  nameWithType: WorldFeatures3D.Grading
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Grading
+  type: Field
+  source:
+    id: Grading
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 27
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Grading = 2048
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.PointLights
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.PointLights
+  id: PointLights
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: PointLights
+  nameWithType: WorldFeatures3D.PointLights
+  fullName: DrawnUi.Add3d.WorldFeatures3D.PointLights
+  type: Field
+  source:
+    id: PointLights
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 28
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: PointLights = 4096
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Glow
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Glow
+  id: Glow
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Glow
+  nameWithType: WorldFeatures3D.Glow
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Glow
+  type: Field
+  source:
+    id: Glow
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 29
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Glow = 8192
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Particles
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Particles
+  id: Particles
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Particles
+  nameWithType: WorldFeatures3D.Particles
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Particles
+  type: Field
+  source:
+    id: Particles
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 30
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Particles = 16384
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Rain
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Rain
+  id: Rain
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Rain
+  nameWithType: WorldFeatures3D.Rain
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Rain
+  type: Field
+  source:
+    id: Rain
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 31
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Rain = 32768
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Wetness
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Wetness
+  id: Wetness
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Wetness
+  nameWithType: WorldFeatures3D.Wetness
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Wetness
+  type: Field
+  source:
+    id: Wetness
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 32
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Wetness = 65536
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Smaa
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Smaa
+  id: Smaa
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Smaa
+  nameWithType: WorldFeatures3D.Smaa
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Smaa
+  type: Field
+  source:
+    id: Smaa
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 33
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Smaa = 131072
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.SeaMirror
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.SeaMirror
+  id: SeaMirror
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: SeaMirror
+  nameWithType: WorldFeatures3D.SeaMirror
+  fullName: DrawnUi.Add3d.WorldFeatures3D.SeaMirror
+  type: Field
+  source:
+    id: SeaMirror
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 34
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: SeaMirror = 262144
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.AmbientOcclusion
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.AmbientOcclusion
+  id: AmbientOcclusion
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: AmbientOcclusion
+  nameWithType: WorldFeatures3D.AmbientOcclusion
+  fullName: DrawnUi.Add3d.WorldFeatures3D.AmbientOcclusion
+  type: Field
+  source:
+    id: AmbientOcclusion
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 35
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: AmbientOcclusion = 524288
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.Hdr
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.Hdr
+  id: Hdr
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: Hdr
+  nameWithType: WorldFeatures3D.Hdr
+  fullName: DrawnUi.Add3d.WorldFeatures3D.Hdr
+  type: Field
+  source:
+    id: Hdr
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 36
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Hdr = 1048576
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.NearShadows
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.NearShadows
+  id: NearShadows
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: NearShadows
+  nameWithType: WorldFeatures3D.NearShadows
+  fullName: DrawnUi.Add3d.WorldFeatures3D.NearShadows
+  type: Field
+  source:
+    id: NearShadows
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 37
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: NearShadows = 2097152
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.WorldFeatures3D.All
+  commentId: F:DrawnUi.Add3d.WorldFeatures3D.All
+  id: All
+  parent: DrawnUi.Add3d.WorldFeatures3D
+  langs:
+  - csharp
+  - vb
+  name: All
+  nameWithType: WorldFeatures3D.All
+  fullName: DrawnUi.Add3d.WorldFeatures3D.All
+  type: Field
+  source:
+    id: All
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 38
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: All = Atmosphere | Shafts | VolumetricFog | Clearcoat | Ssr | Planar | Probes | ObjectMotion | PostProcessing | Bloom | DepthOfField | Grading | PointLights | Glow | Particles | Rain | Wetness | Smaa | SeaMirror | AmbientOcclusion | Hdr | NearShadows
+    return:
+      type: DrawnUi.Add3d.WorldFeatures3D
+    content.vb: All = Atmosphere Or Shafts Or VolumetricFog Or Clearcoat Or Ssr Or Planar Or Probes Or ObjectMotion Or PostProcessing Or Bloom Or DepthOfField Or Grading Or PointLights Or Glow Or Particles Or Rain Or Wetness Or Smaa Or SeaMirror Or AmbientOcclusion Or Hdr Or NearShadows
+references:
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.WorldFeatures3D
+  commentId: T:DrawnUi.Add3d.WorldFeatures3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.WorldFeatures3D.html
+  name: WorldFeatures3D
+  nameWithType: WorldFeatures3D
+  fullName: DrawnUi.Add3d.WorldFeatures3D

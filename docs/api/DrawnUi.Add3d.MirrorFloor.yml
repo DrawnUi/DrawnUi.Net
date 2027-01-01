@@ -21,7 +21,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 165
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     A polished floor under the model that mirrors it: the model drawn a second time upside down below the floor (the
@@ -60,7 +60,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 165
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     A polished floor under the model that mirrors it: the model drawn a second time upside down below the floor (the
@@ -99,7 +99,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 165
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: How much of the model the floor mirrors where it touches it (0.35 by default; 1 = a perfect mirror).
   example: []
@@ -126,7 +126,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 165
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The height where the reflection is gone, as a part of the model's height (0.5 by default).
   example: []
@@ -153,7 +153,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 168
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The default floor (<code>new MirrorFloor()</code> of a struct would otherwise be all zeros).
   example: []

@@ -22,7 +22,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 111
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Light shafts (three.js god rays): the sun's light streaming through the gaps between objects and across the air in front
@@ -63,7 +63,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 111
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Light shafts (three.js god rays): the sun's light streaming through the gaps between objects and across the air in front
@@ -107,7 +107,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 111
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: How bright the shafts are, times the sun's own light (0.6 by default).
   example: []
@@ -134,7 +134,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 111
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: How far the shafts reach from the sun, as a part of the way to each pixel (0.8 by default; 1 = all the way).
   example: []
@@ -161,7 +161,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 111
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The sun's size as a part of the control's height (0.06 by default).
   example: []
@@ -188,7 +188,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 114
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The default shafts (<code>new LightShafts()</code> of a struct would otherwise be all zeros).
   example: []
@@ -202,7 +202,6 @@ items:
 references:
 - uid: DrawnUi.Draw.LightKind.Directional
   commentId: F:DrawnUi.Draw.LightKind.Directional
-  href: DrawnUi.Draw.LightKind.html#DrawnUi_Draw_LightKind_Directional
   name: Directional
   nameWithType: LightKind.Directional
   fullName: DrawnUi.Draw.LightKind.Directional

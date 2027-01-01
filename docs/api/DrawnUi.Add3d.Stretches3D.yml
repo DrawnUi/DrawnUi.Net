@@ -1,0 +1,826 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.Stretches3D
+  commentId: T:DrawnUi.Add3d.Stretches3D
+  id: Stretches3D
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.Stretches3D.#ctor
+  - DrawnUi.Add3d.Stretches3D.#ctor(System.Single,System.Single,System.Single,System.Nullable{System.Int32})
+  - DrawnUi.Add3d.Stretches3D.Error
+  - DrawnUi.Add3d.Stretches3D.Far
+  - DrawnUi.Add3d.Stretches3D.FarMaterial
+  - DrawnUi.Add3d.Stretches3D.Size
+  langs:
+  - csharp
+  - vb
+  name: Stretches3D
+  nameWithType: Stretches3D
+  fullName: DrawnUi.Add3d.Stretches3D
+  type: Struct
+  source:
+    id: Stretches3D
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Stretches3D.cs
+    startLine: 19
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: How <xref href="DrawnUi.Add3d.World3DGl.AddStretches(DrawnUi.Add3d.Mesh3D%2cSystem.Numerics.Vector3%2cDrawnUi.Add3d.Stretches3D%40%2cSystem.Single%2cSystem.Single%2cSystem.Single%2cSystem.Single%2cSystem.Single)" data-throw-if-not-resolved="false"></xref> cuts a surface. Lengths are in the surface's own units.
+  example: []
+  syntax:
+    content: 'public readonly record struct Stretches3D : IEquatable<Stretches3D>'
+    content.vb: Public Structure Stretches3D Implements IEquatable(Of Stretches3D)
+  implements:
+  - System.IEquatable{DrawnUi.Add3d.Stretches3D}
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.Stretches3D.#ctor(System.Single,System.Single,System.Single,System.Nullable{System.Int32})
+  commentId: M:DrawnUi.Add3d.Stretches3D.#ctor(System.Single,System.Single,System.Single,System.Nullable{System.Int32})
+  id: '#ctor(System.Single,System.Single,System.Single,System.Nullable{System.Int32})'
+  parent: DrawnUi.Add3d.Stretches3D
+  langs:
+  - csharp
+  - vb
+  name: Stretches3D(float, float, float, int?)
+  nameWithType: Stretches3D.Stretches3D(float, float, float, int?)
+  fullName: DrawnUi.Add3d.Stretches3D.Stretches3D(float, float, float, int?)
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Stretches3D.cs
+    startLine: 19
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: How <xref href="DrawnUi.Add3d.World3DGl.AddStretches(DrawnUi.Add3d.Mesh3D%2cSystem.Numerics.Vector3%2cDrawnUi.Add3d.Stretches3D%40%2cSystem.Single%2cSystem.Single%2cSystem.Single%2cSystem.Single%2cSystem.Single)" data-throw-if-not-resolved="false"></xref> cuts a surface. Lengths are in the surface's own units.
+  example: []
+  syntax:
+    content: public Stretches3D(float Size = 128, float Far = 250, float Error = 0.4, int? FarMaterial = null)
+    parameters:
+    - id: Size
+      type: System.Single
+      description: 'Side of one stretch on the ground (X and Z). Infinity: one stretch.'
+    - id: Far
+      type: System.Single
+      description: >-
+        Distance from the camera to the nearest point of a stretch at which it turns simple.
+            Infinity: no simple versions.
+    - id: Error
+      type: System.Single
+      description: >-
+        How far the simple version may leave the true surface. About one pixel at Far stays unseen:
+            Far * 2 * tan(field of view / 2) / picture height.
+    - id: FarMaterial
+      type: System.Nullable{System.Int32}
+      description: >-
+        Index of an object whose material the simple versions take, one that reads fewer
+            pictures; hide that object with SetVisible. Null keeps the material.
+    content.vb: Public Sub New(Size As Single = 128, Far As Single = 250, [Error] As Single = 0.4, FarMaterial As Integer? = Nothing)
+  overload: DrawnUi.Add3d.Stretches3D.#ctor*
+  nameWithType.vb: Stretches3D.New(Single, Single, Single, Integer?)
+  fullName.vb: DrawnUi.Add3d.Stretches3D.New(Single, Single, Single, Integer?)
+  name.vb: New(Single, Single, Single, Integer?)
+- uid: DrawnUi.Add3d.Stretches3D.Size
+  commentId: P:DrawnUi.Add3d.Stretches3D.Size
+  id: Size
+  parent: DrawnUi.Add3d.Stretches3D
+  langs:
+  - csharp
+  - vb
+  name: Size
+  nameWithType: Stretches3D.Size
+  fullName: DrawnUi.Add3d.Stretches3D.Size
+  type: Property
+  source:
+    id: Size
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Stretches3D.cs
+    startLine: 19
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: 'Side of one stretch on the ground (X and Z). Infinity: one stretch.'
+  example: []
+  syntax:
+    content: public float Size { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Size As Single
+  overload: DrawnUi.Add3d.Stretches3D.Size*
+- uid: DrawnUi.Add3d.Stretches3D.Far
+  commentId: P:DrawnUi.Add3d.Stretches3D.Far
+  id: Far
+  parent: DrawnUi.Add3d.Stretches3D
+  langs:
+  - csharp
+  - vb
+  name: Far
+  nameWithType: Stretches3D.Far
+  fullName: DrawnUi.Add3d.Stretches3D.Far
+  type: Property
+  source:
+    id: Far
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Stretches3D.cs
+    startLine: 19
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Distance from the camera to the nearest point of a stretch at which it turns simple.
+        Infinity: no simple versions.
+  example: []
+  syntax:
+    content: public float Far { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Far As Single
+  overload: DrawnUi.Add3d.Stretches3D.Far*
+- uid: DrawnUi.Add3d.Stretches3D.Error
+  commentId: P:DrawnUi.Add3d.Stretches3D.Error
+  id: Error
+  parent: DrawnUi.Add3d.Stretches3D
+  langs:
+  - csharp
+  - vb
+  name: Error
+  nameWithType: Stretches3D.Error
+  fullName: DrawnUi.Add3d.Stretches3D.Error
+  type: Property
+  source:
+    id: Error
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Stretches3D.cs
+    startLine: 19
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    How far the simple version may leave the true surface. About one pixel at Far stays unseen:
+        Far * 2 * tan(field of view / 2) / picture height.
+  example: []
+  syntax:
+    content: public float Error { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property [Error] As Single
+  overload: DrawnUi.Add3d.Stretches3D.Error*
+- uid: DrawnUi.Add3d.Stretches3D.FarMaterial
+  commentId: P:DrawnUi.Add3d.Stretches3D.FarMaterial
+  id: FarMaterial
+  parent: DrawnUi.Add3d.Stretches3D
+  langs:
+  - csharp
+  - vb
+  name: FarMaterial
+  nameWithType: Stretches3D.FarMaterial
+  fullName: DrawnUi.Add3d.Stretches3D.FarMaterial
+  type: Property
+  source:
+    id: FarMaterial
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Stretches3D.cs
+    startLine: 19
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Index of an object whose material the simple versions take, one that reads fewer
+        pictures; hide that object with SetVisible. Null keeps the material.
+  example: []
+  syntax:
+    content: public int? FarMaterial { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Int32}
+    content.vb: Public Property FarMaterial As Integer?
+  overload: DrawnUi.Add3d.Stretches3D.FarMaterial*
+- uid: DrawnUi.Add3d.Stretches3D.#ctor
+  commentId: M:DrawnUi.Add3d.Stretches3D.#ctor
+  id: '#ctor'
+  parent: DrawnUi.Add3d.Stretches3D
+  langs:
+  - csharp
+  - vb
+  name: Stretches3D()
+  nameWithType: Stretches3D.Stretches3D()
+  fullName: DrawnUi.Add3d.Stretches3D.Stretches3D()
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Stretches3D.cs
+    startLine: 21
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Stretches3D()
+    content.vb: Public Sub New()
+  overload: DrawnUi.Add3d.Stretches3D.#ctor*
+  nameWithType.vb: Stretches3D.New()
+  fullName.vb: DrawnUi.Add3d.Stretches3D.New()
+  name.vb: New()
+references:
+- uid: DrawnUi.Add3d.World3DGl.AddStretches(DrawnUi.Add3d.Mesh3D,System.Numerics.Vector3,DrawnUi.Add3d.Stretches3D@,System.Single,System.Single,System.Single,System.Single,System.Single)
+  commentId: M:DrawnUi.Add3d.World3DGl.AddStretches(DrawnUi.Add3d.Mesh3D,System.Numerics.Vector3,DrawnUi.Add3d.Stretches3D@,System.Single,System.Single,System.Single,System.Single,System.Single)
+  isExternal: true
+  href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_AddStretches_DrawnUi_Add3d_Mesh3D_System_Numerics_Vector3_DrawnUi_Add3d_Stretches3D__System_Single_System_Single_System_Single_System_Single_System_Single_
+  name: AddStretches(Mesh3D, Vector3, in Stretches3D, float, float, float, float, float)
+  nameWithType: World3DGl.AddStretches(Mesh3D, Vector3, in Stretches3D, float, float, float, float, float)
+  fullName: DrawnUi.Add3d.World3DGl.AddStretches(DrawnUi.Add3d.Mesh3D, System.Numerics.Vector3, in DrawnUi.Add3d.Stretches3D, float, float, float, float, float)
+  nameWithType.vb: World3DGl.AddStretches(Mesh3D, Vector3, Stretches3D, Single, Single, Single, Single, Single)
+  fullName.vb: DrawnUi.Add3d.World3DGl.AddStretches(DrawnUi.Add3d.Mesh3D, System.Numerics.Vector3, DrawnUi.Add3d.Stretches3D, Single, Single, Single, Single, Single)
+  name.vb: AddStretches(Mesh3D, Vector3, Stretches3D, Single, Single, Single, Single, Single)
+  spec.csharp:
+  - uid: DrawnUi.Add3d.World3DGl.AddStretches(DrawnUi.Add3d.Mesh3D,System.Numerics.Vector3,DrawnUi.Add3d.Stretches3D@,System.Single,System.Single,System.Single,System.Single,System.Single)
+    name: AddStretches
+    href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_AddStretches_DrawnUi_Add3d_Mesh3D_System_Numerics_Vector3_DrawnUi_Add3d_Stretches3D__System_Single_System_Single_System_Single_System_Single_System_Single_
+  - name: (
+  - uid: DrawnUi.Add3d.Mesh3D
+    name: Mesh3D
+    href: DrawnUi.Add3d.Mesh3D.html
+  - name: ','
+  - name: " "
+  - uid: System.Numerics.Vector3
+    name: Vector3
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  - name: ','
+  - name: " "
+  - name: in
+  - name: " "
+  - uid: DrawnUi.Add3d.Stretches3D
+    name: Stretches3D
+    href: DrawnUi.Add3d.Stretches3D.html
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Add3d.World3DGl.AddStretches(DrawnUi.Add3d.Mesh3D,System.Numerics.Vector3,DrawnUi.Add3d.Stretches3D@,System.Single,System.Single,System.Single,System.Single,System.Single)
+    name: AddStretches
+    href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_AddStretches_DrawnUi_Add3d_Mesh3D_System_Numerics_Vector3_DrawnUi_Add3d_Stretches3D__System_Single_System_Single_System_Single_System_Single_System_Single_
+  - name: (
+  - uid: DrawnUi.Add3d.Mesh3D
+    name: Mesh3D
+    href: DrawnUi.Add3d.Mesh3D.html
+  - name: ','
+  - name: " "
+  - uid: System.Numerics.Vector3
+    name: Vector3
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Add3d.Stretches3D
+    name: Stretches3D
+    href: DrawnUi.Add3d.Stretches3D.html
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.IEquatable{DrawnUi.Add3d.Stretches3D}
+  commentId: T:System.IEquatable{DrawnUi.Add3d.Stretches3D}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<Stretches3D>
+  nameWithType: IEquatable<Stretches3D>
+  fullName: System.IEquatable<DrawnUi.Add3d.Stretches3D>
+  nameWithType.vb: IEquatable(Of Stretches3D)
+  fullName.vb: System.IEquatable(Of DrawnUi.Add3d.Stretches3D)
+  name.vb: IEquatable(Of Stretches3D)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: DrawnUi.Add3d.Stretches3D
+    name: Stretches3D
+    href: DrawnUi.Add3d.Stretches3D.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Add3d.Stretches3D
+    name: Stretches3D
+    href: DrawnUi.Add3d.Stretches3D.html
+  - name: )
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.Stretches3D.#ctor*
+  commentId: Overload:DrawnUi.Add3d.Stretches3D.#ctor
+  href: DrawnUi.Add3d.Stretches3D.html#DrawnUi_Add3d_Stretches3D__ctor_System_Single_System_Single_System_Single_System_Nullable_System_Int32__
+  name: Stretches3D
+  nameWithType: Stretches3D.Stretches3D
+  fullName: DrawnUi.Add3d.Stretches3D.Stretches3D
+  nameWithType.vb: Stretches3D.New
+  fullName.vb: DrawnUi.Add3d.Stretches3D.New
+  name.vb: New
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: System.Nullable{System.Int32}
+  commentId: T:System.Nullable{System.Int32}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int?
+  nameWithType: int?
+  fullName: int?
+  nameWithType.vb: Integer?
+  fullName.vb: Integer?
+  name.vb: Integer?
+  spec.csharp:
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '?'
+  spec.vb:
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: DrawnUi.Add3d.Stretches3D.Size*
+  commentId: Overload:DrawnUi.Add3d.Stretches3D.Size
+  href: DrawnUi.Add3d.Stretches3D.html#DrawnUi_Add3d_Stretches3D_Size
+  name: Size
+  nameWithType: Stretches3D.Size
+  fullName: DrawnUi.Add3d.Stretches3D.Size
+- uid: DrawnUi.Add3d.Stretches3D.Far*
+  commentId: Overload:DrawnUi.Add3d.Stretches3D.Far
+  href: DrawnUi.Add3d.Stretches3D.html#DrawnUi_Add3d_Stretches3D_Far
+  name: Far
+  nameWithType: Stretches3D.Far
+  fullName: DrawnUi.Add3d.Stretches3D.Far
+- uid: DrawnUi.Add3d.Stretches3D.Error*
+  commentId: Overload:DrawnUi.Add3d.Stretches3D.Error
+  href: DrawnUi.Add3d.Stretches3D.html#DrawnUi_Add3d_Stretches3D_Error
+  name: Error
+  nameWithType: Stretches3D.Error
+  fullName: DrawnUi.Add3d.Stretches3D.Error
+- uid: DrawnUi.Add3d.Stretches3D.FarMaterial*
+  commentId: Overload:DrawnUi.Add3d.Stretches3D.FarMaterial
+  href: DrawnUi.Add3d.Stretches3D.html#DrawnUi_Add3d_Stretches3D_FarMaterial
+  name: FarMaterial
+  nameWithType: Stretches3D.FarMaterial
+  fullName: DrawnUi.Add3d.Stretches3D.FarMaterial

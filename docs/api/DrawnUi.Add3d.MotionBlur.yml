@@ -21,7 +21,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 82
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Motion blur: what moves on screen between two frames (the camera, a turning model, a running mob) is smeared along
@@ -60,7 +60,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 82
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Motion blur: what moves on screen between two frames (the camera, a turning model, a running mob) is smeared along
@@ -101,7 +101,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 82
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     How long the shutter stays open, as a part of the time between frames: 0.5 (the default)
@@ -130,7 +130,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 82
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: "Reads along each pixel's path (4 to 16, 8 by default): more is smoother on fast moves."
   example: []
@@ -157,7 +157,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 85
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The default blur (<code>new MotionBlur()</code> of a struct would otherwise be all zeros).
   example: []

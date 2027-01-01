@@ -22,7 +22,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 12
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     What lights a 3D control from all around, and what its polished parts mirror (three.js <code>scene.environment</code> /
@@ -61,7 +61,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 12
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     What lights a 3D control from all around, and what its polished parts mirror (three.js <code>scene.environment</code> /
@@ -102,7 +102,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 12
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public EnvironmentImage Image { get; init; }
@@ -127,7 +127,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 12
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float Intensity { get; init; }
@@ -152,7 +152,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 12
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float Rotation { get; init; }
@@ -177,7 +177,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 12
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public bool Background { get; init; }

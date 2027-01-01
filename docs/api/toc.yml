@@ -14,6 +14,9 @@ items:
   name: DrawnUi.Add3d
   type: Namespace
   items:
+  - uid: DrawnUi.Add3d.AdaptiveTiming3D
+    name: AdaptiveTiming3D
+    type: Struct
   - uid: DrawnUi.Add3d.Add3dFluent
     name: Add3dFluent
     type: Class
@@ -23,6 +26,12 @@ items:
   - uid: DrawnUi.Add3d.AmbientOcclusion
     name: AmbientOcclusion
     type: Struct
+  - uid: DrawnUi.Add3d.AmbientOcclusion3D
+    name: AmbientOcclusion3D
+    type: Struct
+  - uid: DrawnUi.Add3d.Animator3D
+    name: Animator3D
+    type: Class
   - uid: DrawnUi.Add3d.Antialias3D
     name: Antialias3D
     type: Enum
@@ -31,6 +40,15 @@ items:
     type: Struct
   - uid: DrawnUi.Add3d.Camera3D
     name: Camera3D
+    type: Struct
+  - uid: DrawnUi.Add3d.Clip3D
+    name: Clip3D
+    type: Struct
+  - uid: DrawnUi.Add3d.ColorLook3D
+    name: ColorLook3D
+    type: Struct
+  - uid: DrawnUi.Add3d.Density3D
+    name: Density3D
     type: Struct
   - uid: DrawnUi.Add3d.DepthOfField
     name: DepthOfField
@@ -47,6 +65,18 @@ items:
   - uid: DrawnUi.Add3d.FogKind
     name: FogKind
     type: Enum
+  - uid: DrawnUi.Add3d.GlbFile3D
+    name: GlbFile3D
+    type: Class
+  - uid: DrawnUi.Add3d.Glow3D
+    name: Glow3D
+    type: Struct
+  - uid: DrawnUi.Add3d.ImportedModel3D
+    name: ImportedModel3D
+    type: Class
+  - uid: DrawnUi.Add3d.ImportedPart3D
+    name: ImportedPart3D
+    type: Class
   - uid: DrawnUi.Add3d.InstancedMesh3D
     name: InstancedMesh3D
     type: Class
@@ -56,9 +86,18 @@ items:
   - uid: DrawnUi.Add3d.LoadState3D
     name: LoadState3D
     type: Enum
+  - uid: DrawnUi.Add3d.LocalEnvironment3D
+    name: LocalEnvironment3D
+    type: Struct
   - uid: DrawnUi.Add3d.Look
     name: Look
     type: Enum
+  - uid: DrawnUi.Add3d.Mark3D
+    name: Mark3D
+    type: Struct
+  - uid: DrawnUi.Add3d.MaterialShader3D
+    name: MaterialShader3D
+    type: Class
   - uid: DrawnUi.Add3d.Mesh3D
     name: Mesh3D
     type: Class
@@ -80,9 +119,18 @@ items:
   - uid: DrawnUi.Add3d.ParticleKind
     name: ParticleKind
     type: Enum
+  - uid: DrawnUi.Add3d.ParticleSheet3D
+    name: ParticleSheet3D
+    type: Struct
+  - uid: DrawnUi.Add3d.ParticleSystem3D
+    name: ParticleSystem3D
+    type: Struct
   - uid: DrawnUi.Add3d.Particles3D
     name: Particles3D
     type: Class
+  - uid: DrawnUi.Add3d.PointLight3D
+    name: PointLight3D
+    type: Struct
   - uid: DrawnUi.Add3d.PointOnScreen
     name: PointOnScreen
     type: Struct
@@ -92,6 +140,18 @@ items:
   - uid: DrawnUi.Add3d.PostPass3D
     name: PostPass3D
     type: Class
+  - uid: DrawnUi.Add3d.PostProcessing3D
+    name: PostProcessing3D
+    type: Struct
+  - uid: DrawnUi.Add3d.PreparedState3D
+    name: PreparedState3D
+    type: Class
+  - uid: DrawnUi.Add3d.Rain3D
+    name: Rain3D
+    type: Struct
+  - uid: DrawnUi.Add3d.ReflectedStrip3D
+    name: ReflectedStrip3D
+    type: Struct
   - uid: DrawnUi.Add3d.Scatter2D
     name: Scatter2D
     type: Class
@@ -104,6 +164,9 @@ items:
   - uid: DrawnUi.Add3d.SceneHit
     name: SceneHit
     type: Class
+  - uid: DrawnUi.Add3d.ScreenReflections3D
+    name: ScreenReflections3D
+    type: Struct
   - uid: DrawnUi.Add3d.ShaderSet
     name: ShaderSet
     type: Class
@@ -119,6 +182,15 @@ items:
   - uid: DrawnUi.Add3d.SkiaScene3D
     name: SkiaScene3D
     type: Class
+  - uid: DrawnUi.Add3d.SkiaWorld3D
+    name: SkiaWorld3D
+    type: Class
+  - uid: DrawnUi.Add3d.SpotLight3D
+    name: SpotLight3D
+    type: Struct
+  - uid: DrawnUi.Add3d.Stretches3D
+    name: Stretches3D
+    type: Struct
   - uid: DrawnUi.Add3d.StudioPanel
     name: StudioPanel
     type: Struct
@@ -128,6 +200,27 @@ items:
   - uid: DrawnUi.Add3d.ToneMapping
     name: ToneMapping
     type: Enum
+  - uid: DrawnUi.Add3d.VolumetricFog3D
+    name: VolumetricFog3D
+    type: Struct
+  - uid: DrawnUi.Add3d.World3DGl
+    name: World3DGl
+    type: Class
+  - uid: DrawnUi.Add3d.World3DGl.FrameStats
+    name: World3DGl.FrameStats
+    type: Struct
+  - uid: DrawnUi.Add3d.World3DGl.Map
+    name: World3DGl.Map
+    type: Enum
+  - uid: DrawnUi.Add3d.WorldFeatures3D
+    name: WorldFeatures3D
+    type: Enum
+  - uid: DrawnUi.Add3d.WorldHit3D
+    name: WorldHit3D
+    type: Struct
+  - uid: DrawnUi.Add3d.WorldShaderWarmup
+    name: WorldShaderWarmup
+    type: Struct
 - uid: DrawnUi.Animate.Animators
   name: DrawnUi.Animate.Animators
   type: Namespace

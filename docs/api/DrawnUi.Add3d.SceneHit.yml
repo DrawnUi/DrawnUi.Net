@@ -23,7 +23,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 482
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 'What a tap on a <xref href="DrawnUi.Add3d.SkiaScene3D" data-throw-if-not-resolved="false"></xref> hit: the object by its name, and the node and material of its model under the finger.'
   example: []
@@ -59,7 +59,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 482
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 'What a tap on a <xref href="DrawnUi.Add3d.SkiaScene3D" data-throw-if-not-resolved="false"></xref> hit: the object by its name, and the node and material of its model under the finger.'
   example: []
@@ -96,7 +96,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 482
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The object's name given to <xref href="DrawnUi.Add3d.SkiaScene3D.Add(System.String%2cSystem.String%2cSystem.Single%2cSystem.Single%2cSystem.Single)" data-throw-if-not-resolved="false"></xref>.
   example: []
@@ -123,7 +123,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 482
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The node of its model ("" when it has none).
   example: []
@@ -150,7 +150,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 482
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The material of its model ("" when it has none).
   example: []
@@ -177,7 +177,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 485
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The surface's direction there, facing the viewer.
   example: []
@@ -204,7 +204,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 488
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 'The texture coordinate there (glTF: 0..1, v down); slots see the pointer as iMouse there.'
   example: []

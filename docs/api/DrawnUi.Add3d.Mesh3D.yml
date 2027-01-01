@@ -27,7 +27,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 13
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     A mesh made in code: smooth shapes (turned profiles, spheres, rings, boxes, any 2D path pushed into depth). Put
@@ -66,7 +66,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 16
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Copy triangle streams for procedural geometry. UVs may be empty.
   example: []
@@ -104,7 +104,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 98
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     A profile turned around the vertical axis: (radius, height) points from bottom to top (a cup, a vase, a coin's
@@ -143,7 +143,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 145
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Revolve a continuous curved profile, sharing normals between bands.
@@ -179,7 +179,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 169
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: A disc or a short cylinder (a coin, a button, a medal), <code class="paramref">height</code> thick, centered.
   example: []
@@ -213,7 +213,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 176
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: A sphere (a ball, a dot of a loader).
   example: []
@@ -245,7 +245,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 192
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: "A ring (a torus): <code class=\"paramref\">radius</code> to the middle of the tube, <code class=\"paramref\">tube</code> the tube's radius."
   example: []
@@ -279,7 +279,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 223
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: A box, centered. An image covers each face whole, upright on the sides.
   example: []
@@ -315,7 +315,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 243
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     A box with rounded edges and corners (a die, a soap bar, a phone, a cushion), centered; <code class="paramref">radius</code>
@@ -362,7 +362,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 309
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     A 2D path pushed into depth (a star, a heart, a check mark, a logo, a digit, text), <code class="paramref">depth</code>
@@ -405,7 +405,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 549
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The number of triangles.
   example: []

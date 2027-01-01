@@ -22,7 +22,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 17
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: What falls (<xref href="DrawnUi.Add3d.Particles3D" data-throw-if-not-resolved="false"></xref>).
   example: []
@@ -47,7 +47,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 20
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Flakes drifting down, swaying.
   example: []
@@ -71,7 +71,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 22
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Thin streaks falling fast, leaning with the wind.
   example: []
@@ -95,7 +95,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 24
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Strips of colored paper fluttering down, flipping and spinning.
   example: []
@@ -119,7 +119,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 26
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Flames rising from the bottom of the box, turning to smoke near its top.
   example: []
@@ -143,7 +143,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 28
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Puffs rising from the bottom of the box, growing and thinning out.
   example: []

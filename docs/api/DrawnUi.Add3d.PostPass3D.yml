@@ -22,7 +22,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 10
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Shared SkSL half4 post(float2 uv, half4 color). Input optionally names an earlier output.
   example: []
@@ -58,7 +58,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 10
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Shared SkSL half4 post(float2 uv, half4 color). Input optionally names an earlier output.
   example: []
@@ -94,7 +94,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 10
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public string Name { get; init; }
@@ -119,7 +119,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 10
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public string Shader { get; init; }
@@ -144,7 +144,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 10
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public int Divisor { get; init; }
@@ -169,7 +169,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 10
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public string Input { get; init; }

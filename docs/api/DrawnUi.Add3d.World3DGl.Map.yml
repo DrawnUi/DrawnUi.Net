@@ -1,0 +1,325 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.World3DGl.Map
+  commentId: T:DrawnUi.Add3d.World3DGl.Map
+  id: World3DGl.Map
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.World3DGl.Map.AmbientOcclusion
+  - DrawnUi.Add3d.World3DGl.Map.Base
+  - DrawnUi.Add3d.World3DGl.Map.Decal
+  - DrawnUi.Add3d.World3DGl.Map.Emissive
+  - DrawnUi.Add3d.World3DGl.Map.MetalRoughness
+  - DrawnUi.Add3d.World3DGl.Map.Normal
+  - DrawnUi.Add3d.World3DGl.Map.Wear
+  langs:
+  - csharp
+  - vb
+  name: World3DGl.Map
+  nameWithType: World3DGl.Map
+  fullName: DrawnUi.Add3d.World3DGl.Map
+  type: Enum
+  source:
+    id: Map
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 1221
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Material image slots. Decal is drawn over the base color by its alpha, in the mesh's own UVs.
+  example: []
+  syntax:
+    content: public enum World3DGl.Map
+    content.vb: Public Enum World3DGl.Map
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.World3DGl.Map.Base
+  commentId: F:DrawnUi.Add3d.World3DGl.Map.Base
+  id: Base
+  parent: DrawnUi.Add3d.World3DGl.Map
+  langs:
+  - csharp
+  - vb
+  name: Base
+  nameWithType: World3DGl.Map.Base
+  fullName: DrawnUi.Add3d.World3DGl.Map.Base
+  type: Field
+  source:
+    id: Base
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 1221
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Base = 0
+    return:
+      type: DrawnUi.Add3d.World3DGl.Map
+- uid: DrawnUi.Add3d.World3DGl.Map.Normal
+  commentId: F:DrawnUi.Add3d.World3DGl.Map.Normal
+  id: Normal
+  parent: DrawnUi.Add3d.World3DGl.Map
+  langs:
+  - csharp
+  - vb
+  name: Normal
+  nameWithType: World3DGl.Map.Normal
+  fullName: DrawnUi.Add3d.World3DGl.Map.Normal
+  type: Field
+  source:
+    id: Normal
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 1221
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Normal = 1
+    return:
+      type: DrawnUi.Add3d.World3DGl.Map
+- uid: DrawnUi.Add3d.World3DGl.Map.MetalRoughness
+  commentId: F:DrawnUi.Add3d.World3DGl.Map.MetalRoughness
+  id: MetalRoughness
+  parent: DrawnUi.Add3d.World3DGl.Map
+  langs:
+  - csharp
+  - vb
+  name: MetalRoughness
+  nameWithType: World3DGl.Map.MetalRoughness
+  fullName: DrawnUi.Add3d.World3DGl.Map.MetalRoughness
+  type: Field
+  source:
+    id: MetalRoughness
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 1221
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: MetalRoughness = 2
+    return:
+      type: DrawnUi.Add3d.World3DGl.Map
+- uid: DrawnUi.Add3d.World3DGl.Map.AmbientOcclusion
+  commentId: F:DrawnUi.Add3d.World3DGl.Map.AmbientOcclusion
+  id: AmbientOcclusion
+  parent: DrawnUi.Add3d.World3DGl.Map
+  langs:
+  - csharp
+  - vb
+  name: AmbientOcclusion
+  nameWithType: World3DGl.Map.AmbientOcclusion
+  fullName: DrawnUi.Add3d.World3DGl.Map.AmbientOcclusion
+  type: Field
+  source:
+    id: AmbientOcclusion
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 1221
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: AmbientOcclusion = 3
+    return:
+      type: DrawnUi.Add3d.World3DGl.Map
+- uid: DrawnUi.Add3d.World3DGl.Map.Emissive
+  commentId: F:DrawnUi.Add3d.World3DGl.Map.Emissive
+  id: Emissive
+  parent: DrawnUi.Add3d.World3DGl.Map
+  langs:
+  - csharp
+  - vb
+  name: Emissive
+  nameWithType: World3DGl.Map.Emissive
+  fullName: DrawnUi.Add3d.World3DGl.Map.Emissive
+  type: Field
+  source:
+    id: Emissive
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 1221
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Emissive = 4
+    return:
+      type: DrawnUi.Add3d.World3DGl.Map
+- uid: DrawnUi.Add3d.World3DGl.Map.Wear
+  commentId: F:DrawnUi.Add3d.World3DGl.Map.Wear
+  id: Wear
+  parent: DrawnUi.Add3d.World3DGl.Map
+  langs:
+  - csharp
+  - vb
+  name: Wear
+  nameWithType: World3DGl.Map.Wear
+  fullName: DrawnUi.Add3d.World3DGl.Map.Wear
+  type: Field
+  source:
+    id: Wear
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 1221
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Wear = 5
+    return:
+      type: DrawnUi.Add3d.World3DGl.Map
+- uid: DrawnUi.Add3d.World3DGl.Map.Decal
+  commentId: F:DrawnUi.Add3d.World3DGl.Map.Decal
+  id: Decal
+  parent: DrawnUi.Add3d.World3DGl.Map
+  langs:
+  - csharp
+  - vb
+  name: Decal
+  nameWithType: World3DGl.Map.Decal
+  fullName: DrawnUi.Add3d.World3DGl.Map.Decal
+  type: Field
+  source:
+    id: Decal
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 1221
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: Decal = 6
+    return:
+      type: DrawnUi.Add3d.World3DGl.Map
+references:
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.World3DGl.Map
+  commentId: T:DrawnUi.Add3d.World3DGl.Map
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.World3DGl.html
+  name: World3DGl.Map
+  nameWithType: World3DGl.Map
+  fullName: DrawnUi.Add3d.World3DGl.Map
+  spec.csharp:
+  - uid: DrawnUi.Add3d.World3DGl
+    name: World3DGl
+    href: DrawnUi.Add3d.World3DGl.html
+  - name: .
+  - uid: DrawnUi.Add3d.World3DGl.Map
+    name: Map
+    href: DrawnUi.Add3d.World3DGl.Map.html
+  spec.vb:
+  - uid: DrawnUi.Add3d.World3DGl
+    name: World3DGl
+    href: DrawnUi.Add3d.World3DGl.html
+  - name: .
+  - uid: DrawnUi.Add3d.World3DGl.Map
+    name: Map
+    href: DrawnUi.Add3d.World3DGl.Map.html

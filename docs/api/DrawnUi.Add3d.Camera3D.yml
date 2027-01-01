@@ -24,7 +24,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     A camera the app places (<xref href="DrawnUi.Add3d.SkiaModel3D.Camera" data-throw-if-not-resolved="false"></xref>), in the scene's own units (as <xref href="DrawnUi.Add3d.ModelHit.Point" data-throw-if-not-resolved="false"></xref>,
@@ -63,7 +63,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     A camera the app places (<xref href="DrawnUi.Add3d.SkiaModel3D.Camera" data-throw-if-not-resolved="false"></xref>), in the scene's own units (as <xref href="DrawnUi.Add3d.ModelHit.Point" data-throw-if-not-resolved="false"></xref>,
@@ -106,7 +106,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public Vector3 Position { get; init; }
@@ -131,7 +131,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public Vector3 LookAt { get; init; }
@@ -156,7 +156,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float FovDeg { get; init; }
@@ -181,7 +181,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float Near { get; init; }
@@ -206,7 +206,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 211
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float Far { get; init; }
@@ -231,7 +231,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 218
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     One frame of a camera trailing <code class="paramref">target</code>: it glides toward target + offset and turns toward

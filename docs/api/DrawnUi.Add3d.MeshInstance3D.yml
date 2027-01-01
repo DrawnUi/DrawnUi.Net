@@ -5,11 +5,11 @@ items:
   id: MeshInstance3D
   parent: DrawnUi.Add3d
   children:
-  - DrawnUi.Add3d.MeshInstance3D.#ctor(System.Single,System.Single,System.Single,System.Single,Microsoft.Maui.Graphics.Color)
+  - DrawnUi.Add3d.MeshInstance3D.#ctor(System.Single,System.Single,System.Single,System.Single,DrawnUi.Color)
   - DrawnUi.Add3d.MeshInstance3D.Color
   - DrawnUi.Add3d.MeshInstance3D.Facing
   - DrawnUi.Add3d.MeshInstance3D.Size
-  - DrawnUi.Add3d.MeshInstance3D.World(System.Numerics.Matrix4x4,Microsoft.Maui.Graphics.Color)
+  - DrawnUi.Add3d.MeshInstance3D.World(System.Numerics.Matrix4x4,DrawnUi.Color)
   - DrawnUi.Add3d.MeshInstance3D.X
   - DrawnUi.Add3d.MeshInstance3D.Y
   langs:
@@ -24,7 +24,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     One rigid copy in layer points. The origin is the bottom centre, facing is in degrees.
@@ -44,23 +44,23 @@ items:
   - System.Object.ReferenceEquals(System.Object,System.Object)
   extensionMethods:
   - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
-- uid: DrawnUi.Add3d.MeshInstance3D.#ctor(System.Single,System.Single,System.Single,System.Single,Microsoft.Maui.Graphics.Color)
-  commentId: M:DrawnUi.Add3d.MeshInstance3D.#ctor(System.Single,System.Single,System.Single,System.Single,Microsoft.Maui.Graphics.Color)
-  id: '#ctor(System.Single,System.Single,System.Single,System.Single,Microsoft.Maui.Graphics.Color)'
+- uid: DrawnUi.Add3d.MeshInstance3D.#ctor(System.Single,System.Single,System.Single,System.Single,DrawnUi.Color)
+  commentId: M:DrawnUi.Add3d.MeshInstance3D.#ctor(System.Single,System.Single,System.Single,System.Single,DrawnUi.Color)
+  id: '#ctor(System.Single,System.Single,System.Single,System.Single,DrawnUi.Color)'
   parent: DrawnUi.Add3d.MeshInstance3D
   langs:
   - csharp
   - vb
   name: MeshInstance3D(float, float, float, float, Color)
   nameWithType: MeshInstance3D.MeshInstance3D(float, float, float, float, Color)
-  fullName: DrawnUi.Add3d.MeshInstance3D.MeshInstance3D(float, float, float, float, Microsoft.Maui.Graphics.Color)
+  fullName: DrawnUi.Add3d.MeshInstance3D.MeshInstance3D(float, float, float, float, DrawnUi.Color)
   type: Constructor
   source:
     id: .ctor
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     One rigid copy in layer points. The origin is the bottom centre, facing is in degrees.
@@ -78,11 +78,11 @@ items:
     - id: Facing
       type: System.Single
     - id: Color
-      type: Microsoft.Maui.Graphics.Color
+      type: DrawnUi.Color
     content.vb: Public Sub New(X As Single, Y As Single, Size As Single, Facing As Single = 0, Color As Color = Nothing)
   overload: DrawnUi.Add3d.MeshInstance3D.#ctor*
   nameWithType.vb: MeshInstance3D.New(Single, Single, Single, Single, Color)
-  fullName.vb: DrawnUi.Add3d.MeshInstance3D.New(Single, Single, Single, Single, Microsoft.Maui.Graphics.Color)
+  fullName.vb: DrawnUi.Add3d.MeshInstance3D.New(Single, Single, Single, Single, DrawnUi.Color)
   name.vb: New(Single, Single, Single, Single, Color)
 - uid: DrawnUi.Add3d.MeshInstance3D.X
   commentId: P:DrawnUi.Add3d.MeshInstance3D.X
@@ -100,7 +100,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float X { get; init; }
@@ -125,7 +125,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float Y { get; init; }
@@ -150,7 +150,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float Size { get; init; }
@@ -175,7 +175,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float Facing { get; init; }
@@ -200,32 +200,32 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 8
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public Color Color { get; init; }
     parameters: []
     return:
-      type: Microsoft.Maui.Graphics.Color
+      type: DrawnUi.Color
     content.vb: Public Property Color As Color
   overload: DrawnUi.Add3d.MeshInstance3D.Color*
-- uid: DrawnUi.Add3d.MeshInstance3D.World(System.Numerics.Matrix4x4,Microsoft.Maui.Graphics.Color)
-  commentId: M:DrawnUi.Add3d.MeshInstance3D.World(System.Numerics.Matrix4x4,Microsoft.Maui.Graphics.Color)
-  id: World(System.Numerics.Matrix4x4,Microsoft.Maui.Graphics.Color)
+- uid: DrawnUi.Add3d.MeshInstance3D.World(System.Numerics.Matrix4x4,DrawnUi.Color)
+  commentId: M:DrawnUi.Add3d.MeshInstance3D.World(System.Numerics.Matrix4x4,DrawnUi.Color)
+  id: World(System.Numerics.Matrix4x4,DrawnUi.Color)
   parent: DrawnUi.Add3d.MeshInstance3D
   langs:
   - csharp
   - vb
   name: World(Matrix4x4, Color)
   nameWithType: MeshInstance3D.World(Matrix4x4, Color)
-  fullName: DrawnUi.Add3d.MeshInstance3D.World(System.Numerics.Matrix4x4, Microsoft.Maui.Graphics.Color)
+  fullName: DrawnUi.Add3d.MeshInstance3D.World(System.Numerics.Matrix4x4, DrawnUi.Color)
   type: Method
   source:
     id: World
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 13
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Place copy in world units with original pivot. Use positive determinant affine transform and scene camera.
   example: []
@@ -235,7 +235,7 @@ items:
     - id: transform
       type: System.Numerics.Matrix4x4
     - id: color
-      type: Microsoft.Maui.Graphics.Color
+      type: DrawnUi.Color
     return:
       type: DrawnUi.Add3d.MeshInstance3D
     content.vb: Public Shared Function World(transform As Matrix4x4, color As Color = Nothing) As MeshInstance3D
@@ -633,7 +633,7 @@ references:
     href: DrawnUi.Extensions.html
 - uid: DrawnUi.Add3d.MeshInstance3D.#ctor*
   commentId: Overload:DrawnUi.Add3d.MeshInstance3D.#ctor
-  href: DrawnUi.Add3d.MeshInstance3D.html#DrawnUi_Add3d_MeshInstance3D__ctor_System_Single_System_Single_System_Single_System_Single_Microsoft_Maui_Graphics_Color_
+  href: DrawnUi.Add3d.MeshInstance3D.html#DrawnUi_Add3d_MeshInstance3D__ctor_System_Single_System_Single_System_Single_System_Single_DrawnUi_Color_
   name: MeshInstance3D
   nameWithType: MeshInstance3D.MeshInstance3D
   fullName: DrawnUi.Add3d.MeshInstance3D.MeshInstance3D
@@ -651,51 +651,18 @@ references:
   nameWithType.vb: Single
   fullName.vb: Single
   name.vb: Single
-- uid: Microsoft.Maui.Graphics.Color
-  commentId: T:Microsoft.Maui.Graphics.Color
-  parent: Microsoft.Maui.Graphics
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.color
+- uid: DrawnUi.Color
+  commentId: T:DrawnUi.Color
+  parent: DrawnUi
   name: Color
   nameWithType: Color
-  fullName: Microsoft.Maui.Graphics.Color
-- uid: Microsoft.Maui.Graphics
-  commentId: N:Microsoft.Maui.Graphics
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft
-  name: Microsoft.Maui.Graphics
-  nameWithType: Microsoft.Maui.Graphics
-  fullName: Microsoft.Maui.Graphics
-  spec.csharp:
-  - uid: Microsoft
-    name: Microsoft
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft
-  - name: .
-  - uid: Microsoft.Maui
-    name: Maui
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui
-  - name: .
-  - uid: Microsoft.Maui.Graphics
-    name: Graphics
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics
-  spec.vb:
-  - uid: Microsoft
-    name: Microsoft
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft
-  - name: .
-  - uid: Microsoft.Maui
-    name: Maui
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui
-  - name: .
-  - uid: Microsoft.Maui.Graphics
-    name: Graphics
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics
+  fullName: DrawnUi.Color
+- uid: DrawnUi
+  commentId: N:DrawnUi
+  href: DrawnUi.html
+  name: DrawnUi
+  nameWithType: DrawnUi
+  fullName: DrawnUi
 - uid: DrawnUi.Add3d.MeshInstance3D.X*
   commentId: Overload:DrawnUi.Add3d.MeshInstance3D.X
   href: DrawnUi.Add3d.MeshInstance3D.html#DrawnUi_Add3d_MeshInstance3D_X
@@ -728,7 +695,7 @@ references:
   fullName: DrawnUi.Add3d.MeshInstance3D.Color
 - uid: DrawnUi.Add3d.MeshInstance3D.World*
   commentId: Overload:DrawnUi.Add3d.MeshInstance3D.World
-  href: DrawnUi.Add3d.MeshInstance3D.html#DrawnUi_Add3d_MeshInstance3D_World_System_Numerics_Matrix4x4_Microsoft_Maui_Graphics_Color_
+  href: DrawnUi.Add3d.MeshInstance3D.html#DrawnUi_Add3d_MeshInstance3D_World_System_Numerics_Matrix4x4_DrawnUi_Color_
   name: World
   nameWithType: MeshInstance3D.World
   fullName: DrawnUi.Add3d.MeshInstance3D.World

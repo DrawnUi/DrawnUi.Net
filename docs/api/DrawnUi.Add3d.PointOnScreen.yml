@@ -21,7 +21,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 474
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Where a 3D point of a model shows in its control (<xref href="DrawnUi.Add3d.SkiaModel3D.ScreenPosition(System.Numerics.Vector3)" data-throw-if-not-resolved="false"></xref>): points from the control's
@@ -60,7 +60,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 474
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Where a 3D point of a model shows in its control (<xref href="DrawnUi.Add3d.SkiaModel3D.ScreenPosition(System.Numerics.Vector3)" data-throw-if-not-resolved="false"></xref>): points from the control's
@@ -99,7 +99,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 474
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float X { get; init; }
@@ -124,7 +124,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 474
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float Y { get; init; }
@@ -149,7 +149,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 474
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public bool Occluded { get; init; }

@@ -1,0 +1,802 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.LocalEnvironment3D
+  commentId: T:DrawnUi.Add3d.LocalEnvironment3D
+  id: LocalEnvironment3D
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.LocalEnvironment3D.#ctor(System.Numerics.Vector3,System.Numerics.Vector3,System.Single,System.Numerics.Vector3,System.Numerics.Vector3,System.Nullable{DrawnUi.Add3d.ReflectedStrip3D},System.Nullable{DrawnUi.Add3d.ReflectedStrip3D})
+  - DrawnUi.Add3d.LocalEnvironment3D.Center
+  - DrawnUi.Add3d.LocalEnvironment3D.Fade
+  - DrawnUi.Add3d.LocalEnvironment3D.Ground
+  - DrawnUi.Add3d.LocalEnvironment3D.HalfSize
+  - DrawnUi.Add3d.LocalEnvironment3D.Sky
+  - DrawnUi.Add3d.LocalEnvironment3D.Strip0
+  - DrawnUi.Add3d.LocalEnvironment3D.Strip1
+  langs:
+  - csharp
+  - vb
+  name: LocalEnvironment3D
+  nameWithType: LocalEnvironment3D
+  fullName: DrawnUi.Add3d.LocalEnvironment3D
+  type: Struct
+  source:
+    id: LocalEnvironment3D
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 178
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Axis-aligned reflection zone for built-in metallic-roughness materials with reflectivity above zero.
+        Fade is world units inside each face, positive and no larger than the smallest half size. Ground and Sky are
+        linear reflected radiances. Analytic only: no diffuse light, occlusion or captured objects.
+  example: []
+  syntax:
+    content: 'public readonly record struct LocalEnvironment3D : IEquatable<LocalEnvironment3D>'
+    content.vb: Public Structure LocalEnvironment3D Implements IEquatable(Of LocalEnvironment3D)
+  implements:
+  - System.IEquatable{DrawnUi.Add3d.LocalEnvironment3D}
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.LocalEnvironment3D.#ctor(System.Numerics.Vector3,System.Numerics.Vector3,System.Single,System.Numerics.Vector3,System.Numerics.Vector3,System.Nullable{DrawnUi.Add3d.ReflectedStrip3D},System.Nullable{DrawnUi.Add3d.ReflectedStrip3D})
+  commentId: M:DrawnUi.Add3d.LocalEnvironment3D.#ctor(System.Numerics.Vector3,System.Numerics.Vector3,System.Single,System.Numerics.Vector3,System.Numerics.Vector3,System.Nullable{DrawnUi.Add3d.ReflectedStrip3D},System.Nullable{DrawnUi.Add3d.ReflectedStrip3D})
+  id: '#ctor(System.Numerics.Vector3,System.Numerics.Vector3,System.Single,System.Numerics.Vector3,System.Numerics.Vector3,System.Nullable{DrawnUi.Add3d.ReflectedStrip3D},System.Nullable{DrawnUi.Add3d.ReflectedStrip3D})'
+  parent: DrawnUi.Add3d.LocalEnvironment3D
+  langs:
+  - csharp
+  - vb
+  name: LocalEnvironment3D(Vector3, Vector3, float, Vector3, Vector3, ReflectedStrip3D?, ReflectedStrip3D?)
+  nameWithType: LocalEnvironment3D.LocalEnvironment3D(Vector3, Vector3, float, Vector3, Vector3, ReflectedStrip3D?, ReflectedStrip3D?)
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.LocalEnvironment3D(System.Numerics.Vector3, System.Numerics.Vector3, float, System.Numerics.Vector3, System.Numerics.Vector3, DrawnUi.Add3d.ReflectedStrip3D?, DrawnUi.Add3d.ReflectedStrip3D?)
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 178
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Axis-aligned reflection zone for built-in metallic-roughness materials with reflectivity above zero.
+        Fade is world units inside each face, positive and no larger than the smallest half size. Ground and Sky are
+        linear reflected radiances. Analytic only: no diffuse light, occlusion or captured objects.
+  example: []
+  syntax:
+    content: public LocalEnvironment3D(Vector3 Center, Vector3 HalfSize, float Fade, Vector3 Ground, Vector3 Sky, ReflectedStrip3D? Strip0 = null, ReflectedStrip3D? Strip1 = null)
+    parameters:
+    - id: Center
+      type: System.Numerics.Vector3
+    - id: HalfSize
+      type: System.Numerics.Vector3
+    - id: Fade
+      type: System.Single
+    - id: Ground
+      type: System.Numerics.Vector3
+    - id: Sky
+      type: System.Numerics.Vector3
+    - id: Strip0
+      type: System.Nullable{DrawnUi.Add3d.ReflectedStrip3D}
+    - id: Strip1
+      type: System.Nullable{DrawnUi.Add3d.ReflectedStrip3D}
+    content.vb: Public Sub New(Center As Vector3, HalfSize As Vector3, Fade As Single, Ground As Vector3, Sky As Vector3, Strip0 As ReflectedStrip3D? = Nothing, Strip1 As ReflectedStrip3D? = Nothing)
+  overload: DrawnUi.Add3d.LocalEnvironment3D.#ctor*
+  nameWithType.vb: LocalEnvironment3D.New(Vector3, Vector3, Single, Vector3, Vector3, ReflectedStrip3D?, ReflectedStrip3D?)
+  fullName.vb: DrawnUi.Add3d.LocalEnvironment3D.New(System.Numerics.Vector3, System.Numerics.Vector3, Single, System.Numerics.Vector3, System.Numerics.Vector3, DrawnUi.Add3d.ReflectedStrip3D?, DrawnUi.Add3d.ReflectedStrip3D?)
+  name.vb: New(Vector3, Vector3, Single, Vector3, Vector3, ReflectedStrip3D?, ReflectedStrip3D?)
+- uid: DrawnUi.Add3d.LocalEnvironment3D.Center
+  commentId: P:DrawnUi.Add3d.LocalEnvironment3D.Center
+  id: Center
+  parent: DrawnUi.Add3d.LocalEnvironment3D
+  langs:
+  - csharp
+  - vb
+  name: Center
+  nameWithType: LocalEnvironment3D.Center
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.Center
+  type: Property
+  source:
+    id: Center
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 178
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Vector3 Center { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector3
+    content.vb: Public Property Center As Vector3
+  overload: DrawnUi.Add3d.LocalEnvironment3D.Center*
+- uid: DrawnUi.Add3d.LocalEnvironment3D.HalfSize
+  commentId: P:DrawnUi.Add3d.LocalEnvironment3D.HalfSize
+  id: HalfSize
+  parent: DrawnUi.Add3d.LocalEnvironment3D
+  langs:
+  - csharp
+  - vb
+  name: HalfSize
+  nameWithType: LocalEnvironment3D.HalfSize
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.HalfSize
+  type: Property
+  source:
+    id: HalfSize
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 178
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Vector3 HalfSize { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector3
+    content.vb: Public Property HalfSize As Vector3
+  overload: DrawnUi.Add3d.LocalEnvironment3D.HalfSize*
+- uid: DrawnUi.Add3d.LocalEnvironment3D.Fade
+  commentId: P:DrawnUi.Add3d.LocalEnvironment3D.Fade
+  id: Fade
+  parent: DrawnUi.Add3d.LocalEnvironment3D
+  langs:
+  - csharp
+  - vb
+  name: Fade
+  nameWithType: LocalEnvironment3D.Fade
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.Fade
+  type: Property
+  source:
+    id: Fade
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 178
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Fade { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Fade As Single
+  overload: DrawnUi.Add3d.LocalEnvironment3D.Fade*
+- uid: DrawnUi.Add3d.LocalEnvironment3D.Ground
+  commentId: P:DrawnUi.Add3d.LocalEnvironment3D.Ground
+  id: Ground
+  parent: DrawnUi.Add3d.LocalEnvironment3D
+  langs:
+  - csharp
+  - vb
+  name: Ground
+  nameWithType: LocalEnvironment3D.Ground
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.Ground
+  type: Property
+  source:
+    id: Ground
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 178
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Vector3 Ground { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector3
+    content.vb: Public Property Ground As Vector3
+  overload: DrawnUi.Add3d.LocalEnvironment3D.Ground*
+- uid: DrawnUi.Add3d.LocalEnvironment3D.Sky
+  commentId: P:DrawnUi.Add3d.LocalEnvironment3D.Sky
+  id: Sky
+  parent: DrawnUi.Add3d.LocalEnvironment3D
+  langs:
+  - csharp
+  - vb
+  name: Sky
+  nameWithType: LocalEnvironment3D.Sky
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.Sky
+  type: Property
+  source:
+    id: Sky
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 179
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Vector3 Sky { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector3
+    content.vb: Public Property Sky As Vector3
+  overload: DrawnUi.Add3d.LocalEnvironment3D.Sky*
+- uid: DrawnUi.Add3d.LocalEnvironment3D.Strip0
+  commentId: P:DrawnUi.Add3d.LocalEnvironment3D.Strip0
+  id: Strip0
+  parent: DrawnUi.Add3d.LocalEnvironment3D
+  langs:
+  - csharp
+  - vb
+  name: Strip0
+  nameWithType: LocalEnvironment3D.Strip0
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.Strip0
+  type: Property
+  source:
+    id: Strip0
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 179
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public ReflectedStrip3D? Strip0 { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{DrawnUi.Add3d.ReflectedStrip3D}
+    content.vb: Public Property Strip0 As ReflectedStrip3D?
+  overload: DrawnUi.Add3d.LocalEnvironment3D.Strip0*
+- uid: DrawnUi.Add3d.LocalEnvironment3D.Strip1
+  commentId: P:DrawnUi.Add3d.LocalEnvironment3D.Strip1
+  id: Strip1
+  parent: DrawnUi.Add3d.LocalEnvironment3D
+  langs:
+  - csharp
+  - vb
+  name: Strip1
+  nameWithType: LocalEnvironment3D.Strip1
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.Strip1
+  type: Property
+  source:
+    id: Strip1
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 179
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public ReflectedStrip3D? Strip1 { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{DrawnUi.Add3d.ReflectedStrip3D}
+    content.vb: Public Property Strip1 As ReflectedStrip3D?
+  overload: DrawnUi.Add3d.LocalEnvironment3D.Strip1*
+references:
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.IEquatable{DrawnUi.Add3d.LocalEnvironment3D}
+  commentId: T:System.IEquatable{DrawnUi.Add3d.LocalEnvironment3D}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<LocalEnvironment3D>
+  nameWithType: IEquatable<LocalEnvironment3D>
+  fullName: System.IEquatable<DrawnUi.Add3d.LocalEnvironment3D>
+  nameWithType.vb: IEquatable(Of LocalEnvironment3D)
+  fullName.vb: System.IEquatable(Of DrawnUi.Add3d.LocalEnvironment3D)
+  name.vb: IEquatable(Of LocalEnvironment3D)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: DrawnUi.Add3d.LocalEnvironment3D
+    name: LocalEnvironment3D
+    href: DrawnUi.Add3d.LocalEnvironment3D.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Add3d.LocalEnvironment3D
+    name: LocalEnvironment3D
+    href: DrawnUi.Add3d.LocalEnvironment3D.html
+  - name: )
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.LocalEnvironment3D.#ctor*
+  commentId: Overload:DrawnUi.Add3d.LocalEnvironment3D.#ctor
+  href: DrawnUi.Add3d.LocalEnvironment3D.html#DrawnUi_Add3d_LocalEnvironment3D__ctor_System_Numerics_Vector3_System_Numerics_Vector3_System_Single_System_Numerics_Vector3_System_Numerics_Vector3_System_Nullable_DrawnUi_Add3d_ReflectedStrip3D__System_Nullable_DrawnUi_Add3d_ReflectedStrip3D__
+  name: LocalEnvironment3D
+  nameWithType: LocalEnvironment3D.LocalEnvironment3D
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.LocalEnvironment3D
+  nameWithType.vb: LocalEnvironment3D.New
+  fullName.vb: DrawnUi.Add3d.LocalEnvironment3D.New
+  name.vb: New
+- uid: System.Numerics.Vector3
+  commentId: T:System.Numerics.Vector3
+  parent: System.Numerics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  name: Vector3
+  nameWithType: Vector3
+  fullName: System.Numerics.Vector3
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: System.Nullable{DrawnUi.Add3d.ReflectedStrip3D}
+  commentId: T:System.Nullable{DrawnUi.Add3d.ReflectedStrip3D}
+  parent: System
+  definition: System.Nullable`1
+  href: DrawnUi.Add3d.ReflectedStrip3D.html
+  name: ReflectedStrip3D?
+  nameWithType: ReflectedStrip3D?
+  fullName: DrawnUi.Add3d.ReflectedStrip3D?
+  spec.csharp:
+  - uid: DrawnUi.Add3d.ReflectedStrip3D
+    name: ReflectedStrip3D
+    href: DrawnUi.Add3d.ReflectedStrip3D.html
+  - name: '?'
+  spec.vb:
+  - uid: DrawnUi.Add3d.ReflectedStrip3D
+    name: ReflectedStrip3D
+    href: DrawnUi.Add3d.ReflectedStrip3D.html
+  - name: '?'
+- uid: System.Numerics
+  commentId: N:System.Numerics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Numerics
+  nameWithType: System.Numerics
+  fullName: System.Numerics
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Numerics
+    name: Numerics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Numerics
+    name: Numerics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: DrawnUi.Add3d.LocalEnvironment3D.Center*
+  commentId: Overload:DrawnUi.Add3d.LocalEnvironment3D.Center
+  href: DrawnUi.Add3d.LocalEnvironment3D.html#DrawnUi_Add3d_LocalEnvironment3D_Center
+  name: Center
+  nameWithType: LocalEnvironment3D.Center
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.Center
+- uid: DrawnUi.Add3d.LocalEnvironment3D.HalfSize*
+  commentId: Overload:DrawnUi.Add3d.LocalEnvironment3D.HalfSize
+  href: DrawnUi.Add3d.LocalEnvironment3D.html#DrawnUi_Add3d_LocalEnvironment3D_HalfSize
+  name: HalfSize
+  nameWithType: LocalEnvironment3D.HalfSize
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.HalfSize
+- uid: DrawnUi.Add3d.LocalEnvironment3D.Fade*
+  commentId: Overload:DrawnUi.Add3d.LocalEnvironment3D.Fade
+  href: DrawnUi.Add3d.LocalEnvironment3D.html#DrawnUi_Add3d_LocalEnvironment3D_Fade
+  name: Fade
+  nameWithType: LocalEnvironment3D.Fade
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.Fade
+- uid: DrawnUi.Add3d.LocalEnvironment3D.Ground*
+  commentId: Overload:DrawnUi.Add3d.LocalEnvironment3D.Ground
+  href: DrawnUi.Add3d.LocalEnvironment3D.html#DrawnUi_Add3d_LocalEnvironment3D_Ground
+  name: Ground
+  nameWithType: LocalEnvironment3D.Ground
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.Ground
+- uid: DrawnUi.Add3d.LocalEnvironment3D.Sky*
+  commentId: Overload:DrawnUi.Add3d.LocalEnvironment3D.Sky
+  href: DrawnUi.Add3d.LocalEnvironment3D.html#DrawnUi_Add3d_LocalEnvironment3D_Sky
+  name: Sky
+  nameWithType: LocalEnvironment3D.Sky
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.Sky
+- uid: DrawnUi.Add3d.LocalEnvironment3D.Strip0*
+  commentId: Overload:DrawnUi.Add3d.LocalEnvironment3D.Strip0
+  href: DrawnUi.Add3d.LocalEnvironment3D.html#DrawnUi_Add3d_LocalEnvironment3D_Strip0
+  name: Strip0
+  nameWithType: LocalEnvironment3D.Strip0
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.Strip0
+- uid: DrawnUi.Add3d.LocalEnvironment3D.Strip1*
+  commentId: Overload:DrawnUi.Add3d.LocalEnvironment3D.Strip1
+  href: DrawnUi.Add3d.LocalEnvironment3D.html#DrawnUi_Add3d_LocalEnvironment3D_Strip1
+  name: Strip1
+  nameWithType: LocalEnvironment3D.Strip1
+  fullName: DrawnUi.Add3d.LocalEnvironment3D.Strip1

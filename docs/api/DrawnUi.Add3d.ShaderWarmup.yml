@@ -21,7 +21,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 46
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 'How far <xref href="DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView%2cDrawnUi.Add3d.ShaderSet%5b%5d)" data-throw-if-not-resolved="false"></xref> got: a loading screen shows Built of Total and goes on once IsDone.'
   example: []
@@ -55,7 +55,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 58
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The programs asked for.
   example: []
@@ -82,7 +82,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 61
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 'The programs built so far (failed ones included: see <xref href="DrawnUi.Add3d.ShaderWarmup.Errors" data-throw-if-not-resolved="false"></xref>).'
   example: []
@@ -109,7 +109,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 63
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public bool IsDone { get; }
@@ -134,7 +134,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 66
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Why programs did not compile, one line each.
   example: []
@@ -162,7 +162,6 @@ references:
   - name: (
   - uid: DrawnUi.Views.DrawnView
     name: DrawnView
-    href: DrawnUi.Views.DrawnView.html
   - name: ','
   - name: " "
   - name: params
@@ -180,7 +179,6 @@ references:
   - name: (
   - uid: DrawnUi.Views.DrawnView
     name: DrawnView
-    href: DrawnUi.Views.DrawnView.html
   - name: ','
   - name: " "
   - name: ParamArray

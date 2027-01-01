@@ -21,7 +21,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 33
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     A single opaque mesh repeated across a SkiaScene3D. All copies share a material and LOD.
@@ -62,7 +62,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 62
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public int Count { get; }
@@ -87,7 +87,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 64
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public MeshInstance3D this[int index] { get; set; }
@@ -117,7 +117,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 78
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Replace transform block without allocating new instance buffers. Colors stay unchanged.
   example: []
@@ -147,7 +147,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\InstancedMesh3D.cs
     startLine: 89
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Absolute horizontal offset in points. With positive width, wrap each foot into [left, left + width).
   example: []

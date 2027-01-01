@@ -21,7 +21,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Scatter2D.cs
     startLine: 5
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: One accepted <xref href="DrawnUi.Add3d.Scatter2D" data-throw-if-not-resolved="false"></xref> candidate on the XZ plane.
   example: []
@@ -55,7 +55,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Scatter2D.cs
     startLine: 7
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float X { get; init; }
@@ -80,7 +80,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Scatter2D.cs
     startLine: 8
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float Z { get; init; }
@@ -105,7 +105,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Scatter2D.cs
     startLine: 10
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Original attempt number, stable even if earlier candidates are rejected.
   example: []
@@ -132,7 +132,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Scatter2D.cs
     startLine: 14
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Stable [0,1) value for yaw, size, species, color or other independent choices.
   example: []

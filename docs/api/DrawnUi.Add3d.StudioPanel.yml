@@ -25,7 +25,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 25
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     A rectangular studio light (a soft box, a light strip) painted into an HDR panorama while it is read
@@ -62,7 +62,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 25
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     A rectangular studio light (a soft box, a light strip) painted into an HDR panorama while it is read
@@ -114,7 +114,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 25
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 'Its center around the up axis, degrees: 0 on +X, 90 on +Z.'
   example: []
@@ -141,7 +141,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 25
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 'Its center above the horizon, degrees: 90 straight up.'
   example: []
@@ -168,7 +168,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 25
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Its width as seen from the middle, degrees, before <code class="paramref">Roll</code>.
   example: []
@@ -195,7 +195,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 25
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Its height as seen from the middle, degrees, before <code class="paramref">Roll</code>.
   example: []
@@ -222,7 +222,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 25
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Its light, linear RGB, added to the panorama's; 1 = white, more = brighter than white.
   example: []
@@ -249,7 +249,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 25
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Its turn in its own plane, degrees.
   example: []
@@ -276,7 +276,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 25
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: How wide its edge fades, degrees.
   example: []

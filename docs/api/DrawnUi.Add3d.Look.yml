@@ -20,7 +20,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 10
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: How 3D is drawn (<xref href="DrawnUi.Add3d.SkiaModel3D.Look" data-throw-if-not-resolved="false"></xref>, <xref href="DrawnUi.Add3d.SkiaScene3D.Look" data-throw-if-not-resolved="false"></xref>).
   example: []
@@ -45,7 +45,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 13
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Shaded by a light and the sky (the default).
   example: []
@@ -69,7 +69,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 16
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Two tones, lit and shade, like a cartoon.
   example: []
@@ -93,7 +93,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 19
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 'Each color as it is, no shading: an illustration (with an outline).'
   example: []

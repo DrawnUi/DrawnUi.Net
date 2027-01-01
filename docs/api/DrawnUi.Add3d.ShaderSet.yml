@@ -24,7 +24,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 12
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     One program to build ahead (<xref href="DrawnUi.Add3d.Add3dFluent.PrepareShaders(DrawnUi.Views.DrawnView%2cDrawnUi.Add3d.ShaderSet%5b%5d)" data-throw-if-not-resolved="false"></xref>): the SkSL of the slots a surface will draw
@@ -65,7 +65,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 16
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public ShaderSet Glow(string sksl)
@@ -95,7 +95,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 17
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public ShaderSet Color(string sksl)
@@ -125,7 +125,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 18
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public ShaderSet Normal(string sksl)
@@ -155,7 +155,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 19
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public ShaderSet Movement(string sksl)
@@ -185,7 +185,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 20
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public ShaderSet Alpha(string sksl)
@@ -215,7 +215,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 25
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: "Also bloom's passes (Bloom or MotionBlur on a control): the first control with bloom then starts without building them."
   example: []
@@ -247,7 +247,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Warmup3D.cs
     startLine: 32
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Lit by lights (any light set on the control or the canvas).
   example: []
@@ -280,7 +280,6 @@ references:
   - name: (
   - uid: DrawnUi.Views.DrawnView
     name: DrawnView
-    href: DrawnUi.Views.DrawnView.html
   - name: ','
   - name: " "
   - name: params
@@ -298,7 +297,6 @@ references:
   - name: (
   - uid: DrawnUi.Views.DrawnView
     name: DrawnView
-    href: DrawnUi.Views.DrawnView.html
   - name: ','
   - name: " "
   - name: ParamArray

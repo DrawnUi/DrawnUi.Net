@@ -1,0 +1,924 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.ImportedModel3D
+  commentId: T:DrawnUi.Add3d.ImportedModel3D
+  id: ImportedModel3D
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.ImportedModel3D.#ctor(System.Int32,System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.ImportedPart3D},System.Collections.Generic.IReadOnlyList{System.String})
+  - DrawnUi.Add3d.ImportedModel3D.Animator
+  - DrawnUi.Add3d.ImportedModel3D.Bounds
+  - DrawnUi.Add3d.ImportedModel3D.Clips
+  - DrawnUi.Add3d.ImportedModel3D.Parts
+  - DrawnUi.Add3d.ImportedModel3D.Root
+  - DrawnUi.Add3d.ImportedModel3D.Warnings
+  langs:
+  - csharp
+  - vb
+  name: ImportedModel3D
+  nameWithType: ImportedModel3D
+  fullName: DrawnUi.Add3d.ImportedModel3D
+  type: Class
+  source:
+    id: ImportedModel3D
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\WorldInteraction3D.cs
+    startLine: 19
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: 'public sealed record ImportedModel3D : IEquatable<ImportedModel3D>'
+    content.vb: Public NotInheritable Class ImportedModel3D Implements IEquatable(Of ImportedModel3D)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{DrawnUi.Add3d.ImportedModel3D}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.ImportedModel3D.#ctor(System.Int32,System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.ImportedPart3D},System.Collections.Generic.IReadOnlyList{System.String})
+  commentId: M:DrawnUi.Add3d.ImportedModel3D.#ctor(System.Int32,System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.ImportedPart3D},System.Collections.Generic.IReadOnlyList{System.String})
+  id: '#ctor(System.Int32,System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.ImportedPart3D},System.Collections.Generic.IReadOnlyList{System.String})'
+  parent: DrawnUi.Add3d.ImportedModel3D
+  langs:
+  - csharp
+  - vb
+  name: ImportedModel3D(int, IReadOnlyList<ImportedPart3D>, IReadOnlyList<string>)
+  nameWithType: ImportedModel3D.ImportedModel3D(int, IReadOnlyList<ImportedPart3D>, IReadOnlyList<string>)
+  fullName: DrawnUi.Add3d.ImportedModel3D.ImportedModel3D(int, System.Collections.Generic.IReadOnlyList<DrawnUi.Add3d.ImportedPart3D>, System.Collections.Generic.IReadOnlyList<string>)
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\WorldInteraction3D.cs
+    startLine: 19
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public ImportedModel3D(int Root, IReadOnlyList<ImportedPart3D> Parts, IReadOnlyList<string> Warnings)
+    parameters:
+    - id: Root
+      type: System.Int32
+    - id: Parts
+      type: System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.ImportedPart3D}
+    - id: Warnings
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public Sub New(Root As Integer, Parts As IReadOnlyList(Of ImportedPart3D), Warnings As IReadOnlyList(Of String))
+  overload: DrawnUi.Add3d.ImportedModel3D.#ctor*
+  nameWithType.vb: ImportedModel3D.New(Integer, IReadOnlyList(Of ImportedPart3D), IReadOnlyList(Of String))
+  fullName.vb: DrawnUi.Add3d.ImportedModel3D.New(Integer, System.Collections.Generic.IReadOnlyList(Of DrawnUi.Add3d.ImportedPart3D), System.Collections.Generic.IReadOnlyList(Of String))
+  name.vb: New(Integer, IReadOnlyList(Of ImportedPart3D), IReadOnlyList(Of String))
+- uid: DrawnUi.Add3d.ImportedModel3D.Root
+  commentId: P:DrawnUi.Add3d.ImportedModel3D.Root
+  id: Root
+  parent: DrawnUi.Add3d.ImportedModel3D
+  langs:
+  - csharp
+  - vb
+  name: Root
+  nameWithType: ImportedModel3D.Root
+  fullName: DrawnUi.Add3d.ImportedModel3D.Root
+  type: Property
+  source:
+    id: Root
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\WorldInteraction3D.cs
+    startLine: 19
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public int Root { get; init; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Root As Integer
+  overload: DrawnUi.Add3d.ImportedModel3D.Root*
+- uid: DrawnUi.Add3d.ImportedModel3D.Parts
+  commentId: P:DrawnUi.Add3d.ImportedModel3D.Parts
+  id: Parts
+  parent: DrawnUi.Add3d.ImportedModel3D
+  langs:
+  - csharp
+  - vb
+  name: Parts
+  nameWithType: ImportedModel3D.Parts
+  fullName: DrawnUi.Add3d.ImportedModel3D.Parts
+  type: Property
+  source:
+    id: Parts
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\WorldInteraction3D.cs
+    startLine: 19
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public IReadOnlyList<ImportedPart3D> Parts { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.ImportedPart3D}
+    content.vb: Public Property Parts As IReadOnlyList(Of ImportedPart3D)
+  overload: DrawnUi.Add3d.ImportedModel3D.Parts*
+- uid: DrawnUi.Add3d.ImportedModel3D.Warnings
+  commentId: P:DrawnUi.Add3d.ImportedModel3D.Warnings
+  id: Warnings
+  parent: DrawnUi.Add3d.ImportedModel3D
+  langs:
+  - csharp
+  - vb
+  name: Warnings
+  nameWithType: ImportedModel3D.Warnings
+  fullName: DrawnUi.Add3d.ImportedModel3D.Warnings
+  type: Property
+  source:
+    id: Warnings
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\WorldInteraction3D.cs
+    startLine: 19
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public IReadOnlyList<string> Warnings { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public Property Warnings As IReadOnlyList(Of String)
+  overload: DrawnUi.Add3d.ImportedModel3D.Warnings*
+- uid: DrawnUi.Add3d.ImportedModel3D.Bounds
+  commentId: P:DrawnUi.Add3d.ImportedModel3D.Bounds
+  id: Bounds
+  parent: DrawnUi.Add3d.ImportedModel3D
+  langs:
+  - csharp
+  - vb
+  name: Bounds
+  nameWithType: ImportedModel3D.Bounds
+  fullName: DrawnUi.Add3d.ImportedModel3D.Bounds
+  type: Property
+  source:
+    id: Bounds
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\WorldInteraction3D.cs
+    startLine: 22
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Lowest and highest corner of the model as the file poses it, in the space of Root.
+  example: []
+  syntax:
+    content: public (Vector3 Min, Vector3 Max) Bounds { get; init; }
+    parameters: []
+    return:
+      type: System.ValueTuple{System.Numerics.Vector3,System.Numerics.Vector3}
+    content.vb: Public Property Bounds As (Min As Vector3, Max As Vector3)
+  overload: DrawnUi.Add3d.ImportedModel3D.Bounds*
+- uid: DrawnUi.Add3d.ImportedModel3D.Clips
+  commentId: P:DrawnUi.Add3d.ImportedModel3D.Clips
+  id: Clips
+  parent: DrawnUi.Add3d.ImportedModel3D
+  langs:
+  - csharp
+  - vb
+  name: Clips
+  nameWithType: ImportedModel3D.Clips
+  fullName: DrawnUi.Add3d.ImportedModel3D.Clips
+  type: Property
+  source:
+    id: Clips
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\WorldInteraction3D.cs
+    startLine: 25
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: The file's animations, in its order.
+  example: []
+  syntax:
+    content: public IReadOnlyList<Clip3D> Clips { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.Clip3D}
+    content.vb: Public Property Clips As IReadOnlyList(Of Clip3D)
+  overload: DrawnUi.Add3d.ImportedModel3D.Clips*
+- uid: DrawnUi.Add3d.ImportedModel3D.Animator
+  commentId: P:DrawnUi.Add3d.ImportedModel3D.Animator
+  id: Animator
+  parent: DrawnUi.Add3d.ImportedModel3D
+  langs:
+  - csharp
+  - vb
+  name: Animator
+  nameWithType: ImportedModel3D.Animator
+  fullName: DrawnUi.Add3d.ImportedModel3D.Animator
+  type: Property
+  source:
+    id: Animator
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\WorldInteraction3D.cs
+    startLine: 28
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Plays Clips on this copy; null when the file has none.
+  example: []
+  syntax:
+    content: public Animator3D? Animator { get; init; }
+    parameters: []
+    return:
+      type: DrawnUi.Add3d.Animator3D
+    content.vb: Public Property Animator As Animator3D
+  overload: DrawnUi.Add3d.ImportedModel3D.Animator*
+references:
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{DrawnUi.Add3d.ImportedModel3D}
+  commentId: T:System.IEquatable{DrawnUi.Add3d.ImportedModel3D}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<ImportedModel3D>
+  nameWithType: IEquatable<ImportedModel3D>
+  fullName: System.IEquatable<DrawnUi.Add3d.ImportedModel3D>
+  nameWithType.vb: IEquatable(Of ImportedModel3D)
+  fullName.vb: System.IEquatable(Of DrawnUi.Add3d.ImportedModel3D)
+  name.vb: IEquatable(Of ImportedModel3D)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: DrawnUi.Add3d.ImportedModel3D
+    name: ImportedModel3D
+    href: DrawnUi.Add3d.ImportedModel3D.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Add3d.ImportedModel3D
+    name: ImportedModel3D
+    href: DrawnUi.Add3d.ImportedModel3D.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.ImportedModel3D.#ctor*
+  commentId: Overload:DrawnUi.Add3d.ImportedModel3D.#ctor
+  href: DrawnUi.Add3d.ImportedModel3D.html#DrawnUi_Add3d_ImportedModel3D__ctor_System_Int32_System_Collections_Generic_IReadOnlyList_DrawnUi_Add3d_ImportedPart3D__System_Collections_Generic_IReadOnlyList_System_String__
+  name: ImportedModel3D
+  nameWithType: ImportedModel3D.ImportedModel3D
+  fullName: DrawnUi.Add3d.ImportedModel3D.ImportedModel3D
+  nameWithType.vb: ImportedModel3D.New
+  fullName.vb: DrawnUi.Add3d.ImportedModel3D.New
+  name.vb: New
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.ImportedPart3D}
+  commentId: T:System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.ImportedPart3D}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<ImportedPart3D>
+  nameWithType: IReadOnlyList<ImportedPart3D>
+  fullName: System.Collections.Generic.IReadOnlyList<DrawnUi.Add3d.ImportedPart3D>
+  nameWithType.vb: IReadOnlyList(Of ImportedPart3D)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of DrawnUi.Add3d.ImportedPart3D)
+  name.vb: IReadOnlyList(Of ImportedPart3D)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: DrawnUi.Add3d.ImportedPart3D
+    name: ImportedPart3D
+    href: DrawnUi.Add3d.ImportedPart3D.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Add3d.ImportedPart3D
+    name: ImportedPart3D
+    href: DrawnUi.Add3d.ImportedPart3D.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList{System.String}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<string>
+  nameWithType: IReadOnlyList<string>
+  fullName: System.Collections.Generic.IReadOnlyList<string>
+  nameWithType.vb: IReadOnlyList(Of String)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of String)
+  name.vb: IReadOnlyList(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: DrawnUi.Add3d.ImportedModel3D.Root*
+  commentId: Overload:DrawnUi.Add3d.ImportedModel3D.Root
+  href: DrawnUi.Add3d.ImportedModel3D.html#DrawnUi_Add3d_ImportedModel3D_Root
+  name: Root
+  nameWithType: ImportedModel3D.Root
+  fullName: DrawnUi.Add3d.ImportedModel3D.Root
+- uid: DrawnUi.Add3d.ImportedModel3D.Parts*
+  commentId: Overload:DrawnUi.Add3d.ImportedModel3D.Parts
+  href: DrawnUi.Add3d.ImportedModel3D.html#DrawnUi_Add3d_ImportedModel3D_Parts
+  name: Parts
+  nameWithType: ImportedModel3D.Parts
+  fullName: DrawnUi.Add3d.ImportedModel3D.Parts
+- uid: DrawnUi.Add3d.ImportedModel3D.Warnings*
+  commentId: Overload:DrawnUi.Add3d.ImportedModel3D.Warnings
+  href: DrawnUi.Add3d.ImportedModel3D.html#DrawnUi_Add3d_ImportedModel3D_Warnings
+  name: Warnings
+  nameWithType: ImportedModel3D.Warnings
+  fullName: DrawnUi.Add3d.ImportedModel3D.Warnings
+- uid: DrawnUi.Add3d.ImportedModel3D.Bounds*
+  commentId: Overload:DrawnUi.Add3d.ImportedModel3D.Bounds
+  href: DrawnUi.Add3d.ImportedModel3D.html#DrawnUi_Add3d_ImportedModel3D_Bounds
+  name: Bounds
+  nameWithType: ImportedModel3D.Bounds
+  fullName: DrawnUi.Add3d.ImportedModel3D.Bounds
+- uid: System.ValueTuple{System.Numerics.Vector3,System.Numerics.Vector3}
+  commentId: T:System.ValueTuple{System.Numerics.Vector3,System.Numerics.Vector3}
+  parent: System
+  definition: System.ValueTuple`2
+  href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  name: (Vector3 Min, Vector3 Max)
+  nameWithType: (Vector3 Min, Vector3 Max)
+  fullName: (System.Numerics.Vector3 Min, System.Numerics.Vector3 Max)
+  nameWithType.vb: (Min As Vector3, Max As Vector3)
+  fullName.vb: (Min As System.Numerics.Vector3, Max As System.Numerics.Vector3)
+  name.vb: (Min As Vector3, Max As Vector3)
+  spec.csharp:
+  - name: (
+  - uid: System.Numerics.Vector3
+    name: Vector3
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  - name: " "
+  - uid: System.ValueTuple{System.Numerics.Vector3,System.Numerics.Vector3}.Min
+    name: Min
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.numerics.vector3,system.numerics.vector3-.min
+  - name: ','
+  - name: " "
+  - uid: System.Numerics.Vector3
+    name: Vector3
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  - name: " "
+  - uid: System.ValueTuple{System.Numerics.Vector3,System.Numerics.Vector3}.Max
+    name: Max
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.numerics.vector3,system.numerics.vector3-.max
+  - name: )
+  spec.vb:
+  - name: (
+  - uid: System.ValueTuple{System.Numerics.Vector3,System.Numerics.Vector3}.Min
+    name: Min
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.numerics.vector3,system.numerics.vector3-.min
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Numerics.Vector3
+    name: Vector3
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  - name: ','
+  - name: " "
+  - uid: System.ValueTuple{System.Numerics.Vector3,System.Numerics.Vector3}.Max
+    name: Max
+    href: https://learn.microsoft.com/dotnet/api/system.valuetuple-system.numerics.vector3,system.numerics.vector3-.max
+  - name: " "
+  - name: As
+  - name: " "
+  - uid: System.Numerics.Vector3
+    name: Vector3
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  - name: )
+- uid: System.ValueTuple`2
+  commentId: T:System.ValueTuple`2
+  name: (T1, T2)
+  nameWithType: (T1, T2)
+  fullName: (T1, T2)
+  spec.csharp:
+  - name: (
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: )
+  spec.vb:
+  - name: (
+  - name: T1
+  - name: ','
+  - name: " "
+  - name: T2
+  - name: )
+- uid: DrawnUi.Add3d.ImportedModel3D.Clips*
+  commentId: Overload:DrawnUi.Add3d.ImportedModel3D.Clips
+  href: DrawnUi.Add3d.ImportedModel3D.html#DrawnUi_Add3d_ImportedModel3D_Clips
+  name: Clips
+  nameWithType: ImportedModel3D.Clips
+  fullName: DrawnUi.Add3d.ImportedModel3D.Clips
+- uid: System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.Clip3D}
+  commentId: T:System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.Clip3D}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<Clip3D>
+  nameWithType: IReadOnlyList<Clip3D>
+  fullName: System.Collections.Generic.IReadOnlyList<DrawnUi.Add3d.Clip3D>
+  nameWithType.vb: IReadOnlyList(Of Clip3D)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of DrawnUi.Add3d.Clip3D)
+  name.vb: IReadOnlyList(Of Clip3D)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: DrawnUi.Add3d.Clip3D
+    name: Clip3D
+    href: DrawnUi.Add3d.Clip3D.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Add3d.Clip3D
+    name: Clip3D
+    href: DrawnUi.Add3d.Clip3D.html
+  - name: )
+- uid: DrawnUi.Add3d.ImportedModel3D.Animator*
+  commentId: Overload:DrawnUi.Add3d.ImportedModel3D.Animator
+  href: DrawnUi.Add3d.ImportedModel3D.html#DrawnUi_Add3d_ImportedModel3D_Animator
+  name: Animator
+  nameWithType: ImportedModel3D.Animator
+  fullName: DrawnUi.Add3d.ImportedModel3D.Animator
+- uid: DrawnUi.Add3d.Animator3D
+  commentId: T:DrawnUi.Add3d.Animator3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.Animator3D.html
+  name: Animator3D
+  nameWithType: Animator3D
+  fullName: DrawnUi.Add3d.Animator3D

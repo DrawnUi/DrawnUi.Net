@@ -20,7 +20,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 496
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: An object's animation played with PlayOnce or Hold ended (<xref href="DrawnUi.Add3d.SkiaScene3D.AnimationEnded" data-throw-if-not-resolved="false"></xref>).
   example: []
@@ -56,7 +56,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 496
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: An object's animation played with PlayOnce or Hold ended (<xref href="DrawnUi.Add3d.SkiaScene3D.AnimationEnded" data-throw-if-not-resolved="false"></xref>).
   example: []
@@ -90,7 +90,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 496
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The object's name.
   example: []
@@ -117,7 +117,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 496
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The animation's name.
   example: []

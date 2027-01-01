@@ -5,13 +5,13 @@ items:
   id: Fog
   parent: DrawnUi.Add3d
   children:
-  - DrawnUi.Add3d.Fog.#ctor(DrawnUi.Add3d.FogKind,Microsoft.Maui.Graphics.Color,System.Single,System.Single,System.Single)
+  - DrawnUi.Add3d.Fog.#ctor(DrawnUi.Add3d.FogKind,DrawnUi.Color,System.Single,System.Single,System.Single)
   - DrawnUi.Add3d.Fog.Color
   - DrawnUi.Add3d.Fog.Density
-  - DrawnUi.Add3d.Fog.Exp2(Microsoft.Maui.Graphics.Color,System.Single)
+  - DrawnUi.Add3d.Fog.Exp2(DrawnUi.Color,System.Single)
   - DrawnUi.Add3d.Fog.Far
   - DrawnUi.Add3d.Fog.Kind
-  - DrawnUi.Add3d.Fog.Linear(Microsoft.Maui.Graphics.Color,System.Single,System.Single)
+  - DrawnUi.Add3d.Fog.Linear(DrawnUi.Color,System.Single,System.Single)
   - DrawnUi.Add3d.Fog.Near
   - DrawnUi.Add3d.Fog.None
   langs:
@@ -26,7 +26,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Distance fog (three.js Fog / FogExp2): far surfaces fade toward the fog color, as air does over a city or a landscape.
@@ -49,23 +49,23 @@ items:
   - System.Object.ReferenceEquals(System.Object,System.Object)
   extensionMethods:
   - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
-- uid: DrawnUi.Add3d.Fog.#ctor(DrawnUi.Add3d.FogKind,Microsoft.Maui.Graphics.Color,System.Single,System.Single,System.Single)
-  commentId: M:DrawnUi.Add3d.Fog.#ctor(DrawnUi.Add3d.FogKind,Microsoft.Maui.Graphics.Color,System.Single,System.Single,System.Single)
-  id: '#ctor(DrawnUi.Add3d.FogKind,Microsoft.Maui.Graphics.Color,System.Single,System.Single,System.Single)'
+- uid: DrawnUi.Add3d.Fog.#ctor(DrawnUi.Add3d.FogKind,DrawnUi.Color,System.Single,System.Single,System.Single)
+  commentId: M:DrawnUi.Add3d.Fog.#ctor(DrawnUi.Add3d.FogKind,DrawnUi.Color,System.Single,System.Single,System.Single)
+  id: '#ctor(DrawnUi.Add3d.FogKind,DrawnUi.Color,System.Single,System.Single,System.Single)'
   parent: DrawnUi.Add3d.Fog
   langs:
   - csharp
   - vb
   name: Fog(FogKind, Color, float, float, float)
   nameWithType: Fog.Fog(FogKind, Color, float, float, float)
-  fullName: DrawnUi.Add3d.Fog.Fog(DrawnUi.Add3d.FogKind, Microsoft.Maui.Graphics.Color, float, float, float)
+  fullName: DrawnUi.Add3d.Fog.Fog(DrawnUi.Add3d.FogKind, DrawnUi.Color, float, float, float)
   type: Constructor
   source:
     id: .ctor
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Distance fog (three.js Fog / FogExp2): far surfaces fade toward the fog color, as air does over a city or a landscape.
@@ -80,7 +80,7 @@ items:
     - id: Kind
       type: DrawnUi.Add3d.FogKind
     - id: Color
-      type: Microsoft.Maui.Graphics.Color
+      type: DrawnUi.Color
     - id: Near
       type: System.Single
     - id: Far
@@ -90,7 +90,7 @@ items:
     content.vb: Public Sub New(Kind As FogKind, Color As Color, Near As Single, Far As Single, Density As Single)
   overload: DrawnUi.Add3d.Fog.#ctor*
   nameWithType.vb: Fog.New(FogKind, Color, Single, Single, Single)
-  fullName.vb: DrawnUi.Add3d.Fog.New(DrawnUi.Add3d.FogKind, Microsoft.Maui.Graphics.Color, Single, Single, Single)
+  fullName.vb: DrawnUi.Add3d.Fog.New(DrawnUi.Add3d.FogKind, DrawnUi.Color, Single, Single, Single)
   name.vb: New(FogKind, Color, Single, Single, Single)
 - uid: DrawnUi.Add3d.Fog.Kind
   commentId: P:DrawnUi.Add3d.Fog.Kind
@@ -108,7 +108,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public FogKind Kind { get; init; }
@@ -133,13 +133,13 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public Color Color { get; init; }
     parameters: []
     return:
-      type: Microsoft.Maui.Graphics.Color
+      type: DrawnUi.Color
     content.vb: Public Property Color As Color
   overload: DrawnUi.Add3d.Fog.Color*
 - uid: DrawnUi.Add3d.Fog.Near
@@ -158,7 +158,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float Near { get; init; }
@@ -183,7 +183,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float Far { get; init; }
@@ -208,7 +208,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 46
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public float Density { get; init; }
@@ -233,7 +233,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 49
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: No fog (the default).
   example: []
@@ -244,23 +244,23 @@ items:
       type: DrawnUi.Add3d.Fog
     content.vb: Public Shared ReadOnly Property None As Fog
   overload: DrawnUi.Add3d.Fog.None*
-- uid: DrawnUi.Add3d.Fog.Linear(Microsoft.Maui.Graphics.Color,System.Single,System.Single)
-  commentId: M:DrawnUi.Add3d.Fog.Linear(Microsoft.Maui.Graphics.Color,System.Single,System.Single)
-  id: Linear(Microsoft.Maui.Graphics.Color,System.Single,System.Single)
+- uid: DrawnUi.Add3d.Fog.Linear(DrawnUi.Color,System.Single,System.Single)
+  commentId: M:DrawnUi.Add3d.Fog.Linear(DrawnUi.Color,System.Single,System.Single)
+  id: Linear(DrawnUi.Color,System.Single,System.Single)
   parent: DrawnUi.Add3d.Fog
   langs:
   - csharp
   - vb
   name: Linear(Color, float, float)
   nameWithType: Fog.Linear(Color, float, float)
-  fullName: DrawnUi.Add3d.Fog.Linear(Microsoft.Maui.Graphics.Color, float, float)
+  fullName: DrawnUi.Add3d.Fog.Linear(DrawnUi.Color, float, float)
   type: Method
   source:
     id: Linear
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 52
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Clear up to <code class="paramref">near</code>, fully the fog color from <code class="paramref">far</code> on, a straight blend between.
   example: []
@@ -268,7 +268,7 @@ items:
     content: public static Fog Linear(Color color, float near, float far)
     parameters:
     - id: color
-      type: Microsoft.Maui.Graphics.Color
+      type: DrawnUi.Color
     - id: near
       type: System.Single
     - id: far
@@ -278,25 +278,25 @@ items:
     content.vb: Public Shared Function Linear(color As Color, near As Single, far As Single) As Fog
   overload: DrawnUi.Add3d.Fog.Linear*
   nameWithType.vb: Fog.Linear(Color, Single, Single)
-  fullName.vb: DrawnUi.Add3d.Fog.Linear(Microsoft.Maui.Graphics.Color, Single, Single)
+  fullName.vb: DrawnUi.Add3d.Fog.Linear(DrawnUi.Color, Single, Single)
   name.vb: Linear(Color, Single, Single)
-- uid: DrawnUi.Add3d.Fog.Exp2(Microsoft.Maui.Graphics.Color,System.Single)
-  commentId: M:DrawnUi.Add3d.Fog.Exp2(Microsoft.Maui.Graphics.Color,System.Single)
-  id: Exp2(Microsoft.Maui.Graphics.Color,System.Single)
+- uid: DrawnUi.Add3d.Fog.Exp2(DrawnUi.Color,System.Single)
+  commentId: M:DrawnUi.Add3d.Fog.Exp2(DrawnUi.Color,System.Single)
+  id: Exp2(DrawnUi.Color,System.Single)
   parent: DrawnUi.Add3d.Fog
   langs:
   - csharp
   - vb
   name: Exp2(Color, float)
   nameWithType: Fog.Exp2(Color, float)
-  fullName: DrawnUi.Add3d.Fog.Exp2(Microsoft.Maui.Graphics.Color, float)
+  fullName: DrawnUi.Add3d.Fog.Exp2(DrawnUi.Color, float)
   type: Method
   source:
     id: Exp2
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 55
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 'Thicker with distance, never fully clear: 1 - exp(-(density * distance)^2).'
   example: []
@@ -304,7 +304,7 @@ items:
     content: public static Fog Exp2(Color color, float density)
     parameters:
     - id: color
-      type: Microsoft.Maui.Graphics.Color
+      type: DrawnUi.Color
     - id: density
       type: System.Single
     return:
@@ -312,7 +312,7 @@ items:
     content.vb: Public Shared Function Exp2(color As Color, density As Single) As Fog
   overload: DrawnUi.Add3d.Fog.Exp2*
   nameWithType.vb: Fog.Exp2(Color, Single)
-  fullName.vb: DrawnUi.Add3d.Fog.Exp2(Microsoft.Maui.Graphics.Color, Single)
+  fullName.vb: DrawnUi.Add3d.Fog.Exp2(DrawnUi.Color, Single)
   name.vb: Exp2(Color, Single)
 references:
 - uid: DrawnUi.Add3d.Camera3D
@@ -714,7 +714,7 @@ references:
     href: DrawnUi.Extensions.html
 - uid: DrawnUi.Add3d.Fog.#ctor*
   commentId: Overload:DrawnUi.Add3d.Fog.#ctor
-  href: DrawnUi.Add3d.Fog.html#DrawnUi_Add3d_Fog__ctor_DrawnUi_Add3d_FogKind_Microsoft_Maui_Graphics_Color_System_Single_System_Single_System_Single_
+  href: DrawnUi.Add3d.Fog.html#DrawnUi_Add3d_Fog__ctor_DrawnUi_Add3d_FogKind_DrawnUi_Color_System_Single_System_Single_System_Single_
   name: Fog
   nameWithType: Fog.Fog
   fullName: DrawnUi.Add3d.Fog.Fog
@@ -728,14 +728,12 @@ references:
   name: FogKind
   nameWithType: FogKind
   fullName: DrawnUi.Add3d.FogKind
-- uid: Microsoft.Maui.Graphics.Color
-  commentId: T:Microsoft.Maui.Graphics.Color
-  parent: Microsoft.Maui.Graphics
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.color
+- uid: DrawnUi.Color
+  commentId: T:DrawnUi.Color
+  parent: DrawnUi
   name: Color
   nameWithType: Color
-  fullName: Microsoft.Maui.Graphics.Color
+  fullName: DrawnUi.Color
 - uid: System.Single
   commentId: T:System.Single
   parent: System
@@ -747,43 +745,12 @@ references:
   nameWithType.vb: Single
   fullName.vb: Single
   name.vb: Single
-- uid: Microsoft.Maui.Graphics
-  commentId: N:Microsoft.Maui.Graphics
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft
-  name: Microsoft.Maui.Graphics
-  nameWithType: Microsoft.Maui.Graphics
-  fullName: Microsoft.Maui.Graphics
-  spec.csharp:
-  - uid: Microsoft
-    name: Microsoft
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft
-  - name: .
-  - uid: Microsoft.Maui
-    name: Maui
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui
-  - name: .
-  - uid: Microsoft.Maui.Graphics
-    name: Graphics
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics
-  spec.vb:
-  - uid: Microsoft
-    name: Microsoft
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft
-  - name: .
-  - uid: Microsoft.Maui
-    name: Maui
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui
-  - name: .
-  - uid: Microsoft.Maui.Graphics
-    name: Graphics
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics
+- uid: DrawnUi
+  commentId: N:DrawnUi
+  href: DrawnUi.html
+  name: DrawnUi
+  nameWithType: DrawnUi
+  fullName: DrawnUi
 - uid: DrawnUi.Add3d.Fog.Kind*
   commentId: Overload:DrawnUi.Add3d.Fog.Kind
   href: DrawnUi.Add3d.Fog.html#DrawnUi_Add3d_Fog_Kind
@@ -829,13 +796,13 @@ references:
   fullName: DrawnUi.Add3d.Fog
 - uid: DrawnUi.Add3d.Fog.Linear*
   commentId: Overload:DrawnUi.Add3d.Fog.Linear
-  href: DrawnUi.Add3d.Fog.html#DrawnUi_Add3d_Fog_Linear_Microsoft_Maui_Graphics_Color_System_Single_System_Single_
+  href: DrawnUi.Add3d.Fog.html#DrawnUi_Add3d_Fog_Linear_DrawnUi_Color_System_Single_System_Single_
   name: Linear
   nameWithType: Fog.Linear
   fullName: DrawnUi.Add3d.Fog.Linear
 - uid: DrawnUi.Add3d.Fog.Exp2*
   commentId: Overload:DrawnUi.Add3d.Fog.Exp2
-  href: DrawnUi.Add3d.Fog.html#DrawnUi_Add3d_Fog_Exp2_Microsoft_Maui_Graphics_Color_System_Single_
+  href: DrawnUi.Add3d.Fog.html#DrawnUi_Add3d_Fog_Exp2_DrawnUi_Color_System_Single_
   name: Exp2
   nameWithType: Fog.Exp2
   fullName: DrawnUi.Add3d.Fog.Exp2

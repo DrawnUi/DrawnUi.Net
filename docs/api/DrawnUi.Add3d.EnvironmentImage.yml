@@ -19,7 +19,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 56
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     An equirectangular HDR panorama (a Radiance <code>.hdr</code>, as Poly Haven publishes them), read once off the frame and shared by
@@ -56,7 +56,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 65
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: A Radiance <code>.hdr</code> panorama (2:1), shrunk to at most <code class="paramref">maxWidth</code> pixels wide (1024 is plenty on a phone, 2048 on a desktop). Reading starts at once, off the frame.
   example: []
@@ -90,7 +90,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Environment3D.cs
     startLine: 71
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     The same with studio lights of your own added while it is read: long white strips give metal and glass the look of a

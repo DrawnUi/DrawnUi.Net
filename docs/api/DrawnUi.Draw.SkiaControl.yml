@@ -780,6 +780,7 @@ items:
   derivedClasses:
   - DrawnUi.Add3d.SkiaModel3D
   - DrawnUi.Add3d.SkiaScene3D
+  - DrawnUi.Add3d.SkiaWorld3D
   - DrawnUi.Controls.AnimatedFramesRenderer
   - DrawnUi.Draw.AddGestures.GestureListener
   - DrawnUi.Draw.SkiaEditorSelection

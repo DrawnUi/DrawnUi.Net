@@ -1,0 +1,620 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.ScreenReflections3D
+  commentId: T:DrawnUi.Add3d.ScreenReflections3D
+  id: ScreenReflections3D
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.ScreenReflections3D.#ctor
+  - DrawnUi.Add3d.ScreenReflections3D.#ctor(System.Int32,System.Single,System.Single)
+  - DrawnUi.Add3d.ScreenReflections3D.Distance
+  - DrawnUi.Add3d.ScreenReflections3D.Steps
+  - DrawnUi.Add3d.ScreenReflections3D.Thickness
+  langs:
+  - csharp
+  - vb
+  name: ScreenReflections3D
+  nameWithType: ScreenReflections3D
+  fullName: DrawnUi.Add3d.ScreenReflections3D
+  type: Struct
+  source:
+    id: ScreenReflections3D
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 56
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    How screen reflections search the picture: ray steps (4 to 64), ray distance and surface thickness in world units.
+        Fewer steps over a shorter distance cost less.
+  example: []
+  syntax:
+    content: 'public readonly record struct ScreenReflections3D : IEquatable<ScreenReflections3D>'
+    content.vb: Public Structure ScreenReflections3D Implements IEquatable(Of ScreenReflections3D)
+  implements:
+  - System.IEquatable{DrawnUi.Add3d.ScreenReflections3D}
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.ScreenReflections3D.#ctor(System.Int32,System.Single,System.Single)
+  commentId: M:DrawnUi.Add3d.ScreenReflections3D.#ctor(System.Int32,System.Single,System.Single)
+  id: '#ctor(System.Int32,System.Single,System.Single)'
+  parent: DrawnUi.Add3d.ScreenReflections3D
+  langs:
+  - csharp
+  - vb
+  name: ScreenReflections3D(int, float, float)
+  nameWithType: ScreenReflections3D.ScreenReflections3D(int, float, float)
+  fullName: DrawnUi.Add3d.ScreenReflections3D.ScreenReflections3D(int, float, float)
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 56
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    How screen reflections search the picture: ray steps (4 to 64), ray distance and surface thickness in world units.
+        Fewer steps over a shorter distance cost less.
+  example: []
+  syntax:
+    content: public ScreenReflections3D(int Steps, float Distance = 25, float Thickness = 0.35)
+    parameters:
+    - id: Steps
+      type: System.Int32
+    - id: Distance
+      type: System.Single
+    - id: Thickness
+      type: System.Single
+    content.vb: Public Sub New(Steps As Integer, Distance As Single = 25, Thickness As Single = 0.35)
+  overload: DrawnUi.Add3d.ScreenReflections3D.#ctor*
+  nameWithType.vb: ScreenReflections3D.New(Integer, Single, Single)
+  fullName.vb: DrawnUi.Add3d.ScreenReflections3D.New(Integer, Single, Single)
+  name.vb: New(Integer, Single, Single)
+- uid: DrawnUi.Add3d.ScreenReflections3D.Steps
+  commentId: P:DrawnUi.Add3d.ScreenReflections3D.Steps
+  id: Steps
+  parent: DrawnUi.Add3d.ScreenReflections3D
+  langs:
+  - csharp
+  - vb
+  name: Steps
+  nameWithType: ScreenReflections3D.Steps
+  fullName: DrawnUi.Add3d.ScreenReflections3D.Steps
+  type: Property
+  source:
+    id: Steps
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 56
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public int Steps { get; init; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Steps As Integer
+  overload: DrawnUi.Add3d.ScreenReflections3D.Steps*
+- uid: DrawnUi.Add3d.ScreenReflections3D.Distance
+  commentId: P:DrawnUi.Add3d.ScreenReflections3D.Distance
+  id: Distance
+  parent: DrawnUi.Add3d.ScreenReflections3D
+  langs:
+  - csharp
+  - vb
+  name: Distance
+  nameWithType: ScreenReflections3D.Distance
+  fullName: DrawnUi.Add3d.ScreenReflections3D.Distance
+  type: Property
+  source:
+    id: Distance
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 56
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Distance { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Distance As Single
+  overload: DrawnUi.Add3d.ScreenReflections3D.Distance*
+- uid: DrawnUi.Add3d.ScreenReflections3D.Thickness
+  commentId: P:DrawnUi.Add3d.ScreenReflections3D.Thickness
+  id: Thickness
+  parent: DrawnUi.Add3d.ScreenReflections3D
+  langs:
+  - csharp
+  - vb
+  name: Thickness
+  nameWithType: ScreenReflections3D.Thickness
+  fullName: DrawnUi.Add3d.ScreenReflections3D.Thickness
+  type: Property
+  source:
+    id: Thickness
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 56
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Thickness { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Thickness As Single
+  overload: DrawnUi.Add3d.ScreenReflections3D.Thickness*
+- uid: DrawnUi.Add3d.ScreenReflections3D.#ctor
+  commentId: M:DrawnUi.Add3d.ScreenReflections3D.#ctor
+  id: '#ctor'
+  parent: DrawnUi.Add3d.ScreenReflections3D
+  langs:
+  - csharp
+  - vb
+  name: ScreenReflections3D()
+  nameWithType: ScreenReflections3D.ScreenReflections3D()
+  fullName: DrawnUi.Add3d.ScreenReflections3D.ScreenReflections3D()
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 58
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public ScreenReflections3D()
+    content.vb: Public Sub New()
+  overload: DrawnUi.Add3d.ScreenReflections3D.#ctor*
+  nameWithType.vb: ScreenReflections3D.New()
+  fullName.vb: DrawnUi.Add3d.ScreenReflections3D.New()
+  name.vb: New()
+references:
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.IEquatable{DrawnUi.Add3d.ScreenReflections3D}
+  commentId: T:System.IEquatable{DrawnUi.Add3d.ScreenReflections3D}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<ScreenReflections3D>
+  nameWithType: IEquatable<ScreenReflections3D>
+  fullName: System.IEquatable<DrawnUi.Add3d.ScreenReflections3D>
+  nameWithType.vb: IEquatable(Of ScreenReflections3D)
+  fullName.vb: System.IEquatable(Of DrawnUi.Add3d.ScreenReflections3D)
+  name.vb: IEquatable(Of ScreenReflections3D)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: DrawnUi.Add3d.ScreenReflections3D
+    name: ScreenReflections3D
+    href: DrawnUi.Add3d.ScreenReflections3D.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Add3d.ScreenReflections3D
+    name: ScreenReflections3D
+    href: DrawnUi.Add3d.ScreenReflections3D.html
+  - name: )
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.ScreenReflections3D.#ctor*
+  commentId: Overload:DrawnUi.Add3d.ScreenReflections3D.#ctor
+  href: DrawnUi.Add3d.ScreenReflections3D.html#DrawnUi_Add3d_ScreenReflections3D__ctor_System_Int32_System_Single_System_Single_
+  name: ScreenReflections3D
+  nameWithType: ScreenReflections3D.ScreenReflections3D
+  fullName: DrawnUi.Add3d.ScreenReflections3D.ScreenReflections3D
+  nameWithType.vb: ScreenReflections3D.New
+  fullName.vb: DrawnUi.Add3d.ScreenReflections3D.New
+  name.vb: New
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: DrawnUi.Add3d.ScreenReflections3D.Steps*
+  commentId: Overload:DrawnUi.Add3d.ScreenReflections3D.Steps
+  href: DrawnUi.Add3d.ScreenReflections3D.html#DrawnUi_Add3d_ScreenReflections3D_Steps
+  name: Steps
+  nameWithType: ScreenReflections3D.Steps
+  fullName: DrawnUi.Add3d.ScreenReflections3D.Steps
+- uid: DrawnUi.Add3d.ScreenReflections3D.Distance*
+  commentId: Overload:DrawnUi.Add3d.ScreenReflections3D.Distance
+  href: DrawnUi.Add3d.ScreenReflections3D.html#DrawnUi_Add3d_ScreenReflections3D_Distance
+  name: Distance
+  nameWithType: ScreenReflections3D.Distance
+  fullName: DrawnUi.Add3d.ScreenReflections3D.Distance
+- uid: DrawnUi.Add3d.ScreenReflections3D.Thickness*
+  commentId: Overload:DrawnUi.Add3d.ScreenReflections3D.Thickness
+  href: DrawnUi.Add3d.ScreenReflections3D.html#DrawnUi_Add3d_ScreenReflections3D_Thickness
+  name: Thickness
+  nameWithType: ScreenReflections3D.Thickness
+  fullName: DrawnUi.Add3d.ScreenReflections3D.Thickness

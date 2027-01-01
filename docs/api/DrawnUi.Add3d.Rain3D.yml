@@ -1,0 +1,967 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.Rain3D
+  commentId: T:DrawnUi.Add3d.Rain3D
+  id: Rain3D
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.Rain3D.#ctor
+  - DrawnUi.Add3d.Rain3D.#ctor(System.Int32,System.UInt32,System.Single,System.Single,System.Single,System.Nullable{System.Numerics.Vector2},System.Single,System.Single,System.Single,System.Single,System.Nullable{System.Numerics.Vector4})
+  - DrawnUi.Add3d.Rain3D.Color
+  - DrawnUi.Add3d.Rain3D.Count
+  - DrawnUi.Add3d.Rain3D.FallSpeed
+  - DrawnUi.Add3d.Rain3D.HalfDepth
+  - DrawnUi.Add3d.Rain3D.HalfWidth
+  - DrawnUi.Add3d.Rain3D.Height
+  - DrawnUi.Add3d.Rain3D.RippleRadius
+  - DrawnUi.Add3d.Rain3D.Seed
+  - DrawnUi.Add3d.Rain3D.Shutter
+  - DrawnUi.Add3d.Rain3D.Width
+  - DrawnUi.Add3d.Rain3D.Wind
+  langs:
+  - csharp
+  - vb
+  name: Rain3D
+  nameWithType: Rain3D
+  fullName: DrawnUi.Add3d.Rain3D
+  type: Struct
+  source:
+    id: Rain3D
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 130
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: GPU rain above horizontal impact plane. Distances are world units, wind is XZ velocity.
+  example: []
+  syntax:
+    content: 'public readonly record struct Rain3D : IEquatable<Rain3D>'
+    content.vb: Public Structure Rain3D Implements IEquatable(Of Rain3D)
+  implements:
+  - System.IEquatable{DrawnUi.Add3d.Rain3D}
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.Rain3D.#ctor(System.Int32,System.UInt32,System.Single,System.Single,System.Single,System.Nullable{System.Numerics.Vector2},System.Single,System.Single,System.Single,System.Single,System.Nullable{System.Numerics.Vector4})
+  commentId: M:DrawnUi.Add3d.Rain3D.#ctor(System.Int32,System.UInt32,System.Single,System.Single,System.Single,System.Nullable{System.Numerics.Vector2},System.Single,System.Single,System.Single,System.Single,System.Nullable{System.Numerics.Vector4})
+  id: '#ctor(System.Int32,System.UInt32,System.Single,System.Single,System.Single,System.Nullable{System.Numerics.Vector2},System.Single,System.Single,System.Single,System.Single,System.Nullable{System.Numerics.Vector4})'
+  parent: DrawnUi.Add3d.Rain3D
+  langs:
+  - csharp
+  - vb
+  name: Rain3D(int, uint, float, float, float, Vector2?, float, float, float, float, Vector4?)
+  nameWithType: Rain3D.Rain3D(int, uint, float, float, float, Vector2?, float, float, float, float, Vector4?)
+  fullName: DrawnUi.Add3d.Rain3D.Rain3D(int, uint, float, float, float, System.Numerics.Vector2?, float, float, float, float, System.Numerics.Vector4?)
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 130
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: GPU rain above horizontal impact plane. Distances are world units, wind is XZ velocity.
+  example: []
+  syntax:
+    content: public Rain3D(int Count = 5600, uint Seed = 37, float HalfWidth = 18, float HalfDepth = 22, float Height = 12, Vector2? Wind = null, float FallSpeed = 12, float Shutter = 0.016, float Width = 0.014, float RippleRadius = 0.14, Vector4? Color = null)
+    parameters:
+    - id: Count
+      type: System.Int32
+    - id: Seed
+      type: System.UInt32
+    - id: HalfWidth
+      type: System.Single
+    - id: HalfDepth
+      type: System.Single
+    - id: Height
+      type: System.Single
+    - id: Wind
+      type: System.Nullable{System.Numerics.Vector2}
+    - id: FallSpeed
+      type: System.Single
+    - id: Shutter
+      type: System.Single
+    - id: Width
+      type: System.Single
+    - id: RippleRadius
+      type: System.Single
+    - id: Color
+      type: System.Nullable{System.Numerics.Vector4}
+    content.vb: Public Sub New(Count As Integer = 5600, Seed As UInteger = 37, HalfWidth As Single = 18, HalfDepth As Single = 22, Height As Single = 12, Wind As Vector2? = Nothing, FallSpeed As Single = 12, Shutter As Single = 0.016, Width As Single = 0.014, RippleRadius As Single = 0.14, Color As Vector4? = Nothing)
+  overload: DrawnUi.Add3d.Rain3D.#ctor*
+  nameWithType.vb: Rain3D.New(Integer, UInteger, Single, Single, Single, Vector2?, Single, Single, Single, Single, Vector4?)
+  fullName.vb: DrawnUi.Add3d.Rain3D.New(Integer, UInteger, Single, Single, Single, System.Numerics.Vector2?, Single, Single, Single, Single, System.Numerics.Vector4?)
+  name.vb: New(Integer, UInteger, Single, Single, Single, Vector2?, Single, Single, Single, Single, Vector4?)
+- uid: DrawnUi.Add3d.Rain3D.Count
+  commentId: P:DrawnUi.Add3d.Rain3D.Count
+  id: Count
+  parent: DrawnUi.Add3d.Rain3D
+  langs:
+  - csharp
+  - vb
+  name: Count
+  nameWithType: Rain3D.Count
+  fullName: DrawnUi.Add3d.Rain3D.Count
+  type: Property
+  source:
+    id: Count
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 130
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public int Count { get; init; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Count As Integer
+  overload: DrawnUi.Add3d.Rain3D.Count*
+- uid: DrawnUi.Add3d.Rain3D.Seed
+  commentId: P:DrawnUi.Add3d.Rain3D.Seed
+  id: Seed
+  parent: DrawnUi.Add3d.Rain3D
+  langs:
+  - csharp
+  - vb
+  name: Seed
+  nameWithType: Rain3D.Seed
+  fullName: DrawnUi.Add3d.Rain3D.Seed
+  type: Property
+  source:
+    id: Seed
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 130
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public uint Seed { get; init; }
+    parameters: []
+    return:
+      type: System.UInt32
+    content.vb: Public Property Seed As UInteger
+  overload: DrawnUi.Add3d.Rain3D.Seed*
+- uid: DrawnUi.Add3d.Rain3D.HalfWidth
+  commentId: P:DrawnUi.Add3d.Rain3D.HalfWidth
+  id: HalfWidth
+  parent: DrawnUi.Add3d.Rain3D
+  langs:
+  - csharp
+  - vb
+  name: HalfWidth
+  nameWithType: Rain3D.HalfWidth
+  fullName: DrawnUi.Add3d.Rain3D.HalfWidth
+  type: Property
+  source:
+    id: HalfWidth
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 130
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float HalfWidth { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property HalfWidth As Single
+  overload: DrawnUi.Add3d.Rain3D.HalfWidth*
+- uid: DrawnUi.Add3d.Rain3D.HalfDepth
+  commentId: P:DrawnUi.Add3d.Rain3D.HalfDepth
+  id: HalfDepth
+  parent: DrawnUi.Add3d.Rain3D
+  langs:
+  - csharp
+  - vb
+  name: HalfDepth
+  nameWithType: Rain3D.HalfDepth
+  fullName: DrawnUi.Add3d.Rain3D.HalfDepth
+  type: Property
+  source:
+    id: HalfDepth
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 130
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float HalfDepth { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property HalfDepth As Single
+  overload: DrawnUi.Add3d.Rain3D.HalfDepth*
+- uid: DrawnUi.Add3d.Rain3D.Height
+  commentId: P:DrawnUi.Add3d.Rain3D.Height
+  id: Height
+  parent: DrawnUi.Add3d.Rain3D
+  langs:
+  - csharp
+  - vb
+  name: Height
+  nameWithType: Rain3D.Height
+  fullName: DrawnUi.Add3d.Rain3D.Height
+  type: Property
+  source:
+    id: Height
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 131
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Height { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Height As Single
+  overload: DrawnUi.Add3d.Rain3D.Height*
+- uid: DrawnUi.Add3d.Rain3D.Wind
+  commentId: P:DrawnUi.Add3d.Rain3D.Wind
+  id: Wind
+  parent: DrawnUi.Add3d.Rain3D
+  langs:
+  - csharp
+  - vb
+  name: Wind
+  nameWithType: Rain3D.Wind
+  fullName: DrawnUi.Add3d.Rain3D.Wind
+  type: Property
+  source:
+    id: Wind
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 131
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Vector2? Wind { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Numerics.Vector2}
+    content.vb: Public Property Wind As Vector2?
+  overload: DrawnUi.Add3d.Rain3D.Wind*
+- uid: DrawnUi.Add3d.Rain3D.FallSpeed
+  commentId: P:DrawnUi.Add3d.Rain3D.FallSpeed
+  id: FallSpeed
+  parent: DrawnUi.Add3d.Rain3D
+  langs:
+  - csharp
+  - vb
+  name: FallSpeed
+  nameWithType: Rain3D.FallSpeed
+  fullName: DrawnUi.Add3d.Rain3D.FallSpeed
+  type: Property
+  source:
+    id: FallSpeed
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 131
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float FallSpeed { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property FallSpeed As Single
+  overload: DrawnUi.Add3d.Rain3D.FallSpeed*
+- uid: DrawnUi.Add3d.Rain3D.Shutter
+  commentId: P:DrawnUi.Add3d.Rain3D.Shutter
+  id: Shutter
+  parent: DrawnUi.Add3d.Rain3D
+  langs:
+  - csharp
+  - vb
+  name: Shutter
+  nameWithType: Rain3D.Shutter
+  fullName: DrawnUi.Add3d.Rain3D.Shutter
+  type: Property
+  source:
+    id: Shutter
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 131
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Shutter { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Shutter As Single
+  overload: DrawnUi.Add3d.Rain3D.Shutter*
+- uid: DrawnUi.Add3d.Rain3D.Width
+  commentId: P:DrawnUi.Add3d.Rain3D.Width
+  id: Width
+  parent: DrawnUi.Add3d.Rain3D
+  langs:
+  - csharp
+  - vb
+  name: Width
+  nameWithType: Rain3D.Width
+  fullName: DrawnUi.Add3d.Rain3D.Width
+  type: Property
+  source:
+    id: Width
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 131
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Width { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Width As Single
+  overload: DrawnUi.Add3d.Rain3D.Width*
+- uid: DrawnUi.Add3d.Rain3D.RippleRadius
+  commentId: P:DrawnUi.Add3d.Rain3D.RippleRadius
+  id: RippleRadius
+  parent: DrawnUi.Add3d.Rain3D
+  langs:
+  - csharp
+  - vb
+  name: RippleRadius
+  nameWithType: Rain3D.RippleRadius
+  fullName: DrawnUi.Add3d.Rain3D.RippleRadius
+  type: Property
+  source:
+    id: RippleRadius
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 132
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float RippleRadius { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property RippleRadius As Single
+  overload: DrawnUi.Add3d.Rain3D.RippleRadius*
+- uid: DrawnUi.Add3d.Rain3D.Color
+  commentId: P:DrawnUi.Add3d.Rain3D.Color
+  id: Color
+  parent: DrawnUi.Add3d.Rain3D
+  langs:
+  - csharp
+  - vb
+  name: Color
+  nameWithType: Rain3D.Color
+  fullName: DrawnUi.Add3d.Rain3D.Color
+  type: Property
+  source:
+    id: Color
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 132
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Vector4? Color { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Numerics.Vector4}
+    content.vb: Public Property Color As Vector4?
+  overload: DrawnUi.Add3d.Rain3D.Color*
+- uid: DrawnUi.Add3d.Rain3D.#ctor
+  commentId: M:DrawnUi.Add3d.Rain3D.#ctor
+  id: '#ctor'
+  parent: DrawnUi.Add3d.Rain3D
+  langs:
+  - csharp
+  - vb
+  name: Rain3D()
+  nameWithType: Rain3D.Rain3D()
+  fullName: DrawnUi.Add3d.Rain3D.Rain3D()
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 134
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Rain3D()
+    content.vb: Public Sub New()
+  overload: DrawnUi.Add3d.Rain3D.#ctor*
+  nameWithType.vb: Rain3D.New()
+  fullName.vb: DrawnUi.Add3d.Rain3D.New()
+  name.vb: New()
+references:
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.IEquatable{DrawnUi.Add3d.Rain3D}
+  commentId: T:System.IEquatable{DrawnUi.Add3d.Rain3D}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<Rain3D>
+  nameWithType: IEquatable<Rain3D>
+  fullName: System.IEquatable<DrawnUi.Add3d.Rain3D>
+  nameWithType.vb: IEquatable(Of Rain3D)
+  fullName.vb: System.IEquatable(Of DrawnUi.Add3d.Rain3D)
+  name.vb: IEquatable(Of Rain3D)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: DrawnUi.Add3d.Rain3D
+    name: Rain3D
+    href: DrawnUi.Add3d.Rain3D.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Add3d.Rain3D
+    name: Rain3D
+    href: DrawnUi.Add3d.Rain3D.html
+  - name: )
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.Rain3D.#ctor*
+  commentId: Overload:DrawnUi.Add3d.Rain3D.#ctor
+  href: DrawnUi.Add3d.Rain3D.html#DrawnUi_Add3d_Rain3D__ctor_System_Int32_System_UInt32_System_Single_System_Single_System_Single_System_Nullable_System_Numerics_Vector2__System_Single_System_Single_System_Single_System_Single_System_Nullable_System_Numerics_Vector4__
+  name: Rain3D
+  nameWithType: Rain3D.Rain3D
+  fullName: DrawnUi.Add3d.Rain3D.Rain3D
+  nameWithType.vb: Rain3D.New
+  fullName.vb: DrawnUi.Add3d.Rain3D.New
+  name.vb: New
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.UInt32
+  commentId: T:System.UInt32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.uint32
+  name: uint
+  nameWithType: uint
+  fullName: uint
+  nameWithType.vb: UInteger
+  fullName.vb: UInteger
+  name.vb: UInteger
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: System.Nullable{System.Numerics.Vector2}
+  commentId: T:System.Nullable{System.Numerics.Vector2}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.numerics.vector2
+  name: Vector2?
+  nameWithType: Vector2?
+  fullName: System.Numerics.Vector2?
+  spec.csharp:
+  - uid: System.Numerics.Vector2
+    name: Vector2
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector2
+  - name: '?'
+  spec.vb:
+  - uid: System.Numerics.Vector2
+    name: Vector2
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector2
+  - name: '?'
+- uid: System.Nullable{System.Numerics.Vector4}
+  commentId: T:System.Nullable{System.Numerics.Vector4}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.numerics.vector4
+  name: Vector4?
+  nameWithType: Vector4?
+  fullName: System.Numerics.Vector4?
+  spec.csharp:
+  - uid: System.Numerics.Vector4
+    name: Vector4
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector4
+  - name: '?'
+  spec.vb:
+  - uid: System.Numerics.Vector4
+    name: Vector4
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector4
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: DrawnUi.Add3d.Rain3D.Count*
+  commentId: Overload:DrawnUi.Add3d.Rain3D.Count
+  href: DrawnUi.Add3d.Rain3D.html#DrawnUi_Add3d_Rain3D_Count
+  name: Count
+  nameWithType: Rain3D.Count
+  fullName: DrawnUi.Add3d.Rain3D.Count
+- uid: DrawnUi.Add3d.Rain3D.Seed*
+  commentId: Overload:DrawnUi.Add3d.Rain3D.Seed
+  href: DrawnUi.Add3d.Rain3D.html#DrawnUi_Add3d_Rain3D_Seed
+  name: Seed
+  nameWithType: Rain3D.Seed
+  fullName: DrawnUi.Add3d.Rain3D.Seed
+- uid: DrawnUi.Add3d.Rain3D.HalfWidth*
+  commentId: Overload:DrawnUi.Add3d.Rain3D.HalfWidth
+  href: DrawnUi.Add3d.Rain3D.html#DrawnUi_Add3d_Rain3D_HalfWidth
+  name: HalfWidth
+  nameWithType: Rain3D.HalfWidth
+  fullName: DrawnUi.Add3d.Rain3D.HalfWidth
+- uid: DrawnUi.Add3d.Rain3D.HalfDepth*
+  commentId: Overload:DrawnUi.Add3d.Rain3D.HalfDepth
+  href: DrawnUi.Add3d.Rain3D.html#DrawnUi_Add3d_Rain3D_HalfDepth
+  name: HalfDepth
+  nameWithType: Rain3D.HalfDepth
+  fullName: DrawnUi.Add3d.Rain3D.HalfDepth
+- uid: DrawnUi.Add3d.Rain3D.Height*
+  commentId: Overload:DrawnUi.Add3d.Rain3D.Height
+  href: DrawnUi.Add3d.Rain3D.html#DrawnUi_Add3d_Rain3D_Height
+  name: Height
+  nameWithType: Rain3D.Height
+  fullName: DrawnUi.Add3d.Rain3D.Height
+- uid: DrawnUi.Add3d.Rain3D.Wind*
+  commentId: Overload:DrawnUi.Add3d.Rain3D.Wind
+  href: DrawnUi.Add3d.Rain3D.html#DrawnUi_Add3d_Rain3D_Wind
+  name: Wind
+  nameWithType: Rain3D.Wind
+  fullName: DrawnUi.Add3d.Rain3D.Wind
+- uid: DrawnUi.Add3d.Rain3D.FallSpeed*
+  commentId: Overload:DrawnUi.Add3d.Rain3D.FallSpeed
+  href: DrawnUi.Add3d.Rain3D.html#DrawnUi_Add3d_Rain3D_FallSpeed
+  name: FallSpeed
+  nameWithType: Rain3D.FallSpeed
+  fullName: DrawnUi.Add3d.Rain3D.FallSpeed
+- uid: DrawnUi.Add3d.Rain3D.Shutter*
+  commentId: Overload:DrawnUi.Add3d.Rain3D.Shutter
+  href: DrawnUi.Add3d.Rain3D.html#DrawnUi_Add3d_Rain3D_Shutter
+  name: Shutter
+  nameWithType: Rain3D.Shutter
+  fullName: DrawnUi.Add3d.Rain3D.Shutter
+- uid: DrawnUi.Add3d.Rain3D.Width*
+  commentId: Overload:DrawnUi.Add3d.Rain3D.Width
+  href: DrawnUi.Add3d.Rain3D.html#DrawnUi_Add3d_Rain3D_Width
+  name: Width
+  nameWithType: Rain3D.Width
+  fullName: DrawnUi.Add3d.Rain3D.Width
+- uid: DrawnUi.Add3d.Rain3D.RippleRadius*
+  commentId: Overload:DrawnUi.Add3d.Rain3D.RippleRadius
+  href: DrawnUi.Add3d.Rain3D.html#DrawnUi_Add3d_Rain3D_RippleRadius
+  name: RippleRadius
+  nameWithType: Rain3D.RippleRadius
+  fullName: DrawnUi.Add3d.Rain3D.RippleRadius
+- uid: DrawnUi.Add3d.Rain3D.Color*
+  commentId: Overload:DrawnUi.Add3d.Rain3D.Color
+  href: DrawnUi.Add3d.Rain3D.html#DrawnUi_Add3d_Rain3D_Color
+  name: Color
+  nameWithType: Rain3D.Color
+  fullName: DrawnUi.Add3d.Rain3D.Color

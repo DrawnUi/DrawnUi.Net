@@ -6,9 +6,9 @@ items:
   parent: DrawnUi.Add3d
   children:
   - DrawnUi.Add3d.Model3D.At(System.Single,System.Single,System.Single)
-  - DrawnUi.Add3d.Model3D.Emissive(Microsoft.Maui.Graphics.Color,System.Single)
+  - DrawnUi.Add3d.Model3D.Emissive(DrawnUi.Color,System.Single)
   - DrawnUi.Add3d.Model3D.Inside(System.String)
-  - DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,Microsoft.Maui.Graphics.Color)
+  - DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,DrawnUi.Color)
   - DrawnUi.Add3d.Model3D.Scaled(System.Single,System.Single,System.Single)
   - DrawnUi.Add3d.Model3D.Surface(System.Single,System.Single)
   - DrawnUi.Add3d.Model3D.Turned(System.Single,System.Single,System.Single)
@@ -24,7 +24,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 718
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     A 3D model made in code: named, colored parts, each a <xref href="DrawnUi.Add3d.Mesh3D" data-throw-if-not-resolved="false"></xref> with its own place (At, Turned, Scaled)
@@ -33,7 +33,7 @@ items:
 
     A part is a node and a material of its own name, so SetNode* and SetMaterialColor drive it like a part of a model
 
-    file. The calls after <xref href="DrawnUi.Add3d.Model3D.Part(System.String%2cDrawnUi.Add3d.Mesh3D%2cMicrosoft.Maui.Graphics.Color)" data-throw-if-not-resolved="false"></xref> change the part just added.
+    file. The calls after <xref href="DrawnUi.Add3d.Model3D.Part(System.String%2cDrawnUi.Add3d.Mesh3D%2cDrawnUi.Color)" data-throw-if-not-resolved="false"></xref> change the part just added.
   example: []
   syntax:
     content: public sealed class Model3D
@@ -49,23 +49,23 @@ items:
   - System.Object.ToString
   extensionMethods:
   - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
-- uid: DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,Microsoft.Maui.Graphics.Color)
-  commentId: M:DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,Microsoft.Maui.Graphics.Color)
-  id: Part(System.String,DrawnUi.Add3d.Mesh3D,Microsoft.Maui.Graphics.Color)
+- uid: DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,DrawnUi.Color)
+  commentId: M:DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,DrawnUi.Color)
+  id: Part(System.String,DrawnUi.Add3d.Mesh3D,DrawnUi.Color)
   parent: DrawnUi.Add3d.Model3D
   langs:
   - csharp
   - vb
   name: Part(string, Mesh3D, Color)
   nameWithType: Model3D.Part(string, Mesh3D, Color)
-  fullName: DrawnUi.Add3d.Model3D.Part(string, DrawnUi.Add3d.Mesh3D, Microsoft.Maui.Graphics.Color)
+  fullName: DrawnUi.Add3d.Model3D.Part(string, DrawnUi.Add3d.Mesh3D, DrawnUi.Color)
   type: Method
   source:
     id: Part
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 737
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: "Adds a part: a mesh in one color. Its name is its node's and its material's."
   example: []
@@ -77,13 +77,13 @@ items:
     - id: mesh
       type: DrawnUi.Add3d.Mesh3D
     - id: color
-      type: Microsoft.Maui.Graphics.Color
+      type: DrawnUi.Color
     return:
       type: DrawnUi.Add3d.Model3D
     content.vb: Public Function Part(name As String, mesh As Mesh3D, color As Color) As Model3D
   overload: DrawnUi.Add3d.Model3D.Part*
   nameWithType.vb: Model3D.Part(String, Mesh3D, Color)
-  fullName.vb: DrawnUi.Add3d.Model3D.Part(String, DrawnUi.Add3d.Mesh3D, Microsoft.Maui.Graphics.Color)
+  fullName.vb: DrawnUi.Add3d.Model3D.Part(String, DrawnUi.Add3d.Mesh3D, DrawnUi.Color)
   name.vb: Part(String, Mesh3D, Color)
 - uid: DrawnUi.Add3d.Model3D.At(System.Single,System.Single,System.Single)
   commentId: M:DrawnUi.Add3d.Model3D.At(System.Single,System.Single,System.Single)
@@ -101,7 +101,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 753
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Places the last part (in its parent's units).
   example: []
@@ -137,7 +137,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 756
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 'Turns the last part: degrees around x, y, z (in that order).'
   example: []
@@ -173,7 +173,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 759
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Scales the last part.
   example: []
@@ -209,7 +209,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 762
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 'Hangs the last part under another one by name: it moves, turns and hides with it.'
   example: []
@@ -225,23 +225,23 @@ items:
   nameWithType.vb: Model3D.Inside(String)
   fullName.vb: DrawnUi.Add3d.Model3D.Inside(String)
   name.vb: Inside(String)
-- uid: DrawnUi.Add3d.Model3D.Emissive(Microsoft.Maui.Graphics.Color,System.Single)
-  commentId: M:DrawnUi.Add3d.Model3D.Emissive(Microsoft.Maui.Graphics.Color,System.Single)
-  id: Emissive(Microsoft.Maui.Graphics.Color,System.Single)
+- uid: DrawnUi.Add3d.Model3D.Emissive(DrawnUi.Color,System.Single)
+  commentId: M:DrawnUi.Add3d.Model3D.Emissive(DrawnUi.Color,System.Single)
+  id: Emissive(DrawnUi.Color,System.Single)
   parent: DrawnUi.Add3d.Model3D
   langs:
   - csharp
   - vb
   name: Emissive(Color, float)
   nameWithType: Model3D.Emissive(Color, float)
-  fullName: DrawnUi.Add3d.Model3D.Emissive(Microsoft.Maui.Graphics.Color, float)
+  fullName: DrawnUi.Add3d.Model3D.Emissive(DrawnUi.Color, float)
   type: Method
   source:
     id: Emissive
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 769
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Makes the last part give off light in <code class="paramref">color</code>, <code class="paramref">strength</code> times as bright (glTF
@@ -254,7 +254,7 @@ items:
     content: public Model3D Emissive(Color color, float strength)
     parameters:
     - id: color
-      type: Microsoft.Maui.Graphics.Color
+      type: DrawnUi.Color
     - id: strength
       type: System.Single
     return:
@@ -262,7 +262,7 @@ items:
     content.vb: Public Function Emissive(color As Color, strength As Single) As Model3D
   overload: DrawnUi.Add3d.Model3D.Emissive*
   nameWithType.vb: Model3D.Emissive(Color, Single)
-  fullName.vb: DrawnUi.Add3d.Model3D.Emissive(Microsoft.Maui.Graphics.Color, Single)
+  fullName.vb: DrawnUi.Add3d.Model3D.Emissive(DrawnUi.Color, Single)
   name.vb: Emissive(Color, Single)
 - uid: DrawnUi.Add3d.Model3D.Surface(System.Single,System.Single)
   commentId: M:DrawnUi.Add3d.Model3D.Surface(System.Single,System.Single)
@@ -280,7 +280,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 779
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     The last part's surface, as glTF says it: <code class="paramref">metallic</code> 0 (paint, plastic, stone) to 1 (bare metal, in
@@ -356,20 +356,20 @@ references:
     name: Model3D
     href: DrawnUi.Add3d.Model3D.html
   - name: )
-- uid: DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,Microsoft.Maui.Graphics.Color)
-  commentId: M:DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,Microsoft.Maui.Graphics.Color)
+- uid: DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,DrawnUi.Color)
+  commentId: M:DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,DrawnUi.Color)
   isExternal: true
-  href: DrawnUi.Add3d.Model3D.html#DrawnUi_Add3d_Model3D_Part_System_String_DrawnUi_Add3d_Mesh3D_Microsoft_Maui_Graphics_Color_
+  href: DrawnUi.Add3d.Model3D.html#DrawnUi_Add3d_Model3D_Part_System_String_DrawnUi_Add3d_Mesh3D_DrawnUi_Color_
   name: Part(string, Mesh3D, Color)
   nameWithType: Model3D.Part(string, Mesh3D, Color)
-  fullName: DrawnUi.Add3d.Model3D.Part(string, DrawnUi.Add3d.Mesh3D, Microsoft.Maui.Graphics.Color)
+  fullName: DrawnUi.Add3d.Model3D.Part(string, DrawnUi.Add3d.Mesh3D, DrawnUi.Color)
   nameWithType.vb: Model3D.Part(String, Mesh3D, Color)
-  fullName.vb: DrawnUi.Add3d.Model3D.Part(String, DrawnUi.Add3d.Mesh3D, Microsoft.Maui.Graphics.Color)
+  fullName.vb: DrawnUi.Add3d.Model3D.Part(String, DrawnUi.Add3d.Mesh3D, DrawnUi.Color)
   name.vb: Part(String, Mesh3D, Color)
   spec.csharp:
-  - uid: DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,Microsoft.Maui.Graphics.Color)
+  - uid: DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,DrawnUi.Color)
     name: Part
-    href: DrawnUi.Add3d.Model3D.html#DrawnUi_Add3d_Model3D_Part_System_String_DrawnUi_Add3d_Mesh3D_Microsoft_Maui_Graphics_Color_
+    href: DrawnUi.Add3d.Model3D.html#DrawnUi_Add3d_Model3D_Part_System_String_DrawnUi_Add3d_Mesh3D_DrawnUi_Color_
   - name: (
   - uid: System.String
     name: string
@@ -382,15 +382,13 @@ references:
     href: DrawnUi.Add3d.Mesh3D.html
   - name: ','
   - name: " "
-  - uid: Microsoft.Maui.Graphics.Color
+  - uid: DrawnUi.Color
     name: Color
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.color
   - name: )
   spec.vb:
-  - uid: DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,Microsoft.Maui.Graphics.Color)
+  - uid: DrawnUi.Add3d.Model3D.Part(System.String,DrawnUi.Add3d.Mesh3D,DrawnUi.Color)
     name: Part
-    href: DrawnUi.Add3d.Model3D.html#DrawnUi_Add3d_Model3D_Part_System_String_DrawnUi_Add3d_Mesh3D_Microsoft_Maui_Graphics_Color_
+    href: DrawnUi.Add3d.Model3D.html#DrawnUi_Add3d_Model3D_Part_System_String_DrawnUi_Add3d_Mesh3D_DrawnUi_Color_
   - name: (
   - uid: System.String
     name: String
@@ -403,10 +401,8 @@ references:
     href: DrawnUi.Add3d.Mesh3D.html
   - name: ','
   - name: " "
-  - uid: Microsoft.Maui.Graphics.Color
+  - uid: DrawnUi.Color
     name: Color
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.color
   - name: )
 - uid: DrawnUi.Add3d
   commentId: N:DrawnUi.Add3d
@@ -735,7 +731,7 @@ references:
     href: DrawnUi.Extensions.html
 - uid: DrawnUi.Add3d.Model3D.Part*
   commentId: Overload:DrawnUi.Add3d.Model3D.Part
-  href: DrawnUi.Add3d.Model3D.html#DrawnUi_Add3d_Model3D_Part_System_String_DrawnUi_Add3d_Mesh3D_Microsoft_Maui_Graphics_Color_
+  href: DrawnUi.Add3d.Model3D.html#DrawnUi_Add3d_Model3D_Part_System_String_DrawnUi_Add3d_Mesh3D_DrawnUi_Color_
   name: Part
   nameWithType: Model3D.Part
   fullName: DrawnUi.Add3d.Model3D.Part
@@ -750,14 +746,12 @@ references:
   nameWithType.vb: String
   fullName.vb: String
   name.vb: String
-- uid: Microsoft.Maui.Graphics.Color
-  commentId: T:Microsoft.Maui.Graphics.Color
-  parent: Microsoft.Maui.Graphics
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.color
+- uid: DrawnUi.Color
+  commentId: T:DrawnUi.Color
+  parent: DrawnUi
   name: Color
   nameWithType: Color
-  fullName: Microsoft.Maui.Graphics.Color
+  fullName: DrawnUi.Color
 - uid: DrawnUi.Add3d.Model3D
   commentId: T:DrawnUi.Add3d.Model3D
   parent: DrawnUi.Add3d
@@ -765,43 +759,12 @@ references:
   name: Model3D
   nameWithType: Model3D
   fullName: DrawnUi.Add3d.Model3D
-- uid: Microsoft.Maui.Graphics
-  commentId: N:Microsoft.Maui.Graphics
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft
-  name: Microsoft.Maui.Graphics
-  nameWithType: Microsoft.Maui.Graphics
-  fullName: Microsoft.Maui.Graphics
-  spec.csharp:
-  - uid: Microsoft
-    name: Microsoft
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft
-  - name: .
-  - uid: Microsoft.Maui
-    name: Maui
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui
-  - name: .
-  - uid: Microsoft.Maui.Graphics
-    name: Graphics
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics
-  spec.vb:
-  - uid: Microsoft
-    name: Microsoft
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft
-  - name: .
-  - uid: Microsoft.Maui
-    name: Maui
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui
-  - name: .
-  - uid: Microsoft.Maui.Graphics
-    name: Graphics
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics
+- uid: DrawnUi
+  commentId: N:DrawnUi
+  href: DrawnUi.html
+  name: DrawnUi
+  nameWithType: DrawnUi
+  fullName: DrawnUi
 - uid: DrawnUi.Add3d.Model3D.At*
   commentId: Overload:DrawnUi.Add3d.Model3D.At
   href: DrawnUi.Add3d.Model3D.html#DrawnUi_Add3d_Model3D_At_System_Single_System_Single_System_Single_
@@ -845,7 +808,7 @@ references:
   fullName: DrawnUi.Add3d.Bloom
 - uid: DrawnUi.Add3d.Model3D.Emissive*
   commentId: Overload:DrawnUi.Add3d.Model3D.Emissive
-  href: DrawnUi.Add3d.Model3D.html#DrawnUi_Add3d_Model3D_Emissive_Microsoft_Maui_Graphics_Color_System_Single_
+  href: DrawnUi.Add3d.Model3D.html#DrawnUi_Add3d_Model3D_Emissive_DrawnUi_Color_System_Single_
   name: Emissive
   nameWithType: Model3D.Emissive
   fullName: DrawnUi.Add3d.Model3D.Emissive

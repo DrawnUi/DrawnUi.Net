@@ -23,7 +23,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 4
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Fluent wiring of the 3D controls' events, in the style of DrawnUI's .OnTapped(...).
   example: []
@@ -57,7 +57,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 7
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Runs when an animation played with PlayOnce or Hold ended, with its name.
   example: []
@@ -94,7 +94,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 14
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: "Runs when a tap lands on the scene's surface, with what it hit: the node, the material and the point."
   example: []
@@ -131,7 +131,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 21
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Starts with an image on a material (see <xref href="DrawnUi.Add3d.SkiaModel3D.SetMaterialImage(System.String%2cDrawnUi.Add3d.Texture3D)" data-throw-if-not-resolved="false"></xref>).
   example: []
@@ -170,7 +170,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 28
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: "Runs when an object's animation played with PlayOnce or Hold ended: the object's name and the animation's."
   example: []
@@ -207,7 +207,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 35
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 'Runs when a tap lands on an object, with what it hit: the object, its node and its material.'
   example: []
@@ -244,7 +244,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 49
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Builds these 3D programs beside the next frames, as games compile their shaders while loading: a model or object

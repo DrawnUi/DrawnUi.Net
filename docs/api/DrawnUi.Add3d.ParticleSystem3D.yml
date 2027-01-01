@@ -1,0 +1,1428 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.ParticleSystem3D
+  commentId: T:DrawnUi.Add3d.ParticleSystem3D
+  id: ParticleSystem3D
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.ParticleSystem3D.#ctor(System.Int32,System.Numerics.Vector3,System.Numerics.Vector3,System.Numerics.Vector3,System.Numerics.Vector3,System.Single,System.Single,System.Single,System.Numerics.Vector4,System.Single,System.UInt32,System.Boolean)
+  - DrawnUi.Add3d.ParticleSystem3D.Acceleration
+  - DrawnUi.Add3d.ParticleSystem3D.Additive
+  - DrawnUi.Add3d.ParticleSystem3D.Aspect
+  - DrawnUi.Add3d.ParticleSystem3D.Color
+  - DrawnUi.Add3d.ParticleSystem3D.Count
+  - DrawnUi.Add3d.ParticleSystem3D.DepthFade
+  - DrawnUi.Add3d.ParticleSystem3D.EndSize
+  - DrawnUi.Add3d.ParticleSystem3D.Exposure
+  - DrawnUi.Add3d.ParticleSystem3D.Extent
+  - DrawnUi.Add3d.ParticleSystem3D.Lifetime
+  - DrawnUi.Add3d.ParticleSystem3D.Lit
+  - DrawnUi.Add3d.ParticleSystem3D.Seed
+  - DrawnUi.Add3d.ParticleSystem3D.Sheet
+  - DrawnUi.Add3d.ParticleSystem3D.Spread
+  - DrawnUi.Add3d.ParticleSystem3D.StartSize
+  - DrawnUi.Add3d.ParticleSystem3D.Velocity
+  - DrawnUi.Add3d.ParticleSystem3D.WorldSpace
+  langs:
+  - csharp
+  - vb
+  name: ParticleSystem3D
+  nameWithType: ParticleSystem3D
+  fullName: DrawnUi.Add3d.ParticleSystem3D
+  type: Struct
+  source:
+    id: ParticleSystem3D
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 138
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Local-space repeating GPU emitter. Extent and Spread are half-ranges. Aspect is height/width.
+  example: []
+  syntax:
+    content: 'public readonly record struct ParticleSystem3D : IEquatable<ParticleSystem3D>'
+    content.vb: Public Structure ParticleSystem3D Implements IEquatable(Of ParticleSystem3D)
+  implements:
+  - System.IEquatable{DrawnUi.Add3d.ParticleSystem3D}
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.ParticleSystem3D.#ctor(System.Int32,System.Numerics.Vector3,System.Numerics.Vector3,System.Numerics.Vector3,System.Numerics.Vector3,System.Single,System.Single,System.Single,System.Numerics.Vector4,System.Single,System.UInt32,System.Boolean)
+  commentId: M:DrawnUi.Add3d.ParticleSystem3D.#ctor(System.Int32,System.Numerics.Vector3,System.Numerics.Vector3,System.Numerics.Vector3,System.Numerics.Vector3,System.Single,System.Single,System.Single,System.Numerics.Vector4,System.Single,System.UInt32,System.Boolean)
+  id: '#ctor(System.Int32,System.Numerics.Vector3,System.Numerics.Vector3,System.Numerics.Vector3,System.Numerics.Vector3,System.Single,System.Single,System.Single,System.Numerics.Vector4,System.Single,System.UInt32,System.Boolean)'
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: ParticleSystem3D(int, Vector3, Vector3, Vector3, Vector3, float, float, float, Vector4, float, uint, bool)
+  nameWithType: ParticleSystem3D.ParticleSystem3D(int, Vector3, Vector3, Vector3, Vector3, float, float, float, Vector4, float, uint, bool)
+  fullName: DrawnUi.Add3d.ParticleSystem3D.ParticleSystem3D(int, System.Numerics.Vector3, System.Numerics.Vector3, System.Numerics.Vector3, System.Numerics.Vector3, float, float, float, System.Numerics.Vector4, float, uint, bool)
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 138
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Local-space repeating GPU emitter. Extent and Spread are half-ranges. Aspect is height/width.
+  example: []
+  syntax:
+    content: public ParticleSystem3D(int Count, Vector3 Extent, Vector3 Velocity, Vector3 Spread, Vector3 Acceleration, float Lifetime, float StartSize, float EndSize, Vector4 Color, float Aspect = 1, uint Seed = 1, bool Additive = false)
+    parameters:
+    - id: Count
+      type: System.Int32
+    - id: Extent
+      type: System.Numerics.Vector3
+    - id: Velocity
+      type: System.Numerics.Vector3
+    - id: Spread
+      type: System.Numerics.Vector3
+    - id: Acceleration
+      type: System.Numerics.Vector3
+    - id: Lifetime
+      type: System.Single
+    - id: StartSize
+      type: System.Single
+    - id: EndSize
+      type: System.Single
+    - id: Color
+      type: System.Numerics.Vector4
+    - id: Aspect
+      type: System.Single
+    - id: Seed
+      type: System.UInt32
+    - id: Additive
+      type: System.Boolean
+    content.vb: Public Sub New(Count As Integer, Extent As Vector3, Velocity As Vector3, Spread As Vector3, Acceleration As Vector3, Lifetime As Single, StartSize As Single, EndSize As Single, Color As Vector4, Aspect As Single = 1, Seed As UInteger = 1, Additive As Boolean = False)
+  overload: DrawnUi.Add3d.ParticleSystem3D.#ctor*
+  nameWithType.vb: ParticleSystem3D.New(Integer, Vector3, Vector3, Vector3, Vector3, Single, Single, Single, Vector4, Single, UInteger, Boolean)
+  fullName.vb: DrawnUi.Add3d.ParticleSystem3D.New(Integer, System.Numerics.Vector3, System.Numerics.Vector3, System.Numerics.Vector3, System.Numerics.Vector3, Single, Single, Single, System.Numerics.Vector4, Single, UInteger, Boolean)
+  name.vb: New(Integer, Vector3, Vector3, Vector3, Vector3, Single, Single, Single, Vector4, Single, UInteger, Boolean)
+- uid: DrawnUi.Add3d.ParticleSystem3D.Count
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.Count
+  id: Count
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: Count
+  nameWithType: ParticleSystem3D.Count
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Count
+  type: Property
+  source:
+    id: Count
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 138
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public int Count { get; init; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Count As Integer
+  overload: DrawnUi.Add3d.ParticleSystem3D.Count*
+- uid: DrawnUi.Add3d.ParticleSystem3D.Extent
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.Extent
+  id: Extent
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: Extent
+  nameWithType: ParticleSystem3D.Extent
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Extent
+  type: Property
+  source:
+    id: Extent
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 138
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Vector3 Extent { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector3
+    content.vb: Public Property Extent As Vector3
+  overload: DrawnUi.Add3d.ParticleSystem3D.Extent*
+- uid: DrawnUi.Add3d.ParticleSystem3D.Velocity
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.Velocity
+  id: Velocity
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: Velocity
+  nameWithType: ParticleSystem3D.Velocity
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Velocity
+  type: Property
+  source:
+    id: Velocity
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 138
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Vector3 Velocity { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector3
+    content.vb: Public Property Velocity As Vector3
+  overload: DrawnUi.Add3d.ParticleSystem3D.Velocity*
+- uid: DrawnUi.Add3d.ParticleSystem3D.Spread
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.Spread
+  id: Spread
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: Spread
+  nameWithType: ParticleSystem3D.Spread
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Spread
+  type: Property
+  source:
+    id: Spread
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 138
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Vector3 Spread { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector3
+    content.vb: Public Property Spread As Vector3
+  overload: DrawnUi.Add3d.ParticleSystem3D.Spread*
+- uid: DrawnUi.Add3d.ParticleSystem3D.Acceleration
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.Acceleration
+  id: Acceleration
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: Acceleration
+  nameWithType: ParticleSystem3D.Acceleration
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Acceleration
+  type: Property
+  source:
+    id: Acceleration
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 139
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Vector3 Acceleration { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector3
+    content.vb: Public Property Acceleration As Vector3
+  overload: DrawnUi.Add3d.ParticleSystem3D.Acceleration*
+- uid: DrawnUi.Add3d.ParticleSystem3D.Lifetime
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.Lifetime
+  id: Lifetime
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: Lifetime
+  nameWithType: ParticleSystem3D.Lifetime
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Lifetime
+  type: Property
+  source:
+    id: Lifetime
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 139
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Lifetime { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Lifetime As Single
+  overload: DrawnUi.Add3d.ParticleSystem3D.Lifetime*
+- uid: DrawnUi.Add3d.ParticleSystem3D.StartSize
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.StartSize
+  id: StartSize
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: StartSize
+  nameWithType: ParticleSystem3D.StartSize
+  fullName: DrawnUi.Add3d.ParticleSystem3D.StartSize
+  type: Property
+  source:
+    id: StartSize
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 139
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float StartSize { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property StartSize As Single
+  overload: DrawnUi.Add3d.ParticleSystem3D.StartSize*
+- uid: DrawnUi.Add3d.ParticleSystem3D.EndSize
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.EndSize
+  id: EndSize
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: EndSize
+  nameWithType: ParticleSystem3D.EndSize
+  fullName: DrawnUi.Add3d.ParticleSystem3D.EndSize
+  type: Property
+  source:
+    id: EndSize
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 139
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float EndSize { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property EndSize As Single
+  overload: DrawnUi.Add3d.ParticleSystem3D.EndSize*
+- uid: DrawnUi.Add3d.ParticleSystem3D.Color
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.Color
+  id: Color
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: Color
+  nameWithType: ParticleSystem3D.Color
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Color
+  type: Property
+  source:
+    id: Color
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 139
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Vector4 Color { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector4
+    content.vb: Public Property Color As Vector4
+  overload: DrawnUi.Add3d.ParticleSystem3D.Color*
+- uid: DrawnUi.Add3d.ParticleSystem3D.Aspect
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.Aspect
+  id: Aspect
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: Aspect
+  nameWithType: ParticleSystem3D.Aspect
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Aspect
+  type: Property
+  source:
+    id: Aspect
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 140
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Aspect { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Aspect As Single
+  overload: DrawnUi.Add3d.ParticleSystem3D.Aspect*
+- uid: DrawnUi.Add3d.ParticleSystem3D.Seed
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.Seed
+  id: Seed
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: Seed
+  nameWithType: ParticleSystem3D.Seed
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Seed
+  type: Property
+  source:
+    id: Seed
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 140
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public uint Seed { get; init; }
+    parameters: []
+    return:
+      type: System.UInt32
+    content.vb: Public Property Seed As UInteger
+  overload: DrawnUi.Add3d.ParticleSystem3D.Seed*
+- uid: DrawnUi.Add3d.ParticleSystem3D.Additive
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.Additive
+  id: Additive
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: Additive
+  nameWithType: ParticleSystem3D.Additive
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Additive
+  type: Property
+  source:
+    id: Additive
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 140
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public bool Additive { get; init; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property Additive As Boolean
+  overload: DrawnUi.Add3d.ParticleSystem3D.Additive*
+- uid: DrawnUi.Add3d.ParticleSystem3D.DepthFade
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.DepthFade
+  id: DepthFade
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: DepthFade
+  nameWithType: ParticleSystem3D.DepthFade
+  fullName: DrawnUi.Add3d.ParticleSystem3D.DepthFade
+  type: Property
+  source:
+    id: DepthFade
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 147
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Soft edges where particles cut into walls and ground: they fade out over this many world units in front of the
+
+    opaque surface. 0 (the default) = off; steam reads well at 0.3 to 0.5. Change it later with
+
+    <xref href="DrawnUi.Add3d.World3DGl.SetParticleDepthFade(System.Int32%2cSystem.Single)" data-throw-if-not-resolved="false"></xref>. Leave it off on phones, where reading the depth costs most.
+  example: []
+  syntax:
+    content: public float DepthFade { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property DepthFade As Single
+  overload: DrawnUi.Add3d.ParticleSystem3D.DepthFade*
+- uid: DrawnUi.Add3d.ParticleSystem3D.Sheet
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.Sheet
+  id: Sheet
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: Sheet
+  nameWithType: ParticleSystem3D.Sheet
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Sheet
+  type: Property
+  source:
+    id: Sheet
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 150
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Pictures in place of soft round dots.
+  example: []
+  syntax:
+    content: public ParticleSheet3D? Sheet { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{DrawnUi.Add3d.ParticleSheet3D}
+    content.vb: Public Property Sheet As ParticleSheet3D?
+  overload: DrawnUi.Add3d.ParticleSystem3D.Sheet*
+- uid: DrawnUi.Add3d.ParticleSystem3D.WorldSpace
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.WorldSpace
+  id: WorldSpace
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: WorldSpace
+  nameWithType: ParticleSystem3D.WorldSpace
+  fullName: DrawnUi.Add3d.ParticleSystem3D.WorldSpace
+  type: Property
+  source:
+    id: WorldSpace
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 158
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Particles stay where they were born while the emitter moves on: tire smoke, dust, exhaust. Between two frames
+
+    births are spread along the way of the emitter; a sudden jump (a respawn) leaves no line. The acceleration is
+
+    along the world's axes, and the opacity of <xref href="DrawnUi.Add3d.World3DGl.SetParticleState(System.Int32%2cSystem.Numerics.Vector3%2cSystem.Single%2cSystem.Single)" data-throw-if-not-resolved="false"></xref> is the strength of what is
+
+    born from now on: at 0 the emitter stops and what is in the air lives on. The air is empty at the start.
+  example: []
+  syntax:
+    content: public bool WorldSpace { get; init; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property WorldSpace As Boolean
+  overload: DrawnUi.Add3d.ParticleSystem3D.WorldSpace*
+- uid: DrawnUi.Add3d.ParticleSystem3D.Lit
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.Lit
+  id: Lit
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: Lit
+  nameWithType: ParticleSystem3D.Lit
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Lit
+  type: Property
+  source:
+    id: Lit
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 165
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    How much of the scene's light the particles take, 0 to 1: the fill of the sky, the sun and the point and spot
+
+    lights in reach, as on a soft ball, brighter on the side of the light. Shadows are not read.
+
+    0 (the default) = the plain color, for flames and sparks.
+  example: []
+  syntax:
+    content: public float Lit { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Lit As Single
+  overload: DrawnUi.Add3d.ParticleSystem3D.Lit*
+- uid: DrawnUi.Add3d.ParticleSystem3D.Exposure
+  commentId: P:DrawnUi.Add3d.ParticleSystem3D.Exposure
+  id: Exposure
+  parent: DrawnUi.Add3d.ParticleSystem3D
+  langs:
+  - csharp
+  - vb
+  name: Exposure
+  nameWithType: ParticleSystem3D.Exposure
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Exposure
+  type: Property
+  source:
+    id: Exposure
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 168
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: 'Tone mapping of lit particles, as the exposure of <xref href="DrawnUi.Add3d.World3DGl.SetSurface(System.Int32%2cSystem.Single%2cSystem.Single%2cSystem.Single%2cSystem.Boolean%2cSystem.Boolean%2cSystem.Boolean%2cSystem.Boolean%2cSystem.Boolean)" data-throw-if-not-resolved="false"></xref>: take the value of the ground.'
+  example: []
+  syntax:
+    content: public float Exposure { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Exposure As Single
+  overload: DrawnUi.Add3d.ParticleSystem3D.Exposure*
+references:
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.IEquatable{DrawnUi.Add3d.ParticleSystem3D}
+  commentId: T:System.IEquatable{DrawnUi.Add3d.ParticleSystem3D}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<ParticleSystem3D>
+  nameWithType: IEquatable<ParticleSystem3D>
+  fullName: System.IEquatable<DrawnUi.Add3d.ParticleSystem3D>
+  nameWithType.vb: IEquatable(Of ParticleSystem3D)
+  fullName.vb: System.IEquatable(Of DrawnUi.Add3d.ParticleSystem3D)
+  name.vb: IEquatable(Of ParticleSystem3D)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: DrawnUi.Add3d.ParticleSystem3D
+    name: ParticleSystem3D
+    href: DrawnUi.Add3d.ParticleSystem3D.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Add3d.ParticleSystem3D
+    name: ParticleSystem3D
+    href: DrawnUi.Add3d.ParticleSystem3D.html
+  - name: )
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.ParticleSystem3D.#ctor*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.#ctor
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D__ctor_System_Int32_System_Numerics_Vector3_System_Numerics_Vector3_System_Numerics_Vector3_System_Numerics_Vector3_System_Single_System_Single_System_Single_System_Numerics_Vector4_System_Single_System_UInt32_System_Boolean_
+  name: ParticleSystem3D
+  nameWithType: ParticleSystem3D.ParticleSystem3D
+  fullName: DrawnUi.Add3d.ParticleSystem3D.ParticleSystem3D
+  nameWithType.vb: ParticleSystem3D.New
+  fullName.vb: DrawnUi.Add3d.ParticleSystem3D.New
+  name.vb: New
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Numerics.Vector3
+  commentId: T:System.Numerics.Vector3
+  parent: System.Numerics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  name: Vector3
+  nameWithType: Vector3
+  fullName: System.Numerics.Vector3
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: System.Numerics.Vector4
+  commentId: T:System.Numerics.Vector4
+  parent: System.Numerics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.numerics.vector4
+  name: Vector4
+  nameWithType: Vector4
+  fullName: System.Numerics.Vector4
+- uid: System.UInt32
+  commentId: T:System.UInt32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.uint32
+  name: uint
+  nameWithType: uint
+  fullName: uint
+  nameWithType.vb: UInteger
+  fullName.vb: UInteger
+  name.vb: UInteger
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Numerics
+  commentId: N:System.Numerics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Numerics
+  nameWithType: System.Numerics
+  fullName: System.Numerics
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Numerics
+    name: Numerics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Numerics
+    name: Numerics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics
+- uid: DrawnUi.Add3d.ParticleSystem3D.Count*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.Count
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_Count
+  name: Count
+  nameWithType: ParticleSystem3D.Count
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Count
+- uid: DrawnUi.Add3d.ParticleSystem3D.Extent*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.Extent
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_Extent
+  name: Extent
+  nameWithType: ParticleSystem3D.Extent
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Extent
+- uid: DrawnUi.Add3d.ParticleSystem3D.Velocity*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.Velocity
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_Velocity
+  name: Velocity
+  nameWithType: ParticleSystem3D.Velocity
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Velocity
+- uid: DrawnUi.Add3d.ParticleSystem3D.Spread*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.Spread
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_Spread
+  name: Spread
+  nameWithType: ParticleSystem3D.Spread
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Spread
+- uid: DrawnUi.Add3d.ParticleSystem3D.Acceleration*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.Acceleration
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_Acceleration
+  name: Acceleration
+  nameWithType: ParticleSystem3D.Acceleration
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Acceleration
+- uid: DrawnUi.Add3d.ParticleSystem3D.Lifetime*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.Lifetime
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_Lifetime
+  name: Lifetime
+  nameWithType: ParticleSystem3D.Lifetime
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Lifetime
+- uid: DrawnUi.Add3d.ParticleSystem3D.StartSize*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.StartSize
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_StartSize
+  name: StartSize
+  nameWithType: ParticleSystem3D.StartSize
+  fullName: DrawnUi.Add3d.ParticleSystem3D.StartSize
+- uid: DrawnUi.Add3d.ParticleSystem3D.EndSize*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.EndSize
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_EndSize
+  name: EndSize
+  nameWithType: ParticleSystem3D.EndSize
+  fullName: DrawnUi.Add3d.ParticleSystem3D.EndSize
+- uid: DrawnUi.Add3d.ParticleSystem3D.Color*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.Color
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_Color
+  name: Color
+  nameWithType: ParticleSystem3D.Color
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Color
+- uid: DrawnUi.Add3d.ParticleSystem3D.Aspect*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.Aspect
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_Aspect
+  name: Aspect
+  nameWithType: ParticleSystem3D.Aspect
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Aspect
+- uid: DrawnUi.Add3d.ParticleSystem3D.Seed*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.Seed
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_Seed
+  name: Seed
+  nameWithType: ParticleSystem3D.Seed
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Seed
+- uid: DrawnUi.Add3d.ParticleSystem3D.Additive*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.Additive
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_Additive
+  name: Additive
+  nameWithType: ParticleSystem3D.Additive
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Additive
+- uid: DrawnUi.Add3d.World3DGl.SetParticleDepthFade(System.Int32,System.Single)
+  commentId: M:DrawnUi.Add3d.World3DGl.SetParticleDepthFade(System.Int32,System.Single)
+  isExternal: true
+  href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetParticleDepthFade_System_Int32_System_Single_
+  name: SetParticleDepthFade(int, float)
+  nameWithType: World3DGl.SetParticleDepthFade(int, float)
+  fullName: DrawnUi.Add3d.World3DGl.SetParticleDepthFade(int, float)
+  nameWithType.vb: World3DGl.SetParticleDepthFade(Integer, Single)
+  fullName.vb: DrawnUi.Add3d.World3DGl.SetParticleDepthFade(Integer, Single)
+  name.vb: SetParticleDepthFade(Integer, Single)
+  spec.csharp:
+  - uid: DrawnUi.Add3d.World3DGl.SetParticleDepthFade(System.Int32,System.Single)
+    name: SetParticleDepthFade
+    href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetParticleDepthFade_System_Int32_System_Single_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Add3d.World3DGl.SetParticleDepthFade(System.Int32,System.Single)
+    name: SetParticleDepthFade
+    href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetParticleDepthFade_System_Int32_System_Single_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+- uid: DrawnUi.Add3d.ParticleSystem3D.DepthFade*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.DepthFade
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_DepthFade
+  name: DepthFade
+  nameWithType: ParticleSystem3D.DepthFade
+  fullName: DrawnUi.Add3d.ParticleSystem3D.DepthFade
+- uid: DrawnUi.Add3d.ParticleSystem3D.Sheet*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.Sheet
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_Sheet
+  name: Sheet
+  nameWithType: ParticleSystem3D.Sheet
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Sheet
+- uid: System.Nullable{DrawnUi.Add3d.ParticleSheet3D}
+  commentId: T:System.Nullable{DrawnUi.Add3d.ParticleSheet3D}
+  parent: System
+  definition: System.Nullable`1
+  href: DrawnUi.Add3d.ParticleSheet3D.html
+  name: ParticleSheet3D?
+  nameWithType: ParticleSheet3D?
+  fullName: DrawnUi.Add3d.ParticleSheet3D?
+  spec.csharp:
+  - uid: DrawnUi.Add3d.ParticleSheet3D
+    name: ParticleSheet3D
+    href: DrawnUi.Add3d.ParticleSheet3D.html
+  - name: '?'
+  spec.vb:
+  - uid: DrawnUi.Add3d.ParticleSheet3D
+    name: ParticleSheet3D
+    href: DrawnUi.Add3d.ParticleSheet3D.html
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: DrawnUi.Add3d.World3DGl.SetParticleState(System.Int32,System.Numerics.Vector3,System.Single,System.Single)
+  commentId: M:DrawnUi.Add3d.World3DGl.SetParticleState(System.Int32,System.Numerics.Vector3,System.Single,System.Single)
+  isExternal: true
+  href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetParticleState_System_Int32_System_Numerics_Vector3_System_Single_System_Single_
+  name: SetParticleState(int, Vector3, float, float)
+  nameWithType: World3DGl.SetParticleState(int, Vector3, float, float)
+  fullName: DrawnUi.Add3d.World3DGl.SetParticleState(int, System.Numerics.Vector3, float, float)
+  nameWithType.vb: World3DGl.SetParticleState(Integer, Vector3, Single, Single)
+  fullName.vb: DrawnUi.Add3d.World3DGl.SetParticleState(Integer, System.Numerics.Vector3, Single, Single)
+  name.vb: SetParticleState(Integer, Vector3, Single, Single)
+  spec.csharp:
+  - uid: DrawnUi.Add3d.World3DGl.SetParticleState(System.Int32,System.Numerics.Vector3,System.Single,System.Single)
+    name: SetParticleState
+    href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetParticleState_System_Int32_System_Numerics_Vector3_System_Single_System_Single_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Numerics.Vector3
+    name: Vector3
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Add3d.World3DGl.SetParticleState(System.Int32,System.Numerics.Vector3,System.Single,System.Single)
+    name: SetParticleState
+    href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetParticleState_System_Int32_System_Numerics_Vector3_System_Single_System_Single_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Numerics.Vector3
+    name: Vector3
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+- uid: DrawnUi.Add3d.ParticleSystem3D.WorldSpace*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.WorldSpace
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_WorldSpace
+  name: WorldSpace
+  nameWithType: ParticleSystem3D.WorldSpace
+  fullName: DrawnUi.Add3d.ParticleSystem3D.WorldSpace
+- uid: DrawnUi.Add3d.ParticleSystem3D.Lit*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.Lit
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_Lit
+  name: Lit
+  nameWithType: ParticleSystem3D.Lit
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Lit
+- uid: DrawnUi.Add3d.World3DGl.SetSurface(System.Int32,System.Single,System.Single,System.Single,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Boolean)
+  commentId: M:DrawnUi.Add3d.World3DGl.SetSurface(System.Int32,System.Single,System.Single,System.Single,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Boolean)
+  isExternal: true
+  href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetSurface_System_Int32_System_Single_System_Single_System_Single_System_Boolean_System_Boolean_System_Boolean_System_Boolean_System_Boolean_
+  name: SetSurface(int, float, float, float, bool, bool, bool, bool, bool)
+  nameWithType: World3DGl.SetSurface(int, float, float, float, bool, bool, bool, bool, bool)
+  fullName: DrawnUi.Add3d.World3DGl.SetSurface(int, float, float, float, bool, bool, bool, bool, bool)
+  nameWithType.vb: World3DGl.SetSurface(Integer, Single, Single, Single, Boolean, Boolean, Boolean, Boolean, Boolean)
+  fullName.vb: DrawnUi.Add3d.World3DGl.SetSurface(Integer, Single, Single, Single, Boolean, Boolean, Boolean, Boolean, Boolean)
+  name.vb: SetSurface(Integer, Single, Single, Single, Boolean, Boolean, Boolean, Boolean, Boolean)
+  spec.csharp:
+  - uid: DrawnUi.Add3d.World3DGl.SetSurface(System.Int32,System.Single,System.Single,System.Single,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Boolean)
+    name: SetSurface
+    href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetSurface_System_Int32_System_Single_System_Single_System_Single_System_Boolean_System_Boolean_System_Boolean_System_Boolean_System_Boolean_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Add3d.World3DGl.SetSurface(System.Int32,System.Single,System.Single,System.Single,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Boolean)
+    name: SetSurface
+    href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetSurface_System_Int32_System_Single_System_Single_System_Single_System_Boolean_System_Boolean_System_Boolean_System_Boolean_System_Boolean_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: DrawnUi.Add3d.ParticleSystem3D.Exposure*
+  commentId: Overload:DrawnUi.Add3d.ParticleSystem3D.Exposure
+  href: DrawnUi.Add3d.ParticleSystem3D.html#DrawnUi_Add3d_ParticleSystem3D_Exposure
+  name: Exposure
+  nameWithType: ParticleSystem3D.Exposure
+  fullName: DrawnUi.Add3d.ParticleSystem3D.Exposure

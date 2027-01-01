@@ -7,7 +7,7 @@ items:
   children:
   - DrawnUi.Add3d.Particles3D.And(DrawnUi.Add3d.Particles3D)
   - DrawnUi.Add3d.Particles3D.Area(System.Numerics.Vector3,System.Numerics.Vector3)
-  - DrawnUi.Add3d.Particles3D.Color(Microsoft.Maui.Graphics.Color)
+  - DrawnUi.Add3d.Particles3D.Color(DrawnUi.Color)
   - DrawnUi.Add3d.Particles3D.Confetti(System.Int32)
   - DrawnUi.Add3d.Particles3D.Count
   - DrawnUi.Add3d.Particles3D.Equals(DrawnUi.Add3d.Particles3D)
@@ -34,7 +34,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 43
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Snow, rain, confetti, fire or smoke over a 3D control (<code>Particles</code> on <xref href="DrawnUi.Add3d.SkiaModel3D" data-throw-if-not-resolved="false"></xref> and <xref href="DrawnUi.Add3d.SkiaScene3D" data-throw-if-not-resolved="false"></xref>): how many,
@@ -84,7 +84,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 54
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: <code class="paramref">count</code> snowflakes, white.
   example: []
@@ -116,7 +116,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 57
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: <code class="paramref">count</code> raindrops, pale blue grey streaks.
   example: []
@@ -148,7 +148,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 60
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: <code class="paramref">count</code> strips of paper in bright colors (pink, yellow, green, blue, violet).
   example: []
@@ -180,7 +180,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 66
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     <code class="paramref">count</code> flames rising from the bottom of the box (its <xref href="DrawnUi.Add3d.Particles3D.Area(System.Numerics.Vector3%2cSystem.Numerics.Vector3)" data-throw-if-not-resolved="false"></xref>), narrowing as they climb
@@ -215,12 +215,12 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 72
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     <code class="paramref">count</code> puffs of grey smoke rising from the bottom of the box (its <xref href="DrawnUi.Add3d.Particles3D.Area(System.Numerics.Vector3%2cSystem.Numerics.Vector3)" data-throw-if-not-resolved="false"></xref>), growing and
 
-    thinning out; <xref href="DrawnUi.Add3d.Particles3D.Color(Microsoft.Maui.Graphics.Color)" data-throw-if-not-resolved="false"></xref> tints them.
+    thinning out; <xref href="DrawnUi.Add3d.Particles3D.Color(DrawnUi.Color)" data-throw-if-not-resolved="false"></xref> tints them.
   example: []
   syntax:
     content: public static Particles3D Smoke(int count)
@@ -250,7 +250,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 76
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public ParticleKind Kind { get; }
@@ -275,7 +275,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 78
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public int Count { get; }
@@ -300,7 +300,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 87
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: The box they fall through, lowest corner and highest; they come in at the top and wrap around its sides.
   example: []
@@ -331,7 +331,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 90
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: How fast they fall, units per second (each particle a little faster or slower).
   example: []
@@ -363,7 +363,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 93
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 'The wind along x and z, units per second: snow drifts with it, rain leans into it.'
   example: []
@@ -397,7 +397,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 96
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: A flake's width or a drop's length, in units.
   example: []
@@ -413,29 +413,29 @@ items:
   nameWithType.vb: Particles3D.Size(Single)
   fullName.vb: DrawnUi.Add3d.Particles3D.Size(Single)
   name.vb: Size(Single)
-- uid: DrawnUi.Add3d.Particles3D.Color(Microsoft.Maui.Graphics.Color)
-  commentId: M:DrawnUi.Add3d.Particles3D.Color(Microsoft.Maui.Graphics.Color)
-  id: Color(Microsoft.Maui.Graphics.Color)
+- uid: DrawnUi.Add3d.Particles3D.Color(DrawnUi.Color)
+  commentId: M:DrawnUi.Add3d.Particles3D.Color(DrawnUi.Color)
+  id: Color(DrawnUi.Color)
   parent: DrawnUi.Add3d.Particles3D
   langs:
   - csharp
   - vb
   name: Color(Color)
   nameWithType: Particles3D.Color(Color)
-  fullName: DrawnUi.Add3d.Particles3D.Color(Microsoft.Maui.Graphics.Color)
+  fullName: DrawnUi.Add3d.Particles3D.Color(DrawnUi.Color)
   type: Method
   source:
     id: Color
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 98
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public Particles3D Color(Color color)
     parameters:
     - id: color
-      type: Microsoft.Maui.Graphics.Color
+      type: DrawnUi.Color
     return:
       type: DrawnUi.Add3d.Particles3D
     content.vb: Public Function Color(color As Color) As Particles3D
@@ -456,7 +456,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 101
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: 0 to 1.
   example: []
@@ -488,7 +488,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 104
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Kinds one control draws at once (<xref href="DrawnUi.Add3d.Particles3D.And(DrawnUi.Add3d.Particles3D)" data-throw-if-not-resolved="false"></xref>); more are left out, with a log.
   example: []
@@ -513,7 +513,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 116
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Draws <code class="paramref">other</code> together with these: fire and smoke, rain and snow, each with its own settings (set
@@ -547,7 +547,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 131
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Indicates whether the current object is equal to another object of the same type.
   example: []
@@ -580,7 +580,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Particles3D.cs
     startLine: 135
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Serves as the default hash function.
   example: []
@@ -1110,32 +1110,27 @@ references:
   name: Fire
   nameWithType: Particles3D.Fire
   fullName: DrawnUi.Add3d.Particles3D.Fire
-- uid: DrawnUi.Add3d.Particles3D.Color(Microsoft.Maui.Graphics.Color)
-  commentId: M:DrawnUi.Add3d.Particles3D.Color(Microsoft.Maui.Graphics.Color)
-  isExternal: true
-  href: DrawnUi.Add3d.Particles3D.html#DrawnUi_Add3d_Particles3D_Color_Microsoft_Maui_Graphics_Color_
+- uid: DrawnUi.Add3d.Particles3D.Color(DrawnUi.Color)
+  commentId: M:DrawnUi.Add3d.Particles3D.Color(DrawnUi.Color)
+  href: DrawnUi.Add3d.Particles3D.html#DrawnUi_Add3d_Particles3D_Color_DrawnUi_Color_
   name: Color(Color)
   nameWithType: Particles3D.Color(Color)
-  fullName: DrawnUi.Add3d.Particles3D.Color(Microsoft.Maui.Graphics.Color)
+  fullName: DrawnUi.Add3d.Particles3D.Color(DrawnUi.Color)
   spec.csharp:
-  - uid: DrawnUi.Add3d.Particles3D.Color(Microsoft.Maui.Graphics.Color)
+  - uid: DrawnUi.Add3d.Particles3D.Color(DrawnUi.Color)
     name: Color
-    href: DrawnUi.Add3d.Particles3D.html#DrawnUi_Add3d_Particles3D_Color_Microsoft_Maui_Graphics_Color_
+    href: DrawnUi.Add3d.Particles3D.html#DrawnUi_Add3d_Particles3D_Color_DrawnUi_Color_
   - name: (
-  - uid: Microsoft.Maui.Graphics.Color
+  - uid: DrawnUi.Color
     name: Color
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.color
   - name: )
   spec.vb:
-  - uid: DrawnUi.Add3d.Particles3D.Color(Microsoft.Maui.Graphics.Color)
+  - uid: DrawnUi.Add3d.Particles3D.Color(DrawnUi.Color)
     name: Color
-    href: DrawnUi.Add3d.Particles3D.html#DrawnUi_Add3d_Particles3D_Color_Microsoft_Maui_Graphics_Color_
+    href: DrawnUi.Add3d.Particles3D.html#DrawnUi_Add3d_Particles3D_Color_DrawnUi_Color_
   - name: (
-  - uid: Microsoft.Maui.Graphics.Color
+  - uid: DrawnUi.Color
     name: Color
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.color
   - name: )
 - uid: DrawnUi.Add3d.Particles3D.Smoke*
   commentId: Overload:DrawnUi.Add3d.Particles3D.Smoke
@@ -1234,55 +1229,22 @@ references:
   fullName: DrawnUi.Add3d.Particles3D.Size
 - uid: DrawnUi.Add3d.Particles3D.Color*
   commentId: Overload:DrawnUi.Add3d.Particles3D.Color
-  href: DrawnUi.Add3d.Particles3D.html#DrawnUi_Add3d_Particles3D_Color_Microsoft_Maui_Graphics_Color_
+  href: DrawnUi.Add3d.Particles3D.html#DrawnUi_Add3d_Particles3D_Color_DrawnUi_Color_
   name: Color
   nameWithType: Particles3D.Color
   fullName: DrawnUi.Add3d.Particles3D.Color
-- uid: Microsoft.Maui.Graphics.Color
-  commentId: T:Microsoft.Maui.Graphics.Color
-  parent: Microsoft.Maui.Graphics
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics.color
+- uid: DrawnUi.Color
+  commentId: T:DrawnUi.Color
+  parent: DrawnUi
   name: Color
   nameWithType: Color
-  fullName: Microsoft.Maui.Graphics.Color
-- uid: Microsoft.Maui.Graphics
-  commentId: N:Microsoft.Maui.Graphics
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/microsoft
-  name: Microsoft.Maui.Graphics
-  nameWithType: Microsoft.Maui.Graphics
-  fullName: Microsoft.Maui.Graphics
-  spec.csharp:
-  - uid: Microsoft
-    name: Microsoft
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft
-  - name: .
-  - uid: Microsoft.Maui
-    name: Maui
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui
-  - name: .
-  - uid: Microsoft.Maui.Graphics
-    name: Graphics
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics
-  spec.vb:
-  - uid: Microsoft
-    name: Microsoft
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft
-  - name: .
-  - uid: Microsoft.Maui
-    name: Maui
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui
-  - name: .
-  - uid: Microsoft.Maui.Graphics
-    name: Graphics
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/microsoft.maui.graphics
+  fullName: DrawnUi.Color
+- uid: DrawnUi
+  commentId: N:DrawnUi
+  href: DrawnUi.html
+  name: DrawnUi
+  nameWithType: DrawnUi
+  fullName: DrawnUi
 - uid: DrawnUi.Add3d.Particles3D.Opacity*
   commentId: Overload:DrawnUi.Add3d.Particles3D.Opacity
   href: DrawnUi.Add3d.Particles3D.html#DrawnUi_Add3d_Particles3D_Opacity_System_Single_

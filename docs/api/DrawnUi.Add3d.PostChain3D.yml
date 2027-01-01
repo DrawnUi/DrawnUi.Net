@@ -19,7 +19,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 14
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Immutable routing, the same on OpenGL, WebGL2, Vulkan and Metal. First pass reads scene, later passes read previous via dui_previous,
@@ -55,7 +55,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 19
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public int TargetCount { get; }
@@ -80,7 +80,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 21
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   syntax:
     content: public PostChain3D(params PostPass3D[] passes)

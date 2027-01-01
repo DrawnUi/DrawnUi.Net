@@ -4,21 +4,34 @@ items:
   commentId: N:DrawnUi.Add3d
   id: DrawnUi.Add3d
   children:
+  - DrawnUi.Add3d.AdaptiveTiming3D
   - DrawnUi.Add3d.Add3dFluent
   - DrawnUi.Add3d.Add3dSettings
   - DrawnUi.Add3d.AmbientOcclusion
+  - DrawnUi.Add3d.AmbientOcclusion3D
+  - DrawnUi.Add3d.Animator3D
   - DrawnUi.Add3d.Antialias3D
   - DrawnUi.Add3d.Bloom
   - DrawnUi.Add3d.Camera3D
+  - DrawnUi.Add3d.Clip3D
+  - DrawnUi.Add3d.ColorLook3D
+  - DrawnUi.Add3d.Density3D
   - DrawnUi.Add3d.DepthOfField
   - DrawnUi.Add3d.Environment3D
   - DrawnUi.Add3d.EnvironmentImage
   - DrawnUi.Add3d.Fog
   - DrawnUi.Add3d.FogKind
+  - DrawnUi.Add3d.GlbFile3D
+  - DrawnUi.Add3d.Glow3D
+  - DrawnUi.Add3d.ImportedModel3D
+  - DrawnUi.Add3d.ImportedPart3D
   - DrawnUi.Add3d.InstancedMesh3D
   - DrawnUi.Add3d.LightShafts
   - DrawnUi.Add3d.LoadState3D
+  - DrawnUi.Add3d.LocalEnvironment3D
   - DrawnUi.Add3d.Look
+  - DrawnUi.Add3d.Mark3D
+  - DrawnUi.Add3d.MaterialShader3D
   - DrawnUi.Add3d.Mesh3D
   - DrawnUi.Add3d.MeshInstance3D
   - DrawnUi.Add3d.MirrorFloor
@@ -26,22 +39,40 @@ items:
   - DrawnUi.Add3d.ModelHit
   - DrawnUi.Add3d.MotionBlur
   - DrawnUi.Add3d.ParticleKind
+  - DrawnUi.Add3d.ParticleSheet3D
+  - DrawnUi.Add3d.ParticleSystem3D
   - DrawnUi.Add3d.Particles3D
+  - DrawnUi.Add3d.PointLight3D
   - DrawnUi.Add3d.PointOnScreen
   - DrawnUi.Add3d.PostChain3D
   - DrawnUi.Add3d.PostPass3D
+  - DrawnUi.Add3d.PostProcessing3D
+  - DrawnUi.Add3d.PreparedState3D
+  - DrawnUi.Add3d.Rain3D
+  - DrawnUi.Add3d.ReflectedStrip3D
   - DrawnUi.Add3d.Scatter2D
   - DrawnUi.Add3d.ScatterPoint
   - DrawnUi.Add3d.SceneAnimationEnded
   - DrawnUi.Add3d.SceneHit
+  - DrawnUi.Add3d.ScreenReflections3D
   - DrawnUi.Add3d.ShaderSet
   - DrawnUi.Add3d.ShaderWarmup
   - DrawnUi.Add3d.ShadowQuality3D
   - DrawnUi.Add3d.SkiaModel3D
   - DrawnUi.Add3d.SkiaScene3D
+  - DrawnUi.Add3d.SkiaWorld3D
+  - DrawnUi.Add3d.SpotLight3D
+  - DrawnUi.Add3d.Stretches3D
   - DrawnUi.Add3d.StudioPanel
   - DrawnUi.Add3d.Texture3D
   - DrawnUi.Add3d.ToneMapping
+  - DrawnUi.Add3d.VolumetricFog3D
+  - DrawnUi.Add3d.World3DGl
+  - DrawnUi.Add3d.World3DGl.FrameStats
+  - DrawnUi.Add3d.World3DGl.Map
+  - DrawnUi.Add3d.WorldFeatures3D
+  - DrawnUi.Add3d.WorldHit3D
+  - DrawnUi.Add3d.WorldShaderWarmup
   langs:
   - csharp
   - vb
@@ -50,8 +81,237 @@ items:
   fullName: DrawnUi.Add3d
   type: Namespace
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
 references:
+- uid: DrawnUi.Add3d.PreparedState3D
+  commentId: T:DrawnUi.Add3d.PreparedState3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.PreparedState3D.html
+  name: PreparedState3D
+  nameWithType: PreparedState3D
+  fullName: DrawnUi.Add3d.PreparedState3D
+- uid: DrawnUi.Add3d.SkiaWorld3D
+  commentId: T:DrawnUi.Add3d.SkiaWorld3D
+  href: DrawnUi.Add3d.SkiaWorld3D.html
+  name: SkiaWorld3D
+  nameWithType: SkiaWorld3D
+  fullName: DrawnUi.Add3d.SkiaWorld3D
+- uid: DrawnUi.Add3d.WorldFeatures3D
+  commentId: T:DrawnUi.Add3d.WorldFeatures3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.WorldFeatures3D.html
+  name: WorldFeatures3D
+  nameWithType: WorldFeatures3D
+  fullName: DrawnUi.Add3d.WorldFeatures3D
+- uid: DrawnUi.Add3d.AdaptiveTiming3D
+  commentId: T:DrawnUi.Add3d.AdaptiveTiming3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.AdaptiveTiming3D.html
+  name: AdaptiveTiming3D
+  nameWithType: AdaptiveTiming3D
+  fullName: DrawnUi.Add3d.AdaptiveTiming3D
+- uid: DrawnUi.Add3d.ScreenReflections3D
+  commentId: T:DrawnUi.Add3d.ScreenReflections3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.ScreenReflections3D.html
+  name: ScreenReflections3D
+  nameWithType: ScreenReflections3D
+  fullName: DrawnUi.Add3d.ScreenReflections3D
+- uid: DrawnUi.Add3d.Density3D
+  commentId: T:DrawnUi.Add3d.Density3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.Density3D.html
+  name: Density3D
+  nameWithType: Density3D
+  fullName: DrawnUi.Add3d.Density3D
+- uid: DrawnUi.Add3d.WorldShaderWarmup
+  commentId: T:DrawnUi.Add3d.WorldShaderWarmup
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.WorldShaderWarmup.html
+  name: WorldShaderWarmup
+  nameWithType: WorldShaderWarmup
+  fullName: DrawnUi.Add3d.WorldShaderWarmup
+- uid: DrawnUi.Add3d.PointLight3D
+  commentId: T:DrawnUi.Add3d.PointLight3D
+  href: DrawnUi.Add3d.PointLight3D.html
+  name: PointLight3D
+  nameWithType: PointLight3D
+  fullName: DrawnUi.Add3d.PointLight3D
+- uid: DrawnUi.Add3d.SpotLight3D
+  commentId: T:DrawnUi.Add3d.SpotLight3D
+  href: DrawnUi.Add3d.SpotLight3D.html
+  name: SpotLight3D
+  nameWithType: SpotLight3D
+  fullName: DrawnUi.Add3d.SpotLight3D
+- uid: DrawnUi.Add3d.Glow3D
+  commentId: T:DrawnUi.Add3d.Glow3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.Glow3D.html
+  name: Glow3D
+  nameWithType: Glow3D
+  fullName: DrawnUi.Add3d.Glow3D
+- uid: DrawnUi.Add3d.VolumetricFog3D
+  commentId: T:DrawnUi.Add3d.VolumetricFog3D
+  href: DrawnUi.Add3d.VolumetricFog3D.html
+  name: VolumetricFog3D
+  nameWithType: VolumetricFog3D
+  fullName: DrawnUi.Add3d.VolumetricFog3D
+- uid: DrawnUi.Add3d.PostProcessing3D
+  commentId: T:DrawnUi.Add3d.PostProcessing3D
+  href: DrawnUi.Add3d.PostProcessing3D.html
+  name: PostProcessing3D
+  nameWithType: PostProcessing3D
+  fullName: DrawnUi.Add3d.PostProcessing3D
+- uid: DrawnUi.Add3d.Rain3D
+  commentId: T:DrawnUi.Add3d.Rain3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.Rain3D.html
+  name: Rain3D
+  nameWithType: Rain3D
+  fullName: DrawnUi.Add3d.Rain3D
+- uid: DrawnUi.Add3d.ParticleSystem3D
+  commentId: T:DrawnUi.Add3d.ParticleSystem3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.ParticleSystem3D.html
+  name: ParticleSystem3D
+  nameWithType: ParticleSystem3D
+  fullName: DrawnUi.Add3d.ParticleSystem3D
+- uid: DrawnUi.Add3d.ReflectedStrip3D
+  commentId: T:DrawnUi.Add3d.ReflectedStrip3D
+  href: DrawnUi.Add3d.ReflectedStrip3D.html
+  name: ReflectedStrip3D
+  nameWithType: ReflectedStrip3D
+  fullName: DrawnUi.Add3d.ReflectedStrip3D
+- uid: DrawnUi.Add3d.LocalEnvironment3D
+  commentId: T:DrawnUi.Add3d.LocalEnvironment3D
+  href: DrawnUi.Add3d.LocalEnvironment3D.html
+  name: LocalEnvironment3D
+  nameWithType: LocalEnvironment3D
+  fullName: DrawnUi.Add3d.LocalEnvironment3D
+- uid: DrawnUi.Add3d.World3DGl
+  commentId: T:DrawnUi.Add3d.World3DGl
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.World3DGl.html
+  name: World3DGl
+  nameWithType: World3DGl
+  fullName: DrawnUi.Add3d.World3DGl
+- uid: DrawnUi.Add3d.World3DGl.Map
+  commentId: T:DrawnUi.Add3d.World3DGl.Map
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.World3DGl.html
+  name: World3DGl.Map
+  nameWithType: World3DGl.Map
+  fullName: DrawnUi.Add3d.World3DGl.Map
+  spec.csharp:
+  - uid: DrawnUi.Add3d.World3DGl
+    name: World3DGl
+    href: DrawnUi.Add3d.World3DGl.html
+  - name: .
+  - uid: DrawnUi.Add3d.World3DGl.Map
+    name: Map
+    href: DrawnUi.Add3d.World3DGl.Map.html
+  spec.vb:
+  - uid: DrawnUi.Add3d.World3DGl
+    name: World3DGl
+    href: DrawnUi.Add3d.World3DGl.html
+  - name: .
+  - uid: DrawnUi.Add3d.World3DGl.Map
+    name: Map
+    href: DrawnUi.Add3d.World3DGl.Map.html
+- uid: DrawnUi.Add3d.World3DGl.FrameStats
+  commentId: T:DrawnUi.Add3d.World3DGl.FrameStats
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.World3DGl.html
+  name: World3DGl.FrameStats
+  nameWithType: World3DGl.FrameStats
+  fullName: DrawnUi.Add3d.World3DGl.FrameStats
+  spec.csharp:
+  - uid: DrawnUi.Add3d.World3DGl
+    name: World3DGl
+    href: DrawnUi.Add3d.World3DGl.html
+  - name: .
+  - uid: DrawnUi.Add3d.World3DGl.FrameStats
+    name: FrameStats
+    href: DrawnUi.Add3d.World3DGl.FrameStats.html
+  spec.vb:
+  - uid: DrawnUi.Add3d.World3DGl
+    name: World3DGl
+    href: DrawnUi.Add3d.World3DGl.html
+  - name: .
+  - uid: DrawnUi.Add3d.World3DGl.FrameStats
+    name: FrameStats
+    href: DrawnUi.Add3d.World3DGl.FrameStats.html
+- uid: DrawnUi.Add3d.ImportedPart3D
+  commentId: T:DrawnUi.Add3d.ImportedPart3D
+  href: DrawnUi.Add3d.ImportedPart3D.html
+  name: ImportedPart3D
+  nameWithType: ImportedPart3D
+  fullName: DrawnUi.Add3d.ImportedPart3D
+- uid: DrawnUi.Add3d.ImportedModel3D
+  commentId: T:DrawnUi.Add3d.ImportedModel3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.ImportedModel3D.html
+  name: ImportedModel3D
+  nameWithType: ImportedModel3D
+  fullName: DrawnUi.Add3d.ImportedModel3D
+- uid: DrawnUi.Add3d.WorldHit3D
+  commentId: T:DrawnUi.Add3d.WorldHit3D
+  href: DrawnUi.Add3d.WorldHit3D.html
+  name: WorldHit3D
+  nameWithType: WorldHit3D
+  fullName: DrawnUi.Add3d.WorldHit3D
+- uid: DrawnUi.Add3d.Clip3D
+  commentId: T:DrawnUi.Add3d.Clip3D
+  href: DrawnUi.Add3d.Clip3D.html
+  name: Clip3D
+  nameWithType: Clip3D
+  fullName: DrawnUi.Add3d.Clip3D
+- uid: DrawnUi.Add3d.Animator3D
+  commentId: T:DrawnUi.Add3d.Animator3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.Animator3D.html
+  name: Animator3D
+  nameWithType: Animator3D
+  fullName: DrawnUi.Add3d.Animator3D
+- uid: DrawnUi.Add3d.GlbFile3D
+  commentId: T:DrawnUi.Add3d.GlbFile3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.GlbFile3D.html
+  name: GlbFile3D
+  nameWithType: GlbFile3D
+  fullName: DrawnUi.Add3d.GlbFile3D
+- uid: DrawnUi.Add3d.ParticleSheet3D
+  commentId: T:DrawnUi.Add3d.ParticleSheet3D
+  href: DrawnUi.Add3d.ParticleSheet3D.html
+  name: ParticleSheet3D
+  nameWithType: ParticleSheet3D
+  fullName: DrawnUi.Add3d.ParticleSheet3D
+- uid: DrawnUi.Add3d.ColorLook3D
+  commentId: T:DrawnUi.Add3d.ColorLook3D
+  href: DrawnUi.Add3d.ColorLook3D.html
+  name: ColorLook3D
+  nameWithType: ColorLook3D
+  fullName: DrawnUi.Add3d.ColorLook3D
+- uid: DrawnUi.Add3d.Mark3D
+  commentId: T:DrawnUi.Add3d.Mark3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.Mark3D.html
+  name: Mark3D
+  nameWithType: Mark3D
+  fullName: DrawnUi.Add3d.Mark3D
+- uid: DrawnUi.Add3d.MaterialShader3D
+  commentId: T:DrawnUi.Add3d.MaterialShader3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.MaterialShader3D.html
+  name: MaterialShader3D
+  nameWithType: MaterialShader3D
+  fullName: DrawnUi.Add3d.MaterialShader3D
+- uid: DrawnUi.Add3d.AmbientOcclusion3D
+  commentId: T:DrawnUi.Add3d.AmbientOcclusion3D
+  href: DrawnUi.Add3d.AmbientOcclusion3D.html
+  name: AmbientOcclusion3D
+  nameWithType: AmbientOcclusion3D
+  fullName: DrawnUi.Add3d.AmbientOcclusion3D
 - uid: DrawnUi.Add3d.Look
   commentId: T:DrawnUi.Add3d.Look
   parent: DrawnUi.Add3d
@@ -276,6 +536,13 @@ references:
   name: EnvironmentImage
   nameWithType: EnvironmentImage
   fullName: DrawnUi.Add3d.EnvironmentImage
+- uid: DrawnUi.Add3d.Stretches3D
+  commentId: T:DrawnUi.Add3d.Stretches3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.Stretches3D.html
+  name: Stretches3D
+  nameWithType: Stretches3D
+  fullName: DrawnUi.Add3d.Stretches3D
 - uid: DrawnUi.Add3d.ShaderSet
   commentId: T:DrawnUi.Add3d.ShaderSet
   parent: DrawnUi.Add3d

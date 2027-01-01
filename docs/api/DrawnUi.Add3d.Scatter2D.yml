@@ -19,7 +19,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Scatter2D.cs
     startLine: 22
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Seeded, bounded rejection sampling over an XZ rectangle, for placing trees, rocks or grass on terrain.
@@ -58,7 +58,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Scatter2D.cs
     startLine: 29
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Bounds are (x, z), minimum inclusive and maximum exclusive. Zero spacing disables separation.
   example: []
@@ -94,7 +94,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Scatter2D.cs
     startLine: 65
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     Try exactly this many candidates, returning accepted points in generation order.

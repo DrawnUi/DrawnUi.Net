@@ -1,0 +1,810 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.Glow3D
+  commentId: T:DrawnUi.Add3d.Glow3D
+  id: Glow3D
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.Glow3D.#ctor
+  - DrawnUi.Add3d.Glow3D.#ctor(System.Numerics.Vector3,System.Single,System.Single,System.Single,System.Single,System.Single,System.Numerics.Vector3,System.Single)
+  - DrawnUi.Add3d.Glow3D.Color
+  - DrawnUi.Add3d.Glow3D.Direction
+  - DrawnUi.Add3d.Glow3D.FadeStart
+  - DrawnUi.Add3d.Glow3D.Intensity
+  - DrawnUi.Add3d.Glow3D.MaxDistance
+  - DrawnUi.Add3d.Glow3D.MinPixels
+  - DrawnUi.Add3d.Glow3D.Power
+  - DrawnUi.Add3d.Glow3D.Size
+  langs:
+  - csharp
+  - vb
+  name: Glow3D
+  nameWithType: Glow3D
+  fullName: DrawnUi.Add3d.Glow3D
+  type: Struct
+  source:
+    id: Glow3D
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 106
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Depth-tested additive billboard. Direction is parent-local, zero is omnidirectional.
+  example: []
+  syntax:
+    content: 'public readonly record struct Glow3D : IEquatable<Glow3D>'
+    content.vb: Public Structure Glow3D Implements IEquatable(Of Glow3D)
+  implements:
+  - System.IEquatable{DrawnUi.Add3d.Glow3D}
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.Glow3D.#ctor(System.Numerics.Vector3,System.Single,System.Single,System.Single,System.Single,System.Single,System.Numerics.Vector3,System.Single)
+  commentId: M:DrawnUi.Add3d.Glow3D.#ctor(System.Numerics.Vector3,System.Single,System.Single,System.Single,System.Single,System.Single,System.Numerics.Vector3,System.Single)
+  id: '#ctor(System.Numerics.Vector3,System.Single,System.Single,System.Single,System.Single,System.Single,System.Numerics.Vector3,System.Single)'
+  parent: DrawnUi.Add3d.Glow3D
+  langs:
+  - csharp
+  - vb
+  name: Glow3D(Vector3, float, float, float, float, float, Vector3, float)
+  nameWithType: Glow3D.Glow3D(Vector3, float, float, float, float, float, Vector3, float)
+  fullName: DrawnUi.Add3d.Glow3D.Glow3D(System.Numerics.Vector3, float, float, float, float, float, System.Numerics.Vector3, float)
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 106
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Depth-tested additive billboard. Direction is parent-local, zero is omnidirectional.
+  example: []
+  syntax:
+    content: public Glow3D(Vector3 Color, float Intensity = 1, float Size = 1, float MinPixels = 0, float FadeStart = 100, float MaxDistance = 150, Vector3 Direction = default, float Power = 1)
+    parameters:
+    - id: Color
+      type: System.Numerics.Vector3
+    - id: Intensity
+      type: System.Single
+    - id: Size
+      type: System.Single
+    - id: MinPixels
+      type: System.Single
+    - id: FadeStart
+      type: System.Single
+    - id: MaxDistance
+      type: System.Single
+    - id: Direction
+      type: System.Numerics.Vector3
+    - id: Power
+      type: System.Single
+    content.vb: Public Sub New(Color As Vector3, Intensity As Single = 1, Size As Single = 1, MinPixels As Single = 0, FadeStart As Single = 100, MaxDistance As Single = 150, Direction As Vector3 = Nothing, Power As Single = 1)
+  overload: DrawnUi.Add3d.Glow3D.#ctor*
+  nameWithType.vb: Glow3D.New(Vector3, Single, Single, Single, Single, Single, Vector3, Single)
+  fullName.vb: DrawnUi.Add3d.Glow3D.New(System.Numerics.Vector3, Single, Single, Single, Single, Single, System.Numerics.Vector3, Single)
+  name.vb: New(Vector3, Single, Single, Single, Single, Single, Vector3, Single)
+- uid: DrawnUi.Add3d.Glow3D.Color
+  commentId: P:DrawnUi.Add3d.Glow3D.Color
+  id: Color
+  parent: DrawnUi.Add3d.Glow3D
+  langs:
+  - csharp
+  - vb
+  name: Color
+  nameWithType: Glow3D.Color
+  fullName: DrawnUi.Add3d.Glow3D.Color
+  type: Property
+  source:
+    id: Color
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 106
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Vector3 Color { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector3
+    content.vb: Public Property Color As Vector3
+  overload: DrawnUi.Add3d.Glow3D.Color*
+- uid: DrawnUi.Add3d.Glow3D.Intensity
+  commentId: P:DrawnUi.Add3d.Glow3D.Intensity
+  id: Intensity
+  parent: DrawnUi.Add3d.Glow3D
+  langs:
+  - csharp
+  - vb
+  name: Intensity
+  nameWithType: Glow3D.Intensity
+  fullName: DrawnUi.Add3d.Glow3D.Intensity
+  type: Property
+  source:
+    id: Intensity
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 106
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Intensity { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Intensity As Single
+  overload: DrawnUi.Add3d.Glow3D.Intensity*
+- uid: DrawnUi.Add3d.Glow3D.Size
+  commentId: P:DrawnUi.Add3d.Glow3D.Size
+  id: Size
+  parent: DrawnUi.Add3d.Glow3D
+  langs:
+  - csharp
+  - vb
+  name: Size
+  nameWithType: Glow3D.Size
+  fullName: DrawnUi.Add3d.Glow3D.Size
+  type: Property
+  source:
+    id: Size
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 106
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Size { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Size As Single
+  overload: DrawnUi.Add3d.Glow3D.Size*
+- uid: DrawnUi.Add3d.Glow3D.MinPixels
+  commentId: P:DrawnUi.Add3d.Glow3D.MinPixels
+  id: MinPixels
+  parent: DrawnUi.Add3d.Glow3D
+  langs:
+  - csharp
+  - vb
+  name: MinPixels
+  nameWithType: Glow3D.MinPixels
+  fullName: DrawnUi.Add3d.Glow3D.MinPixels
+  type: Property
+  source:
+    id: MinPixels
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 107
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float MinPixels { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property MinPixels As Single
+  overload: DrawnUi.Add3d.Glow3D.MinPixels*
+- uid: DrawnUi.Add3d.Glow3D.FadeStart
+  commentId: P:DrawnUi.Add3d.Glow3D.FadeStart
+  id: FadeStart
+  parent: DrawnUi.Add3d.Glow3D
+  langs:
+  - csharp
+  - vb
+  name: FadeStart
+  nameWithType: Glow3D.FadeStart
+  fullName: DrawnUi.Add3d.Glow3D.FadeStart
+  type: Property
+  source:
+    id: FadeStart
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 107
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float FadeStart { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property FadeStart As Single
+  overload: DrawnUi.Add3d.Glow3D.FadeStart*
+- uid: DrawnUi.Add3d.Glow3D.MaxDistance
+  commentId: P:DrawnUi.Add3d.Glow3D.MaxDistance
+  id: MaxDistance
+  parent: DrawnUi.Add3d.Glow3D
+  langs:
+  - csharp
+  - vb
+  name: MaxDistance
+  nameWithType: Glow3D.MaxDistance
+  fullName: DrawnUi.Add3d.Glow3D.MaxDistance
+  type: Property
+  source:
+    id: MaxDistance
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 107
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float MaxDistance { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property MaxDistance As Single
+  overload: DrawnUi.Add3d.Glow3D.MaxDistance*
+- uid: DrawnUi.Add3d.Glow3D.Direction
+  commentId: P:DrawnUi.Add3d.Glow3D.Direction
+  id: Direction
+  parent: DrawnUi.Add3d.Glow3D
+  langs:
+  - csharp
+  - vb
+  name: Direction
+  nameWithType: Glow3D.Direction
+  fullName: DrawnUi.Add3d.Glow3D.Direction
+  type: Property
+  source:
+    id: Direction
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 107
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Vector3 Direction { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector3
+    content.vb: Public Property Direction As Vector3
+  overload: DrawnUi.Add3d.Glow3D.Direction*
+- uid: DrawnUi.Add3d.Glow3D.Power
+  commentId: P:DrawnUi.Add3d.Glow3D.Power
+  id: Power
+  parent: DrawnUi.Add3d.Glow3D
+  langs:
+  - csharp
+  - vb
+  name: Power
+  nameWithType: Glow3D.Power
+  fullName: DrawnUi.Add3d.Glow3D.Power
+  type: Property
+  source:
+    id: Power
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 107
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public float Power { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Power As Single
+  overload: DrawnUi.Add3d.Glow3D.Power*
+- uid: DrawnUi.Add3d.Glow3D.#ctor
+  commentId: M:DrawnUi.Add3d.Glow3D.#ctor
+  id: '#ctor'
+  parent: DrawnUi.Add3d.Glow3D
+  langs:
+  - csharp
+  - vb
+  name: Glow3D()
+  nameWithType: Glow3D.Glow3D()
+  fullName: DrawnUi.Add3d.Glow3D.Glow3D()
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\World3DGl.cs
+    startLine: 109
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  syntax:
+    content: public Glow3D()
+    content.vb: Public Sub New()
+  overload: DrawnUi.Add3d.Glow3D.#ctor*
+  nameWithType.vb: Glow3D.New()
+  fullName.vb: DrawnUi.Add3d.Glow3D.New()
+  name.vb: New()
+references:
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.IEquatable{DrawnUi.Add3d.Glow3D}
+  commentId: T:System.IEquatable{DrawnUi.Add3d.Glow3D}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<Glow3D>
+  nameWithType: IEquatable<Glow3D>
+  fullName: System.IEquatable<DrawnUi.Add3d.Glow3D>
+  nameWithType.vb: IEquatable(Of Glow3D)
+  fullName.vb: System.IEquatable(Of DrawnUi.Add3d.Glow3D)
+  name.vb: IEquatable(Of Glow3D)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: DrawnUi.Add3d.Glow3D
+    name: Glow3D
+    href: DrawnUi.Add3d.Glow3D.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Add3d.Glow3D
+    name: Glow3D
+    href: DrawnUi.Add3d.Glow3D.html
+  - name: )
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.Glow3D.#ctor*
+  commentId: Overload:DrawnUi.Add3d.Glow3D.#ctor
+  href: DrawnUi.Add3d.Glow3D.html#DrawnUi_Add3d_Glow3D__ctor_System_Numerics_Vector3_System_Single_System_Single_System_Single_System_Single_System_Single_System_Numerics_Vector3_System_Single_
+  name: Glow3D
+  nameWithType: Glow3D.Glow3D
+  fullName: DrawnUi.Add3d.Glow3D.Glow3D
+  nameWithType.vb: Glow3D.New
+  fullName.vb: DrawnUi.Add3d.Glow3D.New
+  name.vb: New
+- uid: System.Numerics.Vector3
+  commentId: T:System.Numerics.Vector3
+  parent: System.Numerics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  name: Vector3
+  nameWithType: Vector3
+  fullName: System.Numerics.Vector3
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: System.Numerics
+  commentId: N:System.Numerics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Numerics
+  nameWithType: System.Numerics
+  fullName: System.Numerics
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Numerics
+    name: Numerics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Numerics
+    name: Numerics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics
+- uid: DrawnUi.Add3d.Glow3D.Color*
+  commentId: Overload:DrawnUi.Add3d.Glow3D.Color
+  href: DrawnUi.Add3d.Glow3D.html#DrawnUi_Add3d_Glow3D_Color
+  name: Color
+  nameWithType: Glow3D.Color
+  fullName: DrawnUi.Add3d.Glow3D.Color
+- uid: DrawnUi.Add3d.Glow3D.Intensity*
+  commentId: Overload:DrawnUi.Add3d.Glow3D.Intensity
+  href: DrawnUi.Add3d.Glow3D.html#DrawnUi_Add3d_Glow3D_Intensity
+  name: Intensity
+  nameWithType: Glow3D.Intensity
+  fullName: DrawnUi.Add3d.Glow3D.Intensity
+- uid: DrawnUi.Add3d.Glow3D.Size*
+  commentId: Overload:DrawnUi.Add3d.Glow3D.Size
+  href: DrawnUi.Add3d.Glow3D.html#DrawnUi_Add3d_Glow3D_Size
+  name: Size
+  nameWithType: Glow3D.Size
+  fullName: DrawnUi.Add3d.Glow3D.Size
+- uid: DrawnUi.Add3d.Glow3D.MinPixels*
+  commentId: Overload:DrawnUi.Add3d.Glow3D.MinPixels
+  href: DrawnUi.Add3d.Glow3D.html#DrawnUi_Add3d_Glow3D_MinPixels
+  name: MinPixels
+  nameWithType: Glow3D.MinPixels
+  fullName: DrawnUi.Add3d.Glow3D.MinPixels
+- uid: DrawnUi.Add3d.Glow3D.FadeStart*
+  commentId: Overload:DrawnUi.Add3d.Glow3D.FadeStart
+  href: DrawnUi.Add3d.Glow3D.html#DrawnUi_Add3d_Glow3D_FadeStart
+  name: FadeStart
+  nameWithType: Glow3D.FadeStart
+  fullName: DrawnUi.Add3d.Glow3D.FadeStart
+- uid: DrawnUi.Add3d.Glow3D.MaxDistance*
+  commentId: Overload:DrawnUi.Add3d.Glow3D.MaxDistance
+  href: DrawnUi.Add3d.Glow3D.html#DrawnUi_Add3d_Glow3D_MaxDistance
+  name: MaxDistance
+  nameWithType: Glow3D.MaxDistance
+  fullName: DrawnUi.Add3d.Glow3D.MaxDistance
+- uid: DrawnUi.Add3d.Glow3D.Direction*
+  commentId: Overload:DrawnUi.Add3d.Glow3D.Direction
+  href: DrawnUi.Add3d.Glow3D.html#DrawnUi_Add3d_Glow3D_Direction
+  name: Direction
+  nameWithType: Glow3D.Direction
+  fullName: DrawnUi.Add3d.Glow3D.Direction
+- uid: DrawnUi.Add3d.Glow3D.Power*
+  commentId: Overload:DrawnUi.Add3d.Glow3D.Power
+  href: DrawnUi.Add3d.Glow3D.html#DrawnUi_Add3d_Glow3D_Power
+  name: Power
+  nameWithType: Glow3D.Power
+  fullName: DrawnUi.Add3d.Glow3D.Power

@@ -1,0 +1,868 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.MaterialShader3D
+  commentId: T:DrawnUi.Add3d.MaterialShader3D
+  id: MaterialShader3D
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.MaterialShader3D.#ctor(System.String[])
+  - DrawnUi.Add3d.MaterialShader3D.Check
+  - DrawnUi.Add3d.MaterialShader3D.Fixed(System.String,System.Boolean)
+  - DrawnUi.Add3d.MaterialShader3D.Fixed(System.String,System.Int32)
+  - DrawnUi.Add3d.MaterialShader3D.Fixed(System.String,System.Single)
+  - DrawnUi.Add3d.MaterialShader3D.Raw
+  - DrawnUi.Add3d.MaterialShader3D.When(System.String,System.String)
+  - DrawnUi.Add3d.MaterialShader3D.With(System.String)
+  langs:
+  - csharp
+  - vb
+  name: MaterialShader3D
+  nameWithType: MaterialShader3D
+  fullName: DrawnUi.Add3d.MaterialShader3D
+  type: Class
+  source:
+    id: MaterialShader3D
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\MaterialShader3D.cs
+    startLine: 21
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    The look of a World3D material in SkSL: one text for OpenGL, WebGL2, Vulkan and Metal. Light, shadows, fog,
+
+    reflections and depth stay the library's work, the text holds only what is different:
+
+    <code>void surface(inout Surface3D s)</code> changes color, normal or roughness before light; <code>light</code>, <code>mirror</code>,
+
+    <code>added</code> and <code>finish</code> follow the light to the picture; <code>vertex</code> and <code>place</code> move points, shadows with
+
+    them. <xref href="DrawnUi.Add3d.World3DGl.SetMaterialShader(System.Int32%2cDrawnUi.Add3d.MaterialShader3D)" data-throw-if-not-resolved="false"></xref> gives it to a material. Functions, inputs and helpers are listed in
+
+    World3D-native.md, section "Materials in SkSL".
+  example: []
+  syntax:
+    content: public sealed class MaterialShader3D
+    content.vb: Public NotInheritable Class MaterialShader3D
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.MaterialShader3D.#ctor(System.String[])
+  commentId: M:DrawnUi.Add3d.MaterialShader3D.#ctor(System.String[])
+  id: '#ctor(System.String[])'
+  parent: DrawnUi.Add3d.MaterialShader3D
+  langs:
+  - csharp
+  - vb
+  name: MaterialShader3D(params string[])
+  nameWithType: MaterialShader3D.MaterialShader3D(params string[])
+  fullName: DrawnUi.Add3d.MaterialShader3D.MaterialShader3D(params string[])
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\MaterialShader3D.cs
+    startLine: 30
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    The texts are read as one: they share helper functions and uniforms. Only the hooks may repeat, and run in this
+
+    order.
+  example: []
+  syntax:
+    content: public MaterialShader3D(params string[] texts)
+    parameters:
+    - id: texts
+      type: System.String[]
+    content.vb: Public Sub New(ParamArray texts As String())
+  overload: DrawnUi.Add3d.MaterialShader3D.#ctor*
+  nameWithType.vb: MaterialShader3D.New(ParamArray String())
+  fullName.vb: DrawnUi.Add3d.MaterialShader3D.New(ParamArray String())
+  name.vb: New(ParamArray String())
+- uid: DrawnUi.Add3d.MaterialShader3D.With(System.String)
+  commentId: M:DrawnUi.Add3d.MaterialShader3D.With(System.String)
+  id: With(System.String)
+  parent: DrawnUi.Add3d.MaterialShader3D
+  langs:
+  - csharp
+  - vb
+  name: With(string)
+  nameWithType: MaterialShader3D.With(string)
+  fullName: DrawnUi.Add3d.MaterialShader3D.With(string)
+  type: Method
+  source:
+    id: With
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\MaterialShader3D.cs
+    startLine: 38
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: One more text, after the ones before.
+  example: []
+  syntax:
+    content: public MaterialShader3D With(string sksl)
+    parameters:
+    - id: sksl
+      type: System.String
+    return:
+      type: DrawnUi.Add3d.MaterialShader3D
+    content.vb: Public Function [With](sksl As String) As MaterialShader3D
+  overload: DrawnUi.Add3d.MaterialShader3D.With*
+  nameWithType.vb: MaterialShader3D.With(String)
+  fullName.vb: DrawnUi.Add3d.MaterialShader3D.With(String)
+  name.vb: With(String)
+- uid: DrawnUi.Add3d.MaterialShader3D.When(System.String,System.String)
+  commentId: M:DrawnUi.Add3d.MaterialShader3D.When(System.String,System.String)
+  id: When(System.String,System.String)
+  parent: DrawnUi.Add3d.MaterialShader3D
+  langs:
+  - csharp
+  - vb
+  name: When(string, string)
+  nameWithType: MaterialShader3D.When(string, string)
+  fullName: DrawnUi.Add3d.MaterialShader3D.When(string, string)
+  type: Method
+  source:
+    id: When
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\MaterialShader3D.cs
+    startLine: 44
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    One more text that is there only while the material has this picture (<xref href="DrawnUi.Add3d.World3DGl.SetMap(System.Int32%2cSystem.String%2cDrawnUi.Add3d.Texture3D%2cSystem.Boolean)" data-throw-if-not-resolved="false"></xref>):
+
+    without it, neither its code nor its reads are in the program.
+  example: []
+  syntax:
+    content: public MaterialShader3D When(string picture, string sksl)
+    parameters:
+    - id: picture
+      type: System.String
+    - id: sksl
+      type: System.String
+    return:
+      type: DrawnUi.Add3d.MaterialShader3D
+    content.vb: Public Function [When](picture As String, sksl As String) As MaterialShader3D
+  overload: DrawnUi.Add3d.MaterialShader3D.When*
+  nameWithType.vb: MaterialShader3D.When(String, String)
+  fullName.vb: DrawnUi.Add3d.MaterialShader3D.When(String, String)
+  name.vb: When(String, String)
+- uid: DrawnUi.Add3d.MaterialShader3D.Fixed(System.String,System.Boolean)
+  commentId: M:DrawnUi.Add3d.MaterialShader3D.Fixed(System.String,System.Boolean)
+  id: Fixed(System.String,System.Boolean)
+  parent: DrawnUi.Add3d.MaterialShader3D
+  langs:
+  - csharp
+  - vb
+  name: Fixed(string, bool)
+  nameWithType: MaterialShader3D.Fixed(string, bool)
+  fullName: DrawnUi.Add3d.MaterialShader3D.Fixed(string, bool)
+  type: Method
+  source:
+    id: Fixed
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\MaterialShader3D.cs
+    startLine: 54
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Gives <code>const bool NAME = false;</code> of the texts another value: what it turns off is not in the program. One text
+
+    can then serve several materials.
+  example: []
+  syntax:
+    content: public MaterialShader3D Fixed(string name, bool value)
+    parameters:
+    - id: name
+      type: System.String
+    - id: value
+      type: System.Boolean
+    return:
+      type: DrawnUi.Add3d.MaterialShader3D
+    content.vb: Public Function Fixed(name As String, value As Boolean) As MaterialShader3D
+  overload: DrawnUi.Add3d.MaterialShader3D.Fixed*
+  nameWithType.vb: MaterialShader3D.Fixed(String, Boolean)
+  fullName.vb: DrawnUi.Add3d.MaterialShader3D.Fixed(String, Boolean)
+  name.vb: Fixed(String, Boolean)
+- uid: DrawnUi.Add3d.MaterialShader3D.Fixed(System.String,System.Int32)
+  commentId: M:DrawnUi.Add3d.MaterialShader3D.Fixed(System.String,System.Int32)
+  id: Fixed(System.String,System.Int32)
+  parent: DrawnUi.Add3d.MaterialShader3D
+  langs:
+  - csharp
+  - vb
+  name: Fixed(string, int)
+  nameWithType: MaterialShader3D.Fixed(string, int)
+  fullName: DrawnUi.Add3d.MaterialShader3D.Fixed(string, int)
+  type: Method
+  source:
+    id: Fixed
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\MaterialShader3D.cs
+    startLine: 57
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Gives <code>const bool NAME = false;</code> of the texts another value: what it turns off is not in the program. One text
+
+    can then serve several materials.
+  example: []
+  syntax:
+    content: public MaterialShader3D Fixed(string name, int value)
+    parameters:
+    - id: name
+      type: System.String
+    - id: value
+      type: System.Int32
+    return:
+      type: DrawnUi.Add3d.MaterialShader3D
+    content.vb: Public Function Fixed(name As String, value As Integer) As MaterialShader3D
+  overload: DrawnUi.Add3d.MaterialShader3D.Fixed*
+  nameWithType.vb: MaterialShader3D.Fixed(String, Integer)
+  fullName.vb: DrawnUi.Add3d.MaterialShader3D.Fixed(String, Integer)
+  name.vb: Fixed(String, Integer)
+- uid: DrawnUi.Add3d.MaterialShader3D.Fixed(System.String,System.Single)
+  commentId: M:DrawnUi.Add3d.MaterialShader3D.Fixed(System.String,System.Single)
+  id: Fixed(System.String,System.Single)
+  parent: DrawnUi.Add3d.MaterialShader3D
+  langs:
+  - csharp
+  - vb
+  name: Fixed(string, float)
+  nameWithType: MaterialShader3D.Fixed(string, float)
+  fullName: DrawnUi.Add3d.MaterialShader3D.Fixed(string, float)
+  type: Method
+  source:
+    id: Fixed
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\MaterialShader3D.cs
+    startLine: 60
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Gives <code>const bool NAME = false;</code> of the texts another value: what it turns off is not in the program. One text
+
+    can then serve several materials.
+  example: []
+  syntax:
+    content: public MaterialShader3D Fixed(string name, float value)
+    parameters:
+    - id: name
+      type: System.String
+    - id: value
+      type: System.Single
+    return:
+      type: DrawnUi.Add3d.MaterialShader3D
+    content.vb: Public Function Fixed(name As String, value As Single) As MaterialShader3D
+  overload: DrawnUi.Add3d.MaterialShader3D.Fixed*
+  nameWithType.vb: MaterialShader3D.Fixed(String, Single)
+  fullName.vb: DrawnUi.Add3d.MaterialShader3D.Fixed(String, Single)
+  name.vb: Fixed(String, Single)
+- uid: DrawnUi.Add3d.MaterialShader3D.Raw
+  commentId: M:DrawnUi.Add3d.MaterialShader3D.Raw
+  id: Raw
+  parent: DrawnUi.Add3d.MaterialShader3D
+  langs:
+  - csharp
+  - vb
+  name: Raw()
+  nameWithType: MaterialShader3D.Raw()
+  fullName: DrawnUi.Add3d.MaterialShader3D.Raw()
+  type: Method
+  source:
+    id: Raw
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\MaterialShader3D.cs
+    startLine: 66
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    An unlit material's color and alpha go out exactly as <code>surface</code> sets them: no haze, no display encoding, no
+
+    multiplying by alpha.
+  example: []
+  syntax:
+    content: public MaterialShader3D Raw()
+    return:
+      type: DrawnUi.Add3d.MaterialShader3D
+    content.vb: Public Function Raw() As MaterialShader3D
+  overload: DrawnUi.Add3d.MaterialShader3D.Raw*
+- uid: DrawnUi.Add3d.MaterialShader3D.Check
+  commentId: M:DrawnUi.Add3d.MaterialShader3D.Check
+  id: Check
+  parent: DrawnUi.Add3d.MaterialShader3D
+  langs:
+  - csharp
+  - vb
+  name: Check()
+  nameWithType: MaterialShader3D.Check()
+  fullName: DrawnUi.Add3d.MaterialShader3D.Check()
+  type: Method
+  source:
+    id: Check
+    path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\MaterialShader3D.cs
+    startLine: 84
+  assemblies:
+  - DrawnUi.OpenTk.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    Compiles the texts as Skia compiles a 2D effect, and throws with the number of the text (from 1) and its line when
+
+    one is wrong. <xref href="DrawnUi.Add3d.World3DGl.SetMaterialShader(System.Int32%2cDrawnUi.Add3d.MaterialShader3D)" data-throw-if-not-resolved="false"></xref> does it the first time.
+  example: []
+  syntax:
+    content: public void Check()
+    content.vb: Public Sub Check()
+  overload: DrawnUi.Add3d.MaterialShader3D.Check*
+references:
+- uid: DrawnUi.Add3d.World3DGl.SetMaterialShader(System.Int32,DrawnUi.Add3d.MaterialShader3D)
+  commentId: M:DrawnUi.Add3d.World3DGl.SetMaterialShader(System.Int32,DrawnUi.Add3d.MaterialShader3D)
+  isExternal: true
+  href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetMaterialShader_System_Int32_DrawnUi_Add3d_MaterialShader3D_
+  name: SetMaterialShader(int, MaterialShader3D)
+  nameWithType: World3DGl.SetMaterialShader(int, MaterialShader3D)
+  fullName: DrawnUi.Add3d.World3DGl.SetMaterialShader(int, DrawnUi.Add3d.MaterialShader3D)
+  nameWithType.vb: World3DGl.SetMaterialShader(Integer, MaterialShader3D)
+  fullName.vb: DrawnUi.Add3d.World3DGl.SetMaterialShader(Integer, DrawnUi.Add3d.MaterialShader3D)
+  name.vb: SetMaterialShader(Integer, MaterialShader3D)
+  spec.csharp:
+  - uid: DrawnUi.Add3d.World3DGl.SetMaterialShader(System.Int32,DrawnUi.Add3d.MaterialShader3D)
+    name: SetMaterialShader
+    href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetMaterialShader_System_Int32_DrawnUi_Add3d_MaterialShader3D_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Add3d.MaterialShader3D
+    name: MaterialShader3D
+    href: DrawnUi.Add3d.MaterialShader3D.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Add3d.World3DGl.SetMaterialShader(System.Int32,DrawnUi.Add3d.MaterialShader3D)
+    name: SetMaterialShader
+    href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetMaterialShader_System_Int32_DrawnUi_Add3d_MaterialShader3D_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Add3d.MaterialShader3D
+    name: MaterialShader3D
+    href: DrawnUi.Add3d.MaterialShader3D.html
+  - name: )
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.MaterialShader3D.#ctor*
+  commentId: Overload:DrawnUi.Add3d.MaterialShader3D.#ctor
+  href: DrawnUi.Add3d.MaterialShader3D.html#DrawnUi_Add3d_MaterialShader3D__ctor_System_String___
+  name: MaterialShader3D
+  nameWithType: MaterialShader3D.MaterialShader3D
+  fullName: DrawnUi.Add3d.MaterialShader3D.MaterialShader3D
+  nameWithType.vb: MaterialShader3D.New
+  fullName.vb: DrawnUi.Add3d.MaterialShader3D.New
+  name.vb: New
+- uid: System.String[]
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string[]
+  nameWithType: string[]
+  fullName: string[]
+  nameWithType.vb: String()
+  fullName.vb: String()
+  name.vb: String()
+  spec.csharp:
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+- uid: DrawnUi.Add3d.MaterialShader3D.With*
+  commentId: Overload:DrawnUi.Add3d.MaterialShader3D.With
+  href: DrawnUi.Add3d.MaterialShader3D.html#DrawnUi_Add3d_MaterialShader3D_With_System_String_
+  name: With
+  nameWithType: MaterialShader3D.With
+  fullName: DrawnUi.Add3d.MaterialShader3D.With
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: DrawnUi.Add3d.MaterialShader3D
+  commentId: T:DrawnUi.Add3d.MaterialShader3D
+  parent: DrawnUi.Add3d
+  href: DrawnUi.Add3d.MaterialShader3D.html
+  name: MaterialShader3D
+  nameWithType: MaterialShader3D
+  fullName: DrawnUi.Add3d.MaterialShader3D
+- uid: DrawnUi.Add3d.World3DGl.SetMap(System.Int32,System.String,DrawnUi.Add3d.Texture3D,System.Boolean)
+  commentId: M:DrawnUi.Add3d.World3DGl.SetMap(System.Int32,System.String,DrawnUi.Add3d.Texture3D,System.Boolean)
+  isExternal: true
+  href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetMap_System_Int32_System_String_DrawnUi_Add3d_Texture3D_System_Boolean_
+  name: SetMap(int, string, Texture3D, bool)
+  nameWithType: World3DGl.SetMap(int, string, Texture3D, bool)
+  fullName: DrawnUi.Add3d.World3DGl.SetMap(int, string, DrawnUi.Add3d.Texture3D, bool)
+  nameWithType.vb: World3DGl.SetMap(Integer, String, Texture3D, Boolean)
+  fullName.vb: DrawnUi.Add3d.World3DGl.SetMap(Integer, String, DrawnUi.Add3d.Texture3D, Boolean)
+  name.vb: SetMap(Integer, String, Texture3D, Boolean)
+  spec.csharp:
+  - uid: DrawnUi.Add3d.World3DGl.SetMap(System.Int32,System.String,DrawnUi.Add3d.Texture3D,System.Boolean)
+    name: SetMap
+    href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetMap_System_Int32_System_String_DrawnUi_Add3d_Texture3D_System_Boolean_
+  - name: (
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Add3d.Texture3D
+    name: Texture3D
+    href: DrawnUi.Add3d.Texture3D.html
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Add3d.World3DGl.SetMap(System.Int32,System.String,DrawnUi.Add3d.Texture3D,System.Boolean)
+    name: SetMap
+    href: DrawnUi.Add3d.World3DGl.html#DrawnUi_Add3d_World3DGl_SetMap_System_Int32_System_String_DrawnUi_Add3d_Texture3D_System_Boolean_
+  - name: (
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Add3d.Texture3D
+    name: Texture3D
+    href: DrawnUi.Add3d.Texture3D.html
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: DrawnUi.Add3d.MaterialShader3D.When*
+  commentId: Overload:DrawnUi.Add3d.MaterialShader3D.When
+  href: DrawnUi.Add3d.MaterialShader3D.html#DrawnUi_Add3d_MaterialShader3D_When_System_String_System_String_
+  name: When
+  nameWithType: MaterialShader3D.When
+  fullName: DrawnUi.Add3d.MaterialShader3D.When
+- uid: DrawnUi.Add3d.MaterialShader3D.Fixed*
+  commentId: Overload:DrawnUi.Add3d.MaterialShader3D.Fixed
+  href: DrawnUi.Add3d.MaterialShader3D.html#DrawnUi_Add3d_MaterialShader3D_Fixed_System_String_System_Boolean_
+  name: Fixed
+  nameWithType: MaterialShader3D.Fixed
+  fullName: DrawnUi.Add3d.MaterialShader3D.Fixed
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: DrawnUi.Add3d.MaterialShader3D.Raw*
+  commentId: Overload:DrawnUi.Add3d.MaterialShader3D.Raw
+  href: DrawnUi.Add3d.MaterialShader3D.html#DrawnUi_Add3d_MaterialShader3D_Raw
+  name: Raw
+  nameWithType: MaterialShader3D.Raw
+  fullName: DrawnUi.Add3d.MaterialShader3D.Raw
+- uid: DrawnUi.Add3d.MaterialShader3D.Check*
+  commentId: Overload:DrawnUi.Add3d.MaterialShader3D.Check
+  href: DrawnUi.Add3d.MaterialShader3D.html#DrawnUi_Add3d_MaterialShader3D_Check
+  name: Check
+  nameWithType: MaterialShader3D.Check
+  fullName: DrawnUi.Add3d.MaterialShader3D.Check

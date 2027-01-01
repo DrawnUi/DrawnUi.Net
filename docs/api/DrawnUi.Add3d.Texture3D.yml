@@ -22,7 +22,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 538
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
     An image to put on a material (<xref href="DrawnUi.Add3d.SkiaModel3D.SetMaterialImage(System.String%2cDrawnUi.Add3d.Texture3D)" data-throw-if-not-resolved="false"></xref>, <xref href="DrawnUi.Add3d.SkiaScene3D.SetMaterialImage(System.String%2cSystem.String%2cDrawnUi.Add3d.Texture3D)" data-throw-if-not-resolved="false"></xref>):
@@ -65,7 +65,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 545
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Decode color and matching separate opacity map. Red channel supplies linear coverage.
   example: []
@@ -99,7 +99,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 559
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: From encoded bytes (PNG, JPEG, WebP); null when they are not an image.
   example: []
@@ -131,7 +131,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 566
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: From a Skia image in memory (decoded, or drawn on a raster surface); null for an image that lives on the GPU only.
   example: []
@@ -160,7 +160,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 573
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Width in pixels.
   example: []
@@ -187,7 +187,7 @@ items:
     path: C:\dnx\docs16\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
     startLine: 576
   assemblies:
-  - DrawnUi.Maui.Add3d
+  - DrawnUi.OpenTk.Add3d
   namespace: DrawnUi.Add3d
   summary: Height in pixels.
   example: []
