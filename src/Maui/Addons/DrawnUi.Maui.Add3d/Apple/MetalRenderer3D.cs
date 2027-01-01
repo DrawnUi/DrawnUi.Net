@@ -225,10 +225,10 @@ internal sealed unsafe class MetalRenderer3D
         /// <summary>It reads vertex colors and the maps' own texture coordinates in place of the instance rows (<see cref="Slots.OwnStreams"/>).</summary>
         public bool OwnStreams;
         public Task Built;
-        /// <summary>The app's antialias level when it was built: its pipelines for it, and for one sample, are made with it.</summary>
-        public int Samples;
-        /// <summary>Its pipelines for other samples and targets, made on threads of their own (<see cref="Soon(Program, int)"/>).</summary>
-        public readonly Dictionary<int, Task> Scenes = new();
+        /// <summary>The pipelines asked for, by <see cref="PipelineKey"/>, each made on a thread of its own (<see cref="Soon(Program, int, int, bool, int)"/>).</summary>
+        public readonly Dictionary<int, Task> Asked = new();
+        /// <summary>Pipelines its archive does not have yet (<see cref="Later"/>).</summary>
+        public readonly List<MTLRenderPipelineDescriptor> Added = new();
         /// <summary>Its pipelines kept between launches, a file of its own (<see cref="OpenArchive"/>); null = none.</summary>
         public IMTLBinaryArchive Archive;
         public NSUrl ArchiveUrl;
@@ -542,7 +542,7 @@ internal sealed unsafe class MetalRenderer3D
             if (!p.Built.IsCompleted)
                 return false;
             error = p.Error;
-            return true;
+            return error != null || r.AllSoon(p);
         }
     }
 
@@ -562,7 +562,7 @@ internal sealed unsafe class MetalRenderer3D
             var asked = Add3dSettings.Samples(null);
             (r._askSamples, r._askTarget) = (r.SampleCount(Math.Min(asked, Add3dSettings.HdrSamples), Add3dSettings.HdrSamples < asked), 1);
             foreach (var p in r._programs.Values)
-                all &= r.Soon(p, 0);
+                all &= r.Soon(p, Ready3D.Draws.Opaque | Ready3D.Draws.Blended);
             return all;
         }
     }
@@ -640,6 +640,8 @@ internal sealed unsafe class MetalRenderer3D
                 hdr ? s.PostChain : null, hdr && s.DepthOfField.HasValue);
             Render(queue, t, target, items, count, s, slots, casting, grid, viewProj, w, h);
             ready.HasPicture = true;
+            if (!ready.Waiting)
+                Later();
             return target.Image;
         }
         catch (Exception e)
@@ -833,13 +835,22 @@ internal sealed unsafe class MetalRenderer3D
         }
     }
 
-    /// <summary>Writes a program's archive with the pipelines added since it was opened (OpenArchive drops it past 8 MB).</summary>
+    /// <summary>Adds a program's new pipelines to its archive and writes it (OpenArchive drops it past 8 MB).</summary>
     static void SaveArchive(Program p)
     {
         if (p.Archive == null || p.ArchiveUrl == null)
             return;
+        MTLRenderPipelineDescriptor[] added;
+        lock (p.Added)
+        {
+            added = p.Added.ToArray();
+            p.Added.Clear();
+        }
+
         lock (p.Archive)
         {
+            foreach (var info in added)
+                p.Unsaved |= p.Archive.AddRenderPipelineFunctions(info, out _);
             if (!p.Unsaved)
                 return;
             p.Unsaved = false;
@@ -879,62 +890,109 @@ internal sealed unsafe class MetalRenderer3D
     readonly Refused3D _refused = new();
     /// <summary>Not even the program without own shaders builds on this device: no 3D here.</summary>
     bool _broken;
-    Func<Slots, bool> _soon;
+    Func<Slots, Ready3D.Draws, bool> _soon;
 
     /// <summary>A surface of these slots can be drawn in this frame without building anything; what is missing starts on threads of its own.</summary>
-    bool Soon(Slots keyed)
+    bool Soon(Slots keyed, Ready3D.Draws draws)
     {
         var p = Start(keyed, _mirrorScene);
-        if (!Soon(p, 0))
+        if (!Soon(p, draws))
             return false;
         if (p.Error == null)
             return true;
         _refused.Add(keyed, p.Error);
         var plain = Start(Fallback(keyed), _mirrorScene);
-        if (!Soon(plain, 0))
+        // Without the app's alpha shader the surface is opaque.
+        if (!Soon(plain, draws | Ready3D.Draws.Opaque))
             return false;
         _broken |= plain.Error != null;
         return true;
     }
 
-    /// <summary>The program is built, with its pipelines for the samples and the target of this frame.</summary>
-    bool Soon(Program p, int prebuild)
+    /// <summary>A surface's program is built, with the pipelines it is drawn with at the samples and the target of this frame.</summary>
+    bool Soon(Program p, Ready3D.Draws draws)
     {
         if (!p.Built.IsCompleted)
             return false;
-        // The environment under a mirror floor's reflection has a pipeline of its own (kind 6).
-        var under = _mirrorScene && p == _envBack;
-        if (p.Error != null || !under && _askTarget == 0 && (_askSamples == 1 || _askSamples == p.Samples))
+        if (p.Error != null)
             return true;
-        var key = _askSamples | _askTarget << 8 | (under ? 1 << 16 : 0);
-        if (!p.Scenes.TryGetValue(key, out var made))
+        var all = true;
+        if ((draws & Ready3D.Draws.Opaque) != 0)
         {
-            var (samples, target) = (_askSamples, _askTarget);
-            p.Scenes[key] = made = Task.Run(() =>
-            {
-                ScenePipelines(p, prebuild, samples, target);
-                if (under)
-                    Pipeline(p, 6, samples, true, target);
-                SaveArchive(p);
-            });
+            all &= Soon(p, 0, _askSamples, false, _askTarget);
+            if (Prepass)
+                all &= Soon(p, 7, _askSamples, false, _askTarget);
         }
+
+        if ((draws & Ready3D.Draws.Blended) != 0)
+            all &= Soon(p, 0, _askSamples, true, _askTarget);
+        if ((draws & Ready3D.Draws.Shadow) != 0)
+            all &= Soon(p, 1, 1, false, 0);
+        if ((draws & Ready3D.Draws.Pick) != 0)
+            all &= Soon(p, 3, 1, false, 0);
+        return all;
+    }
+
+    /// <summary>The pipeline is made (<see cref="Pipeline"/>); the first time it starts on a thread of its own.</summary>
+    bool Soon(Program p, int kind, int samples, bool blend, int target)
+    {
+        var key = PipelineKey(kind, samples, blend, target);
+        if (!p.Asked.TryGetValue(key, out var made))
+            p.Asked[key] = made = Task.Run(() =>
+            {
+                Pipeline(p, kind, samples, blend, target);
+                _news = true;
+            });
 
         return made.IsCompleted;
     }
 
-    /// <summary>The pipelines a draw into the scene asks for: of a surface (<paramref name="prebuild"/> 0) or the shadow floor (1).</summary>
-    void ScenePipelines(Program program, int prebuild, int samples, int target)
+    /// <summary>The shadow floor, the blob shadows or the environment behind can be drawn in this frame.</summary>
+    bool FloorSoon(Program p)
     {
-        if (prebuild == 1)
-        {
-            Pipeline(program, 2, samples, true, target);
-            return;
-        }
+        if (!p.Built.IsCompleted)
+            return false;
+        if (p.Error != null)
+            return true;
+        var all = Soon(p, 2, _askSamples, true, _askTarget);
+        // The environment under a mirror floor's reflection has a pipeline of its own.
+        if (_mirrorScene && p == _envBack)
+            all &= Soon(p, 6, _askSamples, true, _askTarget);
+        return all;
+    }
 
-        Pipeline(program, 0, samples, false, target);
-        Pipeline(program, 0, samples, true, target);
-        if (Prepass)
-            Pipeline(program, 7, samples, false, target);
+    /// <summary>A program prepared ahead of any frame has every pipeline a frame can ask for, single sampled and at the app's antialias level.</summary>
+    bool AllSoon(Program p)
+    {
+        const Ready3D.Draws every = Ready3D.Draws.Opaque | Ready3D.Draws.Blended | Ready3D.Draws.Shadow | Ready3D.Draws.Pick;
+        (_askSamples, _askTarget) = (1, 0);
+        var all = Soon(p, every);
+        _askSamples = SampleCount(Add3dSettings.Samples(null));
+        return all & Soon(p, every);
+    }
+
+    /// <summary>A pipeline was made since <see cref="Later"/> ran.</summary>
+    volatile bool _news;
+    Task _later;
+
+    /// <summary>
+    /// Once a picture is complete, on one thread: the pipelines a first tap needs, and the archives the next launch
+    /// starts with. Before that they would only hold up what the first picture waits for.
+    /// </summary>
+    void Later()
+    {
+        if (!_news || _later is { IsCompleted: false })
+            return;
+        _news = false;
+        var surfaces = _programs.Values.Concat(_mirrorPrograms.Values).Where(p => p.Built.IsCompleted && p.Error == null).ToArray();
+        var floors = _grounds.Append(_blob).Append(_envBack).Where(p => p is { Built.IsCompleted: true, Error: null }).ToArray();
+        _later = Task.Run(() =>
+        {
+            foreach (var p in surfaces)
+                Pipeline(p, 3, 1, false);
+            foreach (var p in surfaces.Concat(floors))
+                SaveArchive(p);
+        });
     }
 
     /// <summary>The slots of a surface without its own, with the shadow maps it reads.</summary>
@@ -951,13 +1009,13 @@ internal sealed unsafe class MetalRenderer3D
     {
         var all = true;
         if (casting > 0 && style.Shadows.Ground > 0)
-            all &= Soon(GroundOf(grid), 1);
+            all &= FloorSoon(GroundOf(grid));
         if (style.Blobs is { Corners: > 0 })
-            all &= Soon(Blob(), 1);
+            all &= FloorSoon(Blob());
         if (style.Env != null && style.Environment is { Background: true })
         {
             _envBack ??= Build(Programs3D.EnvBackgroundVs, Programs3D.EnvBackgroundFs, false, 1);
-            all &= Soon(_envBack, 1);
+            all &= FloorSoon(_envBack);
         }
 
         return all;
@@ -973,14 +1031,13 @@ internal sealed unsafe class MetalRenderer3D
     }
 
     /// <summary>
-    /// The program of these texts, translated and built on a thread of its own with the pipelines a draw asks for:
-    /// <paramref name="prebuild"/> 0 a surface's, 1 the shadow floor's, 2 a pass after the scene into a level, 3 the last
-    /// one into the control's image.
+    /// The program of these texts, translated and built on a thread of its own: <paramref name="prebuild"/> 0 a
+    /// surface's, 1 the shadow floor's (their pipelines are made as frames ask for them), 2 a pass after the scene into
+    /// a level, 3 the last one into the control's image (with their one pipeline).
     /// </summary>
     Program Build(string vs, string fs, bool blend, int prebuild)
     {
         var program = new Program { Blend = blend, OwnStreams = vs.Contains("#define DUI_MAP_UV", StringComparison.Ordinal) };
-        var samples = program.Samples = SampleCount(Add3dSettings.Samples(null));
         program.Built = Task.Run(() =>
         {
             try
@@ -998,18 +1055,8 @@ internal sealed unsafe class MetalRenderer3D
                 program.Vs = Function(t.VsMsl, t.VsEntry);
                 program.Fs = Function(t.FsMsl, t.FsEntry);
                 Find(program);
-                // The pipelines a draw asks for at the app's antialias level, made now.
                 if (prebuild >= 2 && Pipeline(program, prebuild + 2, 1, false) == null)
                     throw new InvalidOperationException("Metal post pipeline failed to compile.");
-                var counts = prebuild >= 2 ? Array.Empty<int>() : samples > 1 ? new[] { 1, samples } : new[] { 1 };
-                foreach (var s in counts)
-                    ScenePipelines(program, prebuild, s, 0);
-                if (prebuild == 0)
-                {
-                    Pipeline(program, 1, 1, false);
-                    Pipeline(program, 3, 1, false);
-                }
-                SaveArchive(program);
             }
             catch (Exception e)
             {
@@ -1143,8 +1190,8 @@ internal sealed unsafe class MetalRenderer3D
             program.PipelineSaid = true;
         }
         else if (archive != null)
-            lock (archive)
-                program.Unsaved |= archive.AddRenderPipelineFunctions(info, out _);
+            lock (program.Added)
+                program.Added.Add(info);
         lock (program.Pipelines)
             program.Pipelines[key] = state;
         return state;

@@ -16,7 +16,7 @@ public class Ready3DTests
     static List<Slots> Asked(Material3D material, RenderStyle style, bool shadowed)
     {
         var asked = new List<Slots>();
-        new Ready3D().Surfaces([Item(Scene(material)), Item(Scene(material))], 2, style, Slots.Empty, shadowed, s =>
+        new Ready3D().Surfaces([Item(Scene(material)), Item(Scene(material))], 2, style, Slots.Empty, shadowed, (s, _) =>
         {
             asked.Add(s);
             return true;
@@ -39,6 +39,28 @@ public class Ready3DTests
     }
 
     [Fact]
+    public void A_surface_asks_for_what_it_is_drawn_into()
+    {
+        static List<(bool Own, Ready3D.Draws Draws)> Draws(Material3D material, RenderStyle style, bool shadowed)
+        {
+            var asked = new List<(bool, Ready3D.Draws)>();
+            new Ready3D().Surfaces([Item(Scene(material)), Item(Scene(material))], 2, style, Slots.Empty, shadowed, (s, d) =>
+            {
+                asked.Add((!s.Equals(Slots.Empty), d));
+                return true;
+            });
+            return asked.Distinct().ToList();
+        }
+
+        Assert.Equal([(false, Ready3D.Draws.Opaque)], Draws(new Material3D(), default, false));
+        Assert.Equal([(false, Ready3D.Draws.Opaque | Ready3D.Draws.Shadow)], Draws(new Material3D(), default, true));
+        // a blended surface (its program skips what is fully clear) casts no shadow
+        Assert.Equal([(true, Ready3D.Draws.Blended)], Draws(new Material3D { Blend = true }, default, true));
+        // the shadow map draws a coated surface without its coat
+        Assert.Equal([(true, Ready3D.Draws.Opaque), (false, Ready3D.Draws.Shadow)], Draws(new Material3D { Clearcoat = new Vector2(1, .1f) }, default, true));
+    }
+
+    [Fact]
     public void A_new_object_waits_and_one_on_screen_stays()
     {
         var ready = new Ready3D();
@@ -46,7 +68,7 @@ public class Ready3DTests
         bool Frame(bool built, params RenderItem[] items)
         {
             ready.Begin();
-            ready.Surfaces(items, items.Length, default, Slots.Empty, false, s => built || s.Equals(Slots.Empty));
+            ready.Surfaces(items, items.Length, default, Slots.Empty, false, (s, _) => built || s.Equals(Slots.Empty));
             return ready.End(items, items.Length);
         }
 

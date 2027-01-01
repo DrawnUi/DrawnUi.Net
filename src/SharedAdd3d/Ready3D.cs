@@ -11,6 +11,22 @@ namespace DrawnUi.Add3d;
 /// </summary>
 internal sealed class Ready3D
 {
+    /// <summary>What a surface is drawn into in a frame: each can need a pipeline of its own.</summary>
+    [Flags]
+    internal enum Draws
+    {
+        /// <summary>The frame, as an opaque surface.</summary>
+        Opaque = 1,
+        /// <summary>The frame, blended over what is there.</summary>
+        Blended = 2,
+        /// <summary>A shadow map.</summary>
+        Shadow = 4,
+        /// <summary>The pixel of a tap.</summary>
+        Pick = 8,
+        /// <summary>With any of these: both its sides show.</summary>
+        DoubleSided = 16,
+    }
+
     /// <summary>Kept with an object from frame to frame: the last picture of its control it is in.</summary>
     internal sealed class Seen
     {
@@ -106,12 +122,13 @@ internal sealed class Ready3D
 
     /// <summary>The last program asked for: a crowd asks for the same one object after object.</summary>
     Slots _asked;
+    Draws _askedDraws;
 
     /// <summary>
     /// Vulkan and Metal: asks for exactly the programs these surfaces are drawn with, before anything of the frame is
-    /// drawn. <paramref name="soon"/> starts one the first time and says if it can be used now.
+    /// drawn. <paramref name="soon"/> starts one the first time, with what it is drawn into, and says if it can be used now.
     /// </summary>
-    public void Surfaces(RenderItem[] items, int count, in RenderStyle style, Slots slots, bool shadowed, Func<Slots, bool> soon)
+    public void Surfaces(RenderItem[] items, int count, in RenderStyle style, Slots slots, bool shadowed, Func<Slots, Draws, bool> soon)
     {
         _asked = null;
         for (var o = 0; o < count; o++)
@@ -125,20 +142,26 @@ internal sealed class Ready3D
                 if (changed.Hidden)
                     continue;
                 var keyed = KeyOf(scene, material, changed, skinned, surface, slots, true, true, out _, out var finish, out var glass);
-                if (!ReferenceEquals(keyed, _asked))
+                var blend = (material?.Blend ?? false) || keyed[Slot.Alpha] != null || Finish3D.GlassOf(material, changed).X > 0;
+                // Blended surfaces cast no shadow.
+                var others = (shadowed && !blend ? Draws.Shadow : 0) | (style.Pick != null ? Draws.Pick : 0);
+                var sides = material?.DoubleSided ?? false ? Draws.DoubleSided : 0;
+                // Shadow maps and picks draw without a finish and without glass.
+                var plain = finish == default && !glass;
+                var draws = (blend ? Draws.Blended : Draws.Opaque) | (plain ? others : 0) | sides;
+                if (!ReferenceEquals(keyed, _asked) || draws != _askedDraws)
                 {
-                    if (soon(keyed))
-                        _asked = keyed;
+                    if (soon(keyed, draws))
+                        (_asked, _askedDraws) = (keyed, draws);
                     else
                         all = false;
                 }
 
                 // A mirror floor's image and the outline show glass as a usual surface.
                 if (glass && (style.Mirror != null || style.Outline > 0))
-                    all &= soon(KeyOf(scene, material, changed, skinned, surface, slots, true, false, out _, out _, out _));
-                // Shadow maps and picks draw without a finish.
-                if (finish != default && shadowed || (finish != default || glass) && style.Pick != null)
-                    all &= soon(KeyOf(scene, material, changed, skinned, surface, slots, false, false, out _, out _, out _));
+                    all &= soon(KeyOf(scene, material, changed, skinned, surface, slots, true, false, out _, out _, out _), Draws.Blended | sides);
+                if (!plain && others != 0)
+                    all &= soon(KeyOf(scene, material, changed, skinned, surface, slots, false, false, out _, out _, out _), others | sides);
             }
 
             if (!all)

@@ -194,10 +194,10 @@ internal sealed unsafe class VulkanRenderer3D
         /// <summary>It reads vertex colors and the maps' own texture coordinates in place of the instance rows (<see cref="Slots.OwnStreams"/>).</summary>
         public bool OwnStreams;
         public Task Built;
-        /// <summary>The app's antialias level when it was built: its pipelines for it, and for one sample, are made with it.</summary>
-        public uint Samples;
-        /// <summary>Its pipelines for other samples and targets, made on threads of their own (<see cref="Soon(Program, int, bool)"/>).</summary>
-        public readonly Dictionary<int, Task> Scenes = new();
+        /// <summary>The pipelines asked for, by <see cref="PipelineKey"/>, each made on a thread of its own (<see cref="Soon(Program, int, uint, bool, uint, int, bool)"/>).</summary>
+        public readonly Dictionary<int, Task> Asked = new();
+        /// <summary>The cull modes of its surfaces, a bit each: a first tap draws with them (<see cref="Later"/>).</summary>
+        public uint Culls;
         /// <summary>Why it did not build; null = it did (or is not finished).</summary>
         public string Error;
         public Glsl3D.Program T;
@@ -575,7 +575,7 @@ internal sealed unsafe class VulkanRenderer3D
             if (!p.Built.IsCompleted)
                 return false;
             error = p.Error;
-            return true;
+            return error != null || r.AllSoon(p);
         }
     }
 
@@ -595,7 +595,7 @@ internal sealed unsafe class VulkanRenderer3D
             var asked = Add3dSettings.Samples(null);
             (r._askSamples, r._askTarget) = (r.SampleCount(Math.Min(asked, Add3dSettings.HdrSamples), true, Add3dSettings.HdrSamples < asked), 1);
             foreach (var p in r._programs.Values)
-                all &= r.Soon(p, 0, false);
+                all &= r.EverySoon(p, Ready3D.Draws.Opaque | Ready3D.Draws.Blended);
             return all;
         }
     }
@@ -664,6 +664,7 @@ internal sealed unsafe class VulkanRenderer3D
             if (late | !PassesSoon(s, casting, grid))
                 ready.FrameLate();
             _broken = false;
+            _askOutline = s.Outline > 0;
             ready.Surfaces(items, count, s, slots, casting > 0, _soon ??= Soon);
             ready.Uploads(items, count, s, _modelSoon ??= ModelSoon, _imageSoon ??= ImageSoon);
             if (_broken)
@@ -683,6 +684,8 @@ internal sealed unsafe class VulkanRenderer3D
                 hdr ? s.PostChain : null, hdr && s.DepthOfField.HasValue);
             Render(t, target, items, count, s, slots, casting, grid, viewProj, w, h);
             ready.HasPicture = true;
+            if (!ready.Waiting)
+                Later();
             return target.Image;
         }
         catch (Exception e)
@@ -1223,7 +1226,7 @@ internal sealed unsafe class VulkanRenderer3D
         }
     }
 
-    /// <summary>Writes the pipeline cache to its file (after each build, so the next launch starts warm).</summary>
+    /// <summary>Writes the pipeline cache to its file (once a picture is complete, so the next launch starts warm).</summary>
     void SavePipelines(IntPtr device, ulong cache)
     {
         if (CacheDir.Value == null)
@@ -1260,7 +1263,7 @@ internal sealed unsafe class VulkanRenderer3D
         var (vs, fs, _) = Programs3D.SlotTexts(slots);
         if (!mirror)
             fs = fs.Replace("if (u_mirror_fade.x > 0.0)", "if (false)");
-        program = Build(vs, fs, slots[Slot.Alpha] != null, 0, mirror);
+        program = Build(vs, fs, slots[Slot.Alpha] != null, 0);
         programs[slots] = program;
         return program;
     }
@@ -1284,68 +1287,132 @@ internal sealed unsafe class VulkanRenderer3D
     readonly Refused3D _refused = new();
     /// <summary>Not even the program without own shaders builds on this device: no 3D here.</summary>
     bool _broken;
-    Func<Slots, bool> _soon;
+    Func<Slots, Ready3D.Draws, bool> _soon;
+    /// <summary>The view draws an outline: its opaque surfaces again, their back sides.</summary>
+    bool _askOutline;
 
     /// <summary>A surface of these slots can be drawn in this frame without building anything; what is missing starts on threads of its own.</summary>
-    bool Soon(Slots keyed)
+    bool Soon(Slots keyed, Ready3D.Draws draws)
     {
         var p = Start(keyed, _mirrorScene);
-        if (!Soon(p, 0, _mirrorScene))
+        if (!Soon(p, draws))
             return false;
         if (p.Error == null)
             return true;
         _refused.Add(keyed, p.Error);
         var plain = Start(Fallback(keyed), _mirrorScene);
-        if (!Soon(plain, 0, _mirrorScene))
+        // Without the app's alpha shader the surface is opaque.
+        if (!Soon(plain, draws | Ready3D.Draws.Opaque))
             return false;
         _broken |= plain.Error != null;
         return true;
     }
 
-    /// <summary>The program is built, with its pipelines for the samples and the target of this frame.</summary>
-    bool Soon(Program p, int prebuild, bool mirror)
+    /// <summary>A surface's program is built, with the pipelines it is drawn with at the samples and the target of this frame.</summary>
+    bool Soon(Program p, Ready3D.Draws draws)
     {
         if (!p.Built.IsCompleted)
             return false;
-        // The environment under a mirror floor's reflection has a pipeline of its own (kind 6).
-        var under = mirror && p == _envBack;
-        if (p.Error != null || !under && _askTarget == 0 && (_askSamples == 1 || _askSamples == p.Samples))
+        if (p.Error != null)
             return true;
-        var key = (int)_askSamples | _askTarget << 8 | (under ? 1 << 16 : 0);
-        if (!p.Scenes.TryGetValue(key, out var made))
+        var all = true;
+        var cull = (draws & Ready3D.Draws.DoubleSided) != 0 ? CULL_MODE_NONE : CULL_MODE_BACK_BIT;
+        p.Culls |= 1u << (int)cull;
+        if ((draws & Ready3D.Draws.Opaque) != 0)
         {
-            var (samples, target, device, cache) = (_askSamples, _askTarget, _device, _cache);
-            p.Scenes[key] = made = Task.Run(() =>
-            {
-                ScenePipelines(p, prebuild, samples, target, mirror);
-                if (under)
-                    Pipeline(p, 6, samples, true, CULL_MODE_NONE, target);
-                SavePipelines(device, cache);
-            });
+            all &= Soon(p, 0, _askSamples, false, cull, _askTarget);
+            if (Prepass)
+                all &= Soon(p, 7, _askSamples, false, cull, _askTarget);
+            if (_mirrorScene)
+                all &= Soon(p, 0, _askSamples, false, cull, _askTarget, true);
+            if (_askOutline)
+                all &= Soon(p, 0, _askSamples, false, CULL_MODE_FRONT_BIT, _askTarget);
+            if (_askOutline && _mirrorScene)
+                all &= Soon(p, 0, _askSamples, false, CULL_MODE_FRONT_BIT, _askTarget, true);
         }
+
+        if ((draws & Ready3D.Draws.Blended) != 0)
+        {
+            all &= Soon(p, 0, _askSamples, true, cull, _askTarget);
+            if (_mirrorScene)
+                all &= Soon(p, 0, _askSamples, true, cull, _askTarget, true);
+        }
+
+        if ((draws & Ready3D.Draws.Shadow) != 0)
+            all &= Soon(p, 1, 1, false, cull, 0);
+        if ((draws & Ready3D.Draws.Pick) != 0)
+            all &= Soon(p, 3, 1, false, cull, 0);
+        return all;
+    }
+
+    /// <summary>The pipeline is made (<see cref="Pipeline"/>); the first time it starts on a thread of its own.</summary>
+    bool Soon(Program p, int kind, uint samples, bool blend, uint cull, int target, bool mirrored = false)
+    {
+        var key = PipelineKey(kind, samples, blend, cull, target, mirrored);
+        if (!p.Asked.TryGetValue(key, out var made))
+            p.Asked[key] = made = Task.Run(() =>
+            {
+                Pipeline(p, kind, samples, blend, cull, target, mirrored);
+                _news = true;
+            });
 
         return made.IsCompleted;
     }
 
-    /// <summary>The pipelines a draw into the scene asks for: of a surface (<paramref name="prebuild"/> 0) or the shadow floor (1).</summary>
-    void ScenePipelines(Program program, int prebuild, uint samples, int target, bool mirror)
+    /// <summary>The shadow floor, the blob shadows or the environment behind can be drawn in this frame.</summary>
+    bool FloorSoon(Program p)
     {
-        if (prebuild == 1)
-        {
-            Pipeline(program, 2, samples, true, CULL_MODE_NONE, target);
-            return;
-        }
+        if (!p.Built.IsCompleted)
+            return false;
+        if (p.Error != null)
+            return true;
+        var all = Soon(p, 2, _askSamples, true, CULL_MODE_NONE, _askTarget);
+        // The environment under a mirror floor's reflection has a pipeline of its own.
+        if (_mirrorScene && p == _envBack)
+            all &= Soon(p, 6, _askSamples, true, CULL_MODE_NONE, _askTarget);
+        return all;
+    }
 
-        foreach (var b in new[] { false, true })
-            foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_FRONT_BIT, CULL_MODE_NONE })
-                Pipeline(program, 0, samples, b, cull, target);
-        if (mirror)
-            foreach (var b in new[] { false, true })
+    /// <summary>As <see cref="Soon(Program, Ready3D.Draws)"/> for surfaces not known yet: one-sided and two-sided ones.</summary>
+    bool EverySoon(Program p, Ready3D.Draws draws)
+    {
+        (_mirrorScene, _askOutline) = (false, false);
+        return Soon(p, draws) & Soon(p, draws | Ready3D.Draws.DoubleSided);
+    }
+
+    /// <summary>A program prepared ahead of any frame has every pipeline a frame can ask for, single sampled and at the app's antialias level.</summary>
+    bool AllSoon(Program p)
+    {
+        const Ready3D.Draws every = Ready3D.Draws.Opaque | Ready3D.Draws.Blended | Ready3D.Draws.Shadow | Ready3D.Draws.Pick;
+        (_askSamples, _askTarget) = (1, 0);
+        var all = EverySoon(p, every);
+        _askSamples = SampleCount(Add3dSettings.Samples(null));
+        return all & EverySoon(p, every);
+    }
+
+    /// <summary>A pipeline was made since <see cref="Later"/> ran.</summary>
+    volatile bool _news;
+    Task _later;
+
+    /// <summary>
+    /// Once a picture is complete, on one thread: the pipelines a first tap needs, and the cache file the next launch
+    /// starts with. Before that they would only hold up what the first picture waits for.
+    /// </summary>
+    void Later()
+    {
+        if (!_news || _later is { IsCompleted: false })
+            return;
+        _news = false;
+        var surfaces = _programs.Values.Concat(_mirrorPrograms.Values).Where(p => p.Built.IsCompleted && p.Error == null).Select(p => (p, p.Culls)).ToArray();
+        var (device, cache) = (_device, _cache);
+        _later = Task.Run(() =>
+        {
+            foreach (var (p, culls) in surfaces)
                 foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_NONE })
-                    Pipeline(program, 0, samples, b, cull, target, true);
-        if (Prepass)
-            foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_NONE })
-                Pipeline(program, 7, samples, false, cull, target);
+                    if ((culls & 1u << (int)cull) != 0)
+                        Pipeline(p, 3, 1, false, cull);
+            SavePipelines(device, cache);
+        });
     }
 
     /// <summary>The slots of a surface without its own, with the shadow maps it reads.</summary>
@@ -1362,13 +1429,13 @@ internal sealed unsafe class VulkanRenderer3D
     {
         var all = true;
         if (casting > 0 && style.Shadows.Ground > 0)
-            all &= Soon(GroundOf(grid), 1, false);
+            all &= FloorSoon(GroundOf(grid));
         if (style.Blobs is { Corners: > 0 })
-            all &= Soon(Blob(), 1, false);
+            all &= FloorSoon(Blob());
         if (style.Env != null && style.Environment is { Background: true })
         {
             _envBack ??= Build(Programs3D.EnvBackgroundVs, Programs3D.EnvBackgroundFs, false, 1);
-            all &= Soon(_envBack, 1, _mirrorScene);
+            all &= FloorSoon(_envBack);
         }
 
         return all;
@@ -1384,16 +1451,14 @@ internal sealed unsafe class VulkanRenderer3D
     }
 
     /// <summary>
-    /// The program of these texts, translated and built on a thread of its own with the pipelines a draw asks for:
-    /// <paramref name="prebuild"/> 0 a surface's, 1 the shadow floor's, 2 a pass after the scene into a level, 3 the last
-    /// one into the control's image.
+    /// The program of these texts, translated and built on a thread of its own: <paramref name="prebuild"/> 0 a
+    /// surface's, 1 the shadow floor's (their pipelines are made as frames ask for them), 2 a pass after the scene into
+    /// a level, 3 the last one into the control's image (with their one pipeline).
     /// </summary>
-    Program Build(string vs, string fs, bool blend, int prebuild, bool mirror = false)
+    Program Build(string vs, string fs, bool blend, int prebuild)
     {
         var program = new Program { Blend = blend, OwnStreams = vs.Contains("#define DUI_MAP_UV", StringComparison.Ordinal) };
         var device = _device;
-        var cache = _cache;
-        var samples = program.Samples = SampleCount(Add3dSettings.Samples(null));
         program.Built = Task.Run(() =>
         {
             try
@@ -1411,16 +1476,8 @@ internal sealed unsafe class VulkanRenderer3D
                 program.Fs = Module(device, t.Fs);
                 MakeLayouts(device, program);
                 Find(program);
-                // The pipelines a draw asks for at the app's antialias level, made now.
                 if (prebuild >= 2)
                     Pipeline(program, prebuild + 2, 1, false, CULL_MODE_NONE);
-                var counts = prebuild >= 2 ? Array.Empty<uint>() : samples > 1 ? new[] { 1u, samples } : new[] { 1u };
-                foreach (var s in counts)
-                    ScenePipelines(program, prebuild, s, 0, mirror);
-                if (prebuild == 0)
-                    foreach (var cull in new[] { CULL_MODE_BACK_BIT, CULL_MODE_NONE })
-                        Pipeline(program, 1, 1, false, cull);
-                SavePipelines(device, cache);
             }
             catch (Exception e)
             {
