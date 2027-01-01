@@ -215,6 +215,124 @@ public class PopupWindowTests
         Assert.False(host.Canvas.IsPopupWindowOpen(id));
     }
 
+    /// <summary>
+    /// A submenu (Beside) from the third line of a menu at <paramref name="menuX"/>: the boxes of both, on the canvas
+    /// or in windows of their own.
+    /// </summary>
+    static (SKRect Menu, SKRect Line, SKRect Sub) OpenSubmenu(float menuX, float menuY, int lines, bool byPoint = false,
+        bool beside = true, FakeHost windows = null, float width = 120)
+    {
+        using var host = Scene(out _, out _);
+        host.Canvas.PopupWindowHost = windows;
+        var menu = Menu(new List<string>(), "New", "Open", "Recent");
+        host.Canvas.OpenPopupWindow(menu, new SKPoint(menuX, menuY));
+        host.AdvanceFrames(3);
+
+        var line = menu.Views[2];
+        var at = line.GetAccessibilityPixelRect();
+        var sub = Menu(new List<string>(), Enumerable.Range(1, lines).Select(i => $"File {i}").ToArray());
+        sub.WidthRequest = width;
+        host.Canvas.OpenPopupWindow(sub, byPoint ? new SKPoint(at.Right, at.Top) : line, new PopupWindowOptions
+        {
+            Beside = beside,
+        });
+        host.AdvanceFrames(3);
+        return (menu.GetAccessibilityPixelRect(), at, sub.GetAccessibilityPixelRect());
+    }
+
+    [Theory]
+    [InlineData(50, false, true)]  // room on the right
+    [InlineData(50, true, true)]
+    [InlineData(250, false, false)] // none on the right: the other side of the menu
+    [InlineData(250, true, false)]
+    public void Beside_OpensNextToTheParentMenu_AndNeverOverIt(float menuX, bool byPoint, bool right)
+    {
+        var (menu, line, sub) = OpenSubmenu(menuX, 100, 3, byPoint);
+
+        Assert.Equal(right ? menu.Right : menu.Left - sub.Width, sub.Left, 1.5);
+        Assert.Equal(line.Top, sub.Top, 1.5);
+    }
+
+    [Fact]
+    public void Beside_NearTheBottom_MovesUpOnlyAsFarAsNeeded()
+    {
+        var (menu, _, sub) = OpenSubmenu(50, 250, 5); // the line at 310, 150 tall, the canvas ends at 400
+
+        Assert.Equal(menu.Right, sub.Left, 1.5);
+        Assert.Equal(H, sub.Bottom, 1.5);
+    }
+
+    [Theory]
+    [InlineData(600, true)]  // the screen goes on past the canvas
+    [InlineData(0, false)]
+    public void Beside_InItsOwnWindow_UsesTheScreen(float past, bool right)
+    {
+        var (menu, line, sub) = OpenSubmenu(250, 100, 3, windows: new FakeHost { Screen = new SKRect(-200, -200, W + past, H) });
+
+        Assert.Equal(250, menu.Left, 1.5);
+        Assert.Equal(160, line.Top, 1.5);
+        Assert.Equal(right ? menu.Right : menu.Left - sub.Width, sub.Left, 1.5);
+        Assert.Equal(line.Top, sub.Top, 1.5);
+    }
+
+    /// <summary>The page behind draws on while an open menu, in a window of its own, does not change.</summary>
+    [Fact]
+    public void OwnWindow_MenuStaysInTheAccessibilityLayer_WhileOnlyThePageRedraws()
+    {
+        using var host = Scene(out var button, out _);
+        host.Canvas.AccessibilityManager.MinUpdateIntervalMs = 0;
+        host.Canvas.PopupWindowHost = new FakeHost();
+        var menu = Menu(new List<string>(), "New", "Open");
+        foreach (var line in menu.Views)
+        {
+            line.AccessibilityRole = Aria.RoleMenuItem;
+            line.AccessibilityLabel = "line";
+        }
+        host.Canvas.OpenPopupWindow(menu, new SKPoint(150, 150));
+        host.AdvanceFrames(3);
+        Assert.Equal(2, host.Canvas.AccessibilityManager.Snapshot.Count(n => n.Label == "line"));
+
+        for (var i = 0; i < 5; i++)
+        {
+            button.BackgroundColor = i % 2 == 0 ? Colors.Red : Colors.Green;
+            host.AdvanceFrames(2);
+            var lines = host.Canvas.AccessibilityManager.Snapshot.Where(n => n.Label == "line").ToList();
+            Assert.Equal(2, lines.Count);
+            Assert.All(lines, n => Assert.True(n.Rect.Left is > 148 and < 152 && n.Rect.Width > 100, $"{n.Rect}"));
+        }
+
+        // a submenu that draws again and again leaves the lines of its menu where they are
+        var sub = Menu(new List<string>(), "File 1");
+        host.Canvas.OpenPopupWindow(sub, menu.Views[1]);
+        for (var i = 0; i < 5; i++)
+        {
+            sub.BackgroundColor = i % 2 == 0 ? Colors.Red : Colors.Green;
+            host.AdvanceFrames(2);
+            Assert.Equal(180, menu.Views[1].GetAccessibilityPixelRect().Top, 1.5);
+            Assert.Equal(210, sub.GetAccessibilityPixelRect().Top, 1.5); // below its line, never somewhere else
+        }
+    }
+
+    [Theory]
+    [InlineData(50, 240, 160)] // 230 right of the menu, 50 left: right, pushed in from the canvas edge
+    [InlineData(250, 260, 0)]  // 30 right of the menu, 250 left: left, pushed in
+    public void Beside_NoRoomOnEitherSide_TakesTheRoomierOne_AndStaysInside(float menuX, float width, float left)
+    {
+        var (_, _, sub) = OpenSubmenu(menuX, 100, 3, width: width);
+
+        Assert.Equal(left, sub.Left, 1.5);
+        Assert.Equal(width, sub.Width, 1.5);
+    }
+
+    [Fact]
+    public void WithoutBeside_ASubmenuOpensBelowItsLine()
+    {
+        var (_, line, sub) = OpenSubmenu(50, 100, 3, beside: false);
+
+        Assert.Equal(line.Left, sub.Left, 1.5);
+        Assert.Equal(line.Bottom, sub.Top, 1.5);
+    }
+
     sealed class FakeHost : IPopupWindowHost
     {
         public SKRect Screen = new(-200, -200, W + 600, H + 600);
