@@ -92,6 +92,9 @@ internal sealed unsafe partial class Renderer3D
         /// <summary>What it is built from: its slots, for a scene with a mirror floor, without the per-copy inputs, with animated shapes.</summary>
         public Slots Slots;
         public bool Mirror, One, Morph;
+        /// <summary>It writes no color (<see cref="DepthOf"/>), and the one of this program that does not.</summary>
+        public bool DepthOnly;
+        public Program3D Depth;
         /// <summary>When the driver got it (0 = not yet).</summary>
         public long Started;
         public bool Ready;
@@ -599,7 +602,35 @@ internal sealed unsafe partial class Renderer3D
         return programs[slots] = program;
     }
 
-    static Program3D One(Program3D p) => new() { Slots = p.Slots, Mirror = p.Mirror, One = true, Blend = p.Blend };
+    static Program3D One(Program3D p) => new() { Slots = p.Slots, Mirror = p.Mirror, One = true, Blend = p.Blend, DepthOnly = p.DepthOnly };
+
+    readonly Dictionary<(Slots, bool), Program3D> _depthPrograms = new();
+
+    /// <summary>
+    /// The program that draws the surfaces of <paramref name="p"/> into a shadow map. ANGLE builds a shader for its first
+    /// color target when it links, on its own threads. Drawn into a frame without color, it is built again inside that
+    /// draw: one that declares no color is not.
+    /// </summary>
+    Program3D DepthOf(Program3D p)
+    {
+        if (!AngleD3d)
+            return p;
+        if (p.Depth == null)
+        {
+            var slots = p.Slots.Variant(p.Slots.Skinned, 0);
+            if (!_depthPrograms.TryGetValue((slots, p.Morph), out var depth))
+            {
+                depth = new Program3D { Slots = slots, One = p.Morph, Morph = p.Morph, Blend = p.Blend, DepthOnly = true };
+                if (!p.Morph && SideBySide)
+                    depth.Single = One(depth);
+                _depthPrograms[(slots, p.Morph)] = depth;
+            }
+
+            p.Depth = depth;
+        }
+
+        return p.Depth.Error == null ? p.Depth : p;
+    }
 
     bool? _sideBySide;
 
@@ -645,20 +676,28 @@ internal sealed unsafe partial class Renderer3D
     {
         if (p.Ready)
             return true;
+        // Building the text and looking up what it takes cost a few milliseconds a program: what a frame has time for.
+        var spread = !_wait && Busy == null && SideBySide;
         if (p.Started == 0)
         {
+            if (spread && !_uploads.Left())
+                return false;
             var (vs, fs, decls) = SlotTexts(p.Slots, instancing: !p.One, mirrorClip: p.Mirror, glSurface: true);
             if (p.Morph)
                 vs = vs.Replace("#version 300 es\n", "#version 300 es\n#define DUI_MORPH\n");
+            if (p.DepthOnly)
+                fs = fs.Replace("layout(location=0) out vec4 o_color;", "vec4 o_color;").Replace("layout(location=1) out vec4 o_velocity;", "vec4 o_velocity;");
             p.Decls = decls;
             p.Started = System.Diagnostics.Stopwatch.GetTimestamp();
             p.Id = Link(WithJoints(vs, GlJoints()), fs, out p.Vs, out p.Fs);
+            _uploads.Done();
         }
 
-        if (!Done(p.Id, p.Started))
+        if (!Done(p.Id, p.Started) || spread && !_uploads.Left())
             return false;
         // the lookups capture p: kept in their own method, so the call on every draw allocates nothing
         Finish(p);
+        _uploads.Done();
         if (p.Error is { } error)
             _refused.Add(p.Slots, error);
         return true;
@@ -708,9 +747,12 @@ internal sealed unsafe partial class Renderer3D
             return true;
         if (!_early.TryGetValue(fs, out var p))
         {
+            if (Busy == null && !_uploads.Left())
+                return false;
             p.Started = System.Diagnostics.Stopwatch.GetTimestamp();
             p.Id = Link(vs, fs, out p.Vs, out p.Fs);
             _early[fs] = p;
+            _uploads.Done();
         }
 
         return Done(p.Id, p.Started);
@@ -740,9 +782,9 @@ internal sealed unsafe partial class Renderer3D
 
     /// <summary>
     /// Asks for every program this frame draws with, before anything of it is drawn: exactly those its surfaces and its
-    /// passes use. False = nothing is drawn now, the control shows its last picture (if it has one).
+    /// passes use, and for its models and pictures. What is not there yet is late (<see cref="Ready3D.End"/>).
     /// </summary>
-    bool Programs(RenderTarget target, RenderItem[] items, int count, in RenderStyle style, Slots slots, int grid, bool floor)
+    void Programs(RenderTarget target, RenderItem[] items, int count, in RenderStyle style, Slots slots, int grid, bool floor)
     {
         var ready = target.Ready;
         // Where the driver builds in the frame: all are handed to it first, then waited for.
@@ -756,7 +798,6 @@ internal sealed unsafe partial class Renderer3D
 
         _startOnly = false;
         ready.Uploads(items, count, style, _modelSoon ??= ModelSoon, _imageSoon ??= ImageSoon);
-        return ready.End(items, count);
     }
 
     Func<Scene3D, bool> _modelSoon;
@@ -767,24 +808,25 @@ internal sealed unsafe partial class Renderer3D
 
     /// <summary>The last surface asked for: a crowd asks for the same one object after object.</summary>
     Slots _askedSlots;
-    bool _askedMany;
+    bool _askedMany, _askedCasts;
 
     void Ask(Ready3D ready, RenderItem[] items, int count, in RenderStyle style, Slots slots, int grid, bool floor)
     {
         ready.Begin();
         _askedSlots = null;
+        var casts = style.Shadows is { Casters.Length: > 0 };
         if (!PassesSoon(style, grid, floor))
             ready.FrameLate();
         for (var o = 0; o < count; o++)
         {
             var scene = items[o].Scene;
             var copies = o > 0 && ReferenceEquals(items[o - 1].Scene, scene) || o + 1 < count && ReferenceEquals(items[o + 1].Scene, scene);
-            if (!SurfacesSoon(items[o], slots, copies))
+            if (!SurfacesSoon(items[o], slots, copies, casts && !items[o].Blob && items[o].Key != Particles3D.Key))
                 ready.Late(o);
         }
     }
 
-    bool SurfacesSoon(in RenderItem item, Slots slots, bool copies)
+    bool SurfacesSoon(in RenderItem item, Slots slots, bool copies, bool casts)
     {
         var scene = item.Scene;
         var all = true;
@@ -799,7 +841,7 @@ internal sealed unsafe partial class Renderer3D
             var own = surface.HasOwnStreams && item.Batch == null;
             // Surfaces moved by joints are drawn one at a time.
             var many = item.Batch != null || copies && !morph && !skinned && !own;
-            if (!morph && !own && ReferenceEquals(keyed, _askedSlots) && many == _askedMany)
+            if (!morph && !own && ReferenceEquals(keyed, _askedSlots) && many == _askedMany && casts == _askedCasts)
                 continue;
             var program = morph ? MorphProgram(keyed, _mirrorScene) : Of(keyed, _mirrorScene);
             // Animated shapes draw at rest with the usual program where their own is refused.
@@ -807,10 +849,12 @@ internal sealed unsafe partial class Renderer3D
                 program = Of(keyed, _mirrorScene);
             var ready = Soon(program, many, own) && (item.Batch == null || program.Ready);
             if (ready && program.Error != null)
-                ready = Soon(Fallback(keyed), many, own);
+                ready = Soon(program = Fallback(keyed), many, own);
+            if (casts)
+                ready &= Soon(DepthOf(program), many, own);
             all &= ready;
             if (ready && !morph && !own)
-                (_askedSlots, _askedMany) = (keyed, many);
+                (_askedSlots, _askedMany, _askedCasts) = (keyed, many, casts);
         }
 
         return all;
@@ -967,7 +1011,7 @@ internal sealed unsafe partial class Renderer3D
         var renderer = Renderers.GetValue(gr, _ => new Renderer3D());
         if (!renderer.PostSoon(true, false, false, false))
             return false;
-        renderer.PostPrograms(true, false, false, false);
+        renderer.PostPrograms(true, false, false, false, false);
         return true;
     }
 
@@ -1630,7 +1674,45 @@ internal sealed unsafe partial class Renderer3D
         var floor = shadows != null && shadows.Ground > 0 && casters.Length > 0;
         if (target.Context != gr || target.Image == null)
             target.Ready.Forget();
-        if (!Programs(target, items, count, style, slots, grid, floor))
+        // Bloom: the scene in half floats (light brighter than white kept), the passes after it make the control's texture.
+        // Bloom and motion blur: the scene in half floats (light brighter than white kept), the passes after it make the
+        // control's texture; with motion blur a velocity image is drawn with the scene.
+        // Ambient occlusion: the depth drawn with the scene (the second target), darkened in the passes after it.
+        var readDepth = style.PostChain != null || style.DepthOfField.HasValue;
+        var hdr = (style.WantsPost || readDepth) && !_noHalfFloat;
+        var motion = hdr && style.MotionBlur != null;
+        var ao = hdr && style.AmbientOcclusion != null;
+        var shafts = hdr && style.LightShafts != null;
+        // The HDR cap lowered the samples: a GPU without that count takes fewer, never more.
+        var down = hdr && Add3dSettings.HdrSamples < style.Samples;
+        if (hdr)
+            style.Samples = Math.Min(style.Samples, Add3dSettings.HdrSamples);
+        // ANGLE builds a shader for its first target only (see DepthOf): there the depth is read from the depth buffer
+        // after the scene, and the surfaces keep one target. Motion blur needs the surfaces to write their move.
+        var fromBuffer = hdr && !motion && AngleD3d;
+        var second = fromBuffer ? 0 : SecondFormat(motion, ao || shafts || readDepth);
+
+        Programs(target, items, count, style, slots, grid, floor);
+        // The first frame's own work, one piece a frame: a panorama's textures, then the targets.
+        if (SideBySide && !UploadTime.Whole && !target.Ready.Skips)
+        {
+            if (style.Env is { } panorama && !_envs.ContainsKey(panorama.Id))
+            {
+                if (_uploads.Left())
+                    EnvTextures(panorama);
+                _touched = true;
+                target.Ready.FrameLate();
+            }
+            else if (target.Context != gr || target.Image == null)
+            {
+                EnsureTarget(gr, target, w, h, style.Samples, hdr, second, down);
+                EnsurePost(target, hdr, motion, ao, shafts, w, h, readDepth, fromBuffer);
+                _touched = true;
+                target.Ready.FrameLate();
+            }
+        }
+
+        if (!target.Ready.End(items, count))
         {
             if (style.Pick != null)
                 Picks.Taken = false;
@@ -1658,27 +1740,13 @@ internal sealed unsafe partial class Renderer3D
             BlobProgram();
         // A panorama read without its blurred levels gets them drawn now, before the frame is bound (it draws with its own).
         EnvTextures(style.Env);
-        // Bloom: the scene in half floats (light brighter than white kept), the passes after it make the control's texture.
-        // Bloom and motion blur: the scene in half floats (light brighter than white kept), the passes after it make the
-        // control's texture; with motion blur a velocity image is drawn with the scene.
-        // Ambient occlusion: the depth drawn with the scene (the second target), darkened in the passes after it.
-        var readDepth = style.PostChain != null || style.DepthOfField.HasValue;
-        var hdr = (style.WantsPost || readDepth) && !_noHalfFloat;
-        var motion = hdr && style.MotionBlur != null;
-        var ao = hdr && style.AmbientOcclusion != null;
-        var shafts = hdr && style.LightShafts != null;
-        // The HDR cap lowered the samples: a GPU without that count takes fewer, never more.
-        var down = hdr && Add3dSettings.HdrSamples < style.Samples;
-        if (hdr)
-            style.Samples = Math.Min(style.Samples, Add3dSettings.HdrSamples);
-        var second = SecondFormat(motion, ao || shafts || readDepth);
         EnsureTarget(gr, target, w, h, style.Samples, hdr, second, down);
-        var post = EnsurePost(target, hdr, motion, ao, shafts, w, h, readDepth);
+        var post = EnsurePost(target, hdr, motion, ao, shafts, w, h, readDepth, fromBuffer);
         if (hdr && post == null)
             EnsureTarget(gr, target, w, h, style.Samples = asked.Samples, hdr = motion = ao = shafts = false, second = 0);
         style.Hdr = hdr;
         style.Velocity = motion;
-        style.SecondOut = RenderStyle.Second(motion, ao || shafts || (hdr && readDepth));
+        style.SecondOut = second == 0 ? 0 : RenderStyle.Second(motion, ao || shafts || (hdr && readDepth));
         var frame = target.MsaaFrame != 0 ? target.MsaaFrame : post?.Frame ?? target.Frame;
         // The slots' children sample through the child sampler on units 1..; a child without an image reads the unit after them (empty).
         var slotted = shaders != null && !shaders.Slots.IsEmpty;
@@ -1952,6 +2020,13 @@ internal sealed unsafe partial class Renderer3D
         Gl.glDepthMask(1);
         // Nothing reads the depth after the scene, nor the samples once resolved: a tiling GPU then never writes them to memory.
         var spent = stackalloc uint[] { DEPTH_ATTACHMENT, COLOR_ATTACHMENT0, COLOR_ATTACHMENT1 };
+        if (post is { DepthFrame: not 0 })
+        {
+            Gl.glBindFramebuffer(READ_FRAMEBUFFER, frame);
+            Gl.glBindFramebuffer(DRAW_FRAMEBUFFER, post.DepthFrame);
+            Gl.glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, DEPTH_BUFFER_BIT, NEAREST);
+        }
+
         Gl.glBindFramebuffer(FRAMEBUFFER, frame);
         Gl.glInvalidateFramebuffer(FRAMEBUFFER, 1, spent);
         if (target.MsaaFrame != 0)
@@ -2369,7 +2444,7 @@ internal sealed unsafe partial class Renderer3D
             {
                 var morph = r.MorphProgram(keyed, r._mirrorScene);
                 if (morph.Error == null)
-                    return morph;
+                    return Kind == 3 ? r.DepthOf(morph) : morph;
             }
 
             // A crowd asks for the same variant surface after surface: the last answer is kept for the pass.
@@ -2379,6 +2454,8 @@ internal sealed unsafe partial class Renderer3D
                 _lastProgram = r.Of(keyed, r._mirrorScene);
                 if (_lastProgram.Error != null)
                     _lastProgram = r.Fallback(keyed);
+                if (Kind == 3)
+                    _lastProgram = r.DepthOf(_lastProgram);
             }
 
             return _lastProgram;

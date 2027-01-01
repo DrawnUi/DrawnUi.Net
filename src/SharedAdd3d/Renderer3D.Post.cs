@@ -47,6 +47,8 @@ internal sealed unsafe partial class Renderer3D
         /// blur) and its depth (ambient occlusion); two half floats for either, four for both.
         /// </summary>
         public uint Second;
+        /// <summary>The scene's depth buffer copied into a texture, from which <see cref="Second"/> is filled in its own frame (0 = the surfaces write it).</summary>
+        public uint DepthFrame, DepthTexture, SecondFrame;
         /// <summary>Motion blur's images: the blurred scene (half size), the largest move per block, per tile and per tile's neighbourhood.</summary>
         public Level Blurred, Blocks, Tiles, Near;
         public bool Motion;
@@ -299,6 +301,15 @@ internal sealed unsafe partial class Renderer3D
         {
             uint v = p.Second;
             Gl.glDeleteTextures(1, &v);
+            if (p.DepthFrame != 0)
+            {
+                v = p.DepthTexture;
+                Gl.glDeleteTextures(1, &v);
+                v = p.DepthFrame;
+                Gl.glDeleteFramebuffers(1, &v);
+                v = p.SecondFrame;
+                Gl.glDeleteFramebuffers(1, &v);
+            }
         }
         uint id = p.Frame;
         Gl.glDeleteFramebuffers(1, &id);
@@ -336,7 +347,7 @@ internal sealed unsafe partial class Renderer3D
     }
 
     /// <summary>The bloom frames of this size (made or re-made here), null without bloom or where the GL cannot draw half floats.</summary>
-    static Post3D EnsurePost(RenderTarget t, bool on, bool motion, bool ao, bool shafts, int w, int h, bool readDepth = false)
+    static Post3D EnsurePost(RenderTarget t, bool on, bool motion, bool ao, bool shafts, int w, int h, bool readDepth = false, bool fromBuffer = false)
     {
         if (!on || _noHalfFloat || t.Post is Post3D old && (old.W != w || old.H != h || old.Motion != motion || old.Ao != ao || old.Shafts != shafts || old.ReadDepth != readDepth))
         {
@@ -365,7 +376,19 @@ internal sealed unsafe partial class Renderer3D
         var up = down.Take(Math.Max(0, down.Count - 1)).Select(l => HalfFloatLevel(l.W, l.H)).ToArray();
         var post = new Post3D { ReadDepth = readDepth, W = w, H = h, Frame = scene.Frame, Color = scene.Texture, Depth = depth, Down = down.ToArray(), Up = up, Motion = motion, Ao = ao, Shafts = shafts };
         var format = SecondFormat(motion, ao || shafts || readDepth);
-        if (format != 0)
+        if (format != 0 && fromBuffer)
+        {
+            var level = FloatLevel(w, h, RG16F, RG);
+            (post.SecondFrame, post.Second) = (level.Frame, level.Texture);
+            (post.DepthFrame, post.DepthTexture) = ShadowMap(w);
+            Gl.glBindTexture(TEXTURE_2D, post.DepthTexture);
+            Gl.glTexImage2D(TEXTURE_2D, 0, (int)DEPTH_COMPONENT24, w, h, 0, DEPTH_COMPONENT, UNSIGNED_INT, null);
+            Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)NEAREST);
+            Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)NEAREST);
+            Gl.glTexParameteri(TEXTURE_2D, TEXTURE_COMPARE_MODE, 0);
+            Gl.glBindTexture(TEXTURE_2D, 0);
+        }
+        else if (format != 0)
         {
             // The velocity / depth texture goes on the scene frame as its second target; its own frame is not needed.
             var second = format == RGBA16F ? FloatLevel(w, h, RGBA16F, RGBA) : FloatLevel(w, h, RG16F, RG);
@@ -436,8 +459,26 @@ internal sealed unsafe partial class Renderer3D
         return all;
     }
 
+    uint _postDepth;
+    int _depthSrc;
+
+    /// <summary>The depth buffer written as the surfaces write it (<see cref="RenderStyle.DepthOut"/>, shaders/mesh.frag).</summary>
+    const string PostDepthFs = """
+        #version 300 es
+        precision highp float;
+        uniform highp sampler2D u_depth;
+        out vec4 o_color;
+        void main() {
+            float far = 1.0 - texelFetch(u_depth, ivec2(gl_FragCoord.xy), 0).r;
+            float far_hi = unpackHalf2x16(packHalf2x16(vec2(far, 0.0)) & 0xFFFCu).x;
+            o_color = vec4(far_hi, far_hi > 0.0 ? (far - far_hi) / far_hi * 256.0 : 0.0, 0.0, 1.0);
+        }
+        """;
+
     bool PostSoon(in RenderStyle style)
     {
+        var depth = _postDepth != 0 || !AngleD3d || style.MotionBlur != null || !style.WantsDepth && style.PostChain == null && !style.DepthOfField.HasValue
+            || PassSoon(PostVs, PostDepthFs);
         var all = PostSoon(style.Bloom != null, style.MotionBlur != null, style.AmbientOcclusion != null, style.LightShafts != null);
         if (style.DepthOfField.HasValue)
         {
@@ -458,11 +499,11 @@ internal sealed unsafe partial class Renderer3D
                     all &= PassSoon(PostVs, PostFragment(source, intermediate, new List<Decl>()));
             }
 
-        return all;
+        return all && depth;
     }
 
     /// <summary>The programs of these passes, each made the first time a frame has it.</summary>
-    void PostPrograms(bool bloom, bool motion, bool occlusion, bool shafts)
+    void PostPrograms(bool bloom, bool motion, bool occlusion, bool shafts, bool depth)
     {
         uint Make(string fs)
         {
@@ -478,6 +519,12 @@ internal sealed unsafe partial class Renderer3D
         {
             _postLast = Make(PostLastFs);
             SelectPost(_postLast);
+        }
+
+        if (depth && _postDepth == 0)
+        {
+            _postDepth = Make(PostDepthFs);
+            _depthSrc = Location(_postDepth, "u_depth");
         }
 
         if (bloom && _postDown == 0)
@@ -534,7 +581,7 @@ internal sealed unsafe partial class Renderer3D
     /// </summary>
     void PostPasses(Post3D p, PostChain3D chain, DepthOfField? lens, ShaderInputs shaders, Bloom? glowAsked, MotionBlur? blur, AmbientOcclusion? ao, float aoRadius, in Matrix4x4 inverse, Shafts? shafts, ToneMapping tone, float exposure, uint output, bool aa)
     {
-        PostPrograms(glowAsked != null, blur != null, ao != null, shafts != null);
+        PostPrograms(glowAsked != null, blur != null, ao != null, shafts != null, p.DepthFrame != 0);
         var bloom = glowAsked ?? default;
         var n = glowAsked != null ? p.Down.Length : 0;
         var radius = Math.Clamp(bloom.Radius, 0, 1);
@@ -556,6 +603,16 @@ internal sealed unsafe partial class Renderer3D
             Gl.glActiveTexture(TEXTURE0 + unit);
             Gl.glBindTexture(TEXTURE_2D, texture);
         }
+        if (p.DepthFrame != 0)
+        {
+            Gl.glUseProgram(_postDepth);
+            Gl.glBindFramebuffer(FRAMEBUFFER, p.SecondFrame);
+            Gl.glViewport(0, 0, p.W, p.H);
+            Bind(0, p.DepthTexture);
+            Gl.glUniform1i(_depthSrc, 0);
+            Gl.glDrawArrays(TRIANGLES, 0, 3);
+        }
+
         // Motion blur: the blurred scene (half size) and the tiles' moves the last pass picks by.
         var mb = blur ?? default;
         var blurred = blur != null && p.Motion;

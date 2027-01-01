@@ -82,6 +82,14 @@ public class FastStartTests
             return pixel.GetPixel(0, 0);
         }
 
+        /// <summary>The canvas's 3D renderer, once it has drawn.</summary>
+        public object Renderer()
+        {
+            var table = typeof(Renderer3D).GetField("Renderers", Any)!.GetValue(null)!;
+            object[] args = [Canvas.GetGRContext(), null];
+            return (bool)table.GetType().GetMethod("TryGetValue")!.Invoke(table, args)! ? args[1] : null;
+        }
+
         /// <summary>The programs handed to the driver, twins counted apart.</summary>
         public (int Copies, int Single) Programs()
         {
@@ -293,6 +301,57 @@ public class FastStartTests
 
         GC.KeepAlive(picture);
         return picture;
+    }
+
+    /// <summary>
+    /// ANGLE builds a shader for its first color target ahead and again inside a draw into anything else (seconds for a lit
+    /// surface). So there surfaces write one target, shadow maps have programs of their own, and it all looks the same
+    /// (drawn here on desktop OpenGL both ways: a process has one driver).
+    /// </summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void On_angle_surfaces_write_one_target_and_look_the_same(bool smooth)
+    {
+        SKColor[] Picture(bool angle)
+        {
+            var scene = new Model3D()
+                .Part("floor", Mesh3D.Cuboid(4, .2f, 4), Colors.White).At(0, -1, 0)
+                .Part("ball", Mesh3D.Sphere(.7f), Colors.Orange).At(0, -.25f, 0)
+                .Part("post", Mesh3D.Cuboid(.5f, 1.6f, .5f), Colors.SkyBlue).At(1, -.1f, .4f);
+            var model = new SkiaModel3D(scene)
+            {
+                HorizontalOptions = LayoutOptions.Fill,
+                VerticalOptions = LayoutOptions.Fill,
+                Pitch = 25,
+                Antialias = smooth,
+            };
+            using var screen = new Screen(model);
+            screen.Frame();
+            var renderer = screen.Renderer();
+            typeof(Renderer3D).GetField("_angleD3d", Any)!.SetValue(renderer, angle);
+            model.Shadows = true;
+            model.AmbientOcclusion = new AmbientOcclusion(.5f, 1.5f);
+            model.LightShafts = new LightShafts();
+            screen.UntilAtRest();
+            var target = typeof(SkiaModel3D).GetFields(Any).First(f => f.FieldType == typeof(RenderTarget)).GetValue(model)!;
+            Assert.Equal(angle, (uint)target.GetType().GetField("Second", Any)!.GetValue(target)! == 0);
+            var depth = (IDictionary)typeof(Renderer3D).GetField("_depthPrograms", Any)!.GetValue(renderer)!;
+            Assert.Equal(angle, depth.Count > 0);
+            foreach (DictionaryEntry e in depth)
+                Assert.Null(e.Value!.GetType().GetProperty("Error")!.GetValue(e.Value));
+            var surface = (SKSurface)typeof(CanvasHost).GetField("_surface", Any)!.GetValue(typeof(Screen).GetField("_host", Any)!.GetValue(screen))!;
+            using var image = surface.Snapshot();
+            using var pixels = new SKBitmap(200, 200, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(image.ReadPixels(pixels.Info, pixels.GetPixels(), pixels.RowBytes, 0, 0));
+            return pixels.Pixels;
+        }
+
+        var (one, two) = (Picture(true), Picture(false));
+        static int Apart(SKColor a, SKColor b) => Math.Max(Math.Abs(a.Red - b.Red), Math.Max(Math.Abs(a.Green - b.Green), Math.Abs(a.Blue - b.Blue)));
+        var apart = one.Zip(two, Apart).ToArray();
+        Assert.True(one.Distinct().Count() > 200, "a lit scene");
+        Assert.True(apart.Average() < .5 && apart.Count(d => d > 8) < 200, $"most {apart.Max()}, over 8: {apart.Count(d => d > 8)}, mean {apart.Average():0.000}");
     }
 
     /// <summary>A wall whose own file brings the picture, or one that gets it from the app.</summary>

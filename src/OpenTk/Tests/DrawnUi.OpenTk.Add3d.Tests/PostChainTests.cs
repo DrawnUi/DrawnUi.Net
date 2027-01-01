@@ -37,7 +37,7 @@ public unsafe class PostChainTests
         const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
         object Call(string name, params object[] args) => typeof(Renderer3D).GetMethod(name,flags)!.Invoke(renderer,args);
         static T Field<T>(object obj, string name) => (T)obj.GetType().GetField(name)!.GetValue(obj);
-        var post = Call("EnsurePost",target,true,false,false,false,64,64,true);
+        var post = Call("EnsurePost",target,true,false,false,false,64,64,true,false);
         Assert.NotNull(post);
         var output = Call("HalfFloatLevel",64,64);
         var inputs = new ShaderInputs {Size = new Vector2(64,64)};

@@ -28,6 +28,9 @@ internal sealed class Ready3D
     /// <summary>The target's image holds a finished frame.</summary>
     public bool HasPicture;
 
+    /// <summary>The whole frame is late: nothing of it is drawn.</summary>
+    public bool Skips => _frameLate;
+
     /// <summary>Nothing is late so far.</summary>
     public bool Complete => !_frameLate && _late.Count == 0;
 
