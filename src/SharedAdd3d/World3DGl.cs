@@ -391,6 +391,8 @@ public sealed unsafe partial class World3DGl : IDisposable
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern void dui_add3d_log_enabled_v1(int on);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
+    static extern void dui_world_log_v1(delegate* unmanaged[Cdecl]<byte*, uint, void> log);
+    [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_disabled_features_v1(ulong id, uint mask);
     [DllImport(Dll, CallingConvention=CallingConvention.Cdecl)]
     static extern uint dui_world_mirror_v1(ulong id, uint enabled, float height);
@@ -497,7 +499,21 @@ public sealed unsafe partial class World3DGl : IDisposable
     uint _smaaSent;
     float _sharpenSent;
     bool _specializedSent;
-    static bool _logSent;
+    static bool _logSent, _logTaken;
+
+    /// <summary>The native library's lines (a refused shader, in every build) go where the app's own do, from any thread.</summary>
+    [UnmanagedCallersOnly(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    static void WriteLog(byte* text, uint length)
+    {
+        try
+        {
+            DrawnUi.Draw.Super.Log(System.Text.Encoding.UTF8.GetString(text, (int)length));
+        }
+        catch
+        {
+            // An exception never goes into native code.
+        }
+    }
 
     /// <summary>SMAA edge antialiasing on the finished image, after post-processing. Use it with MSAA off:
     /// over an MSAA picture it only softens. Off by default:
@@ -549,6 +565,12 @@ public sealed unsafe partial class World3DGl : IDisposable
             if (dui_world_specialized_shaders_v1(_id, SpecializedShaders ? 1u : 0u) == 0)
                 throw new World3DDeviceException("World3D specialized shaders update failed.");
             _specializedSent = SpecializedShaders;
+        }
+
+        if (!_logTaken)
+        {
+            dui_world_log_v1(&WriteLog);
+            _logTaken = true;
         }
 
         if (Add3dSettings.LogEnabled != _logSent)
