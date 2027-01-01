@@ -19,6 +19,7 @@ items:
   - DrawnUi.Controls.SkiaPicker.FontSizeProperty
   - DrawnUi.Controls.SkiaPicker.Items
   - DrawnUi.Controls.SkiaPicker.ItemsProperty
+  - DrawnUi.Controls.SkiaPicker.OnAccessibilityActivated
   - DrawnUi.Controls.SkiaPicker.OpenSelectionAsync
   - DrawnUi.Controls.SkiaPicker.Placeholder
   - DrawnUi.Controls.SkiaPicker.PlaceholderColor
@@ -50,7 +51,7 @@ items:
   type: Class
   source:
     id: SkiaPicker
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui
@@ -382,6 +383,7 @@ items:
   - DrawnUi.Draw.SkiaControl.CacheSharingProperty
   - DrawnUi.Draw.SkiaControl.CacheSharing
   - DrawnUi.Draw.SkiaControl.AutoCacheProperty
+  - DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
   - DrawnUi.Draw.SkiaControl.AutoCache
   - DrawnUi.Draw.SkiaControl.UseCacheProperty
   - DrawnUi.Draw.SkiaControl.UseCache
@@ -798,11 +800,12 @@ items:
   - DrawnUi.Draw.SkiaControl.AccessibilityModal
   - DrawnUi.Draw.SkiaControl.AccessibilityLive
   - DrawnUi.Draw.SkiaControl.OnAccessibilityUnregistered
-  - DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
   - DrawnUi.Draw.SkiaControl.OnAccessibilityFocused(System.Boolean)
   - DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
   - DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   - DrawnUi.Draw.SkiaControl.OnAccessibilitySetValue(System.Double)
+  - DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  - DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   - DrawnUi.Draw.SkiaControl.AcceptsInput
   - DrawnUi.Draw.SkiaControl.OnInputStateChanged(Microsoft.Maui.Controls.BindableObject,System.Object,System.Object)
@@ -1267,6 +1270,8 @@ items:
   - DrawnUi.Controls.SkiaPicker.DrawnUi.Draw.FluentExtensions.OnLongPressing``1(System.Action{DrawnUi.Controls.SkiaPicker})
   - DrawnUi.Controls.SkiaPicker.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Controls.SkiaPicker,DrawnUi.Draw.ControlTappedEventArgs})
   - DrawnUi.Controls.SkiaPicker.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Controls.SkiaPicker})
+  - DrawnUi.Controls.SkiaPicker.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaPicker,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  - DrawnUi.Controls.SkiaPicker.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaPicker},System.Int32)
   - DrawnUi.Controls.SkiaPicker.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   - DrawnUi.Controls.SkiaPicker.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32,System.Int32,System.Int32)
   - DrawnUi.Controls.SkiaPicker.DrawnUi.Draw.FluentExtensions.StartX``1
@@ -1349,7 +1354,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 29
   assemblies:
   - DrawnUi.Maui
@@ -1374,17 +1379,15 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
   summary: >-
-    Called by InitializeDefaultContent, can be used by controls to create default content for different ControlStyles. This is needed for example for MAUI controls to work with XAML without extra code.
+    Override it to build the default content of a control, for example one look for each ControlStyle.
 
-    After the call InitializeDefaultContent with set DefaultContentCreated = true;
-
-    You don't need to call SkiaControl base.CreateDefaultContent it's empty.
+    The base implementation is empty.
 
     Cache child references without a null-guard (or reset them in <xref href="DrawnUi.Draw.SkiaControl.RebuildDefaultContent" data-throw-if-not-resolved="false"></xref>):
 
@@ -1408,7 +1411,7 @@ items:
   type: Method
   source:
     id: RebuildDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1420,6 +1423,31 @@ items:
     content.vb: Public Overrides Sub RebuildDefaultContent()
   overridden: DrawnUi.Draw.SkiaControl.RebuildDefaultContent
   overload: DrawnUi.Controls.SkiaPicker.RebuildDefaultContent*
+- uid: DrawnUi.Controls.SkiaPicker.OnAccessibilityActivated
+  commentId: M:DrawnUi.Controls.SkiaPicker.OnAccessibilityActivated
+  id: OnAccessibilityActivated
+  parent: DrawnUi.Controls.SkiaPicker
+  langs:
+  - csharp
+  - vb
+  name: OnAccessibilityActivated()
+  nameWithType: SkiaPicker.OnAccessibilityActivated()
+  fullName: DrawnUi.Controls.SkiaPicker.OnAccessibilityActivated()
+  type: Method
+  source:
+    id: OnAccessibilityActivated
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 66
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Controls
+  summary: Enter, Space or a screen reader's activation opens the list, as a tap on the field does.
+  example: []
+  syntax:
+    content: public override void OnAccessibilityActivated()
+    content.vb: Public Overrides Sub OnAccessibilityActivated()
+  overridden: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
+  overload: DrawnUi.Controls.SkiaPicker.OnAccessibilityActivated*
 - uid: DrawnUi.Controls.SkiaPicker.SelectedIndexChanged
   commentId: E:DrawnUi.Controls.SkiaPicker.SelectedIndexChanged
   id: SelectedIndexChanged
@@ -1433,8 +1461,8 @@ items:
   type: Event
   source:
     id: SelectedIndexChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 164
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 172
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1456,8 +1484,8 @@ items:
   type: Event
   source:
     id: SelectedItemChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 165
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 173
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1479,8 +1507,8 @@ items:
   type: Method
   source:
     id: OpenSelectionAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 167
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 175
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1503,8 +1531,8 @@ items:
   type: Field
   source:
     id: ItemsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 802
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 810
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1526,8 +1554,8 @@ items:
   type: Property
   source:
     id: Items
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 809
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 817
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1551,8 +1579,8 @@ items:
   type: Field
   source:
     id: SelectedIndexProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 815
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 823
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1574,8 +1602,8 @@ items:
   type: Property
   source:
     id: SelectedIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 823
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 831
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1599,8 +1627,8 @@ items:
   type: Field
   source:
     id: SelectedItemProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 829
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 837
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1622,8 +1650,8 @@ items:
   type: Property
   source:
     id: SelectedItem
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 837
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 845
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1647,8 +1675,8 @@ items:
   type: Field
   source:
     id: TitleProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 843
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 851
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1670,8 +1698,8 @@ items:
   type: Property
   source:
     id: Title
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 849
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 857
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1695,8 +1723,8 @@ items:
   type: Field
   source:
     id: PlaceholderProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 855
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 863
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1718,8 +1746,8 @@ items:
   type: Property
   source:
     id: Placeholder
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 862
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 870
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1743,8 +1771,8 @@ items:
   type: Field
   source:
     id: CancelTextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 868
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 876
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1766,8 +1794,8 @@ items:
   type: Property
   source:
     id: CancelText
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 874
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 882
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1791,8 +1819,8 @@ items:
   type: Field
   source:
     id: FillColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 880
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 888
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1814,8 +1842,8 @@ items:
   type: Property
   source:
     id: FillColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 887
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 895
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1839,8 +1867,8 @@ items:
   type: Field
   source:
     id: StrokeColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 893
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 901
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1862,8 +1890,8 @@ items:
   type: Property
   source:
     id: StrokeColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 900
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 908
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1887,8 +1915,8 @@ items:
   type: Field
   source:
     id: StrokeWidthProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 906
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 914
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1910,8 +1938,8 @@ items:
   type: Property
   source:
     id: StrokeWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 913
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 921
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1935,8 +1963,8 @@ items:
   type: Field
   source:
     id: CornerRadiusProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 919
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 927
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1958,8 +1986,8 @@ items:
   type: Property
   source:
     id: CornerRadius
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 926
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 934
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -1983,8 +2011,8 @@ items:
   type: Field
   source:
     id: TextColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 932
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 940
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2006,8 +2034,8 @@ items:
   type: Property
   source:
     id: TextColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 939
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 947
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2031,8 +2059,8 @@ items:
   type: Field
   source:
     id: PlaceholderColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 945
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 953
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2054,8 +2082,8 @@ items:
   type: Property
   source:
     id: PlaceholderColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 952
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 960
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2079,8 +2107,8 @@ items:
   type: Field
   source:
     id: ChevronColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 958
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 966
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2102,8 +2130,8 @@ items:
   type: Property
   source:
     id: ChevronColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 965
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 973
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2127,8 +2155,8 @@ items:
   type: Field
   source:
     id: FontSizeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 971
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 979
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2150,8 +2178,8 @@ items:
   type: Property
   source:
     id: FontSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 978
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 986
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2175,8 +2203,8 @@ items:
   type: Field
   source:
     id: PlaceholderFontSizeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 984
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 992
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2198,8 +2226,8 @@ items:
   type: Property
   source:
     id: PlaceholderFontSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
-    startLine: 991
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\SkiaPicker.cs
+    startLine: 999
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -8653,6 +8681,25 @@ references:
   name: AutoCacheProperty
   nameWithType: SkiaControl.AutoCacheProperty
   fullName: DrawnUi.Draw.SkiaControl.AutoCacheProperty
+- uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaControl.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.AutoCache
   commentId: P:DrawnUi.Draw.SkiaControl.AutoCache
   parent: DrawnUi.Draw.SkiaControl
@@ -16873,25 +16920,6 @@ references:
     href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityUnregistered
   - name: (
   - name: )
-- uid: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
-  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
-  parent: DrawnUi.Draw.SkiaControl
-  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityActivated
-  name: OnAccessibilityActivated()
-  nameWithType: SkiaControl.OnAccessibilityActivated()
-  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated()
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
-    name: OnAccessibilityActivated
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityActivated
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
-    name: OnAccessibilityActivated
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityActivated
-  - name: (
-  - name: )
 - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityFocused(System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilityFocused(System.Boolean)
   parent: DrawnUi.Draw.SkiaControl
@@ -16997,6 +17025,56 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  name: GetAccessibilityText()
+  nameWithType: SkiaControl.GetAccessibilityText()
+  fullName: DrawnUi.Draw.SkiaControl.GetAccessibilityText()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText(string)
+  nameWithType: SkiaControl.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(string)
+  nameWithType.vb: SkiaControl.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
@@ -31224,6 +31302,194 @@ references:
     href: DrawnUi.Controls.SkiaPicker.html
   - name: )
   - name: )
+- uid: DrawnUi.Controls.SkiaPicker.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaPicker,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<SkiaPicker>(SkiaPicker, int, Action<SkiaPicker, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaPicker>(SkiaPicker, int, Action<SkiaPicker, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Controls.SkiaPicker>(DrawnUi.Controls.SkiaPicker, int, System.Action<DrawnUi.Controls.SkiaPicker, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaPicker)(SkiaPicker, Integer, Action(Of SkiaPicker, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Controls.SkiaPicker)(DrawnUi.Controls.SkiaPicker, Integer, System.Action(Of DrawnUi.Controls.SkiaPicker, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of SkiaPicker)(SkiaPicker, Integer, Action(Of SkiaPicker, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaPicker,System.Int32,System.Action{DrawnUi.Controls.SkiaPicker,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - uid: DrawnUi.Controls.SkiaPicker
+    name: SkiaPicker
+    href: DrawnUi.Controls.SkiaPicker.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Controls.SkiaPicker
+    name: SkiaPicker
+    href: DrawnUi.Controls.SkiaPicker.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: DrawnUi.Controls.SkiaPicker
+    name: SkiaPicker
+    href: DrawnUi.Controls.SkiaPicker.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaPicker,System.Int32,System.Action{DrawnUi.Controls.SkiaPicker,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaPicker
+    name: SkiaPicker
+    href: DrawnUi.Controls.SkiaPicker.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Controls.SkiaPicker
+    name: SkiaPicker
+    href: DrawnUi.Controls.SkiaPicker.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaPicker
+    name: SkiaPicker
+    href: DrawnUi.Controls.SkiaPicker.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Controls.SkiaPicker.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaPicker},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<SkiaPicker>(SkiaPicker, int, Action<SkiaPicker>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaPicker>(SkiaPicker, int, Action<SkiaPicker>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Controls.SkiaPicker>(DrawnUi.Controls.SkiaPicker, int, System.Action<DrawnUi.Controls.SkiaPicker>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaPicker)(SkiaPicker, Integer, Action(Of SkiaPicker), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Controls.SkiaPicker)(DrawnUi.Controls.SkiaPicker, Integer, System.Action(Of DrawnUi.Controls.SkiaPicker), Integer)
+  name.vb: OnTapped(Of SkiaPicker)(SkiaPicker, Integer, Action(Of SkiaPicker), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaPicker,System.Int32,System.Action{DrawnUi.Controls.SkiaPicker},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - uid: DrawnUi.Controls.SkiaPicker
+    name: SkiaPicker
+    href: DrawnUi.Controls.SkiaPicker.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Controls.SkiaPicker
+    name: SkiaPicker
+    href: DrawnUi.Controls.SkiaPicker.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: DrawnUi.Controls.SkiaPicker
+    name: SkiaPicker
+    href: DrawnUi.Controls.SkiaPicker.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaPicker,System.Int32,System.Action{DrawnUi.Controls.SkiaPicker},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaPicker
+    name: SkiaPicker
+    href: DrawnUi.Controls.SkiaPicker.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Controls.SkiaPicker
+    name: SkiaPicker
+    href: DrawnUi.Controls.SkiaPicker.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaPicker
+    name: SkiaPicker
+    href: DrawnUi.Controls.SkiaPicker.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Controls.SkiaPicker.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   parent: DrawnUi.Draw.FluentExtensions
@@ -39703,6 +39969,168 @@ references:
   - name: T
   - name: )
   - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<T>(T, int, Action<T>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   isExternal: true
@@ -43314,6 +43742,31 @@ references:
   name: RebuildDefaultContent
   nameWithType: SkiaPicker.RebuildDefaultContent
   fullName: DrawnUi.Controls.SkiaPicker.RebuildDefaultContent
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityActivated
+  name: OnAccessibilityActivated()
+  nameWithType: SkiaControl.OnAccessibilityActivated()
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
+    name: OnAccessibilityActivated
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityActivated
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
+    name: OnAccessibilityActivated
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityActivated
+  - name: (
+  - name: )
+- uid: DrawnUi.Controls.SkiaPicker.OnAccessibilityActivated*
+  commentId: Overload:DrawnUi.Controls.SkiaPicker.OnAccessibilityActivated
+  href: DrawnUi.Controls.SkiaPicker.html#DrawnUi_Controls_SkiaPicker_OnAccessibilityActivated
+  name: OnAccessibilityActivated
+  nameWithType: SkiaPicker.OnAccessibilityActivated
+  fullName: DrawnUi.Controls.SkiaPicker.OnAccessibilityActivated
 - uid: System.EventHandler{System.Int32}
   commentId: T:System.EventHandler{System.Int32}
   parent: System

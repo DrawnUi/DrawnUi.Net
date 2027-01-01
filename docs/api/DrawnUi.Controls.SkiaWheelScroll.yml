@@ -11,7 +11,6 @@ items:
   - DrawnUi.Controls.SkiaWheelScroll.CellsCount
   - DrawnUi.Controls.SkiaWheelScroll.CellsPool
   - DrawnUi.Controls.SkiaWheelScroll.CheckNeedToSnap
-  - DrawnUi.Controls.SkiaWheelScroll.ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
   - DrawnUi.Controls.SkiaWheelScroll.CreateDefaultContent
   - DrawnUi.Controls.SkiaWheelScroll.DataSource
   - DrawnUi.Controls.SkiaWheelScroll.DebugWheel
@@ -23,6 +22,7 @@ items:
   - DrawnUi.Controls.SkiaWheelScroll.FadeStrength
   - DrawnUi.Controls.SkiaWheelScroll.FadeStrengthProperty
   - DrawnUi.Controls.SkiaWheelScroll.GetCellPositionForIndex(System.Int32)
+  - DrawnUi.Controls.SkiaWheelScroll.GetContentOffsetBounds
   - DrawnUi.Controls.SkiaWheelScroll.GetIndexAtCellPosition(System.Int32)
   - DrawnUi.Controls.SkiaWheelScroll.HapticEnabled
   - DrawnUi.Controls.SkiaWheelScroll.HapticEnabledProperty
@@ -69,7 +69,7 @@ items:
   type: Class
   source:
     id: SkiaWheelScroll
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -198,6 +198,7 @@ items:
   - DrawnUi.Draw.SkiaScroll.ClampOffsetWithRubberBand(System.Single,System.Single,SkiaSharp.SKRect)
   - DrawnUi.Draw.SkiaScroll.Elastic
   - DrawnUi.Draw.SkiaScroll.GetOnScreenVisibleArea(DrawnUi.Draw.DrawingContext,System.Numerics.Vector2)
+  - DrawnUi.Draw.SkiaScroll.ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
   - DrawnUi.Draw.SkiaScroll.RespondsToGesturesProperty
   - DrawnUi.Draw.SkiaScroll.RespondsToGestures
   - DrawnUi.Draw.SkiaScroll.AcceptsInput
@@ -297,6 +298,7 @@ items:
   - DrawnUi.Draw.SkiaScroll.SendScrolled
   - DrawnUi.Draw.SkiaScroll.SendScrollingEnded
   - DrawnUi.Draw.SkiaScroll.OnScrollingStateChanged(System.Boolean)
+  - DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged
   - DrawnUi.Draw.SkiaScroll.ApplyAutoCache
   - DrawnUi.Draw.SkiaScroll.IsScrolling
   - DrawnUi.Draw.SkiaScroll.HideRefreshIndicator
@@ -404,7 +406,6 @@ items:
   - DrawnUi.Draw.SkiaScroll.OverScrolled
   - DrawnUi.Draw.SkiaScroll.ptsContentWidth
   - DrawnUi.Draw.SkiaScroll.ptsContentHeight
-  - DrawnUi.Draw.SkiaScroll.GetContentOffsetBounds
   - DrawnUi.Draw.SkiaScroll.CalculateOverscrollDistance(System.Single,System.Single)
   - DrawnUi.Draw.SkiaScroll._minVelocity
   - DrawnUi.Draw.SkiaScroll.DecelerationRatio
@@ -898,6 +899,8 @@ items:
   - DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
   - DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   - DrawnUi.Draw.SkiaControl.OnAccessibilitySetValue(System.Double)
+  - DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  - DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   - DrawnUi.Draw.SkiaControl.OnInputStateChanged(Microsoft.Maui.Controls.BindableObject,System.Object,System.Object)
   - DrawnUi.Draw.SkiaControl.BlockedGestureResult(DrawnUi.Draw.SkiaGesturesParameters)
@@ -1367,6 +1370,8 @@ items:
   - DrawnUi.Controls.SkiaWheelScroll.DrawnUi.Draw.FluentExtensions.OnLongPressing``1(System.Action{DrawnUi.Controls.SkiaWheelScroll})
   - DrawnUi.Controls.SkiaWheelScroll.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Controls.SkiaWheelScroll,DrawnUi.Draw.ControlTappedEventArgs})
   - DrawnUi.Controls.SkiaWheelScroll.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Controls.SkiaWheelScroll})
+  - DrawnUi.Controls.SkiaWheelScroll.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaWheelScroll,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  - DrawnUi.Controls.SkiaWheelScroll.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaWheelScroll},System.Int32)
   - DrawnUi.Controls.SkiaWheelScroll.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   - DrawnUi.Controls.SkiaWheelScroll.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32,System.Int32,System.Int32)
   - DrawnUi.Controls.SkiaWheelScroll.DrawnUi.Draw.FluentExtensions.StartX``1
@@ -1439,7 +1444,7 @@ items:
   type: Method
   source:
     id: AvoidRemeasuring
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui
@@ -1468,12 +1473,12 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: Takes mouse hover by default (<xref href="DrawnUi.Draw.SkiaControl.ReceivesHover" data-throw-if-not-resolved="false"></xref>), as it always did.
+  summary: Takes mouse hover by default (<xref href="DrawnUi.Draw.SkiaControl.ReceivesHover" data-throw-if-not-resolved="false"></xref>).
   example: []
   syntax:
     content: protected override bool ReceivesHoverByDefault { get; }
@@ -1496,7 +1501,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -1527,7 +1532,7 @@ items:
   type: Property
   source:
     id: DebugWheel
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 51
   assemblies:
   - DrawnUi.Maui
@@ -1552,7 +1557,7 @@ items:
   type: Field
   source:
     id: Helper3dChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1575,7 +1580,7 @@ items:
   type: Property
   source:
     id: CellsPool
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 55
   assemblies:
   - DrawnUi.Maui
@@ -1600,7 +1605,7 @@ items:
   type: Field
   source:
     id: DataSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -1623,7 +1628,7 @@ items:
   type: Field
   source:
     id: ItemsWrapper
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -1646,7 +1651,7 @@ items:
   type: Event
   source:
     id: SelectedIndexChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -1671,7 +1676,7 @@ items:
   type: Method
   source:
     id: OnSelectedIndexChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 71
   assemblies:
   - DrawnUi.Maui
@@ -1701,7 +1706,7 @@ items:
   type: Property
   source:
     id: HorizontalChildAlignement
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 81
   assemblies:
   - DrawnUi.Maui
@@ -1726,7 +1731,7 @@ items:
   type: Property
   source:
     id: Use3d
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 83
   assemblies:
   - DrawnUi.Maui
@@ -1751,7 +1756,7 @@ items:
   type: Field
   source:
     id: HapticEnabledProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 85
   assemblies:
   - DrawnUi.Maui
@@ -1774,7 +1779,7 @@ items:
   type: Property
   source:
     id: HapticEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 91
   assemblies:
   - DrawnUi.Maui
@@ -1799,7 +1804,7 @@ items:
   type: Field
   source:
     id: FadeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 97
   assemblies:
   - DrawnUi.Maui
@@ -1822,7 +1827,7 @@ items:
   type: Property
   source:
     id: Fade
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 103
   assemblies:
   - DrawnUi.Maui
@@ -1847,7 +1852,7 @@ items:
   type: Field
   source:
     id: IsLoopedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 109
   assemblies:
   - DrawnUi.Maui
@@ -1870,7 +1875,7 @@ items:
   type: Property
   source:
     id: IsLooped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 115
   assemblies:
   - DrawnUi.Maui
@@ -1895,7 +1900,7 @@ items:
   type: Field
   source:
     id: LinesColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -1918,7 +1923,7 @@ items:
   type: Property
   source:
     id: LinesColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 127
   assemblies:
   - DrawnUi.Maui
@@ -1943,7 +1948,7 @@ items:
   type: Field
   source:
     id: FadeStrengthProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 133
   assemblies:
   - DrawnUi.Maui
@@ -1966,7 +1971,7 @@ items:
   type: Property
   source:
     id: FadeStrength
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 142
   assemblies:
   - DrawnUi.Maui
@@ -1993,7 +1998,7 @@ items:
   type: Field
   source:
     id: FadeMinProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 148
   assemblies:
   - DrawnUi.Maui
@@ -2016,7 +2021,7 @@ items:
   type: Property
   source:
     id: FadeMin
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 157
   assemblies:
   - DrawnUi.Maui
@@ -2043,7 +2048,7 @@ items:
   type: Property
   source:
     id: WheelScrollingOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 165
   assemblies:
   - DrawnUi.Maui
@@ -2068,7 +2073,7 @@ items:
   type: Property
   source:
     id: ItemHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 180
   assemblies:
   - DrawnUi.Maui
@@ -2093,7 +2098,7 @@ items:
   type: Field
   source:
     id: SelectedIndexProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -2116,8 +2121,8 @@ items:
   type: Property
   source:
     id: SelectedIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 221
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 220
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2143,8 +2148,8 @@ items:
   type: Field
   source:
     id: VisibleItemCountProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 227
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 226
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2166,8 +2171,8 @@ items:
   type: Property
   source:
     id: VisibleItemCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 241
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 240
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2191,17 +2196,15 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 264
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 263
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
   summary: >-
-    Called by InitializeDefaultContent, can be used by controls to create default content for different ControlStyles. This is needed for example for MAUI controls to work with XAML without extra code.
+    Override it to build the default content of a control, for example one look for each ControlStyle.
 
-    After the call InitializeDefaultContent with set DefaultContentCreated = true;
-
-    You don't need to call SkiaControl base.CreateDefaultContent it's empty.
+    The base implementation is empty.
 
     Cache child references without a null-guard (or reset them in <xref href="DrawnUi.Draw.SkiaControl.RebuildDefaultContent" data-throw-if-not-resolved="false"></xref>):
 
@@ -2225,8 +2228,8 @@ items:
   type: Method
   source:
     id: MeasureContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 271
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 270
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2266,8 +2269,8 @@ items:
   type: Method
   source:
     id: SetContentSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 278
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 277
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2290,8 +2293,8 @@ items:
   type: Method
   source:
     id: OnLayoutPositionChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 291
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 290
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2315,12 +2318,12 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 304
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 303
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: DrawingRect size changed
+  summary: Called when the drawn size has changed.
   example: []
   syntax:
     content: protected override void OnLayoutChanged()
@@ -2340,8 +2343,8 @@ items:
   type: Method
   source:
     id: DrawVirtual
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 317
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 316
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2371,8 +2374,8 @@ items:
   type: Method
   source:
     id: ApplyVisibleItemCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 380
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 385
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2393,8 +2396,8 @@ items:
   type: Method
   source:
     id: PaintSelectionIndicator
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 623
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 633
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2421,8 +2424,8 @@ items:
   type: Method
   source:
     id: StartToFlingFrom
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 657
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 667
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2458,8 +2461,8 @@ items:
   type: Method
   source:
     id: PositionViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 698
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 708
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2511,8 +2514,8 @@ items:
   type: Method
   source:
     id: CheckNeedToSnap
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 737
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 747
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2537,8 +2540,8 @@ items:
   type: Method
   source:
     id: Snap
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 747
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 757
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2567,12 +2570,12 @@ items:
   type: Method
   source:
     id: OnScrollCompleted
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 773
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 783
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: This triggers smapping checks and actions
+  summary: Called when scrolling has ended. Checks whether to snap.
   example: []
   syntax:
     content: protected override void OnScrollCompleted()
@@ -2592,8 +2595,8 @@ items:
   type: Method
   source:
     id: ActualizeSelectedIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 785
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 795
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2603,44 +2606,36 @@ items:
     content: protected void ActualizeSelectedIndex()
     content.vb: Protected Sub ActualizeSelectedIndex()
   overload: DrawnUi.Controls.SkiaWheelScroll.ActualizeSelectedIndex*
-- uid: DrawnUi.Controls.SkiaWheelScroll.ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
-  commentId: M:DrawnUi.Controls.SkiaWheelScroll.ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
-  id: ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
+- uid: DrawnUi.Controls.SkiaWheelScroll.GetContentOffsetBounds
+  commentId: M:DrawnUi.Controls.SkiaWheelScroll.GetContentOffsetBounds
+  id: GetContentOffsetBounds
   parent: DrawnUi.Controls.SkiaWheelScroll
   langs:
   - csharp
   - vb
-  name: ClampOffset(float, float, SKRect, bool)
-  nameWithType: SkiaWheelScroll.ClampOffset(float, float, SKRect, bool)
-  fullName: DrawnUi.Controls.SkiaWheelScroll.ClampOffset(float, float, SkiaSharp.SKRect, bool)
+  name: GetContentOffsetBounds()
+  nameWithType: SkiaWheelScroll.GetContentOffsetBounds()
+  fullName: DrawnUi.Controls.SkiaWheelScroll.GetContentOffsetBounds()
   type: Method
   source:
-    id: ClampOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 880
+    id: GetContentOffsetBounds
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 850
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
+  summary: >-
+    From the offset of the last row to the offset of the first: rows are placed by the wheel's own row height, the
+
+    height of the content says nothing about them. A looped wheel has no ends.
   example: []
   syntax:
-    content: public override Vector2 ClampOffset(float x, float y, SKRect contentOffsetBounds, bool strict = false)
-    parameters:
-    - id: x
-      type: System.Single
-    - id: y
-      type: System.Single
-    - id: contentOffsetBounds
-      type: SkiaSharp.SKRect
-    - id: strict
-      type: System.Boolean
+    content: public override SKRect GetContentOffsetBounds()
     return:
-      type: System.Numerics.Vector2
-    content.vb: Public Overrides Function ClampOffset(x As Single, y As Single, contentOffsetBounds As SKRect, strict As Boolean = False) As Vector2
-  overridden: DrawnUi.Draw.SkiaScroll.ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
-  overload: DrawnUi.Controls.SkiaWheelScroll.ClampOffset*
-  nameWithType.vb: SkiaWheelScroll.ClampOffset(Single, Single, SKRect, Boolean)
-  fullName.vb: DrawnUi.Controls.SkiaWheelScroll.ClampOffset(Single, Single, SkiaSharp.SKRect, Boolean)
-  name.vb: ClampOffset(Single, Single, SKRect, Boolean)
+      type: SkiaSharp.SKRect
+    content.vb: Public Overrides Function GetContentOffsetBounds() As SKRect
+  overridden: DrawnUi.Draw.SkiaScroll.GetContentOffsetBounds
+  overload: DrawnUi.Controls.SkiaWheelScroll.GetContentOffsetBounds*
 - uid: DrawnUi.Controls.SkiaWheelScroll.ScrollToIndex(System.Int32,System.Boolean,System.Single)
   commentId: M:DrawnUi.Controls.SkiaWheelScroll.ScrollToIndex(System.Int32,System.Boolean,System.Single)
   id: ScrollToIndex(System.Int32,System.Boolean,System.Single)
@@ -2654,8 +2649,8 @@ items:
   type: Method
   source:
     id: ScrollToIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 931
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 930
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2686,8 +2681,8 @@ items:
   type: Property
   source:
     id: CellsCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 979
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 976
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2711,8 +2706,8 @@ items:
   type: Property
   source:
     id: VisibleCellsCountHalf
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 980
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 977
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2736,8 +2731,8 @@ items:
   type: Property
   source:
     id: WheelHalfHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 981
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 978
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2761,8 +2756,8 @@ items:
   type: Property
   source:
     id: WheelVerticalCenter
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 982
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 979
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2786,8 +2781,8 @@ items:
   type: Property
   source:
     id: UseSpacing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 984
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 981
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2811,8 +2806,8 @@ items:
   type: Method
   source:
     id: IsIndexValid
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 998
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 995
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2841,8 +2836,8 @@ items:
   type: Property
   source:
     id: ItemsSourceCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 1011
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 1008
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2866,8 +2861,8 @@ items:
   type: Method
   source:
     id: GetCellPositionForIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 1060
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 1057
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2896,8 +2891,8 @@ items:
   type: Method
   source:
     id: GetIndexAtCellPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
-    startLine: 1075
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Pickers\Wheels\SkiaWheelScroll.cs
+    startLine: 1072
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -4196,6 +4191,73 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.numerics.vector2
   - name: )
+- uid: DrawnUi.Draw.SkiaScroll.ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
+  commentId: M:DrawnUi.Draw.SkiaScroll.ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
+  parent: DrawnUi.Draw.SkiaScroll
+  isExternal: true
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_ClampOffset_System_Single_System_Single_SkiaSharp_SKRect_System_Boolean_
+  name: ClampOffset(float, float, SKRect, bool)
+  nameWithType: SkiaScroll.ClampOffset(float, float, SKRect, bool)
+  fullName: DrawnUi.Draw.SkiaScroll.ClampOffset(float, float, SkiaSharp.SKRect, bool)
+  nameWithType.vb: SkiaScroll.ClampOffset(Single, Single, SKRect, Boolean)
+  fullName.vb: DrawnUi.Draw.SkiaScroll.ClampOffset(Single, Single, SkiaSharp.SKRect, Boolean)
+  name.vb: ClampOffset(Single, Single, SKRect, Boolean)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaScroll.ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
+    name: ClampOffset
+    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_ClampOffset_System_Single_System_Single_SkiaSharp_SKRect_System_Boolean_
+  - name: (
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: SkiaSharp.SKRect
+    name: SKRect
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaScroll.ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
+    name: ClampOffset
+    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_ClampOffset_System_Single_System_Single_SkiaSharp_SKRect_System_Boolean_
+  - name: (
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: ','
+  - name: " "
+  - uid: SkiaSharp.SKRect
+    name: SKRect
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
 - uid: DrawnUi.Draw.SkiaScroll.RespondsToGesturesProperty
   commentId: F:DrawnUi.Draw.SkiaScroll.RespondsToGesturesProperty
   parent: DrawnUi.Draw.SkiaScroll
@@ -5392,6 +5454,25 @@ references:
     name: Boolean
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaScroll
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_OnAutoCacheChanged
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaScroll.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_OnAutoCacheChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_OnAutoCacheChanged
+  - name: (
   - name: )
 - uid: DrawnUi.Draw.SkiaScroll.ApplyAutoCache
   commentId: M:DrawnUi.Draw.SkiaScroll.ApplyAutoCache
@@ -7123,25 +7204,6 @@ references:
   name: ptsContentHeight
   nameWithType: SkiaScroll.ptsContentHeight
   fullName: DrawnUi.Draw.SkiaScroll.ptsContentHeight
-- uid: DrawnUi.Draw.SkiaScroll.GetContentOffsetBounds
-  commentId: M:DrawnUi.Draw.SkiaScroll.GetContentOffsetBounds
-  parent: DrawnUi.Draw.SkiaScroll
-  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_GetContentOffsetBounds
-  name: GetContentOffsetBounds()
-  nameWithType: SkiaScroll.GetContentOffsetBounds()
-  fullName: DrawnUi.Draw.SkiaScroll.GetContentOffsetBounds()
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaScroll.GetContentOffsetBounds
-    name: GetContentOffsetBounds
-    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_GetContentOffsetBounds
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaScroll.GetContentOffsetBounds
-    name: GetContentOffsetBounds
-    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_GetContentOffsetBounds
-  - name: (
-  - name: )
 - uid: DrawnUi.Draw.SkiaScroll.CalculateOverscrollDistance(System.Single,System.Single)
   commentId: M:DrawnUi.Draw.SkiaScroll.CalculateOverscrollDistance(System.Single,System.Single)
   parent: DrawnUi.Draw.SkiaScroll
@@ -17073,6 +17135,56 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  name: GetAccessibilityText()
+  nameWithType: SkiaControl.GetAccessibilityText()
+  fullName: DrawnUi.Draw.SkiaControl.GetAccessibilityText()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText(string)
+  nameWithType: SkiaControl.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(string)
+  nameWithType.vb: SkiaControl.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
@@ -31519,6 +31631,194 @@ references:
     href: DrawnUi.Controls.SkiaWheelScroll.html
   - name: )
   - name: )
+- uid: DrawnUi.Controls.SkiaWheelScroll.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaWheelScroll,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<SkiaWheelScroll>(SkiaWheelScroll, int, Action<SkiaWheelScroll, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaWheelScroll>(SkiaWheelScroll, int, Action<SkiaWheelScroll, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Controls.SkiaWheelScroll>(DrawnUi.Controls.SkiaWheelScroll, int, System.Action<DrawnUi.Controls.SkiaWheelScroll, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaWheelScroll)(SkiaWheelScroll, Integer, Action(Of SkiaWheelScroll, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Controls.SkiaWheelScroll)(DrawnUi.Controls.SkiaWheelScroll, Integer, System.Action(Of DrawnUi.Controls.SkiaWheelScroll, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of SkiaWheelScroll)(SkiaWheelScroll, Integer, Action(Of SkiaWheelScroll, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaWheelScroll,System.Int32,System.Action{DrawnUi.Controls.SkiaWheelScroll,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - uid: DrawnUi.Controls.SkiaWheelScroll
+    name: SkiaWheelScroll
+    href: DrawnUi.Controls.SkiaWheelScroll.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Controls.SkiaWheelScroll
+    name: SkiaWheelScroll
+    href: DrawnUi.Controls.SkiaWheelScroll.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: DrawnUi.Controls.SkiaWheelScroll
+    name: SkiaWheelScroll
+    href: DrawnUi.Controls.SkiaWheelScroll.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaWheelScroll,System.Int32,System.Action{DrawnUi.Controls.SkiaWheelScroll,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaWheelScroll
+    name: SkiaWheelScroll
+    href: DrawnUi.Controls.SkiaWheelScroll.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Controls.SkiaWheelScroll
+    name: SkiaWheelScroll
+    href: DrawnUi.Controls.SkiaWheelScroll.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaWheelScroll
+    name: SkiaWheelScroll
+    href: DrawnUi.Controls.SkiaWheelScroll.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Controls.SkiaWheelScroll.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaWheelScroll},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<SkiaWheelScroll>(SkiaWheelScroll, int, Action<SkiaWheelScroll>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaWheelScroll>(SkiaWheelScroll, int, Action<SkiaWheelScroll>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Controls.SkiaWheelScroll>(DrawnUi.Controls.SkiaWheelScroll, int, System.Action<DrawnUi.Controls.SkiaWheelScroll>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaWheelScroll)(SkiaWheelScroll, Integer, Action(Of SkiaWheelScroll), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Controls.SkiaWheelScroll)(DrawnUi.Controls.SkiaWheelScroll, Integer, System.Action(Of DrawnUi.Controls.SkiaWheelScroll), Integer)
+  name.vb: OnTapped(Of SkiaWheelScroll)(SkiaWheelScroll, Integer, Action(Of SkiaWheelScroll), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaWheelScroll,System.Int32,System.Action{DrawnUi.Controls.SkiaWheelScroll},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - uid: DrawnUi.Controls.SkiaWheelScroll
+    name: SkiaWheelScroll
+    href: DrawnUi.Controls.SkiaWheelScroll.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Controls.SkiaWheelScroll
+    name: SkiaWheelScroll
+    href: DrawnUi.Controls.SkiaWheelScroll.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: DrawnUi.Controls.SkiaWheelScroll
+    name: SkiaWheelScroll
+    href: DrawnUi.Controls.SkiaWheelScroll.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaWheelScroll,System.Int32,System.Action{DrawnUi.Controls.SkiaWheelScroll},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaWheelScroll
+    name: SkiaWheelScroll
+    href: DrawnUi.Controls.SkiaWheelScroll.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Controls.SkiaWheelScroll
+    name: SkiaWheelScroll
+    href: DrawnUi.Controls.SkiaWheelScroll.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaWheelScroll
+    name: SkiaWheelScroll
+    href: DrawnUi.Controls.SkiaWheelScroll.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Controls.SkiaWheelScroll.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   parent: DrawnUi.Draw.FluentExtensions
@@ -39368,6 +39668,168 @@ references:
   - name: T
   - name: )
   - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<T>(T, int, Action<T>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   isExternal: true
@@ -43319,114 +43781,31 @@ references:
   name: ActualizeSelectedIndex
   nameWithType: SkiaWheelScroll.ActualizeSelectedIndex
   fullName: DrawnUi.Controls.SkiaWheelScroll.ActualizeSelectedIndex
-- uid: DrawnUi.Draw.SkiaScroll.ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
-  commentId: M:DrawnUi.Draw.SkiaScroll.ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
+- uid: DrawnUi.Draw.SkiaScroll.GetContentOffsetBounds
+  commentId: M:DrawnUi.Draw.SkiaScroll.GetContentOffsetBounds
   parent: DrawnUi.Draw.SkiaScroll
-  isExternal: true
-  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_ClampOffset_System_Single_System_Single_SkiaSharp_SKRect_System_Boolean_
-  name: ClampOffset(float, float, SKRect, bool)
-  nameWithType: SkiaScroll.ClampOffset(float, float, SKRect, bool)
-  fullName: DrawnUi.Draw.SkiaScroll.ClampOffset(float, float, SkiaSharp.SKRect, bool)
-  nameWithType.vb: SkiaScroll.ClampOffset(Single, Single, SKRect, Boolean)
-  fullName.vb: DrawnUi.Draw.SkiaScroll.ClampOffset(Single, Single, SkiaSharp.SKRect, Boolean)
-  name.vb: ClampOffset(Single, Single, SKRect, Boolean)
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_GetContentOffsetBounds
+  name: GetContentOffsetBounds()
+  nameWithType: SkiaScroll.GetContentOffsetBounds()
+  fullName: DrawnUi.Draw.SkiaScroll.GetContentOffsetBounds()
   spec.csharp:
-  - uid: DrawnUi.Draw.SkiaScroll.ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
-    name: ClampOffset
-    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_ClampOffset_System_Single_System_Single_SkiaSharp_SKRect_System_Boolean_
+  - uid: DrawnUi.Draw.SkiaScroll.GetContentOffsetBounds
+    name: GetContentOffsetBounds
+    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_GetContentOffsetBounds
   - name: (
-  - uid: System.Single
-    name: float
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Single
-    name: float
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: SkiaSharp.SKRect
-    name: SKRect
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
-  - name: ','
-  - name: " "
-  - uid: System.Boolean
-    name: bool
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
   spec.vb:
-  - uid: DrawnUi.Draw.SkiaScroll.ClampOffset(System.Single,System.Single,SkiaSharp.SKRect,System.Boolean)
-    name: ClampOffset
-    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_ClampOffset_System_Single_System_Single_SkiaSharp_SKRect_System_Boolean_
+  - uid: DrawnUi.Draw.SkiaScroll.GetContentOffsetBounds
+    name: GetContentOffsetBounds
+    href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_GetContentOffsetBounds
   - name: (
-  - uid: System.Single
-    name: Single
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: System.Single
-    name: Single
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: ','
-  - name: " "
-  - uid: SkiaSharp.SKRect
-    name: SKRect
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
-  - name: ','
-  - name: " "
-  - uid: System.Boolean
-    name: Boolean
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
-- uid: DrawnUi.Controls.SkiaWheelScroll.ClampOffset*
-  commentId: Overload:DrawnUi.Controls.SkiaWheelScroll.ClampOffset
-  href: DrawnUi.Controls.SkiaWheelScroll.html#DrawnUi_Controls_SkiaWheelScroll_ClampOffset_System_Single_System_Single_SkiaSharp_SKRect_System_Boolean_
-  name: ClampOffset
-  nameWithType: SkiaWheelScroll.ClampOffset
-  fullName: DrawnUi.Controls.SkiaWheelScroll.ClampOffset
-- uid: System.Numerics.Vector2
-  commentId: T:System.Numerics.Vector2
-  parent: System.Numerics
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.numerics.vector2
-  name: Vector2
-  nameWithType: Vector2
-  fullName: System.Numerics.Vector2
-- uid: System.Numerics
-  commentId: N:System.Numerics
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system
-  name: System.Numerics
-  nameWithType: System.Numerics
-  fullName: System.Numerics
-  spec.csharp:
-  - uid: System
-    name: System
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system
-  - name: .
-  - uid: System.Numerics
-    name: Numerics
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.numerics
-  spec.vb:
-  - uid: System
-    name: System
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system
-  - name: .
-  - uid: System.Numerics
-    name: Numerics
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.numerics
+- uid: DrawnUi.Controls.SkiaWheelScroll.GetContentOffsetBounds*
+  commentId: Overload:DrawnUi.Controls.SkiaWheelScroll.GetContentOffsetBounds
+  href: DrawnUi.Controls.SkiaWheelScroll.html#DrawnUi_Controls_SkiaWheelScroll_GetContentOffsetBounds
+  name: GetContentOffsetBounds
+  nameWithType: SkiaWheelScroll.GetContentOffsetBounds
+  fullName: DrawnUi.Controls.SkiaWheelScroll.GetContentOffsetBounds
 - uid: DrawnUi.Controls.SkiaWheelScroll.ScrollToIndex*
   commentId: Overload:DrawnUi.Controls.SkiaWheelScroll.ScrollToIndex
   href: DrawnUi.Controls.SkiaWheelScroll.html#DrawnUi_Controls_SkiaWheelScroll_ScrollToIndex_System_Int32_System_Boolean_System_Single_

@@ -15,8 +15,8 @@ items:
   type: Interface
   source:
     id: IHandleGoBack
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
-    startLine: 525
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 527
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -38,8 +38,8 @@ items:
   type: Method
   source:
     id: OnShellGoBack
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
-    startLine: 531
+    path: C:\dnx\docs15\DrawnUi\src\Maui\DrawnUi\Controls\Navigation\SkiaShell.cs
+    startLine: 533
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls

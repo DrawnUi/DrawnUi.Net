@@ -20,8 +20,8 @@ items:
   type: Class
   source:
     id: RescaledBitmap
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1691
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    startLine: 1697
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -55,8 +55,8 @@ items:
   type: Property
   source:
     id: Bitmap
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1693
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    startLine: 1699
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -80,8 +80,8 @@ items:
   type: Field
   source:
     id: _image
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1695
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    startLine: 1701
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -103,8 +103,8 @@ items:
   type: Property
   source:
     id: Image
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1697
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    startLine: 1703
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -128,8 +128,8 @@ items:
   type: Property
   source:
     id: Quality
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1710
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    startLine: 1716
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -153,8 +153,8 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1712
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    startLine: 1718
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -178,8 +178,8 @@ items:
   type: Method
   source:
     id: Dispose
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
-    startLine: 1714
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Images\SkiaImage.cs
+    startLine: 1720
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

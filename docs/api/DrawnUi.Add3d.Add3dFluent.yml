@@ -20,7 +20,7 @@ items:
   type: Class
   source:
     id: Add3dFluent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dFluent.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 4
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -54,7 +54,7 @@ items:
   type: Method
   source:
     id: OnAnimationEnded
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dFluent.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 7
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -91,7 +91,7 @@ items:
   type: Method
   source:
     id: OnTapped3D
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dFluent.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -128,7 +128,7 @@ items:
   type: Method
   source:
     id: MaterialImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dFluent.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -167,7 +167,7 @@ items:
   type: Method
   source:
     id: OnAnimationEnded
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dFluent.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 28
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -204,7 +204,7 @@ items:
   type: Method
   source:
     id: OnTapped3D
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dFluent.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 35
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -241,7 +241,7 @@ items:
   type: Method
   source:
     id: PrepareShaders
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dFluent.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dFluent.cs
     startLine: 46
   assemblies:
   - DrawnUi.Maui.Add3d

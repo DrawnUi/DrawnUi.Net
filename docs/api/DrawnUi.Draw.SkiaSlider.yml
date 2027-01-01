@@ -112,7 +112,7 @@ items:
   type: Class
   source:
     id: SkiaSlider
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -443,6 +443,7 @@ items:
   - DrawnUi.Draw.SkiaControl.CacheSharingProperty
   - DrawnUi.Draw.SkiaControl.CacheSharing
   - DrawnUi.Draw.SkiaControl.AutoCacheProperty
+  - DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
   - DrawnUi.Draw.SkiaControl.AutoCache
   - DrawnUi.Draw.SkiaControl.UseCacheProperty
   - DrawnUi.Draw.SkiaControl.UseCache
@@ -856,6 +857,8 @@ items:
   - DrawnUi.Draw.SkiaControl.AccessibilityLive
   - DrawnUi.Draw.SkiaControl.OnAccessibilityUnregistered
   - DrawnUi.Draw.SkiaControl.OnAccessibilityFocused(System.Boolean)
+  - DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  - DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   - DrawnUi.Draw.SkiaControl.OnInputStateChanged(Microsoft.Maui.Controls.BindableObject,System.Object,System.Object)
   - DrawnUi.Draw.SkiaControl.BlockedGestureResult(DrawnUi.Draw.SkiaGesturesParameters)
@@ -1331,6 +1334,8 @@ items:
   - DrawnUi.Draw.SkiaSlider.DrawnUi.Draw.FluentExtensions.OnLongPressing``1(System.Action{DrawnUi.Draw.SkiaSlider})
   - DrawnUi.Draw.SkiaSlider.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.SkiaSlider,DrawnUi.Draw.ControlTappedEventArgs})
   - DrawnUi.Draw.SkiaSlider.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.SkiaSlider})
+  - DrawnUi.Draw.SkiaSlider.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaSlider,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  - DrawnUi.Draw.SkiaSlider.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaSlider},System.Int32)
   - DrawnUi.Draw.SkiaSlider.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   - DrawnUi.Draw.SkiaSlider.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32,System.Int32,System.Int32)
   - DrawnUi.Draw.SkiaSlider.DrawnUi.Draw.FluentExtensions.StartX``1
@@ -1401,12 +1406,12 @@ items:
   type: Field
   source:
     id: DefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Default role for every instance (React parity). Set to null to make the control opt-in again.
+  summary: Default screen reader role of this control type. Set to null to give a role only where an app asks for it.
   example: []
   syntax:
     content: public static string? DefaultAccessibilityRole
@@ -1426,7 +1431,7 @@ items:
   type: Method
   source:
     id: GetDefaultAccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -1453,7 +1458,7 @@ items:
   type: Method
   source:
     id: GetAccessibilityValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -1483,7 +1488,7 @@ items:
   type: Method
   source:
     id: OnAccessibilitySetValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1516,8 +1521,8 @@ items:
   type: Method
   source:
     id: DefaultAccessibilityCanInteract
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 33
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 36
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1543,8 +1548,8 @@ items:
   type: Method
   source:
     id: AcceptsInput
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 36
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 39
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1570,8 +1575,8 @@ items:
   type: Method
   source:
     id: OnAccessibilityActivated
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 42
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 45
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1598,8 +1603,8 @@ items:
   type: Method
   source:
     id: OnAccessibilityKey
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 51
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 54
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1608,7 +1613,7 @@ items:
 
     <xref href="DrawnUi.Draw.SkiaSlider.Step" data-throw-if-not-resolved="false"></xref> (a hundredth of the range when Step is 0), PageUp / PageDown move a tenth of the range,
 
-    Home / End go to <xref href="DrawnUi.Draw.SkiaSlider.Min" data-throw-if-not-resolved="false"></xref> / <xref href="DrawnUi.Draw.SkiaSlider.Max" data-throw-if-not-resolved="false"></xref>. A ranged slider moves its <xref href="DrawnUi.Draw.SkiaSlider.End" data-throw-if-not-resolved="false"></xref> thumb, which stops at <xref href="DrawnUi.Draw.SkiaSlider.Start" data-throw-if-not-resolved="false"></xref>.
+    Home / End go to <xref href="DrawnUi.Draw.SkiaSlider.Min" data-throw-if-not-resolved="false"></xref> / <xref href="DrawnUi.Draw.SkiaSlider.Max" data-throw-if-not-resolved="false"></xref>. A ranged slider moves its <xref href="DrawnUi.Draw.SkiaSlider.End" data-throw-if-not-resolved="false"></xref> thumb, which stops <xref href="DrawnUi.Draw.SkiaSlider.RangeMin" data-throw-if-not-resolved="false"></xref> above <xref href="DrawnUi.Draw.SkiaSlider.Start" data-throw-if-not-resolved="false"></xref>.
   example: []
   syntax:
     content: public override bool OnAccessibilityKey(InputKey key)
@@ -1633,8 +1638,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 92
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 95
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1658,17 +1663,15 @@ items:
   type: Method
   source:
     id: CreateDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 100
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 103
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
   summary: >-
-    Called by InitializeDefaultContent, can be used by controls to create default content for different ControlStyles. This is needed for example for MAUI controls to work with XAML without extra code.
+    Override it to build the default content of a control, for example one look for each ControlStyle.
 
-    After the call InitializeDefaultContent with set DefaultContentCreated = true;
-
-    You don't need to call SkiaControl base.CreateDefaultContent it's empty.
+    The base implementation is empty.
 
     Cache child references without a null-guard (or reset them in <xref href="DrawnUi.Draw.SkiaControl.RebuildDefaultContent" data-throw-if-not-resolved="false"></xref>):
 
@@ -1692,8 +1695,8 @@ items:
   type: Method
   source:
     id: RebuildDefaultContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 126
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 129
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1726,8 +1729,8 @@ items:
   type: Method
   source:
     id: FindViews
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 137
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 140
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1748,8 +1751,8 @@ items:
   type: Method
   source:
     id: ApplyProperties
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 156
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 159
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1775,8 +1778,8 @@ items:
   type: Field
   source:
     id: Trail
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 176
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 179
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1798,8 +1801,8 @@ items:
   type: Property
   source:
     id: StyleContentCreated
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 187
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 190
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1832,8 +1835,8 @@ items:
   type: Method
   source:
     id: CreateDefaultStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 196
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 199
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1854,8 +1857,8 @@ items:
   type: Method
   source:
     id: CreateCupertinoStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 319
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 322
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1881,8 +1884,8 @@ items:
   type: Property
   source:
     id: MaterialPalettePrimary
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 479
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 484
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1908,8 +1911,8 @@ items:
   type: Property
   source:
     id: MaterialPaletteTrack
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 486
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 491
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1935,8 +1938,8 @@ items:
   type: Method
   source:
     id: CreateMaterialStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 502
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 507
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1966,8 +1969,8 @@ items:
   type: Method
   source:
     id: CreateWindowsStyleContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 620
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 625
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1997,8 +2000,8 @@ items:
   type: Method
   source:
     id: UpdateMaterialAppearance
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 748
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 753
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2024,8 +2027,8 @@ items:
   type: Method
   source:
     id: UpdateWindowsAppearance
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 777
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 782
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2051,8 +2054,8 @@ items:
   type: Method
   source:
     id: GetThumbCenterOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 827
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 832
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2083,8 +2086,8 @@ items:
   type: Method
   source:
     id: UpdateTrailGeometry
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 846
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 851
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2116,8 +2119,8 @@ items:
   type: Method
   source:
     id: UpdateDefaultAppearance
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 864
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 869
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2145,8 +2148,8 @@ items:
   type: Method
   source:
     id: Darken
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 898
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 903
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2182,8 +2185,8 @@ items:
   type: Method
   source:
     id: ApplyThumbColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 907
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 912
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2212,8 +2215,8 @@ items:
   type: Field
   source:
     id: ThumbColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 992
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1000
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2235,8 +2238,8 @@ items:
   type: Property
   source:
     id: ThumbColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1000
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1008
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2265,8 +2268,8 @@ items:
   type: Field
   source:
     id: TrailStartOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1006
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1014
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2288,8 +2291,8 @@ items:
   type: Property
   source:
     id: TrailStartOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1014
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1022
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2320,8 +2323,8 @@ items:
   type: Field
   source:
     id: TrailEndOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1020
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1028
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2343,8 +2346,8 @@ items:
   type: Property
   source:
     id: TrailEndOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1028
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1036
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2375,8 +2378,8 @@ items:
   type: Field
   source:
     id: CupertinoTrackHeightProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1036
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1044
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2398,8 +2401,8 @@ items:
   type: Property
   source:
     id: CupertinoTrackHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1042
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1050
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2425,8 +2428,8 @@ items:
   type: Field
   source:
     id: CupertinoThumbDiameterProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1048
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1056
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2448,8 +2451,8 @@ items:
   type: Property
   source:
     id: CupertinoThumbDiameter
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1054
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1062
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2475,8 +2478,8 @@ items:
   type: Field
   source:
     id: TrackColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1060
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1068
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2498,8 +2501,8 @@ items:
   type: Property
   source:
     id: TrackColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1067
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1075
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2528,8 +2531,8 @@ items:
   type: Field
   source:
     id: TrackSelectedColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1073
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1081
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2551,8 +2554,8 @@ items:
   type: Property
   source:
     id: TrackSelectedColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1081
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1089
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2581,8 +2584,8 @@ items:
   type: Field
   source:
     id: CupertinoThumbBorderWidthProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1087
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1095
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2604,8 +2607,8 @@ items:
   type: Property
   source:
     id: CupertinoThumbBorderWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1093
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1101
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2631,8 +2634,8 @@ items:
   type: Property
   source:
     id: IsUserPanning
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1105
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1113
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2656,8 +2659,8 @@ items:
   type: Field
   source:
     id: moreHotspotSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1110
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1118
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2681,8 +2684,8 @@ items:
   type: Field
   source:
     id: lastTouchX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1112
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1120
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2704,8 +2707,8 @@ items:
   type: Field
   source:
     id: touchArea
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1117
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1125
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2729,8 +2732,8 @@ items:
   type: Field
   source:
     id: _panningStartOffsetPts
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1119
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1130
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2752,12 +2755,12 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1121
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1132
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: DrawingRect size changed
+  summary: Called when the drawn size has changed.
   example: []
   syntax:
     content: protected override void OnLayoutChanged()
@@ -2777,12 +2780,12 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1129
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1140
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Takes mouse hover by default (<xref href="DrawnUi.Draw.SkiaControl.ReceivesHover" data-throw-if-not-resolved="false"></xref>), as it always did.
+  summary: Takes mouse hover by default (<xref href="DrawnUi.Draw.SkiaControl.ReceivesHover" data-throw-if-not-resolved="false"></xref>).
   example: []
   syntax:
     content: protected override bool ReceivesHoverByDefault { get; }
@@ -2805,8 +2808,8 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1131
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1142
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2836,8 +2839,8 @@ items:
   type: Field
   source:
     id: ClickOnTrailEnabledProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1355
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1371
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2859,8 +2862,8 @@ items:
   type: Property
   source:
     id: ClickOnTrailEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1359
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1375
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2884,8 +2887,8 @@ items:
   type: Field
   source:
     id: EnableRangeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1365
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1381
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2907,8 +2910,8 @@ items:
   type: Property
   source:
     id: EnableRange
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1371
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1387
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2934,8 +2937,8 @@ items:
   type: Field
   source:
     id: RespondsToGesturesProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1377
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1393
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2957,8 +2960,8 @@ items:
   type: Property
   source:
     id: RespondsToGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1386
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1402
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2984,8 +2987,8 @@ items:
   type: Field
   source:
     id: SliderHeightProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1392
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1408
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3007,8 +3010,8 @@ items:
   type: Property
   source:
     id: SliderHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1395
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1411
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3032,8 +3035,8 @@ items:
   type: Field
   source:
     id: MinProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1401
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1417
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3055,8 +3058,8 @@ items:
   type: Property
   source:
     id: Min
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1407
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1423
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3082,8 +3085,8 @@ items:
   type: Field
   source:
     id: MaxProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1413
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1429
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3105,8 +3108,8 @@ items:
   type: Property
   source:
     id: Max
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1419
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1435
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3132,8 +3135,8 @@ items:
   type: Field
   source:
     id: StartProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1425
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1441
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3155,8 +3158,8 @@ items:
   type: Property
   source:
     id: Start
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1433
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1449
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3182,8 +3185,8 @@ items:
   type: Field
   source:
     id: EndProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1465
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1481
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3205,8 +3208,8 @@ items:
   type: Property
   source:
     id: End
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1477
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1493
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3232,8 +3235,8 @@ items:
   type: Field
   source:
     id: StartThumbXProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1491
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1507
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3255,8 +3258,8 @@ items:
   type: Property
   source:
     id: StartThumbX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1494
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1510
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3280,8 +3283,8 @@ items:
   type: Field
   source:
     id: EndThumbXProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1500
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1516
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3303,8 +3306,8 @@ items:
   type: Property
   source:
     id: EndThumbX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1503
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1519
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3328,8 +3331,8 @@ items:
   type: Field
   source:
     id: StepProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1509
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1525
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3351,8 +3354,8 @@ items:
   type: Property
   source:
     id: Step
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1515
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1531
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3378,8 +3381,8 @@ items:
   type: Field
   source:
     id: RangeMinProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1521
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1537
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3401,8 +3404,8 @@ items:
   type: Property
   source:
     id: RangeMin
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1524
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1540
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3426,8 +3429,8 @@ items:
   type: Field
   source:
     id: ValueStringFormatProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1530
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1546
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3449,8 +3452,8 @@ items:
   type: Property
   source:
     id: ValueStringFormat
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1534
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1550
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3474,8 +3477,8 @@ items:
   type: Field
   source:
     id: MinMaxStringFormatProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1540
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1556
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3497,8 +3500,8 @@ items:
   type: Property
   source:
     id: MinMaxStringFormat
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1544
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1560
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3522,8 +3525,8 @@ items:
   type: Field
   source:
     id: AvailableWidthAdjustmentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1550
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1566
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3545,8 +3548,8 @@ items:
   type: Property
   source:
     id: AvailableWidthAdjustment
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1556
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1572
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3572,8 +3575,8 @@ items:
   type: Field
   source:
     id: OrientationProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1562
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1578
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3595,8 +3598,8 @@ items:
   type: Property
   source:
     id: Orientation
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1571
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1587
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3625,8 +3628,8 @@ items:
   type: Field
   source:
     id: IgnoreWrongDirectionProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1577
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1593
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3648,8 +3651,8 @@ items:
   type: Property
   source:
     id: IgnoreWrongDirection
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1586
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1602
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3675,8 +3678,8 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1596
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1612
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3707,8 +3710,8 @@ items:
   type: Method
   source:
     id: OnEndChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1663
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1679
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3729,8 +3732,8 @@ items:
   type: Method
   source:
     id: OnStartChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1668
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1684
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3751,12 +3754,12 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1673
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1689
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Base performs some cleanup actions with Superview
+  summary: Called when the control is disposed. An override must call the base.
   example: []
   syntax:
     content: public override void OnDisposing()
@@ -3776,8 +3779,8 @@ items:
   type: Event
   source:
     id: StartChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1681
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1697
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3799,8 +3802,8 @@ items:
   type: Event
   source:
     id: EndChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1682
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1698
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3822,8 +3825,8 @@ items:
   type: Method
   source:
     id: AdjustToStepValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1684
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1700
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3856,8 +3859,8 @@ items:
   type: Method
   source:
     id: RecalculateValues
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1693
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1709
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3878,8 +3881,8 @@ items:
   type: Method
   source:
     id: MoveEndThumbHere
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1709
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1725
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3906,8 +3909,8 @@ items:
   type: Method
   source:
     id: MoveStartThumbHere
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1723
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1739
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3934,8 +3937,8 @@ items:
   type: Property
   source:
     id: IsPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1822
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1838
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3959,8 +3962,8 @@ items:
   type: Method
   source:
     id: ConvertOffsetsToValues
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
-    startLine: 1930
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Slider\SkiaSlider.cs
+    startLine: 1946
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -10344,6 +10347,25 @@ references:
   name: AutoCacheProperty
   nameWithType: SkiaControl.AutoCacheProperty
   fullName: DrawnUi.Draw.SkiaControl.AutoCacheProperty
+- uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaControl.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.AutoCache
   commentId: P:DrawnUi.Draw.SkiaControl.AutoCache
   parent: DrawnUi.Draw.SkiaControl
@@ -18514,6 +18536,56 @@ references:
     name: Boolean
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  name: GetAccessibilityText()
+  nameWithType: SkiaControl.GetAccessibilityText()
+  fullName: DrawnUi.Draw.SkiaControl.GetAccessibilityText()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText(string)
+  nameWithType: SkiaControl.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(string)
+  nameWithType.vb: SkiaControl.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
@@ -33415,6 +33487,194 @@ references:
     href: DrawnUi.Draw.SkiaSlider.html
   - name: )
   - name: )
+- uid: DrawnUi.Draw.SkiaSlider.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaSlider,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<SkiaSlider>(SkiaSlider, int, Action<SkiaSlider, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaSlider>(SkiaSlider, int, Action<SkiaSlider, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.SkiaSlider>(DrawnUi.Draw.SkiaSlider, int, System.Action<DrawnUi.Draw.SkiaSlider, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaSlider)(SkiaSlider, Integer, Action(Of SkiaSlider, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.SkiaSlider)(DrawnUi.Draw.SkiaSlider, Integer, System.Action(Of DrawnUi.Draw.SkiaSlider, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of SkiaSlider)(SkiaSlider, Integer, Action(Of SkiaSlider, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaSlider,System.Int32,System.Action{DrawnUi.Draw.SkiaSlider,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.SkiaSlider
+    name: SkiaSlider
+    href: DrawnUi.Draw.SkiaSlider.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.SkiaSlider
+    name: SkiaSlider
+    href: DrawnUi.Draw.SkiaSlider.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: DrawnUi.Draw.SkiaSlider
+    name: SkiaSlider
+    href: DrawnUi.Draw.SkiaSlider.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaSlider,System.Int32,System.Action{DrawnUi.Draw.SkiaSlider,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaSlider
+    name: SkiaSlider
+    href: DrawnUi.Draw.SkiaSlider.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaSlider
+    name: SkiaSlider
+    href: DrawnUi.Draw.SkiaSlider.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaSlider
+    name: SkiaSlider
+    href: DrawnUi.Draw.SkiaSlider.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.SkiaSlider.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaSlider},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<SkiaSlider>(SkiaSlider, int, Action<SkiaSlider>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaSlider>(SkiaSlider, int, Action<SkiaSlider>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.SkiaSlider>(DrawnUi.Draw.SkiaSlider, int, System.Action<DrawnUi.Draw.SkiaSlider>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaSlider)(SkiaSlider, Integer, Action(Of SkiaSlider), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.SkiaSlider)(DrawnUi.Draw.SkiaSlider, Integer, System.Action(Of DrawnUi.Draw.SkiaSlider), Integer)
+  name.vb: OnTapped(Of SkiaSlider)(SkiaSlider, Integer, Action(Of SkiaSlider), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaSlider,System.Int32,System.Action{DrawnUi.Draw.SkiaSlider},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.SkiaSlider
+    name: SkiaSlider
+    href: DrawnUi.Draw.SkiaSlider.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.SkiaSlider
+    name: SkiaSlider
+    href: DrawnUi.Draw.SkiaSlider.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: DrawnUi.Draw.SkiaSlider
+    name: SkiaSlider
+    href: DrawnUi.Draw.SkiaSlider.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaSlider,System.Int32,System.Action{DrawnUi.Draw.SkiaSlider},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaSlider
+    name: SkiaSlider
+    href: DrawnUi.Draw.SkiaSlider.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaSlider
+    name: SkiaSlider
+    href: DrawnUi.Draw.SkiaSlider.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaSlider
+    name: SkiaSlider
+    href: DrawnUi.Draw.SkiaSlider.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaSlider.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   parent: DrawnUi.Draw.FluentExtensions
@@ -41885,6 +42145,168 @@ references:
   - name: T
   - name: )
   - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<T>(T, int, Action<T>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   isExternal: true
@@ -44996,6 +45418,12 @@ references:
   name: OnAccessibilityActivated
   nameWithType: SkiaSlider.OnAccessibilityActivated
   fullName: DrawnUi.Draw.SkiaSlider.OnAccessibilityActivated
+- uid: DrawnUi.Draw.SkiaSlider.RangeMin
+  commentId: P:DrawnUi.Draw.SkiaSlider.RangeMin
+  href: DrawnUi.Draw.SkiaSlider.html#DrawnUi_Draw_SkiaSlider_RangeMin
+  name: RangeMin
+  nameWithType: SkiaSlider.RangeMin
+  fullName: DrawnUi.Draw.SkiaSlider.RangeMin
 - uid: DrawnUi.Draw.SkiaSlider.Start
   commentId: P:DrawnUi.Draw.SkiaSlider.Start
   href: DrawnUi.Draw.SkiaSlider.html#DrawnUi_Draw_SkiaSlider_Start

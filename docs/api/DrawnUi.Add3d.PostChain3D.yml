@@ -16,13 +16,13 @@ items:
   type: Class
   source:
     id: PostChain3D
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\PostChain3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
   summary: >-
-    Immutable GL, WebGL2 and Metal routing. First pass reads scene, later passes read previous via dui_previous,
+    Immutable routing, the same on OpenGL, WebGL2, Vulkan and Metal. First pass reads scene, later passes read previous via dui_previous,
         named input via dui_input. Final color includes built-in effects before bloom and tone mapping.
   example: []
   syntax:
@@ -52,7 +52,7 @@ items:
   type: Property
   source:
     id: TargetCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\PostChain3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -77,7 +77,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\PostChain3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\PostChain3D.cs
     startLine: 21
   assemblies:
   - DrawnUi.Maui.Add3d

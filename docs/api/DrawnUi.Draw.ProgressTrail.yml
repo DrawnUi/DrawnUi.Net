@@ -22,7 +22,7 @@ items:
   type: Class
   source:
     id: ProgressTrail
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -431,6 +431,7 @@ items:
   - DrawnUi.Draw.SkiaControl.CacheSharingProperty
   - DrawnUi.Draw.SkiaControl.CacheSharing
   - DrawnUi.Draw.SkiaControl.AutoCacheProperty
+  - DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
   - DrawnUi.Draw.SkiaControl.AutoCache
   - DrawnUi.Draw.SkiaControl.UseCacheProperty
   - DrawnUi.Draw.SkiaControl.UseCache
@@ -853,6 +854,8 @@ items:
   - DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
   - DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   - DrawnUi.Draw.SkiaControl.OnAccessibilitySetValue(System.Double)
+  - DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  - DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   - DrawnUi.Draw.SkiaControl.AcceptsInput
   - DrawnUi.Draw.SkiaControl.OnInputStateChanged(Microsoft.Maui.Controls.BindableObject,System.Object,System.Object)
@@ -1310,6 +1313,8 @@ items:
   - DrawnUi.Draw.ProgressTrail.DrawnUi.Draw.FluentExtensions.OnLongPressing``1(System.Action{DrawnUi.Draw.ProgressTrail})
   - DrawnUi.Draw.ProgressTrail.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.ProgressTrail,DrawnUi.Draw.ControlTappedEventArgs})
   - DrawnUi.Draw.ProgressTrail.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.ProgressTrail})
+  - DrawnUi.Draw.ProgressTrail.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.ProgressTrail,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  - DrawnUi.Draw.ProgressTrail.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.ProgressTrail},System.Int32)
   - DrawnUi.Draw.ProgressTrail.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   - DrawnUi.Draw.ProgressTrail.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32,System.Int32,System.Int32)
   - DrawnUi.Draw.ProgressTrail.DrawnUi.Draw.FluentExtensions.Shape``1(DrawnUi.Draw.ShapeType)
@@ -1394,7 +1399,7 @@ items:
   type: Property
   source:
     id: ClipDependsOnlyOnShape
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -1435,7 +1440,7 @@ items:
   type: Field
   source:
     id: XPosProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1458,7 +1463,7 @@ items:
   type: Property
   source:
     id: XPos
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1485,7 +1490,7 @@ items:
   type: Field
   source:
     id: XPosEndProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 25
   assemblies:
   - DrawnUi.Maui
@@ -1508,7 +1513,7 @@ items:
   type: Property
   source:
     id: XPosEnd
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -1535,7 +1540,7 @@ items:
   type: Field
   source:
     id: SideOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -1558,7 +1563,7 @@ items:
   type: Property
   source:
     id: SideOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 43
   assemblies:
   - DrawnUi.Maui
@@ -1585,7 +1590,7 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Progress\ProgressTrail.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -9642,6 +9647,25 @@ references:
   name: AutoCacheProperty
   nameWithType: SkiaControl.AutoCacheProperty
   fullName: DrawnUi.Draw.SkiaControl.AutoCacheProperty
+- uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaControl.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.AutoCache
   commentId: P:DrawnUi.Draw.SkiaControl.AutoCache
   parent: DrawnUi.Draw.SkiaControl
@@ -17993,6 +18017,56 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  name: GetAccessibilityText()
+  nameWithType: SkiaControl.GetAccessibilityText()
+  fullName: DrawnUi.Draw.SkiaControl.GetAccessibilityText()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText(string)
+  nameWithType: SkiaControl.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(string)
+  nameWithType.vb: SkiaControl.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
@@ -31923,6 +31997,194 @@ references:
     href: DrawnUi.Draw.ProgressTrail.html
   - name: )
   - name: )
+- uid: DrawnUi.Draw.ProgressTrail.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.ProgressTrail,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<ProgressTrail>(ProgressTrail, int, Action<ProgressTrail, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<ProgressTrail>(ProgressTrail, int, Action<ProgressTrail, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.ProgressTrail>(DrawnUi.Draw.ProgressTrail, int, System.Action<DrawnUi.Draw.ProgressTrail, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of ProgressTrail)(ProgressTrail, Integer, Action(Of ProgressTrail, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.ProgressTrail)(DrawnUi.Draw.ProgressTrail, Integer, System.Action(Of DrawnUi.Draw.ProgressTrail, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of ProgressTrail)(ProgressTrail, Integer, Action(Of ProgressTrail, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.ProgressTrail,System.Int32,System.Action{DrawnUi.Draw.ProgressTrail,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.ProgressTrail
+    name: ProgressTrail
+    href: DrawnUi.Draw.ProgressTrail.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.ProgressTrail
+    name: ProgressTrail
+    href: DrawnUi.Draw.ProgressTrail.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: DrawnUi.Draw.ProgressTrail
+    name: ProgressTrail
+    href: DrawnUi.Draw.ProgressTrail.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.ProgressTrail,System.Int32,System.Action{DrawnUi.Draw.ProgressTrail,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.ProgressTrail
+    name: ProgressTrail
+    href: DrawnUi.Draw.ProgressTrail.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.ProgressTrail
+    name: ProgressTrail
+    href: DrawnUi.Draw.ProgressTrail.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.ProgressTrail
+    name: ProgressTrail
+    href: DrawnUi.Draw.ProgressTrail.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.ProgressTrail.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.ProgressTrail},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<ProgressTrail>(ProgressTrail, int, Action<ProgressTrail>, int)
+  nameWithType: FluentExtensions.OnTapped<ProgressTrail>(ProgressTrail, int, Action<ProgressTrail>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.ProgressTrail>(DrawnUi.Draw.ProgressTrail, int, System.Action<DrawnUi.Draw.ProgressTrail>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of ProgressTrail)(ProgressTrail, Integer, Action(Of ProgressTrail), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.ProgressTrail)(DrawnUi.Draw.ProgressTrail, Integer, System.Action(Of DrawnUi.Draw.ProgressTrail), Integer)
+  name.vb: OnTapped(Of ProgressTrail)(ProgressTrail, Integer, Action(Of ProgressTrail), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.ProgressTrail,System.Int32,System.Action{DrawnUi.Draw.ProgressTrail},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.ProgressTrail
+    name: ProgressTrail
+    href: DrawnUi.Draw.ProgressTrail.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.ProgressTrail
+    name: ProgressTrail
+    href: DrawnUi.Draw.ProgressTrail.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: DrawnUi.Draw.ProgressTrail
+    name: ProgressTrail
+    href: DrawnUi.Draw.ProgressTrail.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.ProgressTrail,System.Int32,System.Action{DrawnUi.Draw.ProgressTrail},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.ProgressTrail
+    name: ProgressTrail
+    href: DrawnUi.Draw.ProgressTrail.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.ProgressTrail
+    name: ProgressTrail
+    href: DrawnUi.Draw.ProgressTrail.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.ProgressTrail
+    name: ProgressTrail
+    href: DrawnUi.Draw.ProgressTrail.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.ProgressTrail.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   parent: DrawnUi.Draw.FluentExtensions
@@ -40527,6 +40789,168 @@ references:
   - name: " "
   - name: T
   - name: )
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<T>(T, int, Action<T>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
   - name: )
 - uid: DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)

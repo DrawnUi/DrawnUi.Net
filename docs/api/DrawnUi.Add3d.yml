@@ -39,6 +39,7 @@ items:
   - DrawnUi.Add3d.ShadowQuality3D
   - DrawnUi.Add3d.SkiaModel3D
   - DrawnUi.Add3d.SkiaScene3D
+  - DrawnUi.Add3d.StudioPanel
   - DrawnUi.Add3d.Texture3D
   - DrawnUi.Add3d.ToneMapping
   langs:
@@ -262,6 +263,12 @@ references:
   name: Environment3D
   nameWithType: Environment3D
   fullName: DrawnUi.Add3d.Environment3D
+- uid: DrawnUi.Add3d.StudioPanel
+  commentId: T:DrawnUi.Add3d.StudioPanel
+  href: DrawnUi.Add3d.StudioPanel.html
+  name: StudioPanel
+  nameWithType: StudioPanel
+  fullName: DrawnUi.Add3d.StudioPanel
 - uid: DrawnUi.Add3d.EnvironmentImage
   commentId: T:DrawnUi.Add3d.EnvironmentImage
   parent: DrawnUi.Add3d

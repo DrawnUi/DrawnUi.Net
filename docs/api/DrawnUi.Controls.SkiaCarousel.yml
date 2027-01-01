@@ -57,6 +57,8 @@ items:
   - DrawnUi.Controls.SkiaCarousel.LinearSpeedMs
   - DrawnUi.Controls.SkiaCarousel.LinearSpeedMsProperty
   - DrawnUi.Controls.SkiaCarousel.MaxIndex
+  - DrawnUi.Controls.SkiaCarousel.MeasureAbsolute(SkiaSharp.SKRect,System.Single)
+  - DrawnUi.Controls.SkiaCarousel.OnAccessibilityKey(DrawnUi.Draw.InputKey)
   - DrawnUi.Controls.SkiaCarousel.OnChildAdded(DrawnUi.Draw.SkiaControl)
   - DrawnUi.Controls.SkiaCarousel.OnChildrenInitialized
   - DrawnUi.Controls.SkiaCarousel.OnDisposing
@@ -104,7 +106,7 @@ items:
   type: Class
   source:
     id: SkiaCarousel
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -285,7 +287,6 @@ items:
   - DrawnUi.Draw.SkiaLayout.OnChildrenChanged
   - DrawnUi.Draw.SkiaLayout.Invalidate
   - DrawnUi.Draw.SkiaLayout.CreateTemplatesInBackground
-  - DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect,System.Single)
   - DrawnUi.Draw.SkiaLayout.lockMeasureLayout
   - DrawnUi.Draw.SkiaLayout.MeasureLayout(DrawnUi.Draw.MeasureRequest,System.Boolean)
   - DrawnUi.Draw.SkiaLayout._lockTemplates
@@ -481,6 +482,7 @@ items:
   - DrawnUi.Draw.SkiaControl.CacheSharingProperty
   - DrawnUi.Draw.SkiaControl.CacheSharing
   - DrawnUi.Draw.SkiaControl.AutoCacheProperty
+  - DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
   - DrawnUi.Draw.SkiaControl.AutoCache
   - DrawnUi.Draw.SkiaControl.UseCacheProperty
   - DrawnUi.Draw.SkiaControl.UseCache
@@ -899,9 +901,10 @@ items:
   - DrawnUi.Draw.SkiaControl.OnAccessibilityUnregistered
   - DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
   - DrawnUi.Draw.SkiaControl.OnAccessibilityFocused(System.Boolean)
-  - DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
   - DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   - DrawnUi.Draw.SkiaControl.OnAccessibilitySetValue(System.Double)
+  - DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  - DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   - DrawnUi.Draw.SkiaControl.OnInputStateChanged(Microsoft.Maui.Controls.BindableObject,System.Object,System.Object)
   - DrawnUi.Draw.SkiaControl.BlockedGestureResult(DrawnUi.Draw.SkiaGesturesParameters)
@@ -1360,6 +1363,8 @@ items:
   - DrawnUi.Controls.SkiaCarousel.DrawnUi.Draw.FluentExtensions.OnLongPressing``1(System.Action{DrawnUi.Controls.SkiaCarousel})
   - DrawnUi.Controls.SkiaCarousel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Controls.SkiaCarousel,DrawnUi.Draw.ControlTappedEventArgs})
   - DrawnUi.Controls.SkiaCarousel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Controls.SkiaCarousel})
+  - DrawnUi.Controls.SkiaCarousel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaCarousel,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  - DrawnUi.Controls.SkiaCarousel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaCarousel},System.Int32)
   - DrawnUi.Controls.SkiaCarousel.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   - DrawnUi.Controls.SkiaCarousel.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32,System.Int32,System.Int32)
   - DrawnUi.Controls.SkiaCarousel.DrawnUi.Draw.FluentExtensions.StartX``1
@@ -1442,7 +1447,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -1467,7 +1472,7 @@ items:
   type: Property
   source:
     id: WillClipBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 22
   assemblies:
   - DrawnUi.Maui
@@ -1495,7 +1500,7 @@ items:
   type: Method
   source:
     id: RenderVisibleChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1524,7 +1529,7 @@ items:
   type: Method
   source:
     id: AnimateVisibleChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 38
   assemblies:
   - DrawnUi.Maui
@@ -1551,7 +1556,7 @@ items:
   type: Method
   source:
     id: ScrollToNearestAnchor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -1580,7 +1585,7 @@ items:
   type: Method
   source:
     id: SelectNextAnchor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 110
   assemblies:
   - DrawnUi.Maui
@@ -1615,12 +1620,12 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 225
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: Base performs some cleanup actions with Superview
+  summary: Called when the control is disposed. An override must call the base.
   example: []
   syntax:
     content: public override void OnDisposing()
@@ -1640,7 +1645,7 @@ items:
   type: Event
   source:
     id: SelectedIndexChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 237
   assemblies:
   - DrawnUi.Maui
@@ -1663,7 +1668,7 @@ items:
   type: Event
   source:
     id: ItemAppearing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 239
   assemblies:
   - DrawnUi.Maui
@@ -1686,7 +1691,7 @@ items:
   type: Event
   source:
     id: ItemDisappearing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 241
   assemblies:
   - DrawnUi.Maui
@@ -1709,7 +1714,7 @@ items:
   type: Event
   source:
     id: Stopped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 244
   assemblies:
   - DrawnUi.Maui
@@ -1732,7 +1737,7 @@ items:
   type: Property
   source:
     id: ItemsVisibility
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 246
   assemblies:
   - DrawnUi.Maui
@@ -1757,7 +1762,7 @@ items:
   type: Method
   source:
     id: ApplyPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 287
   assemblies:
   - DrawnUi.Maui
@@ -1786,7 +1791,7 @@ items:
   type: Method
   source:
     id: FixIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 294
   assemblies:
   - DrawnUi.Maui
@@ -1808,7 +1813,7 @@ items:
   type: Method
   source:
     id: ApplyIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 325
   assemblies:
   - DrawnUi.Maui
@@ -1836,7 +1841,7 @@ items:
   type: Method
   source:
     id: UpdateReportedPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 354
   assemblies:
   - DrawnUi.Maui
@@ -1860,7 +1865,7 @@ items:
   type: Method
   source:
     id: OnTemplatesAvailable
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 394
   assemblies:
   - DrawnUi.Maui
@@ -1885,7 +1890,7 @@ items:
   type: Property
   source:
     id: CanRender
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 401
   assemblies:
   - DrawnUi.Maui
@@ -1910,7 +1915,7 @@ items:
   type: Property
   source:
     id: ChildrenReady
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 412
   assemblies:
   - DrawnUi.Maui
@@ -1935,7 +1940,7 @@ items:
   type: Method
   source:
     id: OnScrollProgressChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 423
   assemblies:
   - DrawnUi.Maui
@@ -1957,7 +1962,7 @@ items:
   type: Method
   source:
     id: RenderViewsList
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
     startLine: 427
   assemblies:
   - DrawnUi.Maui
@@ -1997,12 +2002,17 @@ items:
   type: Property
   source:
     id: ScrollAmount
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 585
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 597
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: Scroll amount from 0 to 1 of the current (SelectedIndex) slide. Another similar but different property would be ScrollProgress. This is not linear as SelectedIndex changes earlier than 0 or 1 are attained.
+  summary: >-
+    Horizontal carousels only: how far the selected slide is from its resting place, as a part of the carousel width minus SidesOffset.
+
+    0 at rest, positive while the slide comes in from the right, negative while it comes in from the left; a full slide is 1 or -1 without SidesOffset.
+
+    To attach your own control to a carousel use ScrollProgress.
   example: []
   syntax:
     content: public double ScrollAmount { get; set; }
@@ -2024,17 +2034,15 @@ items:
   type: Property
   source:
     id: ScrollProgress
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 606
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 617
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
   summary: >-
-    Scroll progress from 0 to (numberOfSlides-1).
+    Scroll position from 0 at the first slide to 1 at the last one, in horizontal and vertical carousels.
 
-    This is not dependent of the SelectedIndex, just reflects visible progress. Useful to create custom controls attached to carousel.
-
-    Calculated as (for horizontal): CurrentPosition.X / SnapPoints.Last().X
+    Follows what is on screen, not SelectedIndex. Useful for your own controls attached to a carousel, such as a page indicator.
   example: []
   syntax:
     content: public double ScrollProgress { get; set; }
@@ -2056,8 +2064,8 @@ items:
   type: Property
   source:
     id: LastScrollProgress
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 621
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 632
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2081,8 +2089,8 @@ items:
   type: Property
   source:
     id: TransitionProgress
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 623
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 634
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2106,8 +2114,8 @@ items:
   type: Method
   source:
     id: AdaptTemplate
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 646
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 657
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2131,8 +2139,8 @@ items:
   type: Method
   source:
     id: CreateContentFromTemplate
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 678
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 689
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2157,8 +2165,8 @@ items:
   type: Method
   source:
     id: OnItemSourceChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 722
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 733
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2181,8 +2189,8 @@ items:
   type: Method
   source:
     id: IsSlideHitTestable
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 750
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 761
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2218,8 +2226,8 @@ items:
   type: Method
   source:
     id: CalculateChildPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 752
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 763
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2252,8 +2260,8 @@ items:
   type: Method
   source:
     id: FixPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 854
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 865
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2276,8 +2284,8 @@ items:
   type: Method
   source:
     id: OnTransitionChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 868
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 879
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2304,8 +2312,8 @@ items:
   type: Method
   source:
     id: ScrollToOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 882
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 893
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2342,8 +2350,8 @@ items:
   type: Method
   source:
     id: ApplyOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1072
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1085
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2372,8 +2380,8 @@ items:
   type: Method
   source:
     id: CheckTransitionEnded
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1089
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1102
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2398,8 +2406,8 @@ items:
   type: Method
   source:
     id: GetContentOffsetBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1150
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1163
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2425,8 +2433,8 @@ items:
   type: Method
   source:
     id: CheckConstraints
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1206
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1219
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2447,8 +2455,8 @@ items:
   type: Method
   source:
     id: OnChildAdded
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1216
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1229
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2474,12 +2482,12 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1226
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1243
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: DrawingRect size changed
+  summary: Called when the drawn size has changed.
   example: []
   syntax:
     content: protected override void OnLayoutChanged()
@@ -2499,8 +2507,8 @@ items:
   type: Method
   source:
     id: SetupViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1245
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1256
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2521,8 +2529,8 @@ items:
   type: Field
   source:
     id: ChildrenInitialized
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1281
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1286
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2544,8 +2552,8 @@ items:
   type: Property
   source:
     id: MaxIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1285
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1290
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2569,8 +2577,8 @@ items:
   type: Method
   source:
     id: InitializeChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1307
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1312
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2593,8 +2601,8 @@ items:
   type: Method
   source:
     id: OnChildrenInitialized
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1399
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1413
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2615,8 +2623,8 @@ items:
   type: Property
   source:
     id: CellSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1405
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1419
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2640,8 +2648,8 @@ items:
   type: Method
   source:
     id: AdaptChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1410
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1424
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2664,8 +2672,8 @@ items:
   type: Property
   source:
     id: ChildrenCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1435
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1449
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2689,8 +2697,8 @@ items:
   type: Method
   source:
     id: GetTemplatesPoolLimit
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1449
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1463
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2715,8 +2723,8 @@ items:
   type: Method
   source:
     id: GetTemplatesPoolPrefill
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1465
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1479
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2741,8 +2749,8 @@ items:
   type: Method
   source:
     id: GetVirtualSnapPoints
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1499
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1513
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2765,8 +2773,8 @@ items:
   type: Method
   source:
     id: GetVirtualAnchor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1522
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1536
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2794,8 +2802,8 @@ items:
   type: Method
   source:
     id: FindNearestAnchorInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1528
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1542
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2825,8 +2833,8 @@ items:
   type: Property
   source:
     id: SnapPointsVirtual
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1551
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1565
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2850,8 +2858,8 @@ items:
   type: Field
   source:
     id: SwipeSpeedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1557
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1571
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2873,8 +2881,8 @@ items:
   type: Property
   source:
     id: SwipeSpeed
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1566
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1580
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2900,8 +2908,8 @@ items:
   type: Field
   source:
     id: PreloadNeighboorsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1572
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1586
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2923,8 +2931,8 @@ items:
   type: Property
   source:
     id: PreloadNeighboors
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1581
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1595
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2950,8 +2958,8 @@ items:
   type: Field
   source:
     id: DynamicSizeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1587
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1601
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2973,8 +2981,8 @@ items:
   type: Property
   source:
     id: DynamicSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1598
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1612
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -2983,7 +2991,7 @@ items:
 
     otherwise will change size when children with different dimension size are selected. Default is false.
 
-    If true, requires MeasureAllItems to be set to all items.
+    For slides from ItemsSource, height only: leave HeightRequest unset, the carousel is as tall as the selected slide.
   example: []
   syntax:
     content: public bool DynamicSize { get; set; }
@@ -3005,8 +3013,8 @@ items:
   type: Field
   source:
     id: IsLoopedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1605
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1619
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3028,8 +3036,8 @@ items:
   type: Property
   source:
     id: IsLooped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1614
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1628
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3055,8 +3063,8 @@ items:
   type: Field
   source:
     id: IsVerticalProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1621
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1635
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3078,8 +3086,8 @@ items:
   type: Property
   source:
     id: IsVertical
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1630
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1644
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3105,11 +3113,16 @@ items:
   type: Method
   source:
     id: ApplyDynamicSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1637
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1659
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
+  summary: >-
+    With <xref href="DrawnUi.Controls.SkiaCarousel.DynamicSize" data-throw-if-not-resolved="false"></xref> and no height set, asks for a new measure when slide <code class="paramref">index</code> is not
+
+    the one the carousel is sized by.
+  example: []
   syntax:
     content: protected virtual void ApplyDynamicSize(int index)
     parameters:
@@ -3120,6 +3133,44 @@ items:
   nameWithType.vb: SkiaCarousel.ApplyDynamicSize(Integer)
   fullName.vb: DrawnUi.Controls.SkiaCarousel.ApplyDynamicSize(Integer)
   name.vb: ApplyDynamicSize(Integer)
+- uid: DrawnUi.Controls.SkiaCarousel.MeasureAbsolute(SkiaSharp.SKRect,System.Single)
+  commentId: M:DrawnUi.Controls.SkiaCarousel.MeasureAbsolute(SkiaSharp.SKRect,System.Single)
+  id: MeasureAbsolute(SkiaSharp.SKRect,System.Single)
+  parent: DrawnUi.Controls.SkiaCarousel
+  langs:
+  - csharp
+  - vb
+  name: MeasureAbsolute(SKRect, float)
+  nameWithType: SkiaCarousel.MeasureAbsolute(SKRect, float)
+  fullName: DrawnUi.Controls.SkiaCarousel.MeasureAbsolute(SkiaSharp.SKRect, float)
+  type: Method
+  source:
+    id: MeasureAbsolute
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1666
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Controls
+  summary: Measure children inside absolute layout
+  example: []
+  syntax:
+    content: public override ScaledSize MeasureAbsolute(SKRect rectForChildrenPixels, float scale)
+    parameters:
+    - id: rectForChildrenPixels
+      type: SkiaSharp.SKRect
+      description: ''
+    - id: scale
+      type: System.Single
+      description: ''
+    return:
+      type: DrawnUi.Draw.ScaledSize
+      description: ''
+    content.vb: Public Overrides Function MeasureAbsolute(rectForChildrenPixels As SKRect, scale As Single) As ScaledSize
+  overridden: DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect,System.Single)
+  overload: DrawnUi.Controls.SkiaCarousel.MeasureAbsolute*
+  nameWithType.vb: SkiaCarousel.MeasureAbsolute(SKRect, Single)
+  fullName.vb: DrawnUi.Controls.SkiaCarousel.MeasureAbsolute(SkiaSharp.SKRect, Single)
+  name.vb: MeasureAbsolute(SKRect, Single)
 - uid: DrawnUi.Controls.SkiaCarousel.SafeIndex
   commentId: P:DrawnUi.Controls.SkiaCarousel.SafeIndex
   id: SafeIndex
@@ -3133,8 +3184,8 @@ items:
   type: Property
   source:
     id: SafeIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1677
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1698
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3163,8 +3214,8 @@ items:
   type: Method
   source:
     id: InterruptSnapping
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1692
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1713
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3202,8 +3253,8 @@ items:
   type: Method
   source:
     id: GoNext
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1718
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1739
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3224,8 +3275,8 @@ items:
   type: Method
   source:
     id: ScrollTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1737
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1758
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3261,8 +3312,8 @@ items:
   type: Method
   source:
     id: GoPrev
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1761
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1782
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3270,6 +3321,39 @@ items:
     content: public virtual void GoPrev()
     content.vb: Public Overridable Sub GoPrev()
   overload: DrawnUi.Controls.SkiaCarousel.GoPrev*
+- uid: DrawnUi.Controls.SkiaCarousel.OnAccessibilityKey(DrawnUi.Draw.InputKey)
+  commentId: M:DrawnUi.Controls.SkiaCarousel.OnAccessibilityKey(DrawnUi.Draw.InputKey)
+  id: OnAccessibilityKey(DrawnUi.Draw.InputKey)
+  parent: DrawnUi.Controls.SkiaCarousel
+  langs:
+  - csharp
+  - vb
+  name: OnAccessibilityKey(InputKey)
+  nameWithType: SkiaCarousel.OnAccessibilityKey(InputKey)
+  fullName: DrawnUi.Controls.SkiaCarousel.OnAccessibilityKey(DrawnUi.Draw.InputKey)
+  type: Method
+  source:
+    id: OnAccessibilityKey
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1814
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Controls
+  summary: >-
+    The arrow keys along the carousel (Left / Right, Up / Down when <xref href="DrawnUi.Controls.SkiaCarousel.IsVertical" data-throw-if-not-resolved="false"></xref>) turn it by one slide while
+
+    keyboard focus is inside it and the control in focus does not use them. Never with RespondsToGestures = false.
+  example: []
+  syntax:
+    content: public override bool OnAccessibilityKey(InputKey key)
+    parameters:
+    - id: key
+      type: DrawnUi.Draw.InputKey
+    return:
+      type: System.Boolean
+    content.vb: Public Overrides Function OnAccessibilityKey(key As InputKey) As Boolean
+  overridden: DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
+  overload: DrawnUi.Controls.SkiaCarousel.OnAccessibilityKey*
 - uid: DrawnUi.Controls.SkiaCarousel.IsAtStart
   commentId: P:DrawnUi.Controls.SkiaCarousel.IsAtStart
   id: IsAtStart
@@ -3283,8 +3367,8 @@ items:
   type: Property
   source:
     id: IsAtStart
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1775
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1843
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3308,8 +3392,8 @@ items:
   type: Property
   source:
     id: IsAtEnd
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1780
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1848
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3333,8 +3417,8 @@ items:
   type: Method
   source:
     id: OnSelectedIndexChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1785
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1853
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3361,8 +3445,8 @@ items:
   type: Field
   source:
     id: LinearSpeedMsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1819
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1884
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3384,17 +3468,15 @@ items:
   type: Property
   source:
     id: LinearSpeedMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1830
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1894
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
   summary: >-
-    How long would a whole auto-sliding take, if `Bounces` is `False`.
+    Milliseconds a whole slide takes to come when `Bounces` is `False`, the same on every screen density; a part of a
 
-    If set (&gt;0) will be used for automatic scrolls instead of using manual velocity.
-
-    For bouncing carousel
+    slide takes its share. 0 (default): the time follows the velocity. Not used when `Bounces` is `True`.
   example: []
   syntax:
     content: public double LinearSpeedMs { get; set; }
@@ -3416,8 +3498,8 @@ items:
   type: Property
   source:
     id: LastIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1838
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1902
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3441,8 +3523,8 @@ items:
   type: Field
   source:
     id: SelectedIndexProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1852
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1916
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3464,8 +3546,8 @@ items:
   type: Property
   source:
     id: SelectedIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1870
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1934
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3491,8 +3573,8 @@ items:
   type: Property
   source:
     id: ChildrenTotal
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1880
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1944
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3518,8 +3600,8 @@ items:
   type: Field
   source:
     id: ChildrenTotalProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1886
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1950
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3541,8 +3623,8 @@ items:
   type: Field
   source:
     id: IsRightToLeftProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1893
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1957
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3564,8 +3646,8 @@ items:
   type: Property
   source:
     id: IsRightToLeft
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1902
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1966
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3591,8 +3673,8 @@ items:
   type: Field
   source:
     id: SidesOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1908
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1972
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3614,8 +3696,8 @@ items:
   type: Property
   source:
     id: SidesOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1917
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1981
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3641,8 +3723,8 @@ items:
   type: Property
   source:
     id: IsUserFocused
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1936
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 2000
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3666,8 +3748,8 @@ items:
   type: Property
   source:
     id: IsUserPanning
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1937
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 2001
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3691,8 +3773,8 @@ items:
   type: Field
   source:
     id: _panningOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1943
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 2007
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3714,8 +3796,8 @@ items:
   type: Field
   source:
     id: _panningStartOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1944
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 2008
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3737,8 +3819,8 @@ items:
   type: Property
   source:
     id: VelocityAccumulator
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1947
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 2011
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -3762,12 +3844,12 @@ items:
   type: Property
   source:
     id: ReceivesHoverByDefault
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1950
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 2014
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
-  summary: Takes mouse hover by default (<xref href="DrawnUi.Draw.SkiaControl.ReceivesHover" data-throw-if-not-resolved="false"></xref>), as it always did.
+  summary: Takes mouse hover by default (<xref href="DrawnUi.Draw.SkiaControl.ReceivesHover" data-throw-if-not-resolved="false"></xref>).
   example: []
   syntax:
     content: protected override bool ReceivesHoverByDefault { get; }
@@ -3790,8 +3872,8 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1952
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 2016
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -6757,49 +6839,6 @@ references:
     name: CreateTemplatesInBackground
     href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_CreateTemplatesInBackground
   - name: (
-  - name: )
-- uid: DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect,System.Single)
-  commentId: M:DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect,System.Single)
-  parent: DrawnUi.Draw.SkiaLayout
-  isExternal: true
-  href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_MeasureAbsolute_SkiaSharp_SKRect_System_Single_
-  name: MeasureAbsolute(SKRect, float)
-  nameWithType: SkiaLayout.MeasureAbsolute(SKRect, float)
-  fullName: DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect, float)
-  nameWithType.vb: SkiaLayout.MeasureAbsolute(SKRect, Single)
-  fullName.vb: DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect, Single)
-  name.vb: MeasureAbsolute(SKRect, Single)
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect,System.Single)
-    name: MeasureAbsolute
-    href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_MeasureAbsolute_SkiaSharp_SKRect_System_Single_
-  - name: (
-  - uid: SkiaSharp.SKRect
-    name: SKRect
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
-  - name: ','
-  - name: " "
-  - uid: System.Single
-    name: float
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect,System.Single)
-    name: MeasureAbsolute
-    href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_MeasureAbsolute_SkiaSharp_SKRect_System_Single_
-  - name: (
-  - uid: SkiaSharp.SKRect
-    name: SKRect
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
-  - name: ','
-  - name: " "
-  - uid: System.Single
-    name: Single
-    isExternal: true
-    href: https://learn.microsoft.com/dotnet/api/system.single
   - name: )
 - uid: DrawnUi.Draw.SkiaLayout.lockMeasureLayout
   commentId: F:DrawnUi.Draw.SkiaLayout.lockMeasureLayout
@@ -10659,6 +10698,25 @@ references:
   name: AutoCacheProperty
   nameWithType: SkiaControl.AutoCacheProperty
   fullName: DrawnUi.Draw.SkiaControl.AutoCacheProperty
+- uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaControl.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.AutoCache
   commentId: P:DrawnUi.Draw.SkiaControl.AutoCache
   parent: DrawnUi.Draw.SkiaControl
@@ -18925,31 +18983,6 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.boolean
   - name: )
-- uid: DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
-  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
-  parent: DrawnUi.Draw.SkiaControl
-  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityKey_DrawnUi_Draw_InputKey_
-  name: OnAccessibilityKey(InputKey)
-  nameWithType: SkiaControl.OnAccessibilityKey(InputKey)
-  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
-    name: OnAccessibilityKey
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityKey_DrawnUi_Draw_InputKey_
-  - name: (
-  - uid: DrawnUi.Draw.InputKey
-    name: InputKey
-    href: DrawnUi.Draw.InputKey.html
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
-    name: OnAccessibilityKey
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityKey_DrawnUi_Draw_InputKey_
-  - name: (
-  - uid: DrawnUi.Draw.InputKey
-    name: InputKey
-    href: DrawnUi.Draw.InputKey.html
-  - name: )
 - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   parent: DrawnUi.Draw.SkiaControl
@@ -18999,6 +19032,56 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  name: GetAccessibilityText()
+  nameWithType: SkiaControl.GetAccessibilityText()
+  fullName: DrawnUi.Draw.SkiaControl.GetAccessibilityText()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText(string)
+  nameWithType: SkiaControl.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(string)
+  nameWithType.vb: SkiaControl.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
@@ -33066,6 +33149,194 @@ references:
     href: DrawnUi.Controls.SkiaCarousel.html
   - name: )
   - name: )
+- uid: DrawnUi.Controls.SkiaCarousel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaCarousel,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<SkiaCarousel>(SkiaCarousel, int, Action<SkiaCarousel, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaCarousel>(SkiaCarousel, int, Action<SkiaCarousel, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Controls.SkiaCarousel>(DrawnUi.Controls.SkiaCarousel, int, System.Action<DrawnUi.Controls.SkiaCarousel, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaCarousel)(SkiaCarousel, Integer, Action(Of SkiaCarousel, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Controls.SkiaCarousel)(DrawnUi.Controls.SkiaCarousel, Integer, System.Action(Of DrawnUi.Controls.SkiaCarousel, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of SkiaCarousel)(SkiaCarousel, Integer, Action(Of SkiaCarousel, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaCarousel,System.Int32,System.Action{DrawnUi.Controls.SkiaCarousel,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - uid: DrawnUi.Controls.SkiaCarousel
+    name: SkiaCarousel
+    href: DrawnUi.Controls.SkiaCarousel.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Controls.SkiaCarousel
+    name: SkiaCarousel
+    href: DrawnUi.Controls.SkiaCarousel.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: DrawnUi.Controls.SkiaCarousel
+    name: SkiaCarousel
+    href: DrawnUi.Controls.SkiaCarousel.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaCarousel,System.Int32,System.Action{DrawnUi.Controls.SkiaCarousel,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaCarousel
+    name: SkiaCarousel
+    href: DrawnUi.Controls.SkiaCarousel.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Controls.SkiaCarousel
+    name: SkiaCarousel
+    href: DrawnUi.Controls.SkiaCarousel.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaCarousel
+    name: SkiaCarousel
+    href: DrawnUi.Controls.SkiaCarousel.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Controls.SkiaCarousel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Controls.SkiaCarousel},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<SkiaCarousel>(SkiaCarousel, int, Action<SkiaCarousel>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaCarousel>(SkiaCarousel, int, Action<SkiaCarousel>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Controls.SkiaCarousel>(DrawnUi.Controls.SkiaCarousel, int, System.Action<DrawnUi.Controls.SkiaCarousel>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaCarousel)(SkiaCarousel, Integer, Action(Of SkiaCarousel), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Controls.SkiaCarousel)(DrawnUi.Controls.SkiaCarousel, Integer, System.Action(Of DrawnUi.Controls.SkiaCarousel), Integer)
+  name.vb: OnTapped(Of SkiaCarousel)(SkiaCarousel, Integer, Action(Of SkiaCarousel), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaCarousel,System.Int32,System.Action{DrawnUi.Controls.SkiaCarousel},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - uid: DrawnUi.Controls.SkiaCarousel
+    name: SkiaCarousel
+    href: DrawnUi.Controls.SkiaCarousel.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Controls.SkiaCarousel
+    name: SkiaCarousel
+    href: DrawnUi.Controls.SkiaCarousel.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: DrawnUi.Controls.SkiaCarousel
+    name: SkiaCarousel
+    href: DrawnUi.Controls.SkiaCarousel.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Controls.SkiaCarousel,System.Int32,System.Action{DrawnUi.Controls.SkiaCarousel},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaCarousel
+    name: SkiaCarousel
+    href: DrawnUi.Controls.SkiaCarousel.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Controls.SkiaCarousel
+    name: SkiaCarousel
+    href: DrawnUi.Controls.SkiaCarousel.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Controls.SkiaCarousel
+    name: SkiaCarousel
+    href: DrawnUi.Controls.SkiaCarousel.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Controls.SkiaCarousel.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   parent: DrawnUi.Draw.FluentExtensions
@@ -41545,6 +41816,168 @@ references:
   - name: T
   - name: )
   - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<T>(T, int, Action<T>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   isExternal: true
@@ -46555,12 +46988,86 @@ references:
   name: IsVertical
   nameWithType: SkiaCarousel.IsVertical
   fullName: DrawnUi.Controls.SkiaCarousel.IsVertical
+- uid: DrawnUi.Controls.SkiaCarousel.DynamicSize
+  commentId: P:DrawnUi.Controls.SkiaCarousel.DynamicSize
+  parent: DrawnUi.Controls.SkiaCarousel
+  href: DrawnUi.Controls.SkiaCarousel.html#DrawnUi_Controls_SkiaCarousel_DynamicSize
+  name: DynamicSize
+  nameWithType: SkiaCarousel.DynamicSize
+  fullName: DrawnUi.Controls.SkiaCarousel.DynamicSize
 - uid: DrawnUi.Controls.SkiaCarousel.ApplyDynamicSize*
   commentId: Overload:DrawnUi.Controls.SkiaCarousel.ApplyDynamicSize
   href: DrawnUi.Controls.SkiaCarousel.html#DrawnUi_Controls_SkiaCarousel_ApplyDynamicSize_System_Int32_
   name: ApplyDynamicSize
   nameWithType: SkiaCarousel.ApplyDynamicSize
   fullName: DrawnUi.Controls.SkiaCarousel.ApplyDynamicSize
+- uid: DrawnUi.Controls.SkiaCarousel
+  commentId: T:DrawnUi.Controls.SkiaCarousel
+  parent: DrawnUi.Controls
+  href: DrawnUi.Controls.SkiaCarousel.html
+  name: SkiaCarousel
+  nameWithType: SkiaCarousel
+  fullName: DrawnUi.Controls.SkiaCarousel
+- uid: DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect,System.Single)
+  commentId: M:DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect,System.Single)
+  parent: DrawnUi.Draw.SkiaLayout
+  isExternal: true
+  href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_MeasureAbsolute_SkiaSharp_SKRect_System_Single_
+  name: MeasureAbsolute(SKRect, float)
+  nameWithType: SkiaLayout.MeasureAbsolute(SKRect, float)
+  fullName: DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect, float)
+  nameWithType.vb: SkiaLayout.MeasureAbsolute(SKRect, Single)
+  fullName.vb: DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect, Single)
+  name.vb: MeasureAbsolute(SKRect, Single)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect,System.Single)
+    name: MeasureAbsolute
+    href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_MeasureAbsolute_SkiaSharp_SKRect_System_Single_
+  - name: (
+  - uid: SkiaSharp.SKRect
+    name: SKRect
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: float
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaLayout.MeasureAbsolute(SkiaSharp.SKRect,System.Single)
+    name: MeasureAbsolute
+    href: DrawnUi.Draw.SkiaLayout.html#DrawnUi_Draw_SkiaLayout_MeasureAbsolute_SkiaSharp_SKRect_System_Single_
+  - name: (
+  - uid: SkiaSharp.SKRect
+    name: SKRect
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/skiasharp.skrect
+  - name: ','
+  - name: " "
+  - uid: System.Single
+    name: Single
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.single
+  - name: )
+- uid: DrawnUi.Controls.SkiaCarousel.MeasureAbsolute*
+  commentId: Overload:DrawnUi.Controls.SkiaCarousel.MeasureAbsolute
+  href: DrawnUi.Controls.SkiaCarousel.html#DrawnUi_Controls_SkiaCarousel_MeasureAbsolute_SkiaSharp_SKRect_System_Single_
+  name: MeasureAbsolute
+  nameWithType: SkiaCarousel.MeasureAbsolute
+  fullName: DrawnUi.Controls.SkiaCarousel.MeasureAbsolute
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
 - uid: DrawnUi.Controls.SkiaCarousel.SafeIndex*
   commentId: Overload:DrawnUi.Controls.SkiaCarousel.SafeIndex
   href: DrawnUi.Controls.SkiaCarousel.html#DrawnUi_Controls_SkiaCarousel_SafeIndex
@@ -46599,19 +47106,57 @@ references:
   name: ScrollTo
   nameWithType: SkiaCarousel.ScrollTo
   fullName: DrawnUi.Controls.SkiaCarousel.ScrollTo
-- uid: DrawnUi.Controls.SkiaCarousel
-  commentId: T:DrawnUi.Controls.SkiaCarousel
-  parent: DrawnUi.Controls
-  href: DrawnUi.Controls.SkiaCarousel.html
-  name: SkiaCarousel
-  nameWithType: SkiaCarousel
-  fullName: DrawnUi.Controls.SkiaCarousel
 - uid: DrawnUi.Controls.SkiaCarousel.GoPrev*
   commentId: Overload:DrawnUi.Controls.SkiaCarousel.GoPrev
   href: DrawnUi.Controls.SkiaCarousel.html#DrawnUi_Controls_SkiaCarousel_GoPrev
   name: GoPrev
   nameWithType: SkiaCarousel.GoPrev
   fullName: DrawnUi.Controls.SkiaCarousel.GoPrev
+- uid: DrawnUi.Controls.SkiaCarousel.IsVertical
+  commentId: P:DrawnUi.Controls.SkiaCarousel.IsVertical
+  parent: DrawnUi.Controls.SkiaCarousel
+  href: DrawnUi.Controls.SkiaCarousel.html#DrawnUi_Controls_SkiaCarousel_IsVertical
+  name: IsVertical
+  nameWithType: SkiaCarousel.IsVertical
+  fullName: DrawnUi.Controls.SkiaCarousel.IsVertical
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityKey_DrawnUi_Draw_InputKey_
+  name: OnAccessibilityKey(InputKey)
+  nameWithType: SkiaControl.OnAccessibilityKey(InputKey)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
+    name: OnAccessibilityKey
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityKey_DrawnUi_Draw_InputKey_
+  - name: (
+  - uid: DrawnUi.Draw.InputKey
+    name: InputKey
+    href: DrawnUi.Draw.InputKey.html
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
+    name: OnAccessibilityKey
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityKey_DrawnUi_Draw_InputKey_
+  - name: (
+  - uid: DrawnUi.Draw.InputKey
+    name: InputKey
+    href: DrawnUi.Draw.InputKey.html
+  - name: )
+- uid: DrawnUi.Controls.SkiaCarousel.OnAccessibilityKey*
+  commentId: Overload:DrawnUi.Controls.SkiaCarousel.OnAccessibilityKey
+  href: DrawnUi.Controls.SkiaCarousel.html#DrawnUi_Controls_SkiaCarousel_OnAccessibilityKey_DrawnUi_Draw_InputKey_
+  name: OnAccessibilityKey
+  nameWithType: SkiaCarousel.OnAccessibilityKey
+  fullName: DrawnUi.Controls.SkiaCarousel.OnAccessibilityKey
+- uid: DrawnUi.Draw.InputKey
+  commentId: T:DrawnUi.Draw.InputKey
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.InputKey.html
+  name: InputKey
+  nameWithType: InputKey
+  fullName: DrawnUi.Draw.InputKey
 - uid: DrawnUi.Controls.SkiaCarousel.IsAtStart*
   commentId: Overload:DrawnUi.Controls.SkiaCarousel.IsAtStart
   href: DrawnUi.Controls.SkiaCarousel.html#DrawnUi_Controls_SkiaCarousel_IsAtStart

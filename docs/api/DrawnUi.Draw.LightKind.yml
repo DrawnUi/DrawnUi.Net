@@ -18,7 +18,7 @@ items:
   type: Enum
   source:
     id: LightKind
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Lights\Lights.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -43,7 +43,7 @@ items:
   type: Field
   source:
     id: Directional
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Lights\Lights.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -67,7 +67,7 @@ items:
   type: Field
   source:
     id: Point
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Lights\Lights.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -91,7 +91,7 @@ items:
   type: Field
   source:
     id: Spot
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Lights\Lights.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -117,7 +117,7 @@ items:
   type: Field
   source:
     id: Sky
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Lights\Lights.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Lights\Lights.cs
     startLine: 16
   assemblies:
   - DrawnUi.Maui

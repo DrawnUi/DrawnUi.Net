@@ -16,8 +16,8 @@ items:
   type: Class
   source:
     id: SnapPoint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1492
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1506
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -49,8 +49,8 @@ items:
   type: Property
   source:
     id: Id
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1494
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1508
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls
@@ -74,8 +74,8 @@ items:
   type: Property
   source:
     id: Location
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
-    startLine: 1495
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Layouts\SkiaCarousel.cs
+    startLine: 1509
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Controls

@@ -265,6 +265,7 @@ references:
   fullName: DrawnUi.Views.SurfacePool
 - uid: DrawnUi.Views.AccessibilityNode
   commentId: T:DrawnUi.Views.AccessibilityNode
+  parent: DrawnUi.Views
   href: DrawnUi.Views.AccessibilityNode.html
   name: AccessibilityNode
   nameWithType: AccessibilityNode

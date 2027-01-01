@@ -23,6 +23,7 @@ items:
   - DrawnUi.Draw.SkiaShaderEffect.CreateSnapshot(DrawnUi.Draw.SkiaDrawingContext,SkiaSharp.SKRect)
   - DrawnUi.Draw.SkiaShaderEffect.CreateTexturesUniforms(DrawnUi.Draw.SkiaDrawingContext,SkiaSharp.SKRect,SkiaSharp.SKShader)
   - DrawnUi.Draw.SkiaShaderEffect.CreateUniforms(SkiaSharp.SKRect)
+  - DrawnUi.Draw.SkiaShaderEffect.Dettach
   - DrawnUi.Draw.SkiaShaderEffect.Engine
   - DrawnUi.Draw.SkiaShaderEffect.Equals(DrawnUi.Draw.SkiaShaderEffect)
   - DrawnUi.Draw.SkiaShaderEffect.Equals(System.Object)
@@ -83,8 +84,8 @@ items:
   type: Class
   source:
     id: SkiaShaderEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 7
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 6
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -116,7 +117,6 @@ items:
   - DrawnUi.Draw.SkiaEffect.Parent
   - DrawnUi.Draw.SkiaEffect.Tag
   - DrawnUi.Draw.SkiaEffect.Attach(DrawnUi.Draw.SkiaControl)
-  - DrawnUi.Draw.SkiaEffect.Dettach
   - DrawnUi.Draw.SkiaEffect.Dispose
   - DrawnUi.Draw.SkiaEffect.Update
   - DrawnUi.Draw.SkiaEffect.GetEffectMargin(System.Single)
@@ -166,8 +166,8 @@ items:
   type: Property
   source:
     id: Engine
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 13
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 12
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -196,8 +196,8 @@ items:
   type: Property
   source:
     id: CompiledShader
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 18
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 17
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -223,8 +223,8 @@ items:
   type: Method
   source:
     id: CreateEngine
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 23
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 22
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -249,8 +249,8 @@ items:
   type: Method
   source:
     id: GetEngine
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 32
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 31
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -273,8 +273,8 @@ items:
   type: Method
   source:
     id: CompareTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 40
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 39
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -316,8 +316,8 @@ items:
   type: Method
   source:
     id: CompareTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 55
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 54
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -352,8 +352,8 @@ items:
   type: Method
   source:
     id: Equals
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 142
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 141
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -385,8 +385,8 @@ items:
   type: Method
   source:
     id: Equals
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 150
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 149
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -420,8 +420,8 @@ items:
   type: Method
   source:
     id: GetHashCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 155
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 154
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -448,8 +448,8 @@ items:
   type: Operator
   source:
     id: op_Equality
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 177
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 176
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -480,8 +480,8 @@ items:
   type: Operator
   source:
     id: op_Inequality
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 182
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 181
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -512,8 +512,8 @@ items:
   type: Property
   source:
     id: UseBackground
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 201
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 200
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -541,8 +541,8 @@ items:
   type: Property
   source:
     id: AquiredBackground
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 204
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 203
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -570,8 +570,8 @@ items:
   type: Method
   source:
     id: ReleaseFrozenSnapshot
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 210
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 209
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -592,8 +592,8 @@ items:
   type: Field
   source:
     id: UseContextProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 228
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 227
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -615,8 +615,8 @@ items:
   type: Property
   source:
     id: UseContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 237
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 236
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -642,8 +642,8 @@ items:
   type: Field
   source:
     id: AutoCreateInputTextureProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 243
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 242
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -665,8 +665,8 @@ items:
   type: Property
   source:
     id: AutoCreateInputTexture
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 254
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 253
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -695,8 +695,8 @@ items:
   type: Field
   source:
     id: ShouldInvalidateParentCacheProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 262
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 261
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -718,8 +718,8 @@ items:
   type: Property
   source:
     id: ShouldInvalidateParentCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 276
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 275
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -756,8 +756,8 @@ items:
   type: Method
   source:
     id: UpdateUniforms
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 287
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 286
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -785,8 +785,8 @@ items:
   type: Property
   source:
     id: BlendMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 303
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 302
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -815,8 +815,8 @@ items:
   type: Method
   source:
     id: Flush
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 307
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 306
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -840,8 +840,8 @@ items:
   type: Method
   source:
     id: CreateSnapshot
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 322
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 321
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -871,8 +871,8 @@ items:
   type: Method
   source:
     id: GetPrimaryTexture
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 349
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 348
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -909,8 +909,8 @@ items:
   type: Property
   source:
     id: ControlArea
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 396
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 399
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -941,8 +941,8 @@ items:
   type: Method
   source:
     id: ControlAreaOr
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 399
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 402
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -970,8 +970,8 @@ items:
   type: Method
   source:
     id: ParentCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 403
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 406
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -999,8 +999,8 @@ items:
   type: Method
   source:
     id: CacheAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 410
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 413
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1035,8 +1035,8 @@ items:
   type: Method
   source:
     id: SyncEngineState
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 434
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 437
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1064,8 +1064,8 @@ items:
   type: Method
   source:
     id: Render
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 450
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 453
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1093,8 +1093,8 @@ items:
   type: Method
   source:
     id: ShouldDisposePreviousTexture
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 496
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 499
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1125,8 +1125,8 @@ items:
   type: Method
   source:
     id: CreateShader
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 507
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 510
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1156,8 +1156,8 @@ items:
   type: Property
   source:
     id: NeedApply
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 583
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 586
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1185,8 +1185,8 @@ items:
   type: Property
   source:
     id: TimeSeconds
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 591
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 594
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1212,8 +1212,8 @@ items:
   type: Property
   source:
     id: ShaderTimeOriginNanos
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 601
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 604
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1246,8 +1246,8 @@ items:
   type: Method
   source:
     id: GetShaderTime
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 613
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 616
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1281,8 +1281,8 @@ items:
   type: Property
   source:
     id: MouseCurrent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 624
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 627
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1308,8 +1308,8 @@ items:
   type: Property
   source:
     id: MouseInitial
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 629
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 632
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1335,8 +1335,8 @@ items:
   type: Property
   source:
     id: Uniforms
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 638
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 641
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1371,8 +1371,8 @@ items:
   type: Method
   source:
     id: SetUniform
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 641
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 644
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1405,8 +1405,8 @@ items:
   type: Method
   source:
     id: SetUniform
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 645
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 648
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1441,8 +1441,8 @@ items:
   type: Method
   source:
     id: SetUniform
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 649
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 652
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1479,8 +1479,8 @@ items:
   type: Method
   source:
     id: SetUniform
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 653
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 656
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1519,8 +1519,8 @@ items:
   type: Method
   source:
     id: SetUniform
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 657
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 660
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1553,8 +1553,8 @@ items:
   type: Method
   source:
     id: CreateUniforms
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 671
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 674
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1585,8 +1585,8 @@ items:
   type: Method
   source:
     id: CreateTexturesUniforms
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 721
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 724
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1618,8 +1618,8 @@ items:
   type: Field
   source:
     id: _template
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 733
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 736
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1641,8 +1641,8 @@ items:
   type: Field
   source:
     id: _templatePlacehodler
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 734
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 737
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1664,8 +1664,8 @@ items:
   type: Property
   source:
     id: LoadedCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 736
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 739
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1689,8 +1689,8 @@ items:
   type: Method
   source:
     id: CompileShader
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 741
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 744
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1713,8 +1713,8 @@ items:
   type: Event
   source:
     id: OnCompilationError
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 784
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 787
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1736,8 +1736,8 @@ items:
   type: Method
   source:
     id: SendError
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 786
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 789
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1764,8 +1764,8 @@ items:
   type: Method
   source:
     id: CompileShader
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 795
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 798
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1796,8 +1796,8 @@ items:
   type: Method
   source:
     id: ApplyShaderSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 821
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 824
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1818,8 +1818,8 @@ items:
   type: Method
   source:
     id: NeedChangeSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 837
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 840
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1850,8 +1850,8 @@ items:
   type: Field
   source:
     id: ShaderCodeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 847
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 850
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1873,8 +1873,8 @@ items:
   type: Property
   source:
     id: ShaderCode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 855
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 858
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1900,8 +1900,8 @@ items:
   type: Field
   source:
     id: ShaderSourceProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 861
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 864
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1923,8 +1923,8 @@ items:
   type: Property
   source:
     id: ShaderSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 869
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 872
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1950,8 +1950,8 @@ items:
   type: Field
   source:
     id: ShaderTemplateProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 875
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 878
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1973,8 +1973,8 @@ items:
   type: Property
   source:
     id: ShaderTemplate
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 880
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 883
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -1998,8 +1998,8 @@ items:
   type: Field
   source:
     id: FilterModeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 886
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 889
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2021,8 +2021,8 @@ items:
   type: Field
   source:
     id: MipmapModeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 893
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 896
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2044,8 +2044,8 @@ items:
   type: Property
   source:
     id: FilterMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 900
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 903
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2069,8 +2069,8 @@ items:
   type: Property
   source:
     id: MipmapMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 906
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 909
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2094,8 +2094,8 @@ items:
   type: Field
   source:
     id: TileModeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 912
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 915
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2117,8 +2117,8 @@ items:
   type: Property
   source:
     id: TileMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 920
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 923
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2131,6 +2131,36 @@ items:
       type: SkiaSharp.SKShaderTileMode
     content.vb: Public Property TileMode As SKShaderTileMode
   overload: DrawnUi.Draw.SkiaShaderEffect.TileMode*
+- uid: DrawnUi.Draw.SkiaShaderEffect.Dettach
+  commentId: M:DrawnUi.Draw.SkiaShaderEffect.Dettach
+  id: Dettach
+  parent: DrawnUi.Draw.SkiaShaderEffect
+  langs:
+  - csharp
+  - vb
+  name: Dettach()
+  nameWithType: SkiaShaderEffect.Dettach()
+  fullName: DrawnUi.Draw.SkiaShaderEffect.Dettach()
+  type: Method
+  source:
+    id: Dettach
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 935
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    The engine keeps the last picture it read, a GPU texture on a GPU canvas. It goes with the control: released on
+
+    the drawing thread, never by the garbage collector, whose thread must not touch the GPU context.
+  example: []
+  syntax:
+    content: public override void Dettach()
+    content.vb: Public Overrides Sub Dettach()
+  overridden: DrawnUi.Draw.SkiaEffect.Dettach
+  overload: DrawnUi.Draw.SkiaShaderEffect.Dettach*
+  implements:
+  - DrawnUi.Draw.ISkiaEffect.Dettach
 - uid: DrawnUi.Draw.SkiaShaderEffect.OnDisposing
   commentId: M:DrawnUi.Draw.SkiaShaderEffect.OnDisposing
   id: OnDisposing
@@ -2144,8 +2174,8 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
-    startLine: 928
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\SkiaShaderEffect.cs
+    startLine: 962
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2360,25 +2390,6 @@ references:
   - uid: DrawnUi.Draw.SkiaControl
     name: SkiaControl
     href: DrawnUi.Draw.SkiaControl.html
-  - name: )
-- uid: DrawnUi.Draw.SkiaEffect.Dettach
-  commentId: M:DrawnUi.Draw.SkiaEffect.Dettach
-  parent: DrawnUi.Draw.SkiaEffect
-  href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
-  name: Dettach()
-  nameWithType: SkiaEffect.Dettach()
-  fullName: DrawnUi.Draw.SkiaEffect.Dettach()
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaEffect.Dettach
-    name: Dettach
-    href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaEffect.Dettach
-    name: Dettach
-    href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
-  - name: (
   - name: )
 - uid: DrawnUi.Draw.SkiaEffect.Dispose
   commentId: M:DrawnUi.Draw.SkiaEffect.Dispose
@@ -5300,6 +5311,50 @@ references:
   name: SKShaderTileMode
   nameWithType: SKShaderTileMode
   fullName: SkiaSharp.SKShaderTileMode
+- uid: DrawnUi.Draw.SkiaEffect.Dettach
+  commentId: M:DrawnUi.Draw.SkiaEffect.Dettach
+  parent: DrawnUi.Draw.SkiaEffect
+  href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
+  name: Dettach()
+  nameWithType: SkiaEffect.Dettach()
+  fullName: DrawnUi.Draw.SkiaEffect.Dettach()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaEffect.Dettach
+    name: Dettach
+    href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaEffect.Dettach
+    name: Dettach
+    href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaShaderEffect.Dettach*
+  commentId: Overload:DrawnUi.Draw.SkiaShaderEffect.Dettach
+  href: DrawnUi.Draw.SkiaShaderEffect.html#DrawnUi_Draw_SkiaShaderEffect_Dettach
+  name: Dettach
+  nameWithType: SkiaShaderEffect.Dettach
+  fullName: DrawnUi.Draw.SkiaShaderEffect.Dettach
+- uid: DrawnUi.Draw.ISkiaEffect.Dettach
+  commentId: M:DrawnUi.Draw.ISkiaEffect.Dettach
+  parent: DrawnUi.Draw.ISkiaEffect
+  href: DrawnUi.Draw.ISkiaEffect.html#DrawnUi_Draw_ISkiaEffect_Dettach
+  name: Dettach()
+  nameWithType: ISkiaEffect.Dettach()
+  fullName: DrawnUi.Draw.ISkiaEffect.Dettach()
+  spec.csharp:
+  - uid: DrawnUi.Draw.ISkiaEffect.Dettach
+    name: Dettach
+    href: DrawnUi.Draw.ISkiaEffect.html#DrawnUi_Draw_ISkiaEffect_Dettach
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.ISkiaEffect.Dettach
+    name: Dettach
+    href: DrawnUi.Draw.ISkiaEffect.html#DrawnUi_Draw_ISkiaEffect_Dettach
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaEffect.OnDisposing
   commentId: M:DrawnUi.Draw.SkiaEffect.OnDisposing
   parent: DrawnUi.Draw.SkiaEffect

@@ -24,8 +24,8 @@ items:
   type: Enum
   source:
     id: ContextArguments
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
-    startLine: 190
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 192
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -47,8 +47,8 @@ items:
   type: Field
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
-    startLine: 192
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 194
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -69,8 +69,8 @@ items:
   type: Field
   source:
     id: Scale
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
-    startLine: 193
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 195
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -91,8 +91,8 @@ items:
   type: Field
   source:
     id: Rect
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
-    startLine: 194
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 196
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -113,8 +113,8 @@ items:
   type: Field
   source:
     id: Viewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
-    startLine: 195
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 197
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -135,8 +135,8 @@ items:
   type: Field
   source:
     id: Plane
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
-    startLine: 196
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 198
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -157,8 +157,8 @@ items:
   type: Field
   source:
     id: PlaneViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
-    startLine: 197
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 199
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -179,8 +179,8 @@ items:
   type: Field
   source:
     id: ShapePaint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
-    startLine: 198
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 200
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -201,8 +201,8 @@ items:
   type: Field
   source:
     id: Offset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
-    startLine: 199
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 201
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -223,8 +223,8 @@ items:
   type: Field
   source:
     id: Measure
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
-    startLine: 200
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 202
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -245,8 +245,8 @@ items:
   type: Field
   source:
     id: Custom
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
-    startLine: 201
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Models\DrawingContext.cs
+    startLine: 203
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw

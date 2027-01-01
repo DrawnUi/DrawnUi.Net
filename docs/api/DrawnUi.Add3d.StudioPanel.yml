@@ -1,0 +1,847 @@
+### YamlMime:ManagedReference
+items:
+- uid: DrawnUi.Add3d.StudioPanel
+  commentId: T:DrawnUi.Add3d.StudioPanel
+  id: StudioPanel
+  parent: DrawnUi.Add3d
+  children:
+  - DrawnUi.Add3d.StudioPanel.#ctor(System.Single,System.Single,System.Single,System.Single,System.Numerics.Vector3,System.Single,System.Single)
+  - DrawnUi.Add3d.StudioPanel.Elevation
+  - DrawnUi.Add3d.StudioPanel.Feather
+  - DrawnUi.Add3d.StudioPanel.Height
+  - DrawnUi.Add3d.StudioPanel.Longitude
+  - DrawnUi.Add3d.StudioPanel.Radiance
+  - DrawnUi.Add3d.StudioPanel.Roll
+  - DrawnUi.Add3d.StudioPanel.Width
+  langs:
+  - csharp
+  - vb
+  name: StudioPanel
+  nameWithType: StudioPanel
+  fullName: DrawnUi.Add3d.StudioPanel
+  type: Struct
+  source:
+    id: StudioPanel
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    startLine: 25
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    A rectangular studio light (a soft box, a light strip) painted into an HDR panorama while it is read
+
+    (<xref href="DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte%5b%5d%2cSystem.Int32%2cSystem.Collections.Generic.IReadOnlyList%7bDrawnUi.Add3d.StudioPanel%7d)" data-throw-if-not-resolved="false"></xref>): polished parts mirror it and it lights the rest.
+  example: []
+  syntax:
+    content: 'public readonly record struct StudioPanel : IEquatable<StudioPanel>'
+    content.vb: Public Structure StudioPanel Implements IEquatable(Of StudioPanel)
+  implements:
+  - System.IEquatable{DrawnUi.Add3d.StudioPanel}
+  inheritedMembers:
+  - System.ValueType.Equals(System.Object)
+  - System.ValueType.GetHashCode
+  - System.ValueType.ToString
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  extensionMethods:
+  - System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+- uid: DrawnUi.Add3d.StudioPanel.#ctor(System.Single,System.Single,System.Single,System.Single,System.Numerics.Vector3,System.Single,System.Single)
+  commentId: M:DrawnUi.Add3d.StudioPanel.#ctor(System.Single,System.Single,System.Single,System.Single,System.Numerics.Vector3,System.Single,System.Single)
+  id: '#ctor(System.Single,System.Single,System.Single,System.Single,System.Numerics.Vector3,System.Single,System.Single)'
+  parent: DrawnUi.Add3d.StudioPanel
+  langs:
+  - csharp
+  - vb
+  name: StudioPanel(float, float, float, float, Vector3, float, float)
+  nameWithType: StudioPanel.StudioPanel(float, float, float, float, Vector3, float, float)
+  fullName: DrawnUi.Add3d.StudioPanel.StudioPanel(float, float, float, float, System.Numerics.Vector3, float, float)
+  type: Constructor
+  source:
+    id: .ctor
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    startLine: 25
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    A rectangular studio light (a soft box, a light strip) painted into an HDR panorama while it is read
+
+    (<xref href="DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte%5b%5d%2cSystem.Int32%2cSystem.Collections.Generic.IReadOnlyList%7bDrawnUi.Add3d.StudioPanel%7d)" data-throw-if-not-resolved="false"></xref>): polished parts mirror it and it lights the rest.
+  example: []
+  syntax:
+    content: public StudioPanel(float Longitude, float Elevation, float Width, float Height, Vector3 Radiance, float Roll = 0, float Feather = 1)
+    parameters:
+    - id: Longitude
+      type: System.Single
+      description: 'Its center around the up axis, degrees: 0 on +X, 90 on +Z.'
+    - id: Elevation
+      type: System.Single
+      description: 'Its center above the horizon, degrees: 90 straight up.'
+    - id: Width
+      type: System.Single
+      description: Its width as seen from the middle, degrees, before <code class="paramref">Roll</code>.
+    - id: Height
+      type: System.Single
+      description: Its height as seen from the middle, degrees, before <code class="paramref">Roll</code>.
+    - id: Radiance
+      type: System.Numerics.Vector3
+      description: Its light, linear RGB, added to the panorama's; 1 = white, more = brighter than white.
+    - id: Roll
+      type: System.Single
+      description: Its turn in its own plane, degrees.
+    - id: Feather
+      type: System.Single
+      description: How wide its edge fades, degrees.
+    content.vb: Public Sub New(Longitude As Single, Elevation As Single, Width As Single, Height As Single, Radiance As Vector3, Roll As Single = 0, Feather As Single = 1)
+  overload: DrawnUi.Add3d.StudioPanel.#ctor*
+  nameWithType.vb: StudioPanel.New(Single, Single, Single, Single, Vector3, Single, Single)
+  fullName.vb: DrawnUi.Add3d.StudioPanel.New(Single, Single, Single, Single, System.Numerics.Vector3, Single, Single)
+  name.vb: New(Single, Single, Single, Single, Vector3, Single, Single)
+- uid: DrawnUi.Add3d.StudioPanel.Longitude
+  commentId: P:DrawnUi.Add3d.StudioPanel.Longitude
+  id: Longitude
+  parent: DrawnUi.Add3d.StudioPanel
+  langs:
+  - csharp
+  - vb
+  name: Longitude
+  nameWithType: StudioPanel.Longitude
+  fullName: DrawnUi.Add3d.StudioPanel.Longitude
+  type: Property
+  source:
+    id: Longitude
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    startLine: 25
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: 'Its center around the up axis, degrees: 0 on +X, 90 on +Z.'
+  example: []
+  syntax:
+    content: public float Longitude { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Longitude As Single
+  overload: DrawnUi.Add3d.StudioPanel.Longitude*
+- uid: DrawnUi.Add3d.StudioPanel.Elevation
+  commentId: P:DrawnUi.Add3d.StudioPanel.Elevation
+  id: Elevation
+  parent: DrawnUi.Add3d.StudioPanel
+  langs:
+  - csharp
+  - vb
+  name: Elevation
+  nameWithType: StudioPanel.Elevation
+  fullName: DrawnUi.Add3d.StudioPanel.Elevation
+  type: Property
+  source:
+    id: Elevation
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    startLine: 25
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: 'Its center above the horizon, degrees: 90 straight up.'
+  example: []
+  syntax:
+    content: public float Elevation { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Elevation As Single
+  overload: DrawnUi.Add3d.StudioPanel.Elevation*
+- uid: DrawnUi.Add3d.StudioPanel.Width
+  commentId: P:DrawnUi.Add3d.StudioPanel.Width
+  id: Width
+  parent: DrawnUi.Add3d.StudioPanel
+  langs:
+  - csharp
+  - vb
+  name: Width
+  nameWithType: StudioPanel.Width
+  fullName: DrawnUi.Add3d.StudioPanel.Width
+  type: Property
+  source:
+    id: Width
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    startLine: 25
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Its width as seen from the middle, degrees, before <code class="paramref">Roll</code>.
+  example: []
+  syntax:
+    content: public float Width { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Width As Single
+  overload: DrawnUi.Add3d.StudioPanel.Width*
+- uid: DrawnUi.Add3d.StudioPanel.Height
+  commentId: P:DrawnUi.Add3d.StudioPanel.Height
+  id: Height
+  parent: DrawnUi.Add3d.StudioPanel
+  langs:
+  - csharp
+  - vb
+  name: Height
+  nameWithType: StudioPanel.Height
+  fullName: DrawnUi.Add3d.StudioPanel.Height
+  type: Property
+  source:
+    id: Height
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    startLine: 25
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Its height as seen from the middle, degrees, before <code class="paramref">Roll</code>.
+  example: []
+  syntax:
+    content: public float Height { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Height As Single
+  overload: DrawnUi.Add3d.StudioPanel.Height*
+- uid: DrawnUi.Add3d.StudioPanel.Radiance
+  commentId: P:DrawnUi.Add3d.StudioPanel.Radiance
+  id: Radiance
+  parent: DrawnUi.Add3d.StudioPanel
+  langs:
+  - csharp
+  - vb
+  name: Radiance
+  nameWithType: StudioPanel.Radiance
+  fullName: DrawnUi.Add3d.StudioPanel.Radiance
+  type: Property
+  source:
+    id: Radiance
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    startLine: 25
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Its light, linear RGB, added to the panorama's; 1 = white, more = brighter than white.
+  example: []
+  syntax:
+    content: public Vector3 Radiance { get; init; }
+    parameters: []
+    return:
+      type: System.Numerics.Vector3
+    content.vb: Public Property Radiance As Vector3
+  overload: DrawnUi.Add3d.StudioPanel.Radiance*
+- uid: DrawnUi.Add3d.StudioPanel.Roll
+  commentId: P:DrawnUi.Add3d.StudioPanel.Roll
+  id: Roll
+  parent: DrawnUi.Add3d.StudioPanel
+  langs:
+  - csharp
+  - vb
+  name: Roll
+  nameWithType: StudioPanel.Roll
+  fullName: DrawnUi.Add3d.StudioPanel.Roll
+  type: Property
+  source:
+    id: Roll
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    startLine: 25
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: Its turn in its own plane, degrees.
+  example: []
+  syntax:
+    content: public float Roll { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Roll As Single
+  overload: DrawnUi.Add3d.StudioPanel.Roll*
+- uid: DrawnUi.Add3d.StudioPanel.Feather
+  commentId: P:DrawnUi.Add3d.StudioPanel.Feather
+  id: Feather
+  parent: DrawnUi.Add3d.StudioPanel
+  langs:
+  - csharp
+  - vb
+  name: Feather
+  nameWithType: StudioPanel.Feather
+  fullName: DrawnUi.Add3d.StudioPanel.Feather
+  type: Property
+  source:
+    id: Feather
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    startLine: 25
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: How wide its edge fades, degrees.
+  example: []
+  syntax:
+    content: public float Feather { get; init; }
+    parameters: []
+    return:
+      type: System.Single
+    content.vb: Public Property Feather As Single
+  overload: DrawnUi.Add3d.StudioPanel.Feather*
+references:
+- uid: DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte[],System.Int32,System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.StudioPanel})
+  commentId: M:DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte[],System.Int32,System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.StudioPanel})
+  isExternal: true
+  href: DrawnUi.Add3d.EnvironmentImage.html#DrawnUi_Add3d_EnvironmentImage_FromHdr_System_Byte___System_Int32_System_Collections_Generic_IReadOnlyList_DrawnUi_Add3d_StudioPanel__
+  name: FromHdr(byte[], int, IReadOnlyList<StudioPanel>)
+  nameWithType: EnvironmentImage.FromHdr(byte[], int, IReadOnlyList<StudioPanel>)
+  fullName: DrawnUi.Add3d.EnvironmentImage.FromHdr(byte[], int, System.Collections.Generic.IReadOnlyList<DrawnUi.Add3d.StudioPanel>)
+  nameWithType.vb: EnvironmentImage.FromHdr(Byte(), Integer, IReadOnlyList(Of StudioPanel))
+  fullName.vb: DrawnUi.Add3d.EnvironmentImage.FromHdr(Byte(), Integer, System.Collections.Generic.IReadOnlyList(Of DrawnUi.Add3d.StudioPanel))
+  name.vb: FromHdr(Byte(), Integer, IReadOnlyList(Of StudioPanel))
+  spec.csharp:
+  - uid: DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte[],System.Int32,System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.StudioPanel})
+    name: FromHdr
+    href: DrawnUi.Add3d.EnvironmentImage.html#DrawnUi_Add3d_EnvironmentImage_FromHdr_System_Byte___System_Int32_System_Collections_Generic_IReadOnlyList_DrawnUi_Add3d_StudioPanel__
+  - name: (
+  - uid: System.Byte
+    name: byte
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.byte
+  - name: '['
+  - name: ']'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: DrawnUi.Add3d.StudioPanel
+    name: StudioPanel
+    href: DrawnUi.Add3d.StudioPanel.html
+  - name: '>'
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte[],System.Int32,System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.StudioPanel})
+    name: FromHdr
+    href: DrawnUi.Add3d.EnvironmentImage.html#DrawnUi_Add3d_EnvironmentImage_FromHdr_System_Byte___System_Int32_System_Collections_Generic_IReadOnlyList_DrawnUi_Add3d_StudioPanel__
+  - name: (
+  - uid: System.Byte
+    name: Byte
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.byte
+  - name: (
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Add3d.StudioPanel
+    name: StudioPanel
+    href: DrawnUi.Add3d.StudioPanel.html
+  - name: )
+  - name: )
+- uid: DrawnUi.Add3d
+  commentId: N:DrawnUi.Add3d
+  href: DrawnUi.html
+  name: DrawnUi.Add3d
+  nameWithType: DrawnUi.Add3d
+  fullName: DrawnUi.Add3d
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Add3d
+    name: Add3d
+    href: DrawnUi.Add3d.html
+- uid: System.IEquatable{DrawnUi.Add3d.StudioPanel}
+  commentId: T:System.IEquatable{DrawnUi.Add3d.StudioPanel}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<StudioPanel>
+  nameWithType: IEquatable<StudioPanel>
+  fullName: System.IEquatable<DrawnUi.Add3d.StudioPanel>
+  nameWithType.vb: IEquatable(Of StudioPanel)
+  fullName.vb: System.IEquatable(Of DrawnUi.Add3d.StudioPanel)
+  name.vb: IEquatable(Of StudioPanel)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: DrawnUi.Add3d.StudioPanel
+    name: StudioPanel
+    href: DrawnUi.Add3d.StudioPanel.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Add3d.StudioPanel
+    name: StudioPanel
+    href: DrawnUi.Add3d.StudioPanel.html
+  - name: )
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.DrawnUi.Extensions.InternalExtensions.FromPlatform
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  parent: DrawnUi.Extensions.InternalExtensions
+  definition: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  commentId: M:DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+  isExternal: true
+  href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  name: FromPlatform(object)
+  nameWithType: InternalExtensions.FromPlatform(object)
+  fullName: DrawnUi.Extensions.InternalExtensions.FromPlatform(object)
+  nameWithType.vb: InternalExtensions.FromPlatform(Object)
+  fullName.vb: DrawnUi.Extensions.InternalExtensions.FromPlatform(Object)
+  name.vb: FromPlatform(Object)
+  spec.csharp:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Extensions.InternalExtensions.FromPlatform(System.Object)
+    name: FromPlatform
+    href: DrawnUi.Extensions.InternalExtensions.html#DrawnUi_Extensions_InternalExtensions_FromPlatform_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: DrawnUi.Extensions.InternalExtensions
+  commentId: T:DrawnUi.Extensions.InternalExtensions
+  parent: DrawnUi.Extensions
+  href: DrawnUi.Extensions.InternalExtensions.html
+  name: InternalExtensions
+  nameWithType: InternalExtensions
+  fullName: DrawnUi.Extensions.InternalExtensions
+- uid: DrawnUi.Extensions
+  commentId: N:DrawnUi.Extensions
+  href: DrawnUi.html
+  name: DrawnUi.Extensions
+  nameWithType: DrawnUi.Extensions
+  fullName: DrawnUi.Extensions
+  spec.csharp:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+  spec.vb:
+  - uid: DrawnUi
+    name: DrawnUi
+    href: DrawnUi.html
+  - name: .
+  - uid: DrawnUi.Extensions
+    name: Extensions
+    href: DrawnUi.Extensions.html
+- uid: DrawnUi.Add3d.StudioPanel.#ctor*
+  commentId: Overload:DrawnUi.Add3d.StudioPanel.#ctor
+  href: DrawnUi.Add3d.StudioPanel.html#DrawnUi_Add3d_StudioPanel__ctor_System_Single_System_Single_System_Single_System_Single_System_Numerics_Vector3_System_Single_System_Single_
+  name: StudioPanel
+  nameWithType: StudioPanel.StudioPanel
+  fullName: DrawnUi.Add3d.StudioPanel.StudioPanel
+  nameWithType.vb: StudioPanel.New
+  fullName.vb: DrawnUi.Add3d.StudioPanel.New
+  name.vb: New
+- uid: System.Single
+  commentId: T:System.Single
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.single
+  name: float
+  nameWithType: float
+  fullName: float
+  nameWithType.vb: Single
+  fullName.vb: Single
+  name.vb: Single
+- uid: System.Numerics.Vector3
+  commentId: T:System.Numerics.Vector3
+  parent: System.Numerics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.numerics.vector3
+  name: Vector3
+  nameWithType: Vector3
+  fullName: System.Numerics.Vector3
+- uid: System.Numerics
+  commentId: N:System.Numerics
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Numerics
+  nameWithType: System.Numerics
+  fullName: System.Numerics
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Numerics
+    name: Numerics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Numerics
+    name: Numerics
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.numerics
+- uid: DrawnUi.Add3d.StudioPanel.Longitude*
+  commentId: Overload:DrawnUi.Add3d.StudioPanel.Longitude
+  href: DrawnUi.Add3d.StudioPanel.html#DrawnUi_Add3d_StudioPanel_Longitude
+  name: Longitude
+  nameWithType: StudioPanel.Longitude
+  fullName: DrawnUi.Add3d.StudioPanel.Longitude
+- uid: DrawnUi.Add3d.StudioPanel.Elevation*
+  commentId: Overload:DrawnUi.Add3d.StudioPanel.Elevation
+  href: DrawnUi.Add3d.StudioPanel.html#DrawnUi_Add3d_StudioPanel_Elevation
+  name: Elevation
+  nameWithType: StudioPanel.Elevation
+  fullName: DrawnUi.Add3d.StudioPanel.Elevation
+- uid: DrawnUi.Add3d.StudioPanel.Width*
+  commentId: Overload:DrawnUi.Add3d.StudioPanel.Width
+  href: DrawnUi.Add3d.StudioPanel.html#DrawnUi_Add3d_StudioPanel_Width
+  name: Width
+  nameWithType: StudioPanel.Width
+  fullName: DrawnUi.Add3d.StudioPanel.Width
+- uid: DrawnUi.Add3d.StudioPanel.Height*
+  commentId: Overload:DrawnUi.Add3d.StudioPanel.Height
+  href: DrawnUi.Add3d.StudioPanel.html#DrawnUi_Add3d_StudioPanel_Height
+  name: Height
+  nameWithType: StudioPanel.Height
+  fullName: DrawnUi.Add3d.StudioPanel.Height
+- uid: DrawnUi.Add3d.StudioPanel.Radiance*
+  commentId: Overload:DrawnUi.Add3d.StudioPanel.Radiance
+  href: DrawnUi.Add3d.StudioPanel.html#DrawnUi_Add3d_StudioPanel_Radiance
+  name: Radiance
+  nameWithType: StudioPanel.Radiance
+  fullName: DrawnUi.Add3d.StudioPanel.Radiance
+- uid: DrawnUi.Add3d.StudioPanel.Roll*
+  commentId: Overload:DrawnUi.Add3d.StudioPanel.Roll
+  href: DrawnUi.Add3d.StudioPanel.html#DrawnUi_Add3d_StudioPanel_Roll
+  name: Roll
+  nameWithType: StudioPanel.Roll
+  fullName: DrawnUi.Add3d.StudioPanel.Roll
+- uid: DrawnUi.Add3d.StudioPanel.Feather*
+  commentId: Overload:DrawnUi.Add3d.StudioPanel.Feather
+  href: DrawnUi.Add3d.StudioPanel.html#DrawnUi_Add3d_StudioPanel_Feather
+  name: Feather
+  nameWithType: StudioPanel.Feather
+  fullName: DrawnUi.Add3d.StudioPanel.Feather

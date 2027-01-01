@@ -6,6 +6,7 @@ items:
   parent: DrawnUi.Add3d
   children:
   - DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte[],System.Int32)
+  - DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte[],System.Int32,System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.StudioPanel})
   langs:
   - csharp
   - vb
@@ -15,8 +16,8 @@ items:
   type: Class
   source:
     id: EnvironmentImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Environment3D.cs
-    startLine: 18
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    startLine: 56
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -52,8 +53,8 @@ items:
   type: Method
   source:
     id: FromHdr
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Environment3D.cs
-    startLine: 27
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    startLine: 65
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -73,6 +74,45 @@ items:
   nameWithType.vb: EnvironmentImage.FromHdr(Byte(), Integer)
   fullName.vb: DrawnUi.Add3d.EnvironmentImage.FromHdr(Byte(), Integer)
   name.vb: FromHdr(Byte(), Integer)
+- uid: DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte[],System.Int32,System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.StudioPanel})
+  commentId: M:DrawnUi.Add3d.EnvironmentImage.FromHdr(System.Byte[],System.Int32,System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.StudioPanel})
+  id: FromHdr(System.Byte[],System.Int32,System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.StudioPanel})
+  parent: DrawnUi.Add3d.EnvironmentImage
+  langs:
+  - csharp
+  - vb
+  name: FromHdr(byte[], int, IReadOnlyList<StudioPanel>)
+  nameWithType: EnvironmentImage.FromHdr(byte[], int, IReadOnlyList<StudioPanel>)
+  fullName: DrawnUi.Add3d.EnvironmentImage.FromHdr(byte[], int, System.Collections.Generic.IReadOnlyList<DrawnUi.Add3d.StudioPanel>)
+  type: Method
+  source:
+    id: FromHdr
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Environment3D.cs
+    startLine: 71
+  assemblies:
+  - DrawnUi.Maui.Add3d
+  namespace: DrawnUi.Add3d
+  summary: >-
+    The same with studio lights of your own added while it is read: long white strips give metal and glass the look of a
+
+    product photo. They cost nothing while drawing. Turn them with <xref href="DrawnUi.Add3d.Environment3D.Rotation" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public static EnvironmentImage FromHdr(byte[] bytes, int maxWidth, IReadOnlyList<StudioPanel> panels)
+    parameters:
+    - id: bytes
+      type: System.Byte[]
+    - id: maxWidth
+      type: System.Int32
+    - id: panels
+      type: System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.StudioPanel}
+    return:
+      type: DrawnUi.Add3d.EnvironmentImage
+    content.vb: Public Shared Function FromHdr(bytes As Byte(), maxWidth As Integer, panels As IReadOnlyList(Of StudioPanel)) As EnvironmentImage
+  overload: DrawnUi.Add3d.EnvironmentImage.FromHdr*
+  nameWithType.vb: EnvironmentImage.FromHdr(Byte(), Integer, IReadOnlyList(Of StudioPanel))
+  fullName.vb: DrawnUi.Add3d.EnvironmentImage.FromHdr(Byte(), Integer, System.Collections.Generic.IReadOnlyList(Of DrawnUi.Add3d.StudioPanel))
+  name.vb: FromHdr(Byte(), Integer, IReadOnlyList(Of StudioPanel))
 references:
 - uid: DrawnUi.Add3d
   commentId: N:DrawnUi.Add3d
@@ -446,3 +486,107 @@ references:
   name: EnvironmentImage
   nameWithType: EnvironmentImage
   fullName: DrawnUi.Add3d.EnvironmentImage
+- uid: DrawnUi.Add3d.Environment3D.Rotation
+  commentId: P:DrawnUi.Add3d.Environment3D.Rotation
+  href: DrawnUi.Add3d.Environment3D.html#DrawnUi_Add3d_Environment3D_Rotation
+  name: Rotation
+  nameWithType: Environment3D.Rotation
+  fullName: DrawnUi.Add3d.Environment3D.Rotation
+- uid: System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.StudioPanel}
+  commentId: T:System.Collections.Generic.IReadOnlyList{DrawnUi.Add3d.StudioPanel}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<StudioPanel>
+  nameWithType: IReadOnlyList<StudioPanel>
+  fullName: System.Collections.Generic.IReadOnlyList<DrawnUi.Add3d.StudioPanel>
+  nameWithType.vb: IReadOnlyList(Of StudioPanel)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of DrawnUi.Add3d.StudioPanel)
+  name.vb: IReadOnlyList(Of StudioPanel)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: DrawnUi.Add3d.StudioPanel
+    name: StudioPanel
+    href: DrawnUi.Add3d.StudioPanel.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Add3d.StudioPanel
+    name: StudioPanel
+    href: DrawnUi.Add3d.StudioPanel.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic

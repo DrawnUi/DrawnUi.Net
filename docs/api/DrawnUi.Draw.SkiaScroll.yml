@@ -160,6 +160,7 @@ items:
   - DrawnUi.Draw.SkiaScroll.MoveToY(System.Single)
   - DrawnUi.Draw.SkiaScroll.OffsetOk(System.Numerics.Vector2)
   - DrawnUi.Draw.SkiaScroll.OffsetVisibleAnchorY(System.Single)
+  - DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged
   - DrawnUi.Draw.SkiaScroll.OnDrawn(DrawnUi.Draw.DrawingContext)
   - DrawnUi.Draw.SkiaScroll.OnLayoutChanged
   - DrawnUi.Draw.SkiaScroll.OnLayoutReady
@@ -346,7 +347,7 @@ items:
   type: Class
   source:
     id: SkiaScroll
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
     startLine: 5
   assemblies:
   - DrawnUi.Maui
@@ -863,6 +864,8 @@ items:
   - DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
   - DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   - DrawnUi.Draw.SkiaControl.OnAccessibilitySetValue(System.Double)
+  - DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  - DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   - DrawnUi.Draw.SkiaControl.OnInputStateChanged(Microsoft.Maui.Controls.BindableObject,System.Object,System.Object)
   - DrawnUi.Draw.SkiaControl.BlockedGestureResult(DrawnUi.Draw.SkiaGesturesParameters)
@@ -1343,6 +1346,8 @@ items:
   - DrawnUi.Draw.SkiaScroll.DrawnUi.Draw.FluentExtensions.OnLongPressing``1(System.Action{DrawnUi.Draw.SkiaScroll})
   - DrawnUi.Draw.SkiaScroll.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.SkiaScroll,DrawnUi.Draw.ControlTappedEventArgs})
   - DrawnUi.Draw.SkiaScroll.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.SkiaScroll})
+  - DrawnUi.Draw.SkiaScroll.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaScroll,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  - DrawnUi.Draw.SkiaScroll.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaScroll},System.Int32)
   - DrawnUi.Draw.SkiaScroll.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   - DrawnUi.Draw.SkiaScroll.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32,System.Int32,System.Int32)
   - DrawnUi.Draw.SkiaScroll.DrawnUi.Draw.FluentExtensions.StartX``1
@@ -1411,7 +1416,7 @@ items:
   type: Field
   source:
     id: ThesholdSwipeOnUp
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -1436,7 +1441,7 @@ items:
   type: Field
   source:
     id: ScrollVelocityThreshold
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 19
   assemblies:
   - DrawnUi.Maui
@@ -1461,7 +1466,7 @@ items:
   type: Field
   source:
     id: SystemAnimationTimeSecs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 24
   assemblies:
   - DrawnUi.Maui
@@ -1486,7 +1491,7 @@ items:
   type: Method
   source:
     id: OnWillDisposeWithChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -1514,7 +1519,7 @@ items:
   type: Property
   source:
     id: InteractionState
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 57
   assemblies:
   - DrawnUi.Maui
@@ -1539,7 +1544,7 @@ items:
   type: Method
   source:
     id: UpdateVisibleIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 70
   assemblies:
   - DrawnUi.Maui
@@ -1564,7 +1569,7 @@ items:
   type: Property
   source:
     id: HasContentToScroll
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 82
   assemblies:
   - DrawnUi.Maui
@@ -1589,7 +1594,7 @@ items:
   type: Property
   source:
     id: ContentUnderfillsViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 102
   assemblies:
   - DrawnUi.Maui
@@ -1621,7 +1626,7 @@ items:
   type: Field
   source:
     id: HeaderStickyProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 116
   assemblies:
   - DrawnUi.Maui
@@ -1644,7 +1649,7 @@ items:
   type: Property
   source:
     id: HeaderSticky
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 125
   assemblies:
   - DrawnUi.Maui
@@ -1671,7 +1676,7 @@ items:
   type: Field
   source:
     id: ParallaxOverscrollEnabledProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -1694,7 +1699,7 @@ items:
   type: Property
   source:
     id: ParallaxOverscrollEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 137
   assemblies:
   - DrawnUi.Maui
@@ -1719,7 +1724,7 @@ items:
   type: Field
   source:
     id: HeaderBehindProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 143
   assemblies:
   - DrawnUi.Maui
@@ -1742,7 +1747,7 @@ items:
   type: Property
   source:
     id: HeaderBehind
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 149
   assemblies:
   - DrawnUi.Maui
@@ -1767,7 +1772,7 @@ items:
   type: Field
   source:
     id: ContentOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 155
   assemblies:
   - DrawnUi.Maui
@@ -1790,7 +1795,7 @@ items:
   type: Property
   source:
     id: ContentOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 161
   assemblies:
   - DrawnUi.Maui
@@ -1815,7 +1820,7 @@ items:
   type: Field
   source:
     id: HeaderProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 167
   assemblies:
   - DrawnUi.Maui
@@ -1838,7 +1843,7 @@ items:
   type: Property
   source:
     id: Header
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 179
   assemblies:
   - DrawnUi.Maui
@@ -1863,7 +1868,7 @@ items:
   type: Field
   source:
     id: HeaderParallaxRatioProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 185
   assemblies:
   - DrawnUi.Maui
@@ -1886,7 +1891,7 @@ items:
   type: Property
   source:
     id: HeaderParallaxRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 191
   assemblies:
   - DrawnUi.Maui
@@ -1911,7 +1916,7 @@ items:
   type: Field
   source:
     id: FooterProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 197
   assemblies:
   - DrawnUi.Maui
@@ -1934,7 +1939,7 @@ items:
   type: Property
   source:
     id: Footer
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 209
   assemblies:
   - DrawnUi.Maui
@@ -1959,7 +1964,7 @@ items:
   type: Field
   source:
     id: RefreshIndicatorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 215
   assemblies:
   - DrawnUi.Maui
@@ -1982,7 +1987,7 @@ items:
   type: Property
   source:
     id: RefreshIndicator
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 222
   assemblies:
   - DrawnUi.Maui
@@ -2007,7 +2012,7 @@ items:
   type: Property
   source:
     id: InternalRefreshIndicator
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 236
   assemblies:
   - DrawnUi.Maui
@@ -2032,7 +2037,7 @@ items:
   type: Field
   source:
     id: ScrollBarProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 267
   assemblies:
   - DrawnUi.Maui
@@ -2055,7 +2060,7 @@ items:
   type: Property
   source:
     id: ScrollBar
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 280
   assemblies:
   - DrawnUi.Maui
@@ -2089,7 +2094,7 @@ items:
   type: Field
   source:
     id: ScrollBarHorizontalProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 295
   assemblies:
   - DrawnUi.Maui
@@ -2112,7 +2117,7 @@ items:
   type: Property
   source:
     id: ScrollBarHorizontal
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 306
   assemblies:
   - DrawnUi.Maui
@@ -2142,7 +2147,7 @@ items:
   type: Field
   source:
     id: ShowScrollBarsOnHoverProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 321
   assemblies:
   - DrawnUi.Maui
@@ -2165,7 +2170,7 @@ items:
   type: Property
   source:
     id: ShowScrollBarsOnHover
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 332
   assemblies:
   - DrawnUi.Maui
@@ -2195,7 +2200,7 @@ items:
   type: Field
   source:
     id: KeepScrollBarsVisibleProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 338
   assemblies:
   - DrawnUi.Maui
@@ -2218,7 +2223,7 @@ items:
   type: Property
   source:
     id: KeepScrollBarsVisible
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 350
   assemblies:
   - DrawnUi.Maui
@@ -2250,7 +2255,7 @@ items:
   type: Method
   source:
     id: OnPointerOver
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 366
   assemblies:
   - DrawnUi.Maui
@@ -2281,7 +2286,7 @@ items:
   type: Method
   source:
     id: UpdateScrollBarsHold
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 373
   assemblies:
   - DrawnUi.Maui
@@ -2305,7 +2310,7 @@ items:
   type: Field
   source:
     id: ScrollBarsVisibilityProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 380
   assemblies:
   - DrawnUi.Maui
@@ -2328,7 +2333,7 @@ items:
   type: Property
   source:
     id: ScrollBarsVisibility
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 393
   assemblies:
   - DrawnUi.Maui
@@ -2362,7 +2367,7 @@ items:
   type: Method
   source:
     id: ApplyScrollBarsVisibility
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 402
   assemblies:
   - DrawnUi.Maui
@@ -2384,7 +2389,7 @@ items:
   type: Field
   source:
     id: ScrollBarThumbColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 429
   assemblies:
   - DrawnUi.Maui
@@ -2407,7 +2412,7 @@ items:
   type: Property
   source:
     id: ScrollBarThumbColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 441
   assemblies:
   - DrawnUi.Maui
@@ -2439,7 +2444,7 @@ items:
   type: Field
   source:
     id: ScrollBarTrackColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 447
   assemblies:
   - DrawnUi.Maui
@@ -2462,7 +2467,7 @@ items:
   type: Property
   source:
     id: ScrollBarTrackColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 458
   assemblies:
   - DrawnUi.Maui
@@ -2492,7 +2497,7 @@ items:
   type: Method
   source:
     id: ApplyScrollBarColors
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 464
   assemblies:
   - DrawnUi.Maui
@@ -2514,7 +2519,7 @@ items:
   type: Property
   source:
     id: InternalScrollBar
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 482
   assemblies:
   - DrawnUi.Maui
@@ -2539,7 +2544,7 @@ items:
   type: Property
   source:
     id: InternalScrollBarHorizontal
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 483
   assemblies:
   - DrawnUi.Maui
@@ -2564,7 +2569,7 @@ items:
   type: Method
   source:
     id: UpdateScrollBarIndicator
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 550
   assemblies:
   - DrawnUi.Maui
@@ -2591,7 +2596,7 @@ items:
   type: Method
   source:
     id: ProcessScrollBarGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 612
   assemblies:
   - DrawnUi.Maui
@@ -2627,7 +2632,7 @@ items:
   type: Field
   source:
     id: OrderedScrollProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 686
   assemblies:
   - DrawnUi.Maui
@@ -2650,7 +2655,7 @@ items:
   type: Property
   source:
     id: OrderedScroll
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 690
   assemblies:
   - DrawnUi.Maui
@@ -2675,7 +2680,7 @@ items:
   type: Field
   source:
     id: OrderedScrollIsAnimatedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 696
   assemblies:
   - DrawnUi.Maui
@@ -2698,7 +2703,7 @@ items:
   type: Property
   source:
     id: OrderedScrollIsAnimated
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 701
   assemblies:
   - DrawnUi.Maui
@@ -2723,7 +2728,7 @@ items:
   type: Field
   source:
     id: RefreshEnabledProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 707
   assemblies:
   - DrawnUi.Maui
@@ -2746,7 +2751,7 @@ items:
   type: Property
   source:
     id: RefreshEnabled
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 712
   assemblies:
   - DrawnUi.Maui
@@ -2771,7 +2776,7 @@ items:
   type: Field
   source:
     id: IsRefreshingProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 718
   assemblies:
   - DrawnUi.Maui
@@ -2794,7 +2799,7 @@ items:
   type: Property
   source:
     id: IsRefreshing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 738
   assemblies:
   - DrawnUi.Maui
@@ -2819,7 +2824,7 @@ items:
   type: Field
   source:
     id: RefreshCommandProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 744
   assemblies:
   - DrawnUi.Maui
@@ -2842,7 +2847,7 @@ items:
   type: Property
   source:
     id: RefreshCommand
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 749
   assemblies:
   - DrawnUi.Maui
@@ -2867,7 +2872,7 @@ items:
   type: Field
   source:
     id: RefreshDistanceLimitProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 755
   assemblies:
   - DrawnUi.Maui
@@ -2890,12 +2895,12 @@ items:
   type: Property
   source:
     id: RefreshDistanceLimit
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 764
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Applyed to RefreshView
+  summary: How far to pull, in points, to start a refresh. Default is 150.
   example: []
   syntax:
     content: public float RefreshDistanceLimit { get; set; }
@@ -2917,7 +2922,7 @@ items:
   type: Field
   source:
     id: RefreshShowDistanceProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 770
   assemblies:
   - DrawnUi.Maui
@@ -2940,12 +2945,12 @@ items:
   type: Property
   source:
     id: RefreshShowDistance
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 779
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Applyed to RefreshView, distance in points where the refresh view will stop moving and stay here animating
+  summary: Distance in points where the refresh indicator stops and stays while refreshing. Default is 50.
   example: []
   syntax:
     content: public float RefreshShowDistance { get; set; }
@@ -2967,7 +2972,7 @@ items:
   type: Field
   source:
     id: ScrollingEasing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 785
   assemblies:
   - DrawnUi.Maui
@@ -2990,7 +2995,7 @@ items:
   type: Field
   source:
     id: _velocitySwipe
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 788
   assemblies:
   - DrawnUi.Maui
@@ -3013,7 +3018,7 @@ items:
   type: Field
   source:
     id: _velocitySwipeRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 789
   assemblies:
   - DrawnUi.Maui
@@ -3036,7 +3041,7 @@ items:
   type: Field
   source:
     id: _panningLastDelta
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 790
   assemblies:
   - DrawnUi.Maui
@@ -3059,7 +3064,7 @@ items:
   type: Field
   source:
     id: _panningCurrentOffsetPts
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 791
   assemblies:
   - DrawnUi.Maui
@@ -3082,7 +3087,7 @@ items:
   type: Method
   source:
     id: PlayEdgeGlowAnimation
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 794
   assemblies:
   - DrawnUi.Maui
@@ -3116,7 +3121,7 @@ items:
   type: Property
   source:
     id: OverscrollDistance
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 814
   assemblies:
   - DrawnUi.Maui
@@ -3143,7 +3148,7 @@ items:
   type: Property
   source:
     id: ScrollLocked
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 834
   assemblies:
   - DrawnUi.Maui
@@ -3168,7 +3173,7 @@ items:
   type: Field
   source:
     id: VelocityTrackerPan
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 852
   assemblies:
   - DrawnUi.Maui
@@ -3191,7 +3196,7 @@ items:
   type: Field
   source:
     id: VelocityTrackerScale
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 853
   assemblies:
   - DrawnUi.Maui
@@ -3214,7 +3219,7 @@ items:
   type: Property
   source:
     id: ContentOffsetBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 859
   assemblies:
   - DrawnUi.Maui
@@ -3241,7 +3246,7 @@ items:
   type: Method
   source:
     id: ClampOffsetWithRubberBand
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 885
   assemblies:
   - DrawnUi.Maui
@@ -3280,7 +3285,7 @@ items:
   type: Field
   source:
     id: Elastic
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 957
   assemblies:
   - DrawnUi.Maui
@@ -3303,7 +3308,7 @@ items:
   type: Method
   source:
     id: GetOnScreenVisibleArea
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 964
   assemblies:
   - DrawnUi.Maui
@@ -3342,7 +3347,7 @@ items:
   type: Method
   source:
     id: ClampOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 992
   assemblies:
   - DrawnUi.Maui
@@ -3378,7 +3383,7 @@ items:
   type: Field
   source:
     id: RespondsToGesturesProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 1012
   assemblies:
   - DrawnUi.Maui
@@ -3401,7 +3406,7 @@ items:
   type: Property
   source:
     id: RespondsToGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 1021
   assemblies:
   - DrawnUi.Maui
@@ -3428,7 +3433,7 @@ items:
   type: Method
   source:
     id: AcceptsInput
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 1028
   assemblies:
   - DrawnUi.Maui
@@ -3455,7 +3460,7 @@ items:
   type: Field
   source:
     id: CanScrollUsingHeaderProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 1030
   assemblies:
   - DrawnUi.Maui
@@ -3478,12 +3483,12 @@ items:
   type: Property
   source:
     id: CanScrollUsingHeader
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 1039
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: If disabled will not scroll using gestures. Scrolling will still be possible by code.
+  summary: False ignores drags that start on the header. Default is true.
   example: []
   syntax:
     content: public bool CanScrollUsingHeader { get; set; }
@@ -3505,7 +3510,7 @@ items:
   type: Field
   source:
     id: ContentGesturesHit
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 1045
   assemblies:
   - DrawnUi.Maui
@@ -3528,7 +3533,7 @@ items:
   type: Method
   source:
     id: IsGestureForChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
     startLine: 1047
   assemblies:
   - DrawnUi.Maui
@@ -3564,8 +3569,8 @@ items:
   type: Property
   source:
     id: ChildWasPanning
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1058
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1062
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3589,8 +3594,8 @@ items:
   type: Property
   source:
     id: ChildWasTapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1059
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1063
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3614,8 +3619,8 @@ items:
   type: Property
   source:
     id: IsContentActive
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1061
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1065
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3639,8 +3644,8 @@ items:
   type: Property
   source:
     id: SwipeVelocityAccumulator
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1066
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1070
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3664,8 +3669,8 @@ items:
   type: Property
   source:
     id: UsesRenderingTree
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1069
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1073
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3691,8 +3696,8 @@ items:
   type: Field
   source:
     id: _vectorAnimatorBounceX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1070
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1074
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3714,8 +3719,8 @@ items:
   type: Field
   source:
     id: _vectorAnimatorBounceY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1071
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1075
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3737,8 +3742,8 @@ items:
   type: Field
   source:
     id: _animatorFlingX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1076
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1080
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3762,8 +3767,8 @@ items:
   type: Field
   source:
     id: _animatorFlingY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1081
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1085
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3787,8 +3792,8 @@ items:
   type: Field
   source:
     id: _scrollerX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1086
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1090
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3812,8 +3817,8 @@ items:
   type: Field
   source:
     id: _scrollerY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1091
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1095
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3837,8 +3842,8 @@ items:
   type: Field
   source:
     id: _scrollMinX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1096
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1100
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3862,8 +3867,8 @@ items:
   type: Field
   source:
     id: _scrollMinY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1101
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1105
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3887,8 +3892,8 @@ items:
   type: Field
   source:
     id: _scrollMaxX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1103
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1107
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3910,8 +3915,8 @@ items:
   type: Field
   source:
     id: _scrollMaxY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1104
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1108
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3933,8 +3938,8 @@ items:
   type: Method
   source:
     id: StopScrolling
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1106
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1110
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3955,8 +3960,8 @@ items:
   type: Field
   source:
     id: WheelHoldWindowMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1180
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1184
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3983,8 +3988,8 @@ items:
   type: Field
   source:
     id: _minVelocitySnap
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1246
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1250
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4006,8 +4011,8 @@ items:
   type: Field
   source:
     id: snapMinimumVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1251
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1255
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4031,8 +4036,8 @@ items:
   type: Field
   source:
     id: BouncesProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1324
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1328
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4054,8 +4059,8 @@ items:
   type: Property
   source:
     id: Bounces
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1332
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1336
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4081,8 +4086,8 @@ items:
   type: Field
   source:
     id: RubberDampingProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1338
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1342
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4104,8 +4109,8 @@ items:
   type: Property
   source:
     id: RubberDamping
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1347
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1351
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4131,8 +4136,8 @@ items:
   type: Field
   source:
     id: RubberEffectProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1353
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1357
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4154,8 +4159,8 @@ items:
   type: Property
   source:
     id: RubberEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1362
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1366
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4181,8 +4186,8 @@ items:
   type: Property
   source:
     id: SnapBouncingIfVelocityLessThan
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1368
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1372
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4206,8 +4211,8 @@ items:
   type: Field
   source:
     id: SnapBouncingIfVelocityLessThanProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1374
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1378
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4229,8 +4234,8 @@ items:
   type: Field
   source:
     id: AutoScrollingSpeedMsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1380
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1384
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4252,8 +4257,8 @@ items:
   type: Property
   source:
     id: AutoScrollingSpeedMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1389
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1393
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4279,8 +4284,8 @@ items:
   type: Property
   source:
     id: FrictionScrolled
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1401
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1405
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4313,8 +4318,8 @@ items:
   type: Field
   source:
     id: FrictionScrolledProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1407
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1411
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4336,8 +4341,8 @@ items:
   type: Field
   source:
     id: IgnoreWrongDirectionProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1414
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1418
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4359,8 +4364,8 @@ items:
   type: Property
   source:
     id: IgnoreWrongDirection
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1423
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1427
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4386,8 +4391,8 @@ items:
   type: Field
   source:
     id: ResetScrollPositionOnContentSizeChangedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1446
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1450
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4409,8 +4414,8 @@ items:
   type: Property
   source:
     id: ResetScrollPositionOnContentSizeChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1453
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1457
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4434,8 +4439,8 @@ items:
   type: Property
   source:
     id: ChangeVelocityScrolled
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1462
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1466
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4461,8 +4466,8 @@ items:
   type: Field
   source:
     id: ChangeVelocityScrolledProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1468
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1472
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4484,8 +4489,8 @@ items:
   type: Field
   source:
     id: MaxVelocityProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1474
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1478
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4507,8 +4512,8 @@ items:
   type: Property
   source:
     id: MaxVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1483
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1487
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4534,8 +4539,8 @@ items:
   type: Field
   source:
     id: MaxBounceVelocityProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1489
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1493
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4557,8 +4562,8 @@ items:
   type: Property
   source:
     id: MaxBounceVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1498
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1502
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4584,8 +4589,8 @@ items:
   type: Property
   source:
     id: ChangeDistancePanned
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1507
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1511
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4611,8 +4616,8 @@ items:
   type: Field
   source:
     id: ChangeDistancePannedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1513
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1517
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4634,8 +4639,8 @@ items:
   type: Property
   source:
     id: CurrentIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1529
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1533
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4659,8 +4664,8 @@ items:
   type: Property
   source:
     id: FirstVisibleIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1544
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1548
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4684,8 +4689,8 @@ items:
   type: Property
   source:
     id: LastVisibleIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1559
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1563
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4709,8 +4714,8 @@ items:
   type: Event
   source:
     id: IndexChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1574
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1578
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4732,8 +4737,8 @@ items:
   type: Property
   source:
     id: CurrentIndexHit
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1576
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1580
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4757,8 +4762,8 @@ items:
   type: Field
   source:
     id: DetectIndexChildStartAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1595
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1599
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4780,8 +4785,8 @@ items:
   type: Field
   source:
     id: DetectIndexChildAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1596
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1600
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4803,8 +4808,8 @@ items:
   type: Field
   source:
     id: DetectIndexChildEndAt
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1597
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1601
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4826,8 +4831,8 @@ items:
   type: Method
   source:
     id: SetDetectIndexChildPoint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1599
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1603
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4851,8 +4856,8 @@ items:
   type: Method
   source:
     id: CalculateVisibleIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1663
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1667
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4880,8 +4885,8 @@ items:
   type: Method
   source:
     id: CalculateVisibleIndexes
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1707
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1711
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4904,8 +4909,8 @@ items:
   type: Method
   source:
     id: GetVisibleIndexes
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1750
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1754
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4938,8 +4943,8 @@ items:
   type: Method
   source:
     id: GetItemIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1822
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1826
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -4974,8 +4979,8 @@ items:
   type: Method
   source:
     id: ClampedOrderedScrollOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1964
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 1968
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5001,8 +5006,8 @@ items:
   type: Method
   source:
     id: CalculateScrollOffsetForIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 1997
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2001
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5038,8 +5043,8 @@ items:
   type: Method
   source:
     id: CheckNeedToSnap
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2120
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2128
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5062,8 +5067,8 @@ items:
   type: Method
   source:
     id: Snap
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2140
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2202
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5090,8 +5095,8 @@ items:
   type: Field
   source:
     id: SnapToChildrenProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2249
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2316
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5113,8 +5118,8 @@ items:
   type: Property
   source:
     id: SnapToChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2257
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2324
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5140,8 +5145,8 @@ items:
   type: Field
   source:
     id: TrackIndexPositionProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2263
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2330
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5163,8 +5168,8 @@ items:
   type: Property
   source:
     id: TrackIndexPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2280
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2347
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5192,8 +5197,8 @@ items:
   type: Field
   source:
     id: TrackIndexPositionOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2286
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2353
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5215,8 +5220,8 @@ items:
   type: Property
   source:
     id: TrackIndexPositionOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2292
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2359
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5240,8 +5245,8 @@ items:
   type: Field
   source:
     id: LoadMoreCommandProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2298
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2365
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5263,8 +5268,8 @@ items:
   type: Property
   source:
     id: LoadMoreCommand
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2308
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2375
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5293,8 +5298,8 @@ items:
   type: Field
   source:
     id: LoadMoreTopCommandProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2314
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2381
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5316,8 +5321,8 @@ items:
   type: Property
   source:
     id: LoadMoreTopCommand
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2324
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2391
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5346,8 +5351,8 @@ items:
   type: Field
   source:
     id: LoadMoreOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2330
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2397
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5369,8 +5374,8 @@ items:
   type: Property
   source:
     id: LoadMoreOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2339
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2406
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5399,8 +5404,8 @@ items:
   type: Field
   source:
     id: LoadMoreTopOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2345
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2412
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5422,8 +5427,8 @@ items:
   type: Property
   source:
     id: LoadMoreTopOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2356
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2423
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5452,8 +5457,8 @@ items:
   type: Field
   source:
     id: LoadMoreLatencyMsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2462
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2529
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5475,8 +5480,8 @@ items:
   type: Property
   source:
     id: LoadMoreLatencyMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2473
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2540
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5509,8 +5514,8 @@ items:
   type: Field
   source:
     id: LastContentSizePixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2490
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2557
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5532,8 +5537,8 @@ items:
   type: Field
   source:
     id: LastMeasuredSizePixels
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2491
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2558
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5555,8 +5560,8 @@ items:
   type: Method
   source:
     id: ApplyContentSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2493
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2560
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5583,8 +5588,8 @@ items:
   type: Method
   source:
     id: OnMeasured
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2508
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2575
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5607,8 +5612,8 @@ items:
   type: Method
   source:
     id: PassGestureToChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2519
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2586
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5636,8 +5641,8 @@ items:
   type: Property
   source:
     id: VelocityY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2530
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2597
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5661,8 +5666,8 @@ items:
   type: Property
   source:
     id: VelocityX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2550
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2617
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5686,8 +5691,8 @@ items:
   type: Method
   source:
     id: SetZoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2576
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2643
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5716,8 +5721,8 @@ items:
   type: Property
   source:
     id: ZoomScaleInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2642
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2709
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5743,8 +5748,8 @@ items:
   type: Field
   source:
     id: HeaderSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2644
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2711
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5766,8 +5771,8 @@ items:
   type: Field
   source:
     id: FooterSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2645
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2712
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5789,8 +5794,8 @@ items:
   type: Method
   source:
     id: MeasureContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2654
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2721
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5829,8 +5834,8 @@ items:
   type: Method
   source:
     id: MeasureInternal
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2659
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2726
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5858,8 +5863,8 @@ items:
   type: Property
   source:
     id: Viewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2740
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2807
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5886,8 +5891,8 @@ items:
   type: Method
   source:
     id: SetMeasured
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2746
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2813
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5931,8 +5936,8 @@ items:
   type: Method
   source:
     id: GetContentAvailableRect
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2763
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2830
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5962,8 +5967,8 @@ items:
   type: Property
   source:
     id: InternalViewportOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2790
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2857
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -5989,8 +5994,8 @@ items:
   type: Property
   source:
     id: ContentViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2795
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2862
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6016,8 +6021,8 @@ items:
   type: Method
   source:
     id: AdjustHeaderParallax
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2797
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2864
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6038,8 +6043,8 @@ items:
   type: Method
   source:
     id: PositionViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 2832
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 2899
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6090,8 +6095,8 @@ items:
   type: Method
   source:
     id: SendScrolled
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3055
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3125
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6112,8 +6117,8 @@ items:
   type: Method
   source:
     id: SendScrollingEnded
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3066
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3136
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6134,12 +6139,12 @@ items:
   type: Method
   source:
     id: OnScrollCompleted
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3075
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3145
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: This triggers smapping checks and actions
+  summary: Called when scrolling has ended. Checks whether to snap.
   example: []
   syntax:
     content: protected virtual void OnScrollCompleted()
@@ -6158,8 +6163,8 @@ items:
   type: Method
   source:
     id: OnScrollingStateChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3085
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3155
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6173,6 +6178,31 @@ items:
   nameWithType.vb: SkiaScroll.OnScrollingStateChanged(Boolean)
   fullName.vb: DrawnUi.Draw.SkiaScroll.OnScrollingStateChanged(Boolean)
   name.vb: OnScrollingStateChanged(Boolean)
+- uid: DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged
+  id: OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaScroll
+  langs:
+  - csharp
+  - vb
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaScroll.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged()
+  type: Method
+  source:
+    id: OnAutoCacheChanged
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3167
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: "<xref href=\"DrawnUi.Draw.SkiaControl.AutoCache\" data-throw-if-not-resolved=\"false\"></xref> was switched: a control that manages its own cache gives back the app's one when it goes off."
+  example: []
+  syntax:
+    content: protected override void OnAutoCacheChanged()
+    content.vb: Protected Overrides Sub OnAutoCacheChanged()
+  overridden: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  overload: DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged*
 - uid: DrawnUi.Draw.SkiaScroll.ApplyAutoCache
   commentId: M:DrawnUi.Draw.SkiaScroll.ApplyAutoCache
   id: ApplyAutoCache
@@ -6186,8 +6216,8 @@ items:
   type: Method
   source:
     id: ApplyAutoCache
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3096
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3175
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6208,8 +6238,8 @@ items:
   type: Property
   source:
     id: IsScrolling
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3113
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3192
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6233,8 +6263,8 @@ items:
   type: Method
   source:
     id: HideRefreshIndicator
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3148
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3227
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6255,8 +6285,8 @@ items:
   type: Method
   source:
     id: OnScrolled
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3158
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3237
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6279,8 +6309,8 @@ items:
   type: Event
   source:
     id: ScrollingEnded
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3164
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3243
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6302,8 +6332,8 @@ items:
   type: Event
   source:
     id: Scrolled
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3165
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3244
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6325,8 +6355,8 @@ items:
   type: Property
   source:
     id: UsingRefreshDistanceLimit
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3167
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3246
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6350,8 +6380,8 @@ items:
   type: Method
   source:
     id: ShowRefreshIndicatorForced
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3181
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3260
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6372,8 +6402,8 @@ items:
   type: Method
   source:
     id: ApplyScrollPositionToRefreshViewUnsafe
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3210
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3289
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6394,8 +6424,8 @@ items:
   type: Method
   source:
     id: CheckNeedRefresh
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3245
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3324
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6416,8 +6446,8 @@ items:
   type: Method
   source:
     id: SetIsRefreshing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3275
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3355
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6446,8 +6476,8 @@ items:
   type: Method
   source:
     id: PaintViews
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3307
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3387
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6474,8 +6504,8 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3353
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3433
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6508,8 +6538,8 @@ items:
   type: Method
   source:
     id: Draw
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3404
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3484
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6535,8 +6565,8 @@ items:
   type: Method
   source:
     id: SetScrollOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3687
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3765
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6581,8 +6611,8 @@ items:
   type: Property
   source:
     id: ParallaxComputedValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3740
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3818
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6606,8 +6636,8 @@ items:
   type: Method
   source:
     id: DrawViews
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 3753
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 3831
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6641,8 +6671,8 @@ items:
   type: Property
   source:
     id: ContentAvailableSpace
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4014
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4092
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6666,8 +6696,8 @@ items:
   type: Property
   source:
     id: ContentRectWithOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4019
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4097
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6693,8 +6723,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4021
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4099
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6718,8 +6748,8 @@ items:
   type: Method
   source:
     id: Init
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4026
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4104
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6740,8 +6770,8 @@ items:
   type: Method
   source:
     id: SetChildren
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4035
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4113
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6770,8 +6800,8 @@ items:
   type: Method
   source:
     id: ApplyBindingContext
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4042
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4120
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6795,8 +6825,8 @@ items:
   type: Method
   source:
     id: SetContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4054
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4132
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6823,8 +6853,8 @@ items:
   type: Method
   source:
     id: OnLayoutReady
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4077
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4156
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6848,12 +6878,12 @@ items:
   type: Method
   source:
     id: OnLayoutChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4084
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4163
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: DrawingRect size changed
+  summary: Called when the drawn size has changed.
   example: []
   syntax:
     content: protected override void OnLayoutChanged()
@@ -6873,8 +6903,8 @@ items:
   type: Method
   source:
     id: SetHeader
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4091
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4170
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6898,8 +6928,8 @@ items:
   type: Method
   source:
     id: SetFooter
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4109
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4188
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6923,8 +6953,8 @@ items:
   type: Field
   source:
     id: ScrollingSpeedMsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4128
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4207
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6946,8 +6976,8 @@ items:
   type: Property
   source:
     id: ScrollingSpeedMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4137
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4216
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6973,8 +7003,8 @@ items:
   type: Field
   source:
     id: ZoomLockedProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4143
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4222
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -6996,8 +7026,8 @@ items:
   type: Property
   source:
     id: ZoomLocked
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4148
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4227
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7021,8 +7051,8 @@ items:
   type: Field
   source:
     id: ZoomMinProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4154
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4233
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7044,8 +7074,8 @@ items:
   type: Property
   source:
     id: ZoomMin
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4159
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4238
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7069,8 +7099,8 @@ items:
   type: Field
   source:
     id: ZoomMaxProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4165
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4244
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7092,8 +7122,8 @@ items:
   type: Property
   source:
     id: ZoomMax
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4170
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4249
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7117,8 +7147,8 @@ items:
   type: Field
   source:
     id: ViewportZoomProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4176
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4255
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7140,8 +7170,8 @@ items:
   type: Property
   source:
     id: ViewportZoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4181
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4260
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7165,8 +7195,8 @@ items:
   type: Field
   source:
     id: VelocityImageLoaderLockProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4187
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4266
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7188,8 +7218,8 @@ items:
   type: Property
   source:
     id: VelocityImageLoaderLock
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4196
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4275
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7215,8 +7245,8 @@ items:
   type: Field
   source:
     id: ContentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4240
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4319
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7238,8 +7268,8 @@ items:
   type: Property
   source:
     id: Content
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4257
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4336
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7267,8 +7297,8 @@ items:
   type: Field
   source:
     id: OrientationProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4263
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4342
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7290,8 +7320,8 @@ items:
   type: Property
   source:
     id: Orientation
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4271
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4350
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7317,8 +7347,8 @@ items:
   type: Field
   source:
     id: ScrollTypeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4277
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4356
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7340,8 +7370,8 @@ items:
   type: Property
   source:
     id: ScrollType
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4285
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4364
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7367,8 +7397,8 @@ items:
   type: Field
   source:
     id: AdaptToKeyboardForProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4295
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4374
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7390,8 +7420,8 @@ items:
   type: Property
   source:
     id: AdaptToKeyboardFor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4301
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4380
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7415,8 +7445,8 @@ items:
   type: Field
   source:
     id: AdaptToKeyboardSizeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4307
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4386
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7438,8 +7468,8 @@ items:
   type: Property
   source:
     id: AdaptToKeyboardSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4313
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4392
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7463,8 +7493,8 @@ items:
   type: Field
   source:
     id: AdaptToKeyboardAutoProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4327
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4406
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7486,8 +7516,8 @@ items:
   type: Property
   source:
     id: AdaptToKeyboardAuto
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4338
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4417
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7518,8 +7548,8 @@ items:
   type: Field
   source:
     id: AdaptToKeyboardGapProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4344
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4423
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7541,8 +7571,8 @@ items:
   type: Property
   source:
     id: AdaptToKeyboardGap
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4354
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4433
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7571,8 +7601,8 @@ items:
   type: Method
   source:
     id: CalculateNeededScrollForKeyboard
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4411
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4490
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7600,8 +7630,8 @@ items:
   type: Method
   source:
     id: AdaptToKeyboard
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4446
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4527
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7627,8 +7657,8 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4491
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4572
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7659,8 +7689,8 @@ items:
   type: Method
   source:
     id: InvalidateViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4502
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4583
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7684,8 +7714,8 @@ items:
   type: Property
   source:
     id: WillClipBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4510
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4591
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7712,8 +7742,8 @@ items:
   type: Method
   source:
     id: OnDrawn
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
-    startLine: 4534
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.cs
+    startLine: 4615
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -7737,7 +7767,7 @@ items:
   type: Property
   source:
     id: ReverseGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -7762,7 +7792,7 @@ items:
   type: Method
   source:
     id: IsGestureForChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -7793,7 +7823,7 @@ items:
   type: Method
   source:
     id: IsGestureForChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 30
   assemblies:
   - DrawnUi.Maui
@@ -7824,7 +7854,7 @@ items:
   type: Method
   source:
     id: IsGestureForChild
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -7855,7 +7885,7 @@ items:
   type: Property
   source:
     id: InContact
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 70
   assemblies:
   - DrawnUi.Maui
@@ -7880,7 +7910,7 @@ items:
   type: Field
   source:
     id: LockGesturesUntilDown
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 72
   assemblies:
   - DrawnUi.Maui
@@ -7903,7 +7933,7 @@ items:
   type: Field
   source:
     id: _pannedOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -7926,7 +7956,7 @@ items:
   type: Field
   source:
     id: _pannedVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 78
   assemblies:
   - DrawnUi.Maui
@@ -7949,7 +7979,7 @@ items:
   type: Field
   source:
     id: _pannedVelocityRemaining
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 79
   assemblies:
   - DrawnUi.Maui
@@ -7972,7 +8002,7 @@ items:
   type: Property
   source:
     id: WasSwiping
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 84
   assemblies:
   - DrawnUi.Maui
@@ -7999,7 +8029,7 @@ items:
   type: Property
   source:
     id: IsUserFocused
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 89
   assemblies:
   - DrawnUi.Maui
@@ -8024,7 +8054,7 @@ items:
   type: Property
   source:
     id: IsUserPanning
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 104
   assemblies:
   - DrawnUi.Maui
@@ -8049,7 +8079,7 @@ items:
   type: Property
   source:
     id: HadDown
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 119
   assemblies:
   - DrawnUi.Maui
@@ -8074,7 +8104,7 @@ items:
   type: Method
   source:
     id: ResetOverscroll
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 121
   assemblies:
   - DrawnUi.Maui
@@ -8096,7 +8126,7 @@ items:
   type: Method
   source:
     id: ResetPan
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 133
   assemblies:
   - DrawnUi.Maui
@@ -8118,7 +8148,7 @@ items:
   type: Method
   source:
     id: StopVelocityPanning
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 157
   assemblies:
   - DrawnUi.Maui
@@ -8140,7 +8170,7 @@ items:
   type: Field
   source:
     id: WheelLineSize
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 169
   assemblies:
   - DrawnUi.Maui
@@ -8165,7 +8195,7 @@ items:
   type: Method
   source:
     id: ClampOffsetHard
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 241
   assemblies:
   - DrawnUi.Maui
@@ -8202,7 +8232,7 @@ items:
   type: Field
   source:
     id: WheelGestureGapMs
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 316
   assemblies:
   - DrawnUi.Maui
@@ -8227,7 +8257,7 @@ items:
   type: Method
   source:
     id: ProcessGestures
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 376
   assemblies:
   - DrawnUi.Maui
@@ -8258,7 +8288,7 @@ items:
   type: Method
   source:
     id: ApplyPannedOffsetWithVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Gestures.cs
     startLine: 951
   assemblies:
   - DrawnUi.Maui
@@ -8286,7 +8316,7 @@ items:
   type: Property
   source:
     id: UseVirtual
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Virtual.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Virtual.cs
     startLine: 9
   assemblies:
   - DrawnUi.Maui
@@ -8318,7 +8348,7 @@ items:
   type: Method
   source:
     id: DrawVirtual
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Virtual.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Virtual.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -8348,7 +8378,7 @@ items:
   type: Method
   source:
     id: OffsetVisibleAnchorY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
     startLine: 13
   assemblies:
   - DrawnUi.Maui
@@ -8385,7 +8415,7 @@ items:
   type: Field
   source:
     id: _replanFlingY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
     startLine: 58
   assemblies:
   - DrawnUi.Maui
@@ -8413,7 +8443,7 @@ items:
   type: Field
   source:
     id: _replanVelocityY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
     startLine: 64
   assemblies:
   - DrawnUi.Maui
@@ -8441,7 +8471,7 @@ items:
   type: Field
   source:
     id: _flingCutEdgeY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
     startLine: 70
   assemblies:
   - DrawnUi.Maui
@@ -8469,7 +8499,7 @@ items:
   type: Property
   source:
     id: ViewportOffsetY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
     startLine: 73
   assemblies:
   - DrawnUi.Maui
@@ -8494,8 +8524,8 @@ items:
   type: Field
   source:
     id: _viewportOffsetY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 89
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 88
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8517,8 +8547,8 @@ items:
   type: Property
   source:
     id: ViewportOffsetX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 91
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 90
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8542,8 +8572,8 @@ items:
   type: Field
   source:
     id: _viewportOffsetX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 107
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 105
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8565,8 +8595,8 @@ items:
   type: Property
   source:
     id: ScrollProgressY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 112
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 110
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8592,8 +8622,8 @@ items:
   type: Property
   source:
     id: ScrollProgressX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 132
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 130
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8619,8 +8649,8 @@ items:
   type: Method
   source:
     id: InitializeViewport
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 148
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 146
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8647,27 +8677,19 @@ items:
   type: Method
   source:
     id: ClampOffsetToBoundsIfPending
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 225
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 219
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
   summary: >-
-    Called on draw after the bounds changed (see InitializeViewport).
+    Called on draw after the bounds changed (see InitializeViewport): brings the offset back inside the
 
-    The draw path's content-size clamp does not cover this: SetMeasured already copies the content
+    content after it gets smaller. Waits for a settled measurement (MeasureVisible extents are transient
 
-    size into _lastContentSize during the measure pass, so after any re-measure the draw never sees a
+    mid-flight) and while a gesture, fling, bounce or pull to refresh runs, where being past the edge is
 
-    change. Shrinking content (fewer items) then left the viewport parked past its end forever with
-
-    nothing on screen (device 2026-09-10, FiltersCamera looks strip: 38 looks -&gt; 14, offset -1890
-
-    against a max of -1791). Guards: settled measurement (MeasureVisible extents are transient
-
-    mid-flight), and no clamp under a live gesture, fling/bounce or pull-to-refresh, where being past
-
-    the edge is intentional.
+    intentional.
   example: []
   syntax:
     content: protected virtual void ClampOffsetToBoundsIfPending()
@@ -8686,8 +8708,8 @@ items:
   type: Property
   source:
     id: IsViewportReady
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 253
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 279
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8711,8 +8733,8 @@ items:
   type: Property
   source:
     id: ScrollingDirection
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 255
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 281
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8736,8 +8758,8 @@ items:
   type: Method
   source:
     id: CheckAndSetIsStillAnimating
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 257
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 283
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8758,8 +8780,8 @@ items:
   type: Method
   source:
     id: InitializeScroller
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 269
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 295
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8786,8 +8808,8 @@ items:
   type: Method
   source:
     id: ScrollToX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 414
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 433
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8820,8 +8842,8 @@ items:
   type: Method
   source:
     id: ScrollToY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 434
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 453
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8854,8 +8876,8 @@ items:
   type: Method
   source:
     id: OnScrollerStarted
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 449
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 468
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8876,8 +8898,8 @@ items:
   type: Method
   source:
     id: OnScrollerUpdated
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 457
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 476
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8898,8 +8920,8 @@ items:
   type: Method
   source:
     id: BounceIfNeeded
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 464
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 483
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8923,8 +8945,8 @@ items:
   type: Method
   source:
     id: OnScrollerStopped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 493
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 512
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8945,8 +8967,8 @@ items:
   type: Method
   source:
     id: ExecuteDelayedScrollOrders
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 516
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 535
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -8967,8 +8989,8 @@ items:
   type: Method
   source:
     id: GetClosestSidePoint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 601
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 622
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9004,8 +9026,8 @@ items:
   type: Method
   source:
     id: ClosestPoint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 637
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 658
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9033,8 +9055,8 @@ items:
   type: Method
   source:
     id: OffsetOk
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 662
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 683
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9064,8 +9086,8 @@ items:
   type: Property
   source:
     id: OverScrolled
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 672
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 693
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9089,8 +9111,8 @@ items:
   type: Field
   source:
     id: ptsContentWidth
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 678
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 699
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9112,8 +9134,8 @@ items:
   type: Field
   source:
     id: ptsContentHeight
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 680
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 701
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9135,8 +9157,8 @@ items:
   type: Method
   source:
     id: GetContentOffsetBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 687
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 708
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9166,8 +9188,8 @@ items:
   type: Method
   source:
     id: CalculateOverscrollDistance
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 837
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 858
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9203,8 +9225,8 @@ items:
   type: Field
   source:
     id: _minVelocity
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 868
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 889
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9226,8 +9248,8 @@ items:
   type: Property
   source:
     id: DecelerationRatio
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 872
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 893
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9251,8 +9273,8 @@ items:
   type: Method
   source:
     id: UpdateFriction
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 885
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 906
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9273,8 +9295,8 @@ items:
   type: Field
   source:
     id: PixelAwareFlingFinishBelowScale
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 902
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 923
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9303,8 +9325,8 @@ items:
   type: Method
   source:
     id: StartToFlingFrom
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 904
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 925
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9337,8 +9359,8 @@ items:
   type: Method
   source:
     id: FlingFrom
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 919
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 940
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9371,8 +9393,8 @@ items:
   type: Method
   source:
     id: FlingToAuto
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 932
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 953
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9407,8 +9429,8 @@ items:
   type: Method
   source:
     id: FlingTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 945
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 966
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9443,8 +9465,8 @@ items:
   type: Method
   source:
     id: PrepareToFlingAfterInitialized
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 956
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 977
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9470,8 +9492,8 @@ items:
   type: Method
   source:
     id: FlingAfterInitialized
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1017
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1038
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9497,8 +9519,8 @@ items:
   type: Field
   source:
     id: OrderedScrollTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1035
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1056
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9525,8 +9547,8 @@ items:
   type: Field
   source:
     id: OrderedScrollToIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1044
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1065
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9553,8 +9575,8 @@ items:
   type: Method
   source:
     id: ClearOrderedScrollToIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1059
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1080
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9577,8 +9599,8 @@ items:
   type: Property
   source:
     id: OrderedScrollToIndexIsSet
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1077
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1098
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9602,8 +9624,8 @@ items:
   type: Property
   source:
     id: HasPendingScrollOrder
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1091
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1112
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9636,8 +9658,8 @@ items:
   type: Field
   source:
     id: _windowTravelExtension
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1106
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1127
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9661,8 +9683,8 @@ items:
   type: Method
   source:
     id: GetHardContentOffsetBounds
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1109
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1130
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9687,8 +9709,8 @@ items:
   type: Method
   source:
     id: ScrollToOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1121
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1142
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9717,8 +9739,8 @@ items:
   type: Method
   source:
     id: MoveToY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1139
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1160
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9745,8 +9767,8 @@ items:
   type: Method
   source:
     id: MoveToX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1147
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1168
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9773,8 +9795,8 @@ items:
   type: Method
   source:
     id: ScrollToIndex
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1155
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1176
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9807,8 +9829,8 @@ items:
   type: Method
   source:
     id: ExecuteScrollToOrder
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1181
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1202
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9831,8 +9853,8 @@ items:
   type: Method
   source:
     id: ExecuteScrollToIndexOrder
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1203
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1224
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9855,8 +9877,8 @@ items:
   type: Method
   source:
     id: ResetPosition
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1338
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1366
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9879,8 +9901,8 @@ items:
   type: Method
   source:
     id: SetContentOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1348
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1376
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9915,8 +9937,8 @@ items:
   type: Method
   source:
     id: ScrollBy
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1361
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1389
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9954,8 +9976,8 @@ items:
   type: Method
   source:
     id: ScrollTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1375
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1403
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -9991,8 +10013,8 @@ items:
   type: Method
   source:
     id: AccessibilityPage
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1395
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1423
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -10034,8 +10056,8 @@ items:
   type: Method
   source:
     id: EnsureVisible
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1418
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1446
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -10071,8 +10093,8 @@ items:
   type: Method
   source:
     id: ScrollToTop
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1450
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1511
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -10099,8 +10121,8 @@ items:
   type: Method
   source:
     id: ScrollToBottom
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1466
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1534
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -10127,8 +10149,8 @@ items:
   type: Property
   source:
     id: Snapped
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1538
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1629
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -10152,8 +10174,8 @@ items:
   type: Property
   source:
     id: IsSnapping
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1553
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1644
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -10177,8 +10199,8 @@ items:
   type: Property
   source:
     id: IsAnimating
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1566
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1657
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -10202,8 +10224,8 @@ items:
   type: Property
   source:
     id: IsBouncing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
-    startLine: 1567
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Scroll\SkiaScroll.Scrolling.cs
+    startLine: 1658
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -19579,6 +19601,56 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  name: GetAccessibilityText()
+  nameWithType: SkiaControl.GetAccessibilityText()
+  fullName: DrawnUi.Draw.SkiaControl.GetAccessibilityText()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText(string)
+  nameWithType: SkiaControl.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(string)
+  nameWithType.vb: SkiaControl.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
@@ -34661,6 +34733,194 @@ references:
     href: DrawnUi.Draw.SkiaScroll.html
   - name: )
   - name: )
+- uid: DrawnUi.Draw.SkiaScroll.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaScroll,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<SkiaScroll>(SkiaScroll, int, Action<SkiaScroll, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaScroll>(SkiaScroll, int, Action<SkiaScroll, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.SkiaScroll>(DrawnUi.Draw.SkiaScroll, int, System.Action<DrawnUi.Draw.SkiaScroll, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaScroll)(SkiaScroll, Integer, Action(Of SkiaScroll, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.SkiaScroll)(DrawnUi.Draw.SkiaScroll, Integer, System.Action(Of DrawnUi.Draw.SkiaScroll, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of SkiaScroll)(SkiaScroll, Integer, Action(Of SkiaScroll, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaScroll,System.Int32,System.Action{DrawnUi.Draw.SkiaScroll,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.SkiaScroll
+    name: SkiaScroll
+    href: DrawnUi.Draw.SkiaScroll.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.SkiaScroll
+    name: SkiaScroll
+    href: DrawnUi.Draw.SkiaScroll.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: DrawnUi.Draw.SkiaScroll
+    name: SkiaScroll
+    href: DrawnUi.Draw.SkiaScroll.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaScroll,System.Int32,System.Action{DrawnUi.Draw.SkiaScroll,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaScroll
+    name: SkiaScroll
+    href: DrawnUi.Draw.SkiaScroll.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaScroll
+    name: SkiaScroll
+    href: DrawnUi.Draw.SkiaScroll.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaScroll
+    name: SkiaScroll
+    href: DrawnUi.Draw.SkiaScroll.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.SkiaScroll.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaScroll},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<SkiaScroll>(SkiaScroll, int, Action<SkiaScroll>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaScroll>(SkiaScroll, int, Action<SkiaScroll>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.SkiaScroll>(DrawnUi.Draw.SkiaScroll, int, System.Action<DrawnUi.Draw.SkiaScroll>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaScroll)(SkiaScroll, Integer, Action(Of SkiaScroll), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.SkiaScroll)(DrawnUi.Draw.SkiaScroll, Integer, System.Action(Of DrawnUi.Draw.SkiaScroll), Integer)
+  name.vb: OnTapped(Of SkiaScroll)(SkiaScroll, Integer, Action(Of SkiaScroll), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaScroll,System.Int32,System.Action{DrawnUi.Draw.SkiaScroll},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.SkiaScroll
+    name: SkiaScroll
+    href: DrawnUi.Draw.SkiaScroll.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.SkiaScroll
+    name: SkiaScroll
+    href: DrawnUi.Draw.SkiaScroll.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: DrawnUi.Draw.SkiaScroll
+    name: SkiaScroll
+    href: DrawnUi.Draw.SkiaScroll.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaScroll,System.Int32,System.Action{DrawnUi.Draw.SkiaScroll},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaScroll
+    name: SkiaScroll
+    href: DrawnUi.Draw.SkiaScroll.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaScroll
+    name: SkiaScroll
+    href: DrawnUi.Draw.SkiaScroll.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaScroll
+    name: SkiaScroll
+    href: DrawnUi.Draw.SkiaScroll.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaScroll.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   parent: DrawnUi.Draw.FluentExtensions
@@ -42503,6 +42763,168 @@ references:
   - name: T
   - name: )
   - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<T>(T, int, Action<T>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   isExternal: true
@@ -46408,6 +46830,31 @@ references:
   name: OnScrollingStateChanged
   nameWithType: SkiaScroll.OnScrollingStateChanged
   fullName: DrawnUi.Draw.SkiaScroll.OnScrollingStateChanged
+- uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaControl.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged*
+  commentId: Overload:DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged
+  href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_OnAutoCacheChanged
+  name: OnAutoCacheChanged
+  nameWithType: SkiaScroll.OnAutoCacheChanged
+  fullName: DrawnUi.Draw.SkiaScroll.OnAutoCacheChanged
 - uid: DrawnUi.Draw.SkiaScroll.ApplyAutoCache*
   commentId: Overload:DrawnUi.Draw.SkiaScroll.ApplyAutoCache
   href: DrawnUi.Draw.SkiaScroll.html#DrawnUi_Draw_SkiaScroll_ApplyAutoCache
