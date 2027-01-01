@@ -287,6 +287,14 @@ namespace DrawnUi.Views
         /// press outside it is not kept from the controls below.
         /// </summary>
         public bool Passive { get; set; }
+
+        /// <summary>
+        /// Opens beside the anchor, as a submenu does: its left edge at the anchor's right edge, tops level. Without
+        /// room there it goes to the other side, its right edge at the anchor's left edge. An anchor inside another
+        /// popup window (a menu line, or a point in it) counts with that popup's edges, so the two never overlap. A
+        /// left or right <c>Margin</c> of the content is the gap between them.
+        /// </summary>
+        public bool Beside { get; set; }
     }
 
     internal sealed class PopupWindow
@@ -310,6 +318,9 @@ namespace DrawnUi.Views
 
         /// <summary>Where its own window last showed it, canvas pixels; empty when not shown in a window.</summary>
         public SKRect ShownAt { get; set; }
+
+        /// <summary>Its box without the content's margin, where it was last placed, canvas pixels.</summary>
+        public SKRect PlacedAt { get; set; }
         public PopupAnchor Anchor { get; }
         public PopupWindowOptions Options { get; }
     }
@@ -476,7 +487,14 @@ namespace DrawnUi.Views
 
                 var own = InOwnWindow(popup) && !screenBounds.IsEmpty;
                 var anchor = popup.Anchor.Pixels(scale);
-                var rect = Place(anchor, popup.Anchor.IsPoint, new SKSize(size.Width, size.Height), own ? screenBounds : canvasBounds);
+                var bounds = own ? screenBounds : canvasBounds;
+                var rect = popup.Options.Beside
+                    ? PlaceBeside(BesideEdges(popup, anchor), new SKSize(size.Width, size.Height), bounds)
+                    : Place(anchor, popup.Anchor.IsPoint, new SKSize(size.Width, size.Height), bounds);
+                var margin = root.GetMarginsInPixels(scale);
+                popup.PlacedAt = new SKRect(
+                    rect.Left + (float)margin.Left, rect.Top + (float)margin.Top,
+                    rect.Right - (float)margin.Right, rect.Bottom - (float)margin.Bottom);
                 var x = (rect.Left - canvasBounds.Left) / scale;
                 var y = (rect.Top - canvasBounds.Top) / scale;
                 var moved = Math.Abs(root.TranslationX - x) > 0.01 || Math.Abs(root.TranslationY - y) > 0.01;
@@ -507,7 +525,12 @@ namespace DrawnUi.Views
 
                 // a picture of it, drawn again only when it changed (a hover, a highlight) or moved
                 if (!moved && !root.NeedUpdate && popup.ShownAt == window)
+                {
+                    // its window still shows the last picture: its lines stay where they are for the submenu that opens
+                    // from one of them, and for screen readers (WasInLastFrame)
+                    root.RenderedFrame = _canvas.FrameNumber;
                     continue;
+                }
 
                 var width = (int)Math.Ceiling(window.Width);
                 var height = (int)Math.Ceiling(window.Height);
@@ -548,6 +571,44 @@ namespace DrawnUi.Views
                 top = anchor.Top - h;
             left = MathF.Round(Math.Clamp(left, bounds.Left, bounds.Right - w));
             top = MathF.Round(Math.Clamp(top, bounds.Top, bounds.Bottom - h));
+            return new SKRect(left, top, left + MathF.Round(w), top + MathF.Round(h));
+        }
+
+        /// <summary>The anchor's height with the left and right edges of the popup window it is in, if any.</summary>
+        private SKRect BesideEdges(PopupWindow popup, SKRect anchor)
+        {
+            for (var i = _popups.IndexOf(popup) - 1; i >= 0; i--)
+            {
+                var parent = _popups[i];
+                if (parent.Options.Passive)
+                    continue;
+
+                var near = parent.PlacedAt;
+                near.Inflate(2, 2); // a mark at the panel's corner belongs to it
+                var inside = popup.Anchor.Control is { } control
+                    ? IsInside(control, parent.Root)
+                    : near.Contains(anchor.MidX, anchor.MidY);
+                if (inside)
+                    return new SKRect(parent.PlacedAt.Left, anchor.Top, parent.PlacedAt.Right, anchor.Bottom);
+            }
+
+            return anchor;
+        }
+
+        /// <summary>
+        /// Where a popup with <see cref="PopupWindowOptions.Beside"/> goes: right of the anchor, left of it without room
+        /// there, on the roomier side without room on either, then kept inside. Same rule as DrawnUI for Rust's
+        /// <c>place_popup_beside</c>.
+        /// </summary>
+        internal static SKRect PlaceBeside(SKRect anchor, SKSize size, SKRect bounds)
+        {
+            var w = Math.Max(0, Math.Min(size.Width, bounds.Width));
+            var h = Math.Max(0, Math.Min(size.Height, bounds.Height));
+            var roomRight = bounds.Right - anchor.Right;
+            var roomLeft = anchor.Left - bounds.Left;
+            var right = w <= roomRight || (w > roomLeft && roomRight >= roomLeft);
+            var left = MathF.Round(Math.Clamp(right ? anchor.Right : anchor.Left - w, bounds.Left, bounds.Right - w));
+            var top = MathF.Round(Math.Clamp(anchor.Top, bounds.Top, bounds.Bottom - h));
             return new SKRect(left, top, left + MathF.Round(w), top + MathF.Round(h));
         }
 

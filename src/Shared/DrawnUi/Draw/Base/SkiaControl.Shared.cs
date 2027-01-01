@@ -5463,7 +5463,7 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>Superview frame in which this control last rendered, drawn or blitted from its cache.</summary>
-        public long RenderedFrame { get; private set; }
+        public long RenderedFrame { get; internal set; }
 
         // frame in which one of the children last rendered: for a control drawing from its cache, the cache recording
         private long _childrenRenderedFrame;

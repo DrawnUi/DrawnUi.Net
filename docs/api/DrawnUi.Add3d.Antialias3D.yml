@@ -17,12 +17,17 @@ items:
   type: Enum
   source:
     id: Antialias3D
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 258
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 257
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
-  summary: Where loading a model's <xref href="DrawnUi.Add3d.SkiaModel3D.Source" data-throw-if-not-resolved="false"></xref> stands.
+  summary: >-
+    How smooth the edges of 3D controls are (multisampling): the app's level for every 3D control that does not set its
+
+    own <code>Antialias</code>. A setting for players too, as in a game's graphics menu: <xref href="DrawnUi.Add3d.Add3dSettings.Antialias" data-throw-if-not-resolved="false"></xref>
+
+    changes it while the app runs and every 3D control redraws at once.
   example: []
   syntax:
     content: public enum Antialias3D
@@ -42,8 +47,8 @@ items:
   type: Field
   source:
     id: Off
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 261
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 260
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -66,8 +71,8 @@ items:
   type: Field
   source:
     id: X2
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 263
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 262
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -90,8 +95,8 @@ items:
   type: Field
   source:
     id: X4
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Add3dTypes.cs
-    startLine: 265
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Add3dTypes.cs
+    startLine: 264
   assemblies:
   - DrawnUi.Maui.Add3d
   namespace: DrawnUi.Add3d
@@ -102,12 +107,6 @@ items:
     return:
       type: DrawnUi.Add3d.Antialias3D
 references:
-- uid: DrawnUi.Add3d.SkiaModel3D.Source
-  commentId: P:DrawnUi.Add3d.SkiaModel3D.Source
-  href: DrawnUi.Add3d.SkiaModel3D.html#DrawnUi_Add3d_SkiaModel3D_Source
-  name: Source
-  nameWithType: SkiaModel3D.Source
-  fullName: DrawnUi.Add3d.SkiaModel3D.Source
 - uid: DrawnUi.Add3d.Add3dSettings.Antialias
   commentId: P:DrawnUi.Add3d.Add3dSettings.Antialias
   href: DrawnUi.Add3d.Add3dSettings.html#DrawnUi_Add3d_Add3dSettings_Antialias

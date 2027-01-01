@@ -989,35 +989,6 @@ references:
   name: SkiaFontManager
   nameWithType: SkiaFontManager
   fullName: DrawnUi.Draw.SkiaFontManager
-- uid: DrawnUi.Draw.AddGestures
-  commentId: T:DrawnUi.Draw.AddGestures
-  href: DrawnUi.Draw.AddGestures.html
-  name: AddGestures
-  nameWithType: AddGestures
-  fullName: DrawnUi.Draw.AddGestures
-- uid: DrawnUi.Draw.AddGestures.GestureListener
-  commentId: T:DrawnUi.Draw.AddGestures.GestureListener
-  parent: DrawnUi.Draw
-  href: DrawnUi.Draw.AddGestures.html
-  name: AddGestures.GestureListener
-  nameWithType: AddGestures.GestureListener
-  fullName: DrawnUi.Draw.AddGestures.GestureListener
-  spec.csharp:
-  - uid: DrawnUi.Draw.AddGestures
-    name: AddGestures
-    href: DrawnUi.Draw.AddGestures.html
-  - name: .
-  - uid: DrawnUi.Draw.AddGestures.GestureListener
-    name: GestureListener
-    href: DrawnUi.Draw.AddGestures.GestureListener.html
-  spec.vb:
-  - uid: DrawnUi.Draw.AddGestures
-    name: AddGestures
-    href: DrawnUi.Draw.AddGestures.html
-  - name: .
-  - uid: DrawnUi.Draw.AddGestures.GestureListener
-    name: GestureListener
-    href: DrawnUi.Draw.AddGestures.GestureListener.html
 - uid: DrawnUi.Draw.SkiaImageManager
   commentId: T:DrawnUi.Draw.SkiaImageManager
   parent: DrawnUi.Draw
@@ -3298,6 +3269,35 @@ references:
   name: ScrollToPointOrder
   nameWithType: ScrollToPointOrder
   fullName: DrawnUi.Draw.ScrollToPointOrder
+- uid: DrawnUi.Draw.AddGestures
+  commentId: T:DrawnUi.Draw.AddGestures
+  href: DrawnUi.Draw.AddGestures.html
+  name: AddGestures
+  nameWithType: AddGestures
+  fullName: DrawnUi.Draw.AddGestures
+- uid: DrawnUi.Draw.AddGestures.GestureListener
+  commentId: T:DrawnUi.Draw.AddGestures.GestureListener
+  parent: DrawnUi.Draw
+  href: DrawnUi.Draw.AddGestures.html
+  name: AddGestures.GestureListener
+  nameWithType: AddGestures.GestureListener
+  fullName: DrawnUi.Draw.AddGestures.GestureListener
+  spec.csharp:
+  - uid: DrawnUi.Draw.AddGestures
+    name: AddGestures
+    href: DrawnUi.Draw.AddGestures.html
+  - name: .
+  - uid: DrawnUi.Draw.AddGestures.GestureListener
+    name: GestureListener
+    href: DrawnUi.Draw.AddGestures.GestureListener.html
+  spec.vb:
+  - uid: DrawnUi.Draw.AddGestures
+    name: AddGestures
+    href: DrawnUi.Draw.AddGestures.html
+  - name: .
+  - uid: DrawnUi.Draw.AddGestures.GestureListener
+    name: GestureListener
+    href: DrawnUi.Draw.AddGestures.GestureListener.html
 - uid: DrawnUi.Draw.SkiaGesturesInfo
   commentId: T:DrawnUi.Draw.SkiaGesturesInfo
   parent: DrawnUi.Draw

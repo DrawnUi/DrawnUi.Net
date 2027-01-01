@@ -1994,6 +1994,19 @@ namespace DrawnUi.Draw
         }
 
         /// <summary>
+        /// Points between the scroll's start and its content, as drawn: the header, and ContentOffset for a header drawn
+        /// over or behind the content.
+        /// </summary>
+        float SpaceBeforeContent()
+        {
+            if (Header == null)
+                return 0;
+
+            var header = Orientation == ScrollOrientation.Horizontal ? HeaderSize.Units.Width : HeaderSize.Units.Height;
+            return HeaderBehind || HeaderSticky ? header + (float)ContentOffset : header;
+        }
+
+        /// <summary>
         /// The scroll offset, in points, that brings the item with this index to the given place in the viewport.
         /// </summary>
         /// <param name="index"></param>
@@ -2061,6 +2074,7 @@ namespace DrawnUi.Draw
                             // rows are placed from 0 and drawn after the layout's padding and margins: added where the
                             // row's end or middle is aligned, a row aligned to the start keeps that space before it
                             var insets = layout.GetAllMarginsInPixels((float)layout.RenderingScale);
+                            var before = SpaceBeforeContent(); // a row aligned to the start keeps the header before it too
 
                             if (Orientation == ScrollOrientation.Horizontal)
                             {
@@ -2069,11 +2083,11 @@ namespace DrawnUi.Draw
 
                                 if (option == RelativePositionType.End)
                                 {
-                                    offset = childOffset + (float)(insets.Left / layout.RenderingScale) - (this.Viewport.Units.Width - childInfo.Measured.Units.Width);
+                                    offset = before + childOffset + (float)(insets.Left / layout.RenderingScale) - (this.Viewport.Units.Width - childInfo.Measured.Units.Width);
                                 }
                                 else if (option == RelativePositionType.Center)
                                 {
-                                    offset = childOffset + (float)(insets.Left / layout.RenderingScale) -
+                                    offset = before + childOffset + (float)(insets.Left / layout.RenderingScale) -
                                              (this.Viewport.Units.Width - childInfo.Measured.Units.Width) / 2f;
                                 }
                                 else
@@ -2094,12 +2108,12 @@ namespace DrawnUi.Draw
 
                                     if (option == RelativePositionType.End)
                                     {
-                                        offset = childOffset + (float)(insets.Top / layout.RenderingScale) -
+                                        offset = before + childOffset + (float)(insets.Top / layout.RenderingScale) -
                                                  (this.Viewport.Units.Height - childInfo.Measured.Units.Height);
                                     }
                                     else if (option == RelativePositionType.Center)
                                     {
-                                        offset = childOffset + (float)(insets.Top / layout.RenderingScale) -
+                                        offset = before + childOffset + (float)(insets.Top / layout.RenderingScale) -
                                                  (this.Viewport.Units.Height - childInfo.Measured.Units.Height) / 2f;
                                     }
                                     else

@@ -14,7 +14,7 @@ items:
   type: Class
   source:
     id: SkiaMarkdownLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Controls\Labels\SkiaRichLabel.cs
     startLine: 6
   assemblies:
   - DrawnUi.Maui
@@ -77,6 +77,7 @@ items:
   - DrawnUi.Draw.SkiaRichLabel.CreateLiteral(System.String)
   - DrawnUi.Draw.SkiaRichLabel.MarkdownEnabledProperty
   - DrawnUi.Draw.SkiaRichLabel.MarkdownEnabled
+  - DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged
   - DrawnUi.Draw.SkiaRichLabel.MeasureLineGlyphsProbe(SkiaSharp.SKPaint,SkiaSharp.SKFont,System.String,System.Boolean,System.Single)
   - DrawnUi.Draw.SkiaRichLabel.ColorLink
   - DrawnUi.Draw.SkiaRichLabel.ColorCodeBackground
@@ -257,7 +258,6 @@ items:
   - DrawnUi.Draw.SkiaLabel.InvalidateText
   - DrawnUi.Draw.SkiaLabel.NeedSetText
   - DrawnUi.Draw.SkiaLabel.TextInternal
-  - DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
   - DrawnUi.Draw.SkiaLabel.DefaultAccessibilityRole
   - DrawnUi.Draw.SkiaLabel.GetDefaultAccessibilityRole
   - DrawnUi.Draw.SkiaLabel.DefaultAccessibilityLabel
@@ -289,6 +289,7 @@ items:
   - DrawnUi.Draw.SkiaLabel.GradientByLines
   - DrawnUi.Draw.SkiaLabel.StrokeGradientProperty
   - DrawnUi.Draw.SkiaLabel.StrokeGradient
+  - DrawnUi.Draw.SkiaLabel.OnAccessibilityActivated
   - DrawnUi.Draw.SkiaLabel.SetFrameworkFocus(System.Boolean)
   - DrawnUi.Draw.SkiaLabel.ProcessGestures(DrawnUi.Draw.SkiaGesturesParameters,DrawnUi.Draw.GestureEventProcessingInfo)
   - DrawnUi.Draw.SkiaLabel.AccessibilityTextSelectableProperty
@@ -340,6 +341,7 @@ items:
   - DrawnUi.Draw.SkiaControl.CacheSharingProperty
   - DrawnUi.Draw.SkiaControl.CacheSharing
   - DrawnUi.Draw.SkiaControl.AutoCacheProperty
+  - DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
   - DrawnUi.Draw.SkiaControl.AutoCache
   - DrawnUi.Draw.SkiaControl.UseCacheProperty
   - DrawnUi.Draw.SkiaControl.UseCache
@@ -761,11 +763,12 @@ items:
   - DrawnUi.Draw.SkiaControl.AccessibilityModal
   - DrawnUi.Draw.SkiaControl.AccessibilityLive
   - DrawnUi.Draw.SkiaControl.OnAccessibilityUnregistered
-  - DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
   - DrawnUi.Draw.SkiaControl.OnAccessibilityFocused(System.Boolean)
   - DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
   - DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   - DrawnUi.Draw.SkiaControl.OnAccessibilitySetValue(System.Double)
+  - DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  - DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   - DrawnUi.Draw.SkiaControl.AcceptsInput
   - DrawnUi.Draw.SkiaControl.OnInputStateChanged(Microsoft.Maui.Controls.BindableObject,System.Object,System.Object)
@@ -1254,6 +1257,8 @@ items:
   - DrawnUi.Draw.SkiaMarkdownLabel.DrawnUi.Draw.FluentExtensions.OnLongPressing``1(System.Action{DrawnUi.Draw.SkiaMarkdownLabel})
   - DrawnUi.Draw.SkiaMarkdownLabel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.SkiaMarkdownLabel,DrawnUi.Draw.ControlTappedEventArgs})
   - DrawnUi.Draw.SkiaMarkdownLabel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.SkiaMarkdownLabel})
+  - DrawnUi.Draw.SkiaMarkdownLabel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaMarkdownLabel,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  - DrawnUi.Draw.SkiaMarkdownLabel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaMarkdownLabel},System.Int32)
   - DrawnUi.Draw.SkiaMarkdownLabel.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   - DrawnUi.Draw.SkiaMarkdownLabel.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32,System.Int32,System.Int32)
   - DrawnUi.Draw.SkiaMarkdownLabel.DrawnUi.Draw.FluentExtensions.StartX``1
@@ -2014,6 +2019,25 @@ references:
   name: MarkdownEnabled
   nameWithType: SkiaRichLabel.MarkdownEnabled
   fullName: DrawnUi.Draw.SkiaRichLabel.MarkdownEnabled
+- uid: DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged
+  commentId: M:DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged
+  parent: DrawnUi.Draw.SkiaRichLabel
+  href: DrawnUi.Draw.SkiaRichLabel.html#DrawnUi_Draw_SkiaRichLabel_OnTextInternalChanged
+  name: OnTextInternalChanged()
+  nameWithType: SkiaRichLabel.OnTextInternalChanged()
+  fullName: DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged
+    name: OnTextInternalChanged
+    href: DrawnUi.Draw.SkiaRichLabel.html#DrawnUi_Draw_SkiaRichLabel_OnTextInternalChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaRichLabel.OnTextInternalChanged
+    name: OnTextInternalChanged
+    href: DrawnUi.Draw.SkiaRichLabel.html#DrawnUi_Draw_SkiaRichLabel_OnTextInternalChanged
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaRichLabel.MeasureLineGlyphsProbe(SkiaSharp.SKPaint,SkiaSharp.SKFont,System.String,System.Boolean,System.Single)
   commentId: M:DrawnUi.Draw.SkiaRichLabel.MeasureLineGlyphsProbe(SkiaSharp.SKPaint,SkiaSharp.SKFont,System.String,System.Boolean,System.Single)
   parent: DrawnUi.Draw.SkiaRichLabel
@@ -6242,25 +6266,6 @@ references:
   name: TextInternal
   nameWithType: SkiaLabel.TextInternal
   fullName: DrawnUi.Draw.SkiaLabel.TextInternal
-- uid: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
-  commentId: M:DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
-  parent: DrawnUi.Draw.SkiaLabel
-  href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnTextInternalChanged
-  name: OnTextInternalChanged()
-  nameWithType: SkiaLabel.OnTextInternalChanged()
-  fullName: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged()
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
-    name: OnTextInternalChanged
-    href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnTextInternalChanged
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaLabel.OnTextInternalChanged
-    name: OnTextInternalChanged
-    href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnTextInternalChanged
-  - name: (
-  - name: )
 - uid: DrawnUi.Draw.SkiaLabel.DefaultAccessibilityRole
   commentId: F:DrawnUi.Draw.SkiaLabel.DefaultAccessibilityRole
   parent: DrawnUi.Draw.SkiaLabel
@@ -6526,6 +6531,25 @@ references:
   name: StrokeGradient
   nameWithType: SkiaLabel.StrokeGradient
   fullName: DrawnUi.Draw.SkiaLabel.StrokeGradient
+- uid: DrawnUi.Draw.SkiaLabel.OnAccessibilityActivated
+  commentId: M:DrawnUi.Draw.SkiaLabel.OnAccessibilityActivated
+  parent: DrawnUi.Draw.SkiaLabel
+  href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnAccessibilityActivated
+  name: OnAccessibilityActivated()
+  nameWithType: SkiaLabel.OnAccessibilityActivated()
+  fullName: DrawnUi.Draw.SkiaLabel.OnAccessibilityActivated()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaLabel.OnAccessibilityActivated
+    name: OnAccessibilityActivated
+    href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnAccessibilityActivated
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaLabel.OnAccessibilityActivated
+    name: OnAccessibilityActivated
+    href: DrawnUi.Draw.SkiaLabel.html#DrawnUi_Draw_SkiaLabel_OnAccessibilityActivated
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaLabel.SetFrameworkFocus(System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaLabel.SetFrameworkFocus(System.Boolean)
   parent: DrawnUi.Draw.SkiaLabel
@@ -7469,6 +7493,25 @@ references:
   name: AutoCacheProperty
   nameWithType: SkiaControl.AutoCacheProperty
   fullName: DrawnUi.Draw.SkiaControl.AutoCacheProperty
+- uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaControl.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.AutoCache
   commentId: P:DrawnUi.Draw.SkiaControl.AutoCache
   parent: DrawnUi.Draw.SkiaControl
@@ -15775,25 +15818,6 @@ references:
     href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityUnregistered
   - name: (
   - name: )
-- uid: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
-  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
-  parent: DrawnUi.Draw.SkiaControl
-  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityActivated
-  name: OnAccessibilityActivated()
-  nameWithType: SkiaControl.OnAccessibilityActivated()
-  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated()
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
-    name: OnAccessibilityActivated
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityActivated
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityActivated
-    name: OnAccessibilityActivated
-    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilityActivated
-  - name: (
-  - name: )
 - uid: DrawnUi.Draw.SkiaControl.OnAccessibilityFocused(System.Boolean)
   commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilityFocused(System.Boolean)
   parent: DrawnUi.Draw.SkiaControl
@@ -15899,6 +15923,56 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  name: GetAccessibilityText()
+  nameWithType: SkiaControl.GetAccessibilityText()
+  fullName: DrawnUi.Draw.SkiaControl.GetAccessibilityText()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText(string)
+  nameWithType: SkiaControl.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(string)
+  nameWithType.vb: SkiaControl.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
@@ -31374,6 +31448,194 @@ references:
     href: DrawnUi.Draw.SkiaMarkdownLabel.html
   - name: )
   - name: )
+- uid: DrawnUi.Draw.SkiaMarkdownLabel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaMarkdownLabel,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<SkiaMarkdownLabel>(SkiaMarkdownLabel, int, Action<SkiaMarkdownLabel, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaMarkdownLabel>(SkiaMarkdownLabel, int, Action<SkiaMarkdownLabel, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.SkiaMarkdownLabel>(DrawnUi.Draw.SkiaMarkdownLabel, int, System.Action<DrawnUi.Draw.SkiaMarkdownLabel, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaMarkdownLabel)(SkiaMarkdownLabel, Integer, Action(Of SkiaMarkdownLabel, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.SkiaMarkdownLabel)(DrawnUi.Draw.SkiaMarkdownLabel, Integer, System.Action(Of DrawnUi.Draw.SkiaMarkdownLabel, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of SkiaMarkdownLabel)(SkiaMarkdownLabel, Integer, Action(Of SkiaMarkdownLabel, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaMarkdownLabel,System.Int32,System.Action{DrawnUi.Draw.SkiaMarkdownLabel,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.SkiaMarkdownLabel
+    name: SkiaMarkdownLabel
+    href: DrawnUi.Draw.SkiaMarkdownLabel.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.SkiaMarkdownLabel
+    name: SkiaMarkdownLabel
+    href: DrawnUi.Draw.SkiaMarkdownLabel.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: DrawnUi.Draw.SkiaMarkdownLabel
+    name: SkiaMarkdownLabel
+    href: DrawnUi.Draw.SkiaMarkdownLabel.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaMarkdownLabel,System.Int32,System.Action{DrawnUi.Draw.SkiaMarkdownLabel,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaMarkdownLabel
+    name: SkiaMarkdownLabel
+    href: DrawnUi.Draw.SkiaMarkdownLabel.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaMarkdownLabel
+    name: SkiaMarkdownLabel
+    href: DrawnUi.Draw.SkiaMarkdownLabel.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaMarkdownLabel
+    name: SkiaMarkdownLabel
+    href: DrawnUi.Draw.SkiaMarkdownLabel.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.SkiaMarkdownLabel.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaMarkdownLabel},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<SkiaMarkdownLabel>(SkiaMarkdownLabel, int, Action<SkiaMarkdownLabel>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaMarkdownLabel>(SkiaMarkdownLabel, int, Action<SkiaMarkdownLabel>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.SkiaMarkdownLabel>(DrawnUi.Draw.SkiaMarkdownLabel, int, System.Action<DrawnUi.Draw.SkiaMarkdownLabel>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaMarkdownLabel)(SkiaMarkdownLabel, Integer, Action(Of SkiaMarkdownLabel), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.SkiaMarkdownLabel)(DrawnUi.Draw.SkiaMarkdownLabel, Integer, System.Action(Of DrawnUi.Draw.SkiaMarkdownLabel), Integer)
+  name.vb: OnTapped(Of SkiaMarkdownLabel)(SkiaMarkdownLabel, Integer, Action(Of SkiaMarkdownLabel), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaMarkdownLabel,System.Int32,System.Action{DrawnUi.Draw.SkiaMarkdownLabel},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.SkiaMarkdownLabel
+    name: SkiaMarkdownLabel
+    href: DrawnUi.Draw.SkiaMarkdownLabel.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.SkiaMarkdownLabel
+    name: SkiaMarkdownLabel
+    href: DrawnUi.Draw.SkiaMarkdownLabel.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: DrawnUi.Draw.SkiaMarkdownLabel
+    name: SkiaMarkdownLabel
+    href: DrawnUi.Draw.SkiaMarkdownLabel.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaMarkdownLabel,System.Int32,System.Action{DrawnUi.Draw.SkiaMarkdownLabel},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaMarkdownLabel
+    name: SkiaMarkdownLabel
+    href: DrawnUi.Draw.SkiaMarkdownLabel.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaMarkdownLabel
+    name: SkiaMarkdownLabel
+    href: DrawnUi.Draw.SkiaMarkdownLabel.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaMarkdownLabel
+    name: SkiaMarkdownLabel
+    href: DrawnUi.Draw.SkiaMarkdownLabel.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaMarkdownLabel.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   parent: DrawnUi.Draw.FluentExtensions
@@ -39648,6 +39910,168 @@ references:
   - name: " "
   - name: T
   - name: )
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<T>(T, int, Action<T>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
   - name: )
 - uid: DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)

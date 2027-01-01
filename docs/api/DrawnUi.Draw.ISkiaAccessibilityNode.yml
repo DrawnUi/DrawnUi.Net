@@ -14,6 +14,7 @@ items:
   - DrawnUi.Draw.ISkiaAccessibilityNode.AccessibilityLive
   - DrawnUi.Draw.ISkiaAccessibilityNode.AccessibilityRole
   - DrawnUi.Draw.ISkiaAccessibilityNode.GetAccessibilityPixelRect
+  - DrawnUi.Draw.ISkiaAccessibilityNode.GetAccessibilityText
   - DrawnUi.Draw.ISkiaAccessibilityNode.GetAccessibilityValue
   - DrawnUi.Draw.ISkiaAccessibilityNode.IsAccessibilityElement
   - DrawnUi.Draw.ISkiaAccessibilityNode.NotifyAccessibility
@@ -21,6 +22,7 @@ items:
   - DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilityActivated
   - DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilityFocused(System.Boolean)
   - DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilityKey(DrawnUi.Draw.InputKey)
+  - DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilitySetValue(System.Double)
   - DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilityUnregistered
   langs:
@@ -32,7 +34,7 @@ items:
   type: Interface
   source:
     id: ISkiaAccessibilityNode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 8
   assemblies:
   - DrawnUi.Maui
@@ -64,7 +66,7 @@ items:
   type: Property
   source:
     id: AccessibilityId
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 11
   assemblies:
   - DrawnUi.Maui
@@ -91,7 +93,7 @@ items:
   type: Property
   source:
     id: AccessibilityRole
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 14
   assemblies:
   - DrawnUi.Maui
@@ -118,7 +120,7 @@ items:
   type: Property
   source:
     id: AccessibilityLabel
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -145,7 +147,7 @@ items:
   type: Property
   source:
     id: AccessibilityHint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 20
   assemblies:
   - DrawnUi.Maui
@@ -172,7 +174,7 @@ items:
   type: Property
   source:
     id: AccessibilityCanInteract
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -202,7 +204,7 @@ items:
   type: Property
   source:
     id: AccessibilityIsPressed
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 31
   assemblies:
   - DrawnUi.Maui
@@ -229,7 +231,7 @@ items:
   type: Property
   source:
     id: AccessibilityIsExpanded
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 37
   assemblies:
   - DrawnUi.Maui
@@ -259,7 +261,7 @@ items:
   type: Property
   source:
     id: AccessibilityLive
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 44
   assemblies:
   - DrawnUi.Maui
@@ -291,7 +293,7 @@ items:
   type: Property
   source:
     id: IsAccessibilityElement
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 47
   assemblies:
   - DrawnUi.Maui
@@ -318,7 +320,7 @@ items:
   type: Method
   source:
     id: GetAccessibilityPixelRect
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 53
   assemblies:
   - DrawnUi.Maui
@@ -347,7 +349,7 @@ items:
   type: Method
   source:
     id: OnAccessibilityActivated
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 59
   assemblies:
   - DrawnUi.Maui
@@ -374,7 +376,7 @@ items:
   type: Method
   source:
     id: OnAccessibilityKey
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 66
   assemblies:
   - DrawnUi.Maui
@@ -408,7 +410,7 @@ items:
   type: Method
   source:
     id: GetAccessibilityValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 72
   assemblies:
   - DrawnUi.Maui
@@ -437,7 +439,7 @@ items:
   type: Method
   source:
     id: OnAccessibilitySetValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
     startLine: 77
   assemblies:
   - DrawnUi.Maui
@@ -456,6 +458,67 @@ items:
   nameWithType.vb: ISkiaAccessibilityNode.OnAccessibilitySetValue(Double)
   fullName.vb: DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilitySetValue(Double)
   name.vb: OnAccessibilitySetValue(Double)
+- uid: DrawnUi.Draw.ISkiaAccessibilityNode.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.ISkiaAccessibilityNode.GetAccessibilityText
+  id: GetAccessibilityText
+  parent: DrawnUi.Draw.ISkiaAccessibilityNode
+  langs:
+  - csharp
+  - vb
+  name: GetAccessibilityText()
+  nameWithType: ISkiaAccessibilityNode.GetAccessibilityText()
+  fullName: DrawnUi.Draw.ISkiaAccessibilityNode.GetAccessibilityText()
+  type: Method
+  source:
+    id: GetAccessibilityText
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 83
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: >-
+    The typed text of a text field, what screen readers read as its value (empty while nothing is typed); null for
+
+    other controls and for a password, whose text is never given out. Never the node's name: that stays <xref href="DrawnUi.Draw.ISkiaAccessibilityNode.AccessibilityLabel" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: string? GetAccessibilityText()
+    return:
+      type: System.String
+    content.vb: Function GetAccessibilityText() As String
+  overload: DrawnUi.Draw.ISkiaAccessibilityNode.GetAccessibilityText*
+- uid: DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilitySetText(System.String)
+  id: OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.ISkiaAccessibilityNode
+  langs:
+  - csharp
+  - vb
+  name: OnAccessibilitySetText(string)
+  nameWithType: ISkiaAccessibilityNode.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilitySetText(string)
+  type: Method
+  source:
+    id: OnAccessibilitySetText
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 88
+  assemblies:
+  - DrawnUi.Maui
+  namespace: DrawnUi.Draw
+  summary: A screen reader or a dictation tool replaces the typed text (UI Automation Value.SetValue). True when used.
+  example: []
+  syntax:
+    content: bool OnAccessibilitySetText(string text)
+    parameters:
+    - id: text
+      type: System.String
+    return:
+      type: System.Boolean
+    content.vb: Function OnAccessibilitySetText(text As String) As Boolean
+  overload: DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilitySetText*
+  nameWithType.vb: ISkiaAccessibilityNode.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
 - uid: DrawnUi.Draw.ISkiaAccessibilityNode.NotifyAccessibility
   commentId: M:DrawnUi.Draw.ISkiaAccessibilityNode.NotifyAccessibility
   id: NotifyAccessibility
@@ -469,8 +532,8 @@ items:
   type: Method
   source:
     id: NotifyAccessibility
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
-    startLine: 83
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 94
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -496,8 +559,8 @@ items:
   type: Method
   source:
     id: OnAccessibilityUnregistered
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
-    startLine: 86
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 97
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -520,8 +583,8 @@ items:
   type: Method
   source:
     id: NotifyAccessibilityFocused
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
-    startLine: 92
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 103
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -553,8 +616,8 @@ items:
   type: Method
   source:
     id: OnAccessibilityFocused
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
-    startLine: 100
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 111
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -976,6 +1039,18 @@ references:
   nameWithType.vb: Double
   fullName.vb: Double
   name.vb: Double
+- uid: DrawnUi.Draw.ISkiaAccessibilityNode.GetAccessibilityText*
+  commentId: Overload:DrawnUi.Draw.ISkiaAccessibilityNode.GetAccessibilityText
+  href: DrawnUi.Draw.ISkiaAccessibilityNode.html#DrawnUi_Draw_ISkiaAccessibilityNode_GetAccessibilityText
+  name: GetAccessibilityText
+  nameWithType: ISkiaAccessibilityNode.GetAccessibilityText
+  fullName: DrawnUi.Draw.ISkiaAccessibilityNode.GetAccessibilityText
+- uid: DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilitySetText*
+  commentId: Overload:DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilitySetText
+  href: DrawnUi.Draw.ISkiaAccessibilityNode.html#DrawnUi_Draw_ISkiaAccessibilityNode_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText
+  nameWithType: ISkiaAccessibilityNode.OnAccessibilitySetText
+  fullName: DrawnUi.Draw.ISkiaAccessibilityNode.OnAccessibilitySetText
 - uid: DrawnUi.Draw.ISkiaAccessibilityNode.NotifyAccessibility*
   commentId: Overload:DrawnUi.Draw.ISkiaAccessibilityNode.NotifyAccessibility
   href: DrawnUi.Draw.ISkiaAccessibilityNode.html#DrawnUi_Draw_ISkiaAccessibilityNode_NotifyAccessibility

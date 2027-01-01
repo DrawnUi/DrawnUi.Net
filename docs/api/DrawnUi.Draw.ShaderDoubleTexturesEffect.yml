@@ -42,7 +42,7 @@ items:
   type: Class
   source:
     id: ShaderDoubleTexturesEffect
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
     startLine: 10
   assemblies:
   - DrawnUi.Maui
@@ -133,10 +133,10 @@ items:
   - DrawnUi.Draw.SkiaShaderEffect.MipmapMode
   - DrawnUi.Draw.SkiaShaderEffect.TileModeProperty
   - DrawnUi.Draw.SkiaShaderEffect.TileMode
+  - DrawnUi.Draw.SkiaShaderEffect.Dettach
   - DrawnUi.Draw.SkiaEffect.Parent
   - DrawnUi.Draw.SkiaEffect.Tag
   - DrawnUi.Draw.SkiaEffect.Attach(DrawnUi.Draw.SkiaControl)
-  - DrawnUi.Draw.SkiaEffect.Dettach
   - DrawnUi.Draw.SkiaEffect.Dispose
   - DrawnUi.Draw.SkiaEffect.Update
   - DrawnUi.Draw.SkiaEffect.GetEffectMargin(System.Single)
@@ -186,7 +186,7 @@ items:
   type: Method
   source:
     id: ParentReady
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
     startLine: 12
   assemblies:
   - DrawnUi.Maui
@@ -210,7 +210,7 @@ items:
   type: Method
   source:
     id: ShouldDisposePreviousTexture
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
     startLine: 17
   assemblies:
   - DrawnUi.Maui
@@ -243,7 +243,7 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui
@@ -267,7 +267,7 @@ items:
   type: Field
   source:
     id: TilingSecondaryTexture
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
     startLine: 50
   assemblies:
   - DrawnUi.Maui
@@ -290,7 +290,7 @@ items:
   type: Method
   source:
     id: CreateTexturesUniforms
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
     startLine: 52
   assemblies:
   - DrawnUi.Maui
@@ -324,8 +324,8 @@ items:
   type: Method
   source:
     id: GetPrimaryTexture
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 84
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 90
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -363,8 +363,8 @@ items:
   type: Field
   source:
     id: ControlFromProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 135
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 157
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -386,8 +386,8 @@ items:
   type: Property
   source:
     id: ControlFrom
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 141
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 163
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -411,8 +411,8 @@ items:
   type: Field
   source:
     id: PrimarySourceProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 153
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 175
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -434,8 +434,8 @@ items:
   type: Property
   source:
     id: PrimarySource
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 160
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 182
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -459,8 +459,8 @@ items:
   type: Method
   source:
     id: ResizePrimaryLoadedBitmap
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 186
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 208
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -481,8 +481,8 @@ items:
   type: Property
   source:
     id: ResizedPrimaryImage
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 225
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 247
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -508,8 +508,8 @@ items:
   type: Property
   source:
     id: LoadedPrimaryBitmap
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 226
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 248
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -533,8 +533,8 @@ items:
   type: Method
   source:
     id: LoadPrimarySource
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 235
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 257
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -567,8 +567,8 @@ items:
   type: Method
   source:
     id: GetSecondaryTexture
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 279
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 301
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -591,8 +591,8 @@ items:
   type: Field
   source:
     id: SecondaryTexture
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 304
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 326
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -616,8 +616,8 @@ items:
   type: Method
   source:
     id: CompileSecondaryTexture
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 306
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 328
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -641,8 +641,8 @@ items:
   type: Field
   source:
     id: LoadedSecondaryBitmap
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 325
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 347
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -664,8 +664,8 @@ items:
   type: Field
   source:
     id: SecondarySourceProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 329
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 351
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -687,8 +687,8 @@ items:
   type: Property
   source:
     id: SecondarySource
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 336
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 358
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -712,8 +712,8 @@ items:
   type: Method
   source:
     id: ResizeSecondaryLoadedBitmapAndCompileTexture
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 363
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 385
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -734,8 +734,8 @@ items:
   type: Method
   source:
     id: LoadSecondarySource
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 393
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 415
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -768,8 +768,8 @@ items:
   type: Method
   source:
     id: DecodePackageBitmapAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 428
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 450
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -798,8 +798,8 @@ items:
   type: Field
   source:
     id: AssignedControlTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 442
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 464
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -821,8 +821,8 @@ items:
   type: Method
   source:
     id: ImportCacheTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 444
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 468
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -843,8 +843,8 @@ items:
   type: Method
   source:
     id: ApplyControlTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 459
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 484
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -868,8 +868,8 @@ items:
   type: Field
   source:
     id: ControlToProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 490
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 515
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -891,8 +891,8 @@ items:
   type: Property
   source:
     id: ControlTo
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
-    startLine: 496
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Features\Effects\ShaderDoubleTexturesEffect.cs
+    startLine: 521
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2322,6 +2322,25 @@ references:
   name: TileMode
   nameWithType: SkiaShaderEffect.TileMode
   fullName: DrawnUi.Draw.SkiaShaderEffect.TileMode
+- uid: DrawnUi.Draw.SkiaShaderEffect.Dettach
+  commentId: M:DrawnUi.Draw.SkiaShaderEffect.Dettach
+  parent: DrawnUi.Draw.SkiaShaderEffect
+  href: DrawnUi.Draw.SkiaShaderEffect.html#DrawnUi_Draw_SkiaShaderEffect_Dettach
+  name: Dettach()
+  nameWithType: SkiaShaderEffect.Dettach()
+  fullName: DrawnUi.Draw.SkiaShaderEffect.Dettach()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaShaderEffect.Dettach
+    name: Dettach
+    href: DrawnUi.Draw.SkiaShaderEffect.html#DrawnUi_Draw_SkiaShaderEffect_Dettach
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaShaderEffect.Dettach
+    name: Dettach
+    href: DrawnUi.Draw.SkiaShaderEffect.html#DrawnUi_Draw_SkiaShaderEffect_Dettach
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaEffect.Parent
   commentId: P:DrawnUi.Draw.SkiaEffect.Parent
   parent: DrawnUi.Draw.SkiaEffect
@@ -2360,25 +2379,6 @@ references:
   - uid: DrawnUi.Draw.SkiaControl
     name: SkiaControl
     href: DrawnUi.Draw.SkiaControl.html
-  - name: )
-- uid: DrawnUi.Draw.SkiaEffect.Dettach
-  commentId: M:DrawnUi.Draw.SkiaEffect.Dettach
-  parent: DrawnUi.Draw.SkiaEffect
-  href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
-  name: Dettach()
-  nameWithType: SkiaEffect.Dettach()
-  fullName: DrawnUi.Draw.SkiaEffect.Dettach()
-  spec.csharp:
-  - uid: DrawnUi.Draw.SkiaEffect.Dettach
-    name: Dettach
-    href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
-  - name: (
-  - name: )
-  spec.vb:
-  - uid: DrawnUi.Draw.SkiaEffect.Dettach
-    name: Dettach
-    href: DrawnUi.Draw.SkiaEffect.html#DrawnUi_Draw_SkiaEffect_Dettach
-  - name: (
   - name: )
 - uid: DrawnUi.Draw.SkiaEffect.Dispose
   commentId: M:DrawnUi.Draw.SkiaEffect.Dispose

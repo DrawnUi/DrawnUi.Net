@@ -16,7 +16,7 @@ items:
   type: Class
   source:
     id: SurfaceStats
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 219
   assemblies:
   - DrawnUi.Maui
@@ -49,7 +49,7 @@ items:
   type: Property
   source:
     id: RequestCount
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 221
   assemblies:
   - DrawnUi.Maui
@@ -74,7 +74,7 @@ items:
   type: Property
   source:
     id: LastRequested
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Views\SurfaceCacheManager.cs
     startLine: 222
   assemblies:
   - DrawnUi.Maui

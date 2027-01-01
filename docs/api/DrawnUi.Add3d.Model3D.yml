@@ -21,7 +21,7 @@ items:
   type: Class
   source:
     id: Model3D
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 718
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -62,7 +62,7 @@ items:
   type: Method
   source:
     id: Part
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 737
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -98,7 +98,7 @@ items:
   type: Method
   source:
     id: At
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 753
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -134,7 +134,7 @@ items:
   type: Method
   source:
     id: Turned
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 756
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -170,7 +170,7 @@ items:
   type: Method
   source:
     id: Scaled
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 759
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -206,7 +206,7 @@ items:
   type: Method
   source:
     id: Inside
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 762
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -238,7 +238,7 @@ items:
   type: Method
   source:
     id: Emissive
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 769
   assemblies:
   - DrawnUi.Maui.Add3d
@@ -277,7 +277,7 @@ items:
   type: Method
   source:
     id: Surface
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\SharedAdd3d\Shapes3D.cs
+    path: C:\dnx\docs15\DrawnUi\src\SharedAdd3d\Shapes3D.cs
     startLine: 779
   assemblies:
   - DrawnUi.Maui.Add3d

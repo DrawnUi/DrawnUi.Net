@@ -82,7 +82,7 @@ items:
   type: Class
   source:
     id: SkiaSvg
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 15
   assemblies:
   - DrawnUi.Maui
@@ -166,6 +166,7 @@ items:
   - DrawnUi.Draw.SkiaControl.CacheSharingProperty
   - DrawnUi.Draw.SkiaControl.CacheSharing
   - DrawnUi.Draw.SkiaControl.AutoCacheProperty
+  - DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
   - DrawnUi.Draw.SkiaControl.AutoCache
   - DrawnUi.Draw.SkiaControl.UseCacheProperty
   - DrawnUi.Draw.SkiaControl.UseCache
@@ -600,6 +601,8 @@ items:
   - DrawnUi.Draw.SkiaControl.OnAccessibilityKey(DrawnUi.Draw.InputKey)
   - DrawnUi.Draw.SkiaControl.GetAccessibilityValue
   - DrawnUi.Draw.SkiaControl.OnAccessibilitySetValue(System.Double)
+  - DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  - DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
   - DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   - DrawnUi.Draw.SkiaControl.AcceptsInput
   - DrawnUi.Draw.SkiaControl.OnInputStateChanged(Microsoft.Maui.Controls.BindableObject,System.Object,System.Object)
@@ -1090,6 +1093,8 @@ items:
   - DrawnUi.Draw.SkiaSvg.DrawnUi.Draw.FluentExtensions.OnLongPressing``1(System.Action{DrawnUi.Draw.SkiaSvg})
   - DrawnUi.Draw.SkiaSvg.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.SkiaSvg,DrawnUi.Draw.ControlTappedEventArgs})
   - DrawnUi.Draw.SkiaSvg.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Action{DrawnUi.Draw.SkiaSvg})
+  - DrawnUi.Draw.SkiaSvg.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaSvg,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  - DrawnUi.Draw.SkiaSvg.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaSvg},System.Int32)
   - DrawnUi.Draw.SkiaSvg.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   - DrawnUi.Draw.SkiaSvg.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32,System.Int32,System.Int32)
   - DrawnUi.Draw.SkiaSvg.DrawnUi.Draw.FluentExtensions.StartX``1
@@ -1157,7 +1162,7 @@ items:
   type: Field
   source:
     id: TintColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 18
   assemblies:
   - DrawnUi.Maui
@@ -1180,7 +1185,7 @@ items:
   type: Property
   source:
     id: TintColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 26
   assemblies:
   - DrawnUi.Maui
@@ -1207,7 +1212,7 @@ items:
   type: Field
   source:
     id: ShadowColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 36
   assemblies:
   - DrawnUi.Maui
@@ -1230,7 +1235,7 @@ items:
   type: Property
   source:
     id: ShadowColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 41
   assemblies:
   - DrawnUi.Maui
@@ -1255,7 +1260,7 @@ items:
   type: Field
   source:
     id: ShadowXProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 49
   assemblies:
   - DrawnUi.Maui
@@ -1278,7 +1283,7 @@ items:
   type: Property
   source:
     id: ShadowX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 54
   assemblies:
   - DrawnUi.Maui
@@ -1303,7 +1308,7 @@ items:
   type: Field
   source:
     id: ShadowYProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 62
   assemblies:
   - DrawnUi.Maui
@@ -1326,7 +1331,7 @@ items:
   type: Property
   source:
     id: ShadowY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 67
   assemblies:
   - DrawnUi.Maui
@@ -1351,7 +1356,7 @@ items:
   type: Field
   source:
     id: ShadowBlurProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 75
   assemblies:
   - DrawnUi.Maui
@@ -1374,7 +1379,7 @@ items:
   type: Property
   source:
     id: ShadowBlur
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 80
   assemblies:
   - DrawnUi.Maui
@@ -1399,7 +1404,7 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 99
   assemblies:
   - DrawnUi.Maui
@@ -1424,7 +1429,7 @@ items:
   type: Method
   source:
     id: NeedUpdateIcon
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 104
   assemblies:
   - DrawnUi.Maui
@@ -1456,7 +1461,7 @@ items:
   type: Field
   source:
     id: AspectProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 115
   assemblies:
   - DrawnUi.Maui
@@ -1479,7 +1484,7 @@ items:
   type: Property
   source:
     id: Aspect
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 125
   assemblies:
   - DrawnUi.Maui
@@ -1506,7 +1511,7 @@ items:
   type: Field
   source:
     id: FontAwesomePrimaryColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 131
   assemblies:
   - DrawnUi.Maui
@@ -1529,7 +1534,7 @@ items:
   type: Property
   source:
     id: FontAwesomePrimaryColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 137
   assemblies:
   - DrawnUi.Maui
@@ -1554,7 +1559,7 @@ items:
   type: Field
   source:
     id: FontAwesomeSecondaryColorProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 143
   assemblies:
   - DrawnUi.Maui
@@ -1577,7 +1582,7 @@ items:
   type: Property
   source:
     id: FontAwesomeSecondaryColor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 149
   assemblies:
   - DrawnUi.Maui
@@ -1602,7 +1607,7 @@ items:
   type: Field
   source:
     id: GradientBlendModeProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 155
   assemblies:
   - DrawnUi.Maui
@@ -1625,7 +1630,7 @@ items:
   type: Property
   source:
     id: GradientBlendMode
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 162
   assemblies:
   - DrawnUi.Maui
@@ -1650,7 +1655,7 @@ items:
   type: Field
   source:
     id: SvgHorizontalOptionsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 168
   assemblies:
   - DrawnUi.Maui
@@ -1673,7 +1678,7 @@ items:
   type: Property
   source:
     id: SvgHorizontalOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 174
   assemblies:
   - DrawnUi.Maui
@@ -1698,7 +1703,7 @@ items:
   type: Field
   source:
     id: SvgVerticalOptionsProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 180
   assemblies:
   - DrawnUi.Maui
@@ -1721,7 +1726,7 @@ items:
   type: Property
   source:
     id: SvgVerticalOptions
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 186
   assemblies:
   - DrawnUi.Maui
@@ -1746,7 +1751,7 @@ items:
   type: Field
   source:
     id: SvgStringProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 192
   assemblies:
   - DrawnUi.Maui
@@ -1769,7 +1774,7 @@ items:
   type: Property
   source:
     id: SvgString
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 203
   assemblies:
   - DrawnUi.Maui
@@ -1796,7 +1801,7 @@ items:
   type: Field
   source:
     id: ZoomXProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 209
   assemblies:
   - DrawnUi.Maui
@@ -1819,7 +1824,7 @@ items:
   type: Property
   source:
     id: ZoomX
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 216
   assemblies:
   - DrawnUi.Maui
@@ -1844,7 +1849,7 @@ items:
   type: Field
   source:
     id: ZoomYProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 222
   assemblies:
   - DrawnUi.Maui
@@ -1867,7 +1872,7 @@ items:
   type: Property
   source:
     id: ZoomY
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 229
   assemblies:
   - DrawnUi.Maui
@@ -1892,7 +1897,7 @@ items:
   type: Field
   source:
     id: InflateAmountProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 235
   assemblies:
   - DrawnUi.Maui
@@ -1915,7 +1920,7 @@ items:
   type: Property
   source:
     id: InflateAmount
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 242
   assemblies:
   - DrawnUi.Maui
@@ -1940,7 +1945,7 @@ items:
   type: Field
   source:
     id: VerticalAlignmentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 248
   assemblies:
   - DrawnUi.Maui
@@ -1963,7 +1968,7 @@ items:
   type: Property
   source:
     id: VerticalAlignment
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 255
   assemblies:
   - DrawnUi.Maui
@@ -1988,7 +1993,7 @@ items:
   type: Field
   source:
     id: HorizontalAlignmentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 261
   assemblies:
   - DrawnUi.Maui
@@ -2011,7 +2016,7 @@ items:
   type: Property
   source:
     id: HorizontalAlignment
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 268
   assemblies:
   - DrawnUi.Maui
@@ -2036,7 +2041,7 @@ items:
   type: Field
   source:
     id: HorizontalOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 274
   assemblies:
   - DrawnUi.Maui
@@ -2059,7 +2064,7 @@ items:
   type: Property
   source:
     id: HorizontalOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 281
   assemblies:
   - DrawnUi.Maui
@@ -2084,7 +2089,7 @@ items:
   type: Field
   source:
     id: VerticalOffsetProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 287
   assemblies:
   - DrawnUi.Maui
@@ -2107,7 +2112,7 @@ items:
   type: Property
   source:
     id: VerticalOffset
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 294
   assemblies:
   - DrawnUi.Maui
@@ -2132,7 +2137,7 @@ items:
   type: Field
   source:
     id: HasContentProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
     startLine: 302
   assemblies:
   - DrawnUi.Maui
@@ -2155,11 +2160,13 @@ items:
   type: Property
   source:
     id: HasContent
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 309
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 312
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
+  summary: 'True while there is a picture to draw: false without a source, while it loads, and when its text is not an SVG.'
+  example: []
   syntax:
     content: public bool HasContent { get; set; }
     parameters: []
@@ -2180,8 +2187,8 @@ items:
   type: Field
   source:
     id: IconFilePathProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 315
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 318
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2203,8 +2210,8 @@ items:
   type: Property
   source:
     id: IconFilePath
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 327
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 330
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2237,8 +2244,8 @@ items:
   type: Property
   source:
     id: LoadedString
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 337
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 340
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2262,8 +2269,8 @@ items:
   type: Property
   source:
     id: RenderingPaint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 350
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 354
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2287,12 +2294,12 @@ items:
   type: Method
   source:
     id: OnDisposing
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 352
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 356
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
-  summary: Base performs some cleanup actions with Superview
+  summary: Called when the control is disposed. An override must call the base.
   example: []
   syntax:
     content: public override void OnDisposing()
@@ -2312,8 +2319,8 @@ items:
   type: Property
   source:
     id: Svg
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 367
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 371
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2337,8 +2344,8 @@ items:
   type: Method
   source:
     id: Clear
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 369
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 373
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2359,8 +2366,8 @@ items:
   type: Method
   source:
     id: UpdateIcon
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 466
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 470
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2381,8 +2388,8 @@ items:
   type: Method
   source:
     id: OnPropertyChanged
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 481
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 485
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2413,8 +2420,8 @@ items:
   type: Method
   source:
     id: UpdateImageFromString
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 492
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 496
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2441,8 +2448,8 @@ items:
   type: Field
   source:
     id: SourceProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 539
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 546
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2464,8 +2471,8 @@ items:
   type: Property
   source:
     id: Source
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 548
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 555
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2491,8 +2498,8 @@ items:
   type: Property
   source:
     id: Initialized
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 567
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 577
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2516,8 +2523,8 @@ items:
   type: Method
   source:
     id: RegisterSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 643
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 653
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2544,8 +2551,8 @@ items:
   type: Method
   source:
     id: RegisterSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 654
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 664
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2574,8 +2581,8 @@ items:
   type: Method
   source:
     id: InitializeAsync
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 669
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 679
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2601,8 +2608,8 @@ items:
   type: Method
   source:
     id: LoadSource
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 728
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 747
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2631,8 +2638,8 @@ items:
   type: Event
   source:
     id: Success
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 758
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 782
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2654,8 +2661,8 @@ items:
   type: Event
   source:
     id: Error
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 759
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 783
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2677,8 +2684,8 @@ items:
   type: Method
   source:
     id: CalculateDisplayRect
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 761
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 785
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2715,8 +2722,8 @@ items:
   type: Method
   source:
     id: DrawPicture
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 797
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 821
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2752,8 +2759,8 @@ items:
   type: Field
   source:
     id: ZoomProperty
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 855
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 879
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2775,8 +2782,8 @@ items:
   type: Property
   source:
     id: Zoom
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 862
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 886
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2802,8 +2809,8 @@ items:
   type: Method
   source:
     id: LoadSvgFromBytes
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 868
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 892
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2832,8 +2839,8 @@ items:
   type: Method
   source:
     id: CreateSvg
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 893
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 917
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -2862,8 +2869,8 @@ items:
   type: Method
   source:
     id: Paint
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
-    startLine: 1043
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Draw\Svg\SkiaSvg.cs
+    startLine: 1067
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -3854,6 +3861,25 @@ references:
   name: AutoCacheProperty
   nameWithType: SkiaControl.AutoCacheProperty
   fullName: DrawnUi.Draw.SkiaControl.AutoCacheProperty
+- uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  name: OnAutoCacheChanged()
+  nameWithType: SkiaControl.OnAutoCacheChanged()
+  fullName: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAutoCacheChanged
+    name: OnAutoCacheChanged
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAutoCacheChanged
+  - name: (
+  - name: )
 - uid: DrawnUi.Draw.SkiaControl.AutoCache
   commentId: P:DrawnUi.Draw.SkiaControl.AutoCache
   parent: DrawnUi.Draw.SkiaControl
@@ -12476,6 +12502,56 @@ references:
     name: Double
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  commentId: M:DrawnUi.Draw.SkiaControl.GetAccessibilityText
+  parent: DrawnUi.Draw.SkiaControl
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  name: GetAccessibilityText()
+  nameWithType: SkiaControl.GetAccessibilityText()
+  fullName: DrawnUi.Draw.SkiaControl.GetAccessibilityText()
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.GetAccessibilityText
+    name: GetAccessibilityText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_GetAccessibilityText
+  - name: (
+  - name: )
+- uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  commentId: M:DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+  parent: DrawnUi.Draw.SkiaControl
+  isExternal: true
+  href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  name: OnAccessibilitySetText(string)
+  nameWithType: SkiaControl.OnAccessibilitySetText(string)
+  fullName: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(string)
+  nameWithType.vb: SkiaControl.OnAccessibilitySetText(String)
+  fullName.vb: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(String)
+  name.vb: OnAccessibilitySetText(String)
+  spec.csharp:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.SkiaControl.OnAccessibilitySetText(System.String)
+    name: OnAccessibilitySetText
+    href: DrawnUi.Draw.SkiaControl.html#DrawnUi_Draw_SkiaControl_OnAccessibilitySetText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
 - uid: DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
   commentId: M:DrawnUi.Draw.SkiaControl.CanReceiveGesture(AppoMobi.Gestures.TouchActionResult)
@@ -27869,6 +27945,194 @@ references:
     href: DrawnUi.Draw.SkiaSvg.html
   - name: )
   - name: )
+- uid: DrawnUi.Draw.SkiaSvg.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaSvg,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<SkiaSvg>(SkiaSvg, int, Action<SkiaSvg, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaSvg>(SkiaSvg, int, Action<SkiaSvg, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.SkiaSvg>(DrawnUi.Draw.SkiaSvg, int, System.Action<DrawnUi.Draw.SkiaSvg, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaSvg)(SkiaSvg, Integer, Action(Of SkiaSvg, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.SkiaSvg)(DrawnUi.Draw.SkiaSvg, Integer, System.Action(Of DrawnUi.Draw.SkiaSvg, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of SkiaSvg)(SkiaSvg, Integer, Action(Of SkiaSvg, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaSvg,System.Int32,System.Action{DrawnUi.Draw.SkiaSvg,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.SkiaSvg
+    name: SkiaSvg
+    href: DrawnUi.Draw.SkiaSvg.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.SkiaSvg
+    name: SkiaSvg
+    href: DrawnUi.Draw.SkiaSvg.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - uid: DrawnUi.Draw.SkiaSvg
+    name: SkiaSvg
+    href: DrawnUi.Draw.SkiaSvg.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaSvg,System.Int32,System.Action{DrawnUi.Draw.SkiaSvg,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaSvg
+    name: SkiaSvg
+    href: DrawnUi.Draw.SkiaSvg.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaSvg
+    name: SkiaSvg
+    href: DrawnUi.Draw.SkiaSvg.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaSvg
+    name: SkiaSvg
+    href: DrawnUi.Draw.SkiaSvg.html
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.SkiaSvg.DrawnUi.Draw.FluentExtensions.OnTapped``1(System.Int32,System.Action{DrawnUi.Draw.SkiaSvg},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  parent: DrawnUi.Draw.FluentExtensions
+  definition: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<SkiaSvg>(SkiaSvg, int, Action<SkiaSvg>, int)
+  nameWithType: FluentExtensions.OnTapped<SkiaSvg>(SkiaSvg, int, Action<SkiaSvg>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<DrawnUi.Draw.SkiaSvg>(DrawnUi.Draw.SkiaSvg, int, System.Action<DrawnUi.Draw.SkiaSvg>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of SkiaSvg)(SkiaSvg, Integer, Action(Of SkiaSvg), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of DrawnUi.Draw.SkiaSvg)(DrawnUi.Draw.SkiaSvg, Integer, System.Action(Of DrawnUi.Draw.SkiaSvg), Integer)
+  name.vb: OnTapped(Of SkiaSvg)(SkiaSvg, Integer, Action(Of SkiaSvg), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaSvg,System.Int32,System.Action{DrawnUi.Draw.SkiaSvg},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - uid: DrawnUi.Draw.SkiaSvg
+    name: SkiaSvg
+    href: DrawnUi.Draw.SkiaSvg.html
+  - name: '>'
+  - name: (
+  - uid: DrawnUi.Draw.SkiaSvg
+    name: SkiaSvg
+    href: DrawnUi.Draw.SkiaSvg.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: DrawnUi.Draw.SkiaSvg
+    name: SkiaSvg
+    href: DrawnUi.Draw.SkiaSvg.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(DrawnUi.Draw.SkiaSvg,System.Int32,System.Action{DrawnUi.Draw.SkiaSvg},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaSvg
+    name: SkiaSvg
+    href: DrawnUi.Draw.SkiaSvg.html
+  - name: )
+  - name: (
+  - uid: DrawnUi.Draw.SkiaSvg
+    name: SkiaSvg
+    href: DrawnUi.Draw.SkiaSvg.html
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: DrawnUi.Draw.SkiaSvg
+    name: SkiaSvg
+    href: DrawnUi.Draw.SkiaSvg.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
 - uid: DrawnUi.Draw.SkiaSvg.DrawnUi.Draw.FluentExtensions.SetGrid``1(System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   parent: DrawnUi.Draw.FluentExtensions
@@ -35659,6 +35923,168 @@ references:
   - name: " "
   - name: T
   - name: )
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  name: OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T, ControlTappedEventArgs>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T, DrawnUi.Draw.ControlTappedEventArgs>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T, DrawnUi.Draw.ControlTappedEventArgs), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T, ControlTappedEventArgs), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0,DrawnUi.Draw.ControlTappedEventArgs},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0_DrawnUi_Draw_ControlTappedEventArgs__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`2
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: DrawnUi.Draw.ControlTappedEventArgs
+    name: ControlTappedEventArgs
+    href: DrawnUi.Draw.ControlTappedEventArgs.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+- uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  commentId: M:DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+  isExternal: true
+  href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  name: OnTapped<T>(T, int, Action<T>, int)
+  nameWithType: FluentExtensions.OnTapped<T>(T, int, Action<T>, int)
+  fullName: DrawnUi.Draw.FluentExtensions.OnTapped<T>(T, int, System.Action<T>, int)
+  nameWithType.vb: FluentExtensions.OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  fullName.vb: DrawnUi.Draw.FluentExtensions.OnTapped(Of T)(T, Integer, System.Action(Of T), Integer)
+  name.vb: OnTapped(Of T)(T, Integer, Action(Of T), Integer)
+  spec.csharp:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: <
+  - name: T
+  - name: '>'
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: )
+  spec.vb:
+  - uid: DrawnUi.Draw.FluentExtensions.OnTapped``1(``0,System.Int32,System.Action{``0},System.Int32)
+    name: OnTapped
+    href: DrawnUi.Draw.FluentExtensions.html#DrawnUi_Draw_FluentExtensions_OnTapped__1___0_System_Int32_System_Action___0__System_Int32_
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: (
+  - name: T
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
   - name: )
 - uid: DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)
   commentId: M:DrawnUi.Draw.FluentExtensions.SetGrid``1(``0,System.Int32,System.Int32)

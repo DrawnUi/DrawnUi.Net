@@ -21,8 +21,8 @@ items:
   type: Struct
   source:
     id: AccessibilityValue
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
-    startLine: 108
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 119
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -60,8 +60,8 @@ items:
   type: Constructor
   source:
     id: .ctor
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
-    startLine: 108
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 119
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -105,8 +105,8 @@ items:
   type: Property
   source:
     id: Now
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
-    startLine: 108
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 119
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -130,8 +130,8 @@ items:
   type: Property
   source:
     id: Min
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
-    startLine: 108
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 119
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -155,8 +155,8 @@ items:
   type: Property
   source:
     id: Max
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
-    startLine: 108
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 119
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -180,8 +180,8 @@ items:
   type: Property
   source:
     id: Step
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
-    startLine: 108
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 119
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -205,8 +205,8 @@ items:
   type: Property
   source:
     id: Text
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
-    startLine: 108
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 119
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
@@ -230,8 +230,8 @@ items:
   type: Property
   source:
     id: Vertical
-    path: C:\Dev\Cases\GitHub\DrawnUi-rel11\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
-    startLine: 108
+    path: C:\dnx\docs15\DrawnUi\src\Shared\DrawnUi\Internals\Interfaces\ISkiaAccessibilityNode.cs
+    startLine: 119
   assemblies:
   - DrawnUi.Maui
   namespace: DrawnUi.Draw
