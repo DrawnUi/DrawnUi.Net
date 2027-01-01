@@ -535,13 +535,27 @@ public unsafe class SkiaVulkanTextureView : TextureView, TextureView.ISurfaceTex
         return true;
     }
 
+    // Older Mali drivers answer "timeout" at once when a signal reaches the waiting thread (the garbage collector of .NET
+    // sends one): the wait is over only when the time has really passed. Skia repeats its own waits for the same reason.
+    private static bool WaitForFence(IntPtr device, ulong fence)
+    {
+        var started = System.Diagnostics.Stopwatch.GetTimestamp();
+        int result;
+        do
+        {
+            result = Vk.vkWaitForFences(device, 1, &fence, 1, WaitNanos);
+        } while (result == Vk.TIMEOUT && System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalNanoseconds < WaitNanos);
+
+        return result == Vk.SUCCESS;
+    }
+
     private bool RenderFrame()
     {
         var device = _gpu.Device;
         var slot = _frame % FramesInFlight;
 
         var fence = _fences[slot];
-        if (Vk.vkWaitForFences(device, 1, &fence, 1, WaitNanos) != Vk.SUCCESS)
+        if (!WaitForFence(device, fence))
         {
             Fail("a frame did not finish");
             return false;
