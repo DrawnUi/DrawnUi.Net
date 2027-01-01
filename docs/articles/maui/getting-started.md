@@ -23,10 +23,10 @@ To make everything compile from first attempt You might also need at least the f
         <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.19041.0</TargetPlatformMinVersion>
 	</PropertyGroup>
 
-    <!-- .NET 10: 10.0.80 or later, .NET 9: 9.0.120 or later -->
+    <!-- .NET 10: 10.0.110 or later, .NET 9: 9.0.120 or later -->
     <ItemGroup>
-        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.80" />
-        <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.80" />
+        <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" />
+        <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.110" />
     </ItemGroup>
 
 ```

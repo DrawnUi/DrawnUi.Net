@@ -98,6 +98,8 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 
 ## What's New 1.10.9.20
 
+  * .NET 10 apps draw with SkiaSharp 4.159. In MAUI apps on .NET 10, set `Microsoft.Maui.Controls` to 10.0.110 or newer
+  * .NET 9 apps and .NET 10 apps in the browser stay on SkiaSharp 4.148, with nothing to change
   * Double tap, or any number of taps, in one line: `OnTapped(2, ...)` in C#, `AddGestures.CommandMultiTapped` in MAUI XAML. A short tap stays a tap while your app is busy
   * Taps react to a finger, a pen and the left mouse button; a right click is free for your context menu
   * A long press belongs to a finger that rests: once a finger has moved 16 points, it only scrolls or drags. Works the same on phones and in browser
@@ -122,8 +124,11 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * Pure WebAssembly: two fingers pinch to zoom in zoom controls and scrolls
   * WPF: bindings use the mode each property declares, and Tab moves between native and drawn controls
   * MAUI on Windows: closed canvases give their memory back at once
+  * Android on .NET 10: photos and other pictures read back from a Vulkan canvas are always complete
   * Mac Catalyst: MAUI apps open centered, at the size you set with `DesktopWindow`, fixed size included
   * Mac Catalyst: KeyboardManager reports the Delete key
+  * Upgrading .NET 10 desktop, mobile and server projects that list SkiaSharp packages themselves, such as `SkiaSharp.NativeAssets.Linux`: set them to 4.159.0
+  * Upgrading .NET 10 code that draws its own meshes: SkiaSharp 4.159 has `SKMesh` types too, so name DrawnUI's with [aliases](https://drawnui.net/articles/maui/net11.html#skiasharps-own-mesh-types)
   * Upgrading stroked path icons: a `SkiaShape` with `Type="Path"` and a `StrokeWidth` now fills its box, so icons can look slightly larger or smaller. Adjust `WidthRequest` / `HeightRequest` where you tuned them by eye
   * Upgrading: SkiaCarousel.LinearSpeedMs is real time on every screen. If you tuned it by eye on a phone, divide your value by that phone's density to keep the same speed
 

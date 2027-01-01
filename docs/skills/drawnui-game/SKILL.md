@@ -77,7 +77,7 @@ MyGame/
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.80" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" />
     <PackageReference Include="DrawnUi.Maui.Game" Version="1.11.0.6" />
   </ItemGroup>
 </Project>

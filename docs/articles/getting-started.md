@@ -26,7 +26,7 @@ To make everything compile from first attempt You might also need at least the f
 	</PropertyGroup>
 
     <ItemGroup>
-        <!-- .NET 9; on .NET 10 use 10.0.80 -->
+        <!-- .NET 9; on .NET 10 use 10.0.110 -->
         <PackageReference Include="Microsoft.Maui.Controls" Version="9.0.120" />
         <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="9.0.120" />
     </ItemGroup>

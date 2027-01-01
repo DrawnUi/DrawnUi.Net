@@ -69,7 +69,7 @@ Treat that as an implementation detail of the current packaging stage, not as th
 The SkiaSharp NuGet package does not include `linux-x64` native binaries by default. `DrawnUi.Blazor.Server` already references the Linux native asset package, so your host project gets it with the package:
 
 ```xml
-<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.148.0" />
+<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0" />
 ```
 
 If your host project references this package itself, use the version that matches your SkiaSharp version. `dotnet publish` then includes `runtimes/linux-x64/native/libSkiaSharp.so` in the output.

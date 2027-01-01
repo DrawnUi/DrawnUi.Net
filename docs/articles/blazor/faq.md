@@ -104,7 +104,7 @@ A: Two things are required for SkiaSharp to load on a Linux server.
 The SkiaSharp NuGet package does not include Linux native assets by default. `DrawnUi.Blazor.Server` already references the Linux native asset package:
 
 ```xml
-<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.148.0" />
+<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0" />
 ```
 
 If your host project references this package itself, use the version that matches your SkiaSharp version. `runtimes/linux-x64/native/libSkiaSharp.so` is then included in `dotnet publish` output.
