@@ -235,6 +235,10 @@ internal class GlesContext : IDisposable
 	{
 		if (eglDisplay != Egl.EGL_NO_DISPLAY && eglContext != Egl.EGL_NO_CONTEXT)
 		{
+			// EGL keeps a destroyed context and its surface, which holds the panel, for as long as they are current
+			if (Egl.eglGetCurrentContext() == eglContext)
+				ReleaseCurrent();
+
 			Egl.eglDestroyContext(eglDisplay, eglContext);
 			eglContext = Egl.EGL_NO_CONTEXT;
 		}
