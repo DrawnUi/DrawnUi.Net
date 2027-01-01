@@ -399,7 +399,7 @@ if let Some(mut layer) = cx.get_mut(app.layer) {
 
 Show what the user tapped: an outline around a whole object or around one of its parts. The names are the ones `Tapped3D` gives you.
 
-# [.NET](#tab/net)
+# [C#](#tab/csharp)
 
 ```csharp
 scene.SetSelectionOutline("car", "door_left", width: 3, Colors.Orange);
@@ -451,6 +451,8 @@ scene.SetNodePose("case", "lid", translation: null, degrees: new(70, 0, 0)); // 
 ## SkSL shaders on 3D surfaces
 
 3D shaders in DrawnUI are written in **SkSL** and are **cross-platform**: one SkSL text is a 3D shader on OpenGL (Windows, Linux, Android), WebGL2 (browsers), Vulkan (Android) and Metal (iOS, macOS). No GLSL, MSL or SPIR-V to write. It is the same text a 2D `SkiaShaderEffect` takes (`half4 main(float2 fragCoord)`), so one shader can run on a 2D control and on a 3D surface.
+
+In a whole world, materials take SkSL too: see [Your own materials in SkSL](world3d.md#your-own-materials-in-sksl).
 
 ### How it reaches the GPU
 
@@ -530,7 +532,7 @@ Watch sample [Atelier](https://github.com/DrawnUi/DrawnUi.Net/tree/main/src/Shar
 
 These settings come from your glTF file, or you set them from code. In `SkiaScene3D` the same methods take the object name first.
 
-# [.NET](#tab/net)
+# [C#](#tab/csharp)
 
 ```csharp
 model.SetMaterialClearcoat("paint", (Strength: 1f, Roughness: .05f));
@@ -563,7 +565,7 @@ model.set_material_clearcoat("paint", None); // back to what the file had
 
 An HDR panorama lights your model and shows in its reflections. Add soft boxes to it, as a photographer would:
 
-# [.NET](#tab/net)
+# [C#](#tab/csharp)
 
 ```csharp
 model.Environment = new Environment3D(EnvironmentImage.FromHdr(studioHdr, 1024,
@@ -599,7 +601,7 @@ Compressed shapes and animations (meshopt) come with Add3D, about 10 KB of extra
 
 Compressed textures (KTX2 / Basis) are optional, so only apps that use them carry them. They add about 0.5 MB to the download on Windows, Android and the browser.
 
-# [.NET](#tab/net)
+# [C#](#tab/csharp)
 
 ```xml
 <!-- browser apps: compressed shapes and animations -->

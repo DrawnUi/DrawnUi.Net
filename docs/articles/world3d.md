@@ -280,6 +280,51 @@ They work on every platform, phones included. Each one costs the GPU some time, 
 
 `ShadowSamples` on the control makes shadow edges softer: 1, 4, 9 or 16.
 
+## Your own materials in SkSL
+
+Snow on a roof, moss on a wall, a hologram: give a material a look of its own with one SkSL text. Same text draws on OpenGL, WebGL2, Vulkan and Metal. Light, shadows, fog and reflections stay World3D's work, and your text holds only what is different.
+
+Here snow settles on whatever faces up:
+
+```csharp
+world.SetMaterialShader(roof, new MaterialShader3D("""
+    uniform float cover;
+
+    void surface(inout Surface3D s) {
+        float settled = smoothstep(.55, .8, s.normal.y) * cover;
+        s.color = mix(s.color, float3(.85, .9, 1.), settled);
+        s.roughness = mix(s.roughness, .7, settled);
+    }
+    """));
+
+world.SetUniform(roof, "cover", .8f);
+```
+
+Change `cover` in `Frame`, and the roof turns white while you watch. Pass `null` instead of a shader to bring the standard look back.
+
+Write one or more of these functions. What you leave out costs nothing.
+
+| Function | Runs |
+| --- | --- |
+| `void surface(inout Surface3D s)` | before light: change color, alpha, normal, metallic or roughness |
+| `void light(inout Surface3D s, inout Light3D l)` | when sun and sky light are known, before they are used |
+| `void mirror(inout Surface3D s, inout Light3D l, inout Mirror3D m)` | for each reflection |
+| `void added(inout Surface3D s, inout Light3D l, inout float3 rgb)` | when all light is in |
+| `void finish(inout Surface3D s, inout Light3D l, inout float3 rgb)` | after fog, last touch on the color |
+| `void vertex(inout Vertex3D v)` | moves points of the mesh, and its shadow moves with them |
+| `void place(float3 position, inout float4 clip)` | changes where a point lands on screen |
+
+Declare what you read as a uniform:
+
+- **The point:** `float3 iPosition`, `float3 iNormal`, `float2 iUV`, `float3 iViewDirection`.
+- **The scene:** `float iTime`, `float3 iEye`, `float3 iSun`, `float3 iSunColor`.
+- **Your values:** `SetUniform` for one material, `SetSceneUniform` for every material that declares the name, such as wind or snow for the whole world.
+- **Your pictures:** `uniform shader moss;` reads the picture from `world.SetMap(wall, "moss", mossTexture)`. Coordinates go from 0 to 1: `moss.eval(iUV)`.
+
+A mistake in the text throws with its line number. Call `Check()` on the shader to find it while the app loads.
+
+To write 2D effects and shaders for `SkiaModel3D`, see [SkSL shaders on 3D surfaces](add3d.md#sksl-shaders-on-3d-surfaces).
+
 ## More for your world
 
 Smaller pieces, each useful by itself. Pick what your scene needs.
