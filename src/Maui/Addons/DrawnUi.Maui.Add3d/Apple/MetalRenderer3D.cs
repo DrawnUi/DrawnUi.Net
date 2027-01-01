@@ -173,9 +173,11 @@ internal sealed unsafe class MetalRenderer3D
     }
 
     /// <summary>One model on the GPU: its vertex data in one buffer, per mesh, per primitive the offsets of each stream.</summary>
-    sealed class GpuModel
+    sealed class GpuModel : Uploaded3D
     {
         public IMTLBuffer Buffer;
+        /// <summary>How many of the buffer's bytes are written.</summary>
+        public nuint At;
         public nuint[][][] Offsets; // [mesh][primitive][0..6 vertex streams]
         public IndexRange[][] Indices;
         public IMTLTexture[] Textures;
@@ -409,7 +411,14 @@ internal sealed unsafe class MetalRenderer3D
 
     // ponytail: like models, the texture of an image that is gone is freed only with the device.
     /// <summary>Images put on materials from code (Texture3D), by their pixels: uploaded once per device.</summary>
-    ConditionalWeakTable<Image3D, IMTLTexture> _images = new();
+    sealed class GpuImage
+    {
+        public IMTLTexture Texture;
+        /// <summary>The rows on the GPU so far; all of them = it can be drawn.</summary>
+        public int Row;
+    }
+
+    ConditionalWeakTable<Image3D, GpuImage> _images = new();
     /// <summary>1 x 1 textures of a color (sRGB), for iMaterialImage on surfaces without a texture.</summary>
     readonly Dictionary<uint, IMTLTexture> _colorTextures = new();
     /// <summary>Programs by their slots; <see cref="Slots.Empty"/> = the plain one.</summary>
@@ -612,6 +621,8 @@ internal sealed unsafe class MetalRenderer3D
                 ready.FrameLate();
             _broken = false;
             ready.Surfaces(items, count, s, slots, casting > 0, _soon ??= Soon);
+            _uploadQueue = queue;
+            ready.Uploads(items, count, s, _modelSoon ??= ModelSoon, _imageSoon ??= ImageSoon);
             if (_broken)
             {
                 _failed = true;
@@ -650,7 +661,7 @@ internal sealed unsafe class MetalRenderer3D
         // Simulator reports Apple1 but requires 256-byte constant buffer offsets.
         _align = !IsSimulator && device.SupportsFamily(MTLGpuFamily.Apple1) ? 16 : 256;
         _models = new ConditionalWeakTable<Scene3D, GpuModel>();
-        _images = new ConditionalWeakTable<Image3D, IMTLTexture>();
+        _images = new ConditionalWeakTable<Image3D, GpuImage>();
         _colorTextures.Clear();
         _programs.Clear();
         _mirrorPrograms.Clear();
@@ -1139,16 +1150,27 @@ internal sealed unsafe class MetalRenderer3D
 
     #region Uploads
 
-    /// <summary>A texture with its mipmaps, as glGenerateMipmap. <paramref name="queue"/> null: no mipmaps (1x1).</summary>
-    IMTLTexture UploadTexture(Image3D source, IMTLCommandQueue queue)
+    /// <summary>
+    /// A texture with its mipmaps, as glGenerateMipmap, a piece of it at a time (<see cref="UploadTime"/>); true = it is
+    /// complete. <paramref name="queue"/> null: no mipmaps (1x1).
+    /// </summary>
+    bool UploadTexture(Image3D source, IMTLCommandQueue queue, ref IMTLTexture texture, ref int row)
     {
         var mipmapped = queue != null && (source.Width > 1 || source.Height > 1);
-        var info = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.RGBA8Unorm, (nuint)source.Width, (nuint)source.Height, mipmapped);
-        info.Usage = MTLTextureUsage.ShaderRead;
-        var texture = _mtl.CreateTexture(info);
+        if (texture == null)
+        {
+            var info = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.RGBA8Unorm, (nuint)source.Width, (nuint)source.Height, mipmapped);
+            info.Usage = MTLTextureUsage.ShaderRead;
+            texture = _mtl.CreateTexture(info);
+        }
+
+        var rows = UploadTime.Rows(source, row);
         fixed (byte* p = source.Rgba)
-            texture.ReplaceRegion(MTLRegion.Create2D(0, 0, source.Width, source.Height), 0, (IntPtr)p, (nuint)(source.Width * 4));
+            texture.ReplaceRegion(MTLRegion.Create2D(0, row, source.Width, rows), 0, (IntPtr)(p + (long)row * source.Width * 4), (nuint)(source.Width * 4));
         GC.KeepAlive(source);
+        row += rows;
+        if (row < source.Height)
+            return false;
         if (mipmapped)
         {
             using var cb = queue.CommandBuffer();
@@ -1157,6 +1179,19 @@ internal sealed unsafe class MetalRenderer3D
             blit.EndEncoding();
             cb.Commit();
         }
+
+        return true;
+    }
+
+    /// <summary>A small picture as a texture, at once.</summary>
+    IMTLTexture UploadTexture(Image3D source, IMTLCommandQueue queue)
+    {
+        IMTLTexture texture = null;
+        var row = 0;
+        while (!UploadTexture(source, queue, ref texture, ref row))
+        {
+        }
+
         return texture;
     }
 
@@ -1266,20 +1301,11 @@ internal sealed unsafe class MetalRenderer3D
         return _post;
     }
 
-    GpuModel Upload(Scene3D scene, IMTLCommandQueue queue)
-    {
-        var model = new GpuModel
-        {
-            Textures = new IMTLTexture[scene.Images.Length],
-            Offsets = new nuint[scene.Meshes.Length][][],
-            Indices = new IndexRange[scene.Meshes.Length][],
-        };
-        for (var i = 0; i < scene.Images.Length; i++)
-            model.Textures[i] = UploadTexture(scene.Images[i], queue);
+    static nuint AlignUp(nuint v) => (v + 15) & ~(nuint)15;
 
-        // All vertex and index data of the model in one buffer; streams a primitive lacks get the values GL's generic
-        // attributes give (uv and joints 0, weight 1 on the first joint, tangent w 0 = none).
-        static nuint AlignUp(nuint v) => (v + 15) & ~(nuint)15;
+    /// <summary>A model's room on the device: all its vertex and index data goes into one buffer.</summary>
+    GpuModel Begin(Scene3D scene)
+    {
         nuint total = 0;
         foreach (var primitives in scene.Meshes)
         foreach (var p in primitives)
@@ -1287,69 +1313,111 @@ internal sealed unsafe class MetalRenderer3D
             var n = (nuint)p.Positions.Length;
             total += AlignUp(n * 12) * 3 + AlignUp(n * 8) + AlignUp(n * 16) * 3 + AlignUp((nuint)p.Indices.Length * 4 + 2) + (p.HasOwnStreams ? AlignUp(n * 16) * (nuint)OwnBuffers.Length : 0);
         }
-        var buffer = _mtl.CreateBuffer(Math.Max(16, total), MTLResourceOptions.StorageModeShared);
-        var mapped = (byte*)buffer.Contents;
-        nuint at = 0;
-        nuint Put<T>(T[] data, int count, T fill) where T : unmanaged
+
+        var model = new GpuModel
         {
-            var start = at;
-            var dst = (T*)(mapped + at);
-            if (data != null && data.Length == count)
-                fixed (T* src = data)
-                    System.Buffer.MemoryCopy(src, dst, (long)count * sizeof(T), (long)count * sizeof(T));
-            else
-                for (var i = 0; i < count; i++)
-                    dst[i] = fill;
-            at = AlignUp(at + (nuint)(count * sizeof(T)));
-            return start;
-        }
-        for (var m = 0; m < scene.Meshes.Length; m++)
-        {
-            var primitives = scene.Meshes[m];
-            model.Offsets[m] = new nuint[primitives.Length][];
-            model.Indices[m] = new IndexRange[primitives.Length];
-            for (var k = 0; k < primitives.Length; k++)
-            {
-                var p = primitives[k];
-                var n = p.Positions.Length;
-                model.Offsets[m][k] = new[]
-                {
-                    Put(p.Positions, n, Vector3.Zero),
-                    Put(p.Normals, n, Vector3.Zero),
-                    Put(p.Uvs, n, Vector2.Zero),
-                    Put(p.Joints, n, Vector4.Zero),
-                    Put(p.Weights, n, new Vector4(1, 0, 0, 0)),
-                    Put(p.OutlineDirections(), n, Vector3.Zero),
-                    Put(p.Tangents, n, Vector4.Zero),
-                };
-                if (p.HasOwnStreams)
-                    model.Offsets[m][k] =
-                    [
-                        .. model.Offsets[m][k],
-                        Put(p.Colors, n, Vector4.One),
-                        Put(p.NormalMetalUvs, n, Vector4.Zero),
-                        Put(p.EmissionOcclusionUvs, n, Vector4.Zero),
-                    ];
-                model.Indices[m][k] = UploadIndices(mapped, ref at, n, p.Indices);
-                if (p.TargetCount > 0)
-                    (model.Morph ??= new())[p] = UploadDeltas(p.Deltas);
-            }
-        }
-        model.Buffer = buffer;
-        model.Lods = scene.Meshes.Select(m => new LodBuffer[m.Length]).ToArray();
-        Lod3D.Start(scene);
+            Textures = new IMTLTexture[scene.Images.Length],
+            Offsets = scene.Meshes.Select(m => new nuint[m.Length][]).ToArray(),
+            Indices = scene.Meshes.Select(m => new IndexRange[m.Length]).ToArray(),
+            Lods = scene.Meshes.Select(m => new LodBuffer[m.Length]).ToArray(),
+            Buffer = _mtl.CreateBuffer(Math.Max(16, total), MTLResourceOptions.StorageModeShared),
+        };
+        model.Skip(scene);
         return model;
     }
 
-    /// <summary>The texture of an image put on a material or a slot, uploaded the first time it is drawn.</summary>
-    IMTLTexture ImageTexture(Image3D image, IMTLCommandQueue queue)
+    /// <summary>The next piece of a model: some rows of a picture, or a surface.</summary>
+    void Upload(Scene3D scene, GpuModel model)
     {
-        if (!_images.TryGetValue(image, out var texture))
+        if (model.Image < scene.Images.Length)
         {
-            texture = UploadTexture(image, queue);
-            _images.AddOrUpdate(image, texture);
+            if (UploadTexture(scene.Images[model.Image], _uploadQueue, ref model.Textures[model.Image], ref model.Row))
+                (model.Image, model.Row) = (model.Image + 1, 0);
         }
-        return texture;
+        else
+        {
+            var mapped = (byte*)model.Buffer.Contents;
+            // Streams a primitive lacks get the values GL's generic attributes give (uv and joints 0, weight 1 on the first
+            // joint, tangent w 0 = none).
+            nuint Put<T>(T[] data, int count, T fill) where T : unmanaged
+            {
+                var start = model.At;
+                var dst = (T*)(mapped + start);
+                if (data != null && data.Length == count)
+                    fixed (T* src = data)
+                        System.Buffer.MemoryCopy(src, dst, (long)count * sizeof(T), (long)count * sizeof(T));
+                else
+                    for (var i = 0; i < count; i++)
+                        dst[i] = fill;
+                model.At = AlignUp(start + (nuint)(count * sizeof(T)));
+                return start;
+            }
+
+            var (m, k) = (model.Mesh, model.Surface);
+            var p = scene.Meshes[m][k];
+            var n = p.Positions.Length;
+            model.Offsets[m][k] = new[]
+            {
+                Put(p.Positions, n, Vector3.Zero),
+                Put(p.Normals, n, Vector3.Zero),
+                Put(p.Uvs, n, Vector2.Zero),
+                Put(p.Joints, n, Vector4.Zero),
+                Put(p.Weights, n, new Vector4(1, 0, 0, 0)),
+                Put(p.OutlineDirections(), n, Vector3.Zero),
+                Put(p.Tangents, n, Vector4.Zero),
+            };
+            if (p.HasOwnStreams)
+                model.Offsets[m][k] =
+                [
+                    .. model.Offsets[m][k],
+                    Put(p.Colors, n, Vector4.One),
+                    Put(p.NormalMetalUvs, n, Vector4.Zero),
+                    Put(p.EmissionOcclusionUvs, n, Vector4.Zero),
+                ];
+            model.Indices[m][k] = UploadIndices(mapped, ref model.At, n, p.Indices);
+            if (p.TargetCount > 0)
+                (model.Morph ??= new())[p] = UploadDeltas(p.Deltas);
+            model.Next(scene);
+        }
+
+        if (model.Complete(scene))
+            Lod3D.Start(scene);
+    }
+
+    /// <summary>The queue of this frame, for the mipmaps of what is uploaded.</summary>
+    IMTLCommandQueue _uploadQueue;
+    readonly UploadTime _uploads = new();
+    Func<Scene3D, bool> _modelSoon;
+    Func<Image3D, bool> _imageSoon;
+
+    /// <summary>Hands over the texture of an image as far as this frame has time; true = it can be drawn.</summary>
+    bool ImageSoon(Image3D image) => ImageSoon(image, false);
+
+    bool ImageSoon(Image3D image, bool now)
+    {
+        if (!_images.TryGetValue(image, out var gpu))
+            _images.AddOrUpdate(image, gpu = new GpuImage());
+        while (gpu.Row < image.Height)
+        {
+            if (!now && !_uploads.Left())
+                return false;
+            UploadTexture(image, _uploadQueue, ref gpu.Texture, ref gpu.Row);
+            _uploads.Done();
+        }
+
+        return true;
+    }
+
+    /// <summary>The texture of an image put on a material or a slot, uploaded before the first frame that draws it.</summary>
+    IMTLTexture ImageTexture(Image3D image)
+    {
+        if (!_images.TryGetValue(image, out var gpu) || gpu.Row < image.Height)
+        {
+            ImageSoon(image, true);
+            _images.TryGetValue(image, out gpu);
+        }
+
+        return gpu.Texture;
     }
 
     /// <summary>A linear color as 8-bit sRGB (how images are stored), alpha as it is, packed RGBA.</summary>
@@ -1368,13 +1436,32 @@ internal sealed unsafe class MetalRenderer3D
         return t;
     }
 
-    GpuModel Model(Scene3D scene, IMTLCommandQueue queue)
+    /// <summary>Hands over a model as far as this frame has time; true = it can be drawn.</summary>
+    bool ModelSoon(Scene3D scene) => ModelSoon(scene, false);
+
+    bool ModelSoon(Scene3D scene, bool now)
     {
         if (!_models.TryGetValue(scene, out var model))
+            _models.AddOrUpdate(scene, model = Begin(scene));
+        while (!model.Complete(scene))
         {
-            model = Upload(scene, queue);
-            _models.AddOrUpdate(scene, model);
+            if (!now && !_uploads.Left())
+                return false;
+            Upload(scene, model);
+            _uploads.Done();
         }
+
+        return true;
+    }
+
+    GpuModel Model(Scene3D scene)
+    {
+        if (!_models.TryGetValue(scene, out var model) || !model.Complete(scene))
+        {
+            ModelSoon(scene, true);
+            _models.TryGetValue(scene, out model);
+        }
+
         return model;
     }
 
@@ -1745,25 +1832,14 @@ internal sealed unsafe class MetalRenderer3D
         var shadows = style.Shadows;
         var casters = shadows?.Casters ?? Array.Empty<Caster>();
         _lastSlots = null;
-        // Models and images first: an upload may commit its own command buffer (mipmaps).
         _env = EnvTextures(style.Env);
         var envBack = style.Env != null && style.Environment is { Background: true } ? EnvBackground() : null;
-        if (shaders != null)
-            foreach (var (_, image) in shaders.Images)
-                ImageTexture(image.Pixels, queue);
         var readsImage = Reads(slots);
         for (var o = 0; o < count; o++)
-        {
-            Model(items[o].Scene, queue);
             if (items[o].Materials != null)
                 foreach (var m in items[o].Materials)
-                {
-                    if (m.Image != null)
-                        ImageTexture(m.Image.Pixels, queue);
                     if (m.Shaders != null && !m.Shaders.IsEmpty)
                         readsImage |= Reads(m.Shaders);
-                }
-        }
         // iMaterialImage on surfaces without a texture: a 1 x 1 of the color they draw.
         if (readsImage)
             for (var o = 0; o < count; o++)
@@ -2410,7 +2486,7 @@ internal sealed unsafe class MetalRenderer3D
         Vector2 imageSize, int casting, int w, int h)
     {
         var scene = item.Scene;
-        var gpu = Model(scene, queue);
+        var gpu = Model(scene);
         var nodes = scene.Nodes;
         var shaders = style.Shaders;
         // Surfaces outside the view's frustum (the camera's, a light's for a shadow map) are not drawn.
@@ -2545,7 +2621,7 @@ internal sealed unsafe class MetalRenderer3D
 
                 // An image put on the material from code, else the file's own.
                 var image = changed.Image?.Pixels ?? (material != null && material.Texture >= 0 && material.Texture < scene.Images.Length ? scene.Images[material.Texture] : null);
-                var texture = changed.Image != null ? ImageTexture(changed.Image.Pixels, queue)
+                var texture = changed.Image != null ? ImageTexture(changed.Image.Pixels)
                     : material != null && material.Texture >= 0 && material.Texture < gpu.Textures.Length ? gpu.Textures[material.Texture] : null;
                 IMTLTexture MapOf(int imageIndex) => material != null && imageIndex >= 0 && imageIndex < gpu.Textures.Length ? gpu.Textures[imageIndex] : null;
                 var normalMap = MapOf(material?.NormalMap ?? -1);
@@ -2620,7 +2696,7 @@ internal sealed unsafe class MetalRenderer3D
                             if (shaders != null)
                                 foreach (var (name, img) in shaders.Images)
                                     if (name == x.Name)
-                                        child = ImageTexture(img.Pixels, queue);
+                                        child = ImageTexture(img.Pixels);
                             AddTexture(child ?? _white, _childSampler);
                             break;
                     }

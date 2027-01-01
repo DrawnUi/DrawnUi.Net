@@ -134,12 +134,17 @@ internal sealed unsafe class VulkanRenderer3D
     sealed class GpuTexture
     {
         public ulong Image, Memory, View;
+        /// <summary>The rows on the GPU so far; all of them = it can be drawn.</summary>
+        public int Row;
     }
 
     /// <summary>One model on the GPU: its vertex data in one buffer, per mesh, per primitive the offsets of each stream.</summary>
-    sealed class GpuModel
+    sealed class GpuModel : Uploaded3D
     {
         public ulong Buffer, Memory;
+        /// <summary>The buffer's bytes, and how many of them are written.</summary>
+        public byte* Mapped;
+        public ulong At;
         public ulong[][][] Offsets; // [mesh][primitive][0..6 streams, 7 indices]
         public int[][] Counts;
         public GpuTexture[] Textures;
@@ -165,6 +170,8 @@ internal sealed unsafe class VulkanRenderer3D
         public byte* Mapped;
         public ulong Size;
         public readonly List<ulong> Pools = new();
+        /// <summary>An upload's own copy of the data, freed once the GPU has read it.</summary>
+        public ulong Staging, StagingMemory;
         /// <summary>GPU times (DRAWNUI_3D_DEBUG=gputimes): its timestamp pool and how many stamps its last frame wrote.</summary>
         public ulong Times;
         public int Stamped;
@@ -658,6 +665,7 @@ internal sealed unsafe class VulkanRenderer3D
                 ready.FrameLate();
             _broken = false;
             ready.Surfaces(items, count, s, slots, casting > 0, _soon ??= Soon);
+            ready.Uploads(items, count, s, _modelSoon ??= ModelSoon, _imageSoon ??= ImageSoon);
             if (_broken)
             {
                 _failed = true;
@@ -1606,44 +1614,71 @@ internal sealed unsafe class VulkanRenderer3D
 
     #region Uploads
 
-    /// <summary>Records, submits and waits for one command buffer: uploads only, never per frame.</summary>
-    void OneShot(Action<IntPtr> record)
+    /// <summary>
+    /// Records and submits one command buffer, for uploads: what is submitted after it sees what it did. Its data is
+    /// freed when its slot is used again.
+    /// </summary>
+    void OneShot(ulong staging, ulong stagingMemory, Action<IntPtr> record)
     {
         var slot = NextSlot();
+        (slot.Staging, slot.StagingMemory) = (staging, stagingMemory);
         record(slot.Commands);
         Check(vkEndCommandBuffer(slot.Commands), "end");
         Submit(slot);
-        var fence = slot.Fence;
-        vkWaitForFences(_device, 1, &fence, 1, ulong.MaxValue);
     }
 
-    GpuTexture UploadTexture(Image3D source)
+    /// <summary>One RGBA image as a mipmapped texture, a piece of it at a time (<see cref="UploadTime"/>); true = it is complete.</summary>
+    bool UploadTexture(Image3D source, ref GpuTexture texture)
     {
         var w = (uint)source.Width;
         var h = (uint)source.Height;
         var levels = (uint)Math.Floor(Math.Log2(Math.Max(w, h))) + 1;
-        var (image, memory, view) = Image(w, h, levels, FORMAT_R8G8B8A8_UNORM,
-            IMAGE_USAGE_SAMPLED_BIT | IMAGE_USAGE_TRANSFER_DST_BIT | IMAGE_USAGE_TRANSFER_SRC_BIT, IMAGE_ASPECT_COLOR_BIT);
-        var staging = HostBuffer((ulong)source.Rgba.Length, BUFFER_USAGE_TRANSFER_SRC_BIT, out var stagingMemory, out var mapped);
+        var first = texture == null;
+        if (first)
+        {
+            var (made, memory, view) = Image(w, h, levels, FORMAT_R8G8B8A8_UNORM,
+                IMAGE_USAGE_SAMPLED_BIT | IMAGE_USAGE_TRANSFER_DST_BIT | IMAGE_USAGE_TRANSFER_SRC_BIT, IMAGE_ASPECT_COLOR_BIT);
+            texture = new GpuTexture { Image = made, Memory = memory, View = view };
+            _uploadedTextures.Add(texture);
+        }
+
+        var (row, rows) = (texture.Row, UploadTime.Rows(source, texture.Row));
+        var bytes = (long)rows * w * 4;
+        var staging = HostBuffer((ulong)bytes, BUFFER_USAGE_TRANSFER_SRC_BIT, out var stagingMemory, out var mapped);
         fixed (byte* p = source.Rgba)
-            Buffer.MemoryCopy(p, mapped, source.Rgba.Length, source.Rgba.Length);
+            Buffer.MemoryCopy(p + (long)row * w * 4, mapped, bytes, bytes);
         GC.KeepAlive(source);
 
-        OneShot(cb =>
+        var image = texture.Image;
+        var last = row + rows == source.Height;
+        OneShot(staging, stagingMemory, cb =>
         {
-            Barrier(cb, image, 0, levels, IMAGE_LAYOUT_UNDEFINED, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, ACCESS_TRANSFER_WRITE_BIT,
-                PIPELINE_STAGE_TOP_OF_PIPE_BIT, PIPELINE_STAGE_TRANSFER_BIT);
+            if (first)
+                Barrier(cb, image, 0, levels, IMAGE_LAYOUT_UNDEFINED, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, ACCESS_TRANSFER_WRITE_BIT,
+                    PIPELINE_STAGE_TOP_OF_PIPE_BIT, PIPELINE_STAGE_TRANSFER_BIT);
             var copy = new BufferImageCopy
             {
                 imageSubresource = new ImageSubresourceLayers { aspectMask = IMAGE_ASPECT_COLOR_BIT, layerCount = 1 },
-                imageExtent = new Extent3D { width = w, height = h, depth = 1 },
+                imageOffset = new Offset3D { y = row },
+                imageExtent = new Extent3D { width = w, height = (uint)rows, depth = 1 },
             };
             vkCmdCopyBufferToImage(cb, staging, image, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
-            Mipmaps(cb, image, (int)w, (int)h, levels);
+            if (last)
+                Mipmaps(cb, image, (int)w, (int)h, levels);
         });
-        vkDestroyBuffer(_device, staging, IntPtr.Zero);
-        vkFreeMemory(_device, stagingMemory, IntPtr.Zero);
-        return new GpuTexture { Image = image, Memory = memory, View = view };
+        texture.Row = row + rows;
+        return last;
+    }
+
+    /// <summary>A small picture as a texture, at once.</summary>
+    GpuTexture UploadTexture(Image3D source)
+    {
+        GpuTexture texture = null;
+        while (!UploadTexture(source, ref texture))
+        {
+        }
+
+        return texture;
     }
 
     /// <summary>The changes of a primitive's animated shapes as a texture the vertex shader reads texel by texel, 2048 wide (<see cref="Primitive3D.Deltas"/>).</summary>
@@ -1655,7 +1690,7 @@ internal sealed unsafe class VulkanRenderer3D
         var staging = HostBuffer((ulong)bytes, BUFFER_USAGE_TRANSFER_SRC_BIT, out var stagingMemory, out var mapped);
         fixed (Vector4* source = deltas)
             Buffer.MemoryCopy(source, mapped, bytes, bytes);
-        OneShot(cb =>
+        OneShot(staging, stagingMemory, cb =>
         {
             Barrier(cb, image, 0, 1, IMAGE_LAYOUT_UNDEFINED, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, ACCESS_TRANSFER_WRITE_BIT,
                 PIPELINE_STAGE_TOP_OF_PIPE_BIT, PIPELINE_STAGE_TRANSFER_BIT);
@@ -1668,8 +1703,6 @@ internal sealed unsafe class VulkanRenderer3D
             Barrier(cb, image, 0, 1, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
                 ACCESS_TRANSFER_WRITE_BIT, ACCESS_SHADER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_VERTEX_SHADER_BIT);
         });
-        vkDestroyBuffer(_device, staging, IntPtr.Zero);
-        vkFreeMemory(_device, stagingMemory, IntPtr.Zero);
         return new GpuTexture { Image = image, Memory = memory, View = view };
     }
 
@@ -1703,7 +1736,7 @@ internal sealed unsafe class VulkanRenderer3D
                 };
                 at += n;
             }
-            OneShot(cb =>
+            OneShot(staging, stagingMemory, cb =>
             {
                 Barrier(cb, image, 0, count, IMAGE_LAYOUT_UNDEFINED, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, ACCESS_TRANSFER_WRITE_BIT,
                     PIPELINE_STAGE_TOP_OF_PIPE_BIT, PIPELINE_STAGE_TRANSFER_BIT);
@@ -1712,8 +1745,6 @@ internal sealed unsafe class VulkanRenderer3D
                 Barrier(cb, image, 0, count, IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
                     ACCESS_TRANSFER_WRITE_BIT, ACCESS_SHADER_READ_BIT, PIPELINE_STAGE_TRANSFER_BIT, PIPELINE_STAGE_FRAGMENT_SHADER_BIT);
             });
-            vkDestroyBuffer(_device, staging, IntPtr.Zero);
-            vkFreeMemory(_device, stagingMemory, IntPtr.Zero);
             var texture = new GpuTexture { Image = image, Memory = memory, View = view };
             _uploadedTextures.Add(texture);
             return texture;
@@ -1799,7 +1830,7 @@ internal sealed unsafe class VulkanRenderer3D
     {
         var (image, memory, view) = Image((uint)size, (uint)size, 1, _shadowFormat,
             IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | IMAGE_USAGE_SAMPLED_BIT | IMAGE_USAGE_TRANSFER_DST_BIT, IMAGE_ASPECT_DEPTH_BIT);
-        OneShot(cb =>
+        OneShot(0, 0, cb =>
         {
             var range = new ImageSubresourceRange { aspectMask = IMAGE_ASPECT_DEPTH_BIT, levelCount = 1, layerCount = 1 };
             var barrier = new ImageMemoryBarrier
@@ -1859,20 +1890,11 @@ internal sealed unsafe class VulkanRenderer3D
         vkCmdPipelineBarrier(cb, srcStage, dstStage, 0, 0, IntPtr.Zero, 0, IntPtr.Zero, 1, &barrier);
     }
 
-    GpuModel Upload(Scene3D scene)
-    {
-        var model = new GpuModel
-        {
-            Textures = new GpuTexture[scene.Images.Length],
-            Offsets = new ulong[scene.Meshes.Length][][],
-            Counts = new int[scene.Meshes.Length][],
-        };
-        for (var i = 0; i < scene.Images.Length; i++)
-            model.Textures[i] = UploadTexture(scene.Images[i]);
+    static ulong Align16(ulong v) => (v + 15) & ~15ul;
 
-        // All vertex and index data of the model in one buffer; streams a primitive lacks get the values GL's generic
-        // attributes give (uv, joints and tangents 0, weight 1 on the first joint).
-        static ulong Align16(ulong v) => (v + 15) & ~15ul;
+    /// <summary>A model's room on the device: all its vertex and index data goes into one buffer.</summary>
+    GpuModel Begin(Scene3D scene)
+    {
         ulong total = 0;
         foreach (var primitives in scene.Meshes)
         foreach (var p in primitives)
@@ -1880,70 +1902,116 @@ internal sealed unsafe class VulkanRenderer3D
             var n = (ulong)p.Positions.Length;
             total += Align16(n * 12) * 3 + Align16(n * 8) + Align16(n * 16) * 3 + Align16((ulong)p.Indices.Length * 4) + (p.HasOwnStreams ? Align16(n * 16) * OwnStreams : 0);
         }
-        var buffer = HostBuffer(Math.Max(16, total), BUFFER_USAGE_VERTEX_BUFFER_BIT | BUFFER_USAGE_INDEX_BUFFER_BIT, out var memory, out var mapped);
-        ulong at = 0;
-        ulong Put<T>(T[] data, int count, T fill) where T : unmanaged
+
+        var model = new GpuModel
         {
-            var start = at;
-            var dst = (T*)(mapped + at);
-            if (data != null && data.Length == count)
-                fixed (T* src = data)
-                    Buffer.MemoryCopy(src, dst, (long)count * sizeof(T), (long)count * sizeof(T));
-            else
-                for (var i = 0; i < count; i++)
-                    dst[i] = fill;
-            at = Align16(at + (ulong)(count * sizeof(T)));
-            return start;
-        }
-        for (var m = 0; m < scene.Meshes.Length; m++)
-        {
-            var primitives = scene.Meshes[m];
-            model.Offsets[m] = new ulong[primitives.Length][];
-            model.Counts[m] = new int[primitives.Length];
-            for (var k = 0; k < primitives.Length; k++)
-            {
-                var p = primitives[k];
-                var n = p.Positions.Length;
-                model.Offsets[m][k] = new[]
-                {
-                    Put(p.Positions, n, Vector3.Zero),
-                    Put(p.Normals, n, Vector3.Zero),
-                    Put(p.Uvs, n, Vector2.Zero),
-                    Put(p.Joints, n, Vector4.Zero),
-                    Put(p.Weights, n, new Vector4(1, 0, 0, 0)),
-                    Put(p.OutlineDirections(), n, Vector3.Zero),
-                    Put(p.Tangents, n, Vector4.Zero),
-                    Put(p.Indices, p.Indices.Length, 0u),
-                };
-                if (p.HasOwnStreams)
-                    model.Offsets[m][k] =
-                    [
-                        .. model.Offsets[m][k],
-                        Put(p.Colors, n, Vector4.One),
-                        Put(p.NormalMetalUvs, n, Vector4.Zero),
-                        Put(p.EmissionOcclusionUvs, n, Vector4.Zero),
-                    ];
-                model.Counts[m][k] = p.Indices.Length;
-                if (p.TargetCount > 0)
-                    (model.Morph ??= new())[p] = UploadDeltas(p.Deltas);
-            }
-        }
-        model.Lods = scene.Meshes.Select(m => new LodBuffer[m.Length]).ToArray();
-        Lod3D.Start(scene);
-        model.Buffer = buffer;
-        model.Memory = memory;
+            Textures = new GpuTexture[scene.Images.Length],
+            Offsets = scene.Meshes.Select(m => new ulong[m.Length][]).ToArray(),
+            Counts = scene.Meshes.Select(m => new int[m.Length]).ToArray(),
+            Lods = scene.Meshes.Select(m => new LodBuffer[m.Length]).ToArray(),
+        };
+        model.Buffer = HostBuffer(Math.Max(16, total), BUFFER_USAGE_VERTEX_BUFFER_BIT | BUFFER_USAGE_INDEX_BUFFER_BIT, out model.Memory, out model.Mapped);
+        model.Skip(scene);
+        _uploadedModels.Add(model);
         return model;
     }
 
-    /// <summary>The texture of an image put on a material or given to a slot, uploaded the first time it is drawn.</summary>
+    /// <summary>The next piece of a model: some rows of a picture, or a surface.</summary>
+    void Upload(Scene3D scene, GpuModel model)
+    {
+        if (model.Image < scene.Images.Length)
+        {
+            if (UploadTexture(scene.Images[model.Image], ref model.Textures[model.Image]))
+                model.Image++;
+        }
+        else
+        {
+            // Streams a primitive lacks get the values GL's generic attributes give (uv, joints and tangents 0, weight 1
+            // on the first joint).
+            ulong Put<T>(T[] data, int count, T fill) where T : unmanaged
+            {
+                var start = model.At;
+                var dst = (T*)(model.Mapped + start);
+                if (data != null && data.Length == count)
+                    fixed (T* src = data)
+                        Buffer.MemoryCopy(src, dst, (long)count * sizeof(T), (long)count * sizeof(T));
+                else
+                    for (var i = 0; i < count; i++)
+                        dst[i] = fill;
+                model.At = Align16(start + (ulong)(count * sizeof(T)));
+                return start;
+            }
+
+            var (m, k) = (model.Mesh, model.Surface);
+            var p = scene.Meshes[m][k];
+            var n = p.Positions.Length;
+            model.Offsets[m][k] = new[]
+            {
+                Put(p.Positions, n, Vector3.Zero),
+                Put(p.Normals, n, Vector3.Zero),
+                Put(p.Uvs, n, Vector2.Zero),
+                Put(p.Joints, n, Vector4.Zero),
+                Put(p.Weights, n, new Vector4(1, 0, 0, 0)),
+                Put(p.OutlineDirections(), n, Vector3.Zero),
+                Put(p.Tangents, n, Vector4.Zero),
+                Put(p.Indices, p.Indices.Length, 0u),
+            };
+            if (p.HasOwnStreams)
+                model.Offsets[m][k] =
+                [
+                    .. model.Offsets[m][k],
+                    Put(p.Colors, n, Vector4.One),
+                    Put(p.NormalMetalUvs, n, Vector4.Zero),
+                    Put(p.EmissionOcclusionUvs, n, Vector4.Zero),
+                ];
+            model.Counts[m][k] = p.Indices.Length;
+            if (p.TargetCount > 0)
+            {
+                var deltas = UploadDeltas(p.Deltas);
+                _uploadedTextures.Add(deltas);
+                (model.Morph ??= new())[p] = deltas;
+            }
+
+            model.Next(scene);
+        }
+
+        if (model.Complete(scene))
+            Lod3D.Start(scene);
+    }
+
+    readonly UploadTime _uploads = new();
+    Func<Scene3D, bool> _modelSoon;
+    Func<Image3D, bool> _imageSoon;
+
+    /// <summary>Hands over the texture of an image as far as this frame has time; true = it can be drawn.</summary>
+    bool ImageSoon(Image3D image) => ImageSoon(image, false);
+
+    bool ImageSoon(Image3D image, bool now)
+    {
+        _images.TryGetValue(image, out var texture);
+        while (texture == null || texture.Row < image.Height)
+        {
+            if (!now && !_uploads.Left())
+                return false;
+            var first = texture == null;
+            UploadTexture(image, ref texture);
+            if (first)
+                _images.AddOrUpdate(image, texture);
+            _uploads.Done();
+        }
+
+        return true;
+    }
+
+    /// <summary>The texture of an image put on a material or given to a slot, uploaded before the first frame that draws it.</summary>
     GpuTexture ImageTexture(Image3D image)
     {
-        if (!_images.TryGetValue(image, out var texture))
+        if (!_images.TryGetValue(image, out var texture) || texture.Row < image.Height)
         {
-            texture = UploadTexture(image);
-            _uploadedTextures.Add(texture);
-            _images.AddOrUpdate(image, texture);
+            ImageSoon(image, true);
+            _images.TryGetValue(image, out texture);
         }
+
         return texture;
     }
 
@@ -1961,23 +2029,37 @@ internal sealed unsafe class VulkanRenderer3D
         if (!_colorTextures.TryGetValue(key, out var t))
         {
             t = UploadTexture(new Image3D(1, 1, BitConverter.GetBytes(key)));
-            _uploadedTextures.Add(t);
             _colorTextures[key] = t;
         }
         return t;
     }
 
-    GpuModel Model(Scene3D scene)
+    /// <summary>Hands over a model as far as this frame has time; true = it can be drawn.</summary>
+    bool ModelSoon(Scene3D scene) => ModelSoon(scene, false);
+
+    bool ModelSoon(Scene3D scene, bool now)
     {
         if (!_models.TryGetValue(scene, out var model))
+            _models.AddOrUpdate(scene, model = Begin(scene));
+        while (!model.Complete(scene))
         {
-            model = Upload(scene);
-            _uploadedModels.Add(model);
-            _uploadedTextures.AddRange(model.Textures);
-            if (model.Morph != null)
-                _uploadedTextures.AddRange(model.Morph.Values);
-            _models.AddOrUpdate(scene, model);
+            if (!now && !_uploads.Left())
+                return false;
+            Upload(scene, model);
+            _uploads.Done();
         }
+
+        return true;
+    }
+
+    GpuModel Model(Scene3D scene)
+    {
+        if (!_models.TryGetValue(scene, out var model) || !model.Complete(scene))
+        {
+            ModelSoon(scene, true);
+            _models.TryGetValue(scene, out model);
+        }
+
         return model;
     }
 
@@ -2339,6 +2421,13 @@ internal sealed unsafe class VulkanRenderer3D
         vkResetFences(_device, 1, &fence);
         if (GpuTimes && slot.Stamped > 0)
             ReadTimes(slot);
+        if (slot.Staging != 0)
+        {
+            vkDestroyBuffer(_device, slot.Staging, IntPtr.Zero);
+            vkFreeMemory(_device, slot.StagingMemory, IntPtr.Zero);
+            slot.Staging = slot.StagingMemory = 0;
+        }
+
         slot.Serial++;
         FreeStreams(false);
         foreach (var pool in slot.Pools)
@@ -2566,27 +2655,15 @@ internal sealed unsafe class VulkanRenderer3D
         var shadows = style.Shadows;
         var casters = shadows?.Casters ?? Array.Empty<Caster>();
         _lastSlots = null;
-        // Models and images first: an upload submits and waits on its own command buffer.
         _env = EnvTextures(style.Env);
         var envBack = style.Env != null && style.Environment is { Background: true } ? EnvBackground() : null;
         var post = t.Hdr ? PostPrograms(style.Bloom != null, style.MotionBlur != null) : null;
-        if (shaders != null)
-            foreach (var (_, image) in shaders.Images)
-                ImageTexture(image.Pixels);
         var readsImage = Reads(slots);
         for (var o = 0; o < count; o++)
-        {
-            var scene = items[o].Scene;
-            Model(scene);
             if (items[o].Materials != null)
                 foreach (var m in items[o].Materials)
-                {
-                    if (m.Image != null)
-                        ImageTexture(m.Image.Pixels);
                     if (m.Shaders != null && !m.Shaders.IsEmpty)
                         readsImage |= Reads(m.Shaders);
-                }
-        }
         // iMaterialImage on surfaces without a texture: a 1 x 1 of the color they draw.
         if (readsImage)
             for (var o = 0; o < count; o++)

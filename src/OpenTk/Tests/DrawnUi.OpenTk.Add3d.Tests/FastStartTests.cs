@@ -19,6 +19,10 @@ public class FastStartTests
 
     const BindingFlags Any = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static | BindingFlags.Instance;
 
+    /// <summary>The other tests draw one frame and look at it.</summary>
+    [System.Runtime.CompilerServices.ModuleInitializer]
+    internal static void WholeFrames() => UploadTime.Whole = true;
+
     sealed class Screen : IDisposable
     {
         readonly NativeWindow _window;
@@ -275,5 +279,60 @@ public class FastStartTests
         Assert.InRange(screen.UntilAtRest(), 0, 200);
         Assert.NotNull(ball.ShaderError);
         Assert.True(Red(screen.At(100, 100)), $"{screen.At(100, 100)}");
+    }
+
+    /// <summary>A large picture of two colors.</summary>
+    static unsafe Image3D Halves(int size, uint above, uint below)
+    {
+        var picture = new Image3D(size, size);
+        fixed (byte* p = picture.Rgba)
+        {
+            new Span<uint>(p, size * size / 2).Fill(above);
+            new Span<uint>(p + size * size * 2, size * size / 2).Fill(below);
+        }
+
+        GC.KeepAlive(picture);
+        return picture;
+    }
+
+    [Fact]
+    public void A_large_picture_goes_to_the_gpu_over_several_frames_and_is_shown_whole()
+    {
+        UploadTime.Whole = false;
+        try
+        {
+            // 256 MB in 128 pieces: no GPU takes them in one frame's share.
+            var model = new SkiaModel3D(new Model3D().Part("wall", Mesh3D.Cuboid(2, 2, .1f), Colors.White))
+            {
+                HorizontalOptions = LayoutOptions.Fill,
+                VerticalOptions = LayoutOptions.Fill,
+                Look = Look.Flat,
+            };
+            model.SetMaterialImage("wall", new Texture3D(Halves(8192, 0xFF0000FF, 0xFFFF0000)));
+            using var screen = new Screen(model);
+            screen.Frame();
+            screen.Frame();
+            Assert.True(screen.Canvas.IsDirty, "the next frame is asked for");
+            Assert.Equal(SKColors.Black, screen.At(100, 60));
+
+            Assert.InRange(screen.UntilAtRest(), 3, 399);
+            Assert.True(Red(screen.At(100, 60)) && IsBlue(screen.At(100, 140)), $"{screen.At(100, 60)} {screen.At(100, 140)}");
+
+            // On screen already: the old picture stays until the new one is there, never a half of it.
+            model.SetMaterialImage("wall", new Texture3D(Halves(8192, 0xFFFF0000, 0xFF0000FF)));
+            var frames = 0;
+            while (screen.Canvas.IsDirty && frames++ < 400)
+            {
+                screen.Frame();
+                Thread.Sleep(5);
+                Assert.NotEqual(Red(screen.At(100, 60)), Red(screen.At(100, 140)));
+            }
+
+            Assert.True(frames > 2 && IsBlue(screen.At(100, 60)) && Red(screen.At(100, 140)), $"{frames} {screen.At(100, 60)}");
+        }
+        finally
+        {
+            UploadTime.Whole = true;
+        }
     }
 }

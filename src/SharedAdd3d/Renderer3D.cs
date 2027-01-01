@@ -124,7 +124,7 @@ internal sealed unsafe partial class Renderer3D
     }
 
     /// <summary>One model on the GPU: per mesh, per primitive its vertex array and index count; its textures.</summary>
-    sealed class GpuModel
+    sealed class GpuModel : Uploaded3D
     {
         public Dictionary<Primitive3D,uint> Morph;
         public uint[][] Vaos;
@@ -234,6 +234,8 @@ internal sealed unsafe partial class Renderer3D
     sealed class GpuImage
     {
         public uint Texture;
+        /// <summary>The rows on the GPU so far; all of them = it can be drawn.</summary>
+        public int Row;
     }
 
     // ponytail: like models, the texture of an image that is gone is deleted only when the context goes.
@@ -753,8 +755,12 @@ internal sealed unsafe partial class Renderer3D
         }
 
         _startOnly = false;
+        ready.Uploads(items, count, style, _modelSoon ??= ModelSoon, _imageSoon ??= ImageSoon);
         return ready.End(items, count);
     }
+
+    Func<Scene3D, bool> _modelSoon;
+    Func<Image3D, bool> _imageSoon;
 
     /// <summary>Programs are only handed to the driver now, not waited for.</summary>
     bool _startOnly;
@@ -1107,16 +1113,35 @@ internal sealed unsafe partial class Renderer3D
         Gl.glVertexAttribPointer(index, size, FLOAT, 0, 0, 0);
     }
 
-    /// <summary>One RGBA image as a mipmapped texture.</summary>
-    static uint Texture(Image3D image)
+    /// <summary>One RGBA image as a mipmapped texture, a piece of it at a time (<see cref="UploadTime"/>); true = it is complete.</summary>
+    static bool Texture(Image3D image, ref uint texture, ref int row)
     {
         Gl.glPixelStorei(UNPACK_ALIGNMENT, 4);
-        uint t;
-        Gl.glGenTextures(1, &t);
-        Gl.glBindTexture(TEXTURE_2D, t);
+        var rows = UploadTime.Rows(image, row);
+        if (row == 0)
+        {
+            uint t;
+            Gl.glGenTextures(1, &t);
+            texture = t;
+        }
+
+        Gl.glBindTexture(TEXTURE_2D, texture);
         fixed (byte* p = image.Rgba)
-            Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA8, image.Width, image.Height, 0, RGBA, UNSIGNED_BYTE, p);
+        {
+            if (rows == image.Height)
+                Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA8, image.Width, image.Height, 0, RGBA, UNSIGNED_BYTE, p);
+            else
+            {
+                if (row == 0)
+                    Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA8, image.Width, image.Height, 0, RGBA, UNSIGNED_BYTE, null);
+                Gl.glTexSubImage2D(TEXTURE_2D, 0, 0, row, image.Width, rows, RGBA, UNSIGNED_BYTE, p + (long)row * image.Width * 4);
+            }
+        }
+
         GC.KeepAlive(image);
+        row += rows;
+        if (row < image.Height)
+            return false;
         Gl.glGenerateMipmap(TEXTURE_2D);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)LINEAR_MIPMAP_LINEAR);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)LINEAR);
@@ -1124,7 +1149,19 @@ internal sealed unsafe partial class Renderer3D
         var most = Anisotropy();
         if (most > 1)
             Gl.glTexParameteri(TEXTURE_2D, 0x84FE, most); // TEXTURE_MAX_ANISOTROPY_EXT (whole samples)
-        return t;
+        return true;
+    }
+
+    /// <summary>A small picture as a texture, at once.</summary>
+    static uint Texture(Image3D image)
+    {
+        uint texture = 0;
+        var row = 0;
+        while (!Texture(image, ref texture, ref row))
+        {
+        }
+
+        return texture;
     }
 
     static int _anisotropy = -1;
@@ -1145,13 +1182,36 @@ internal sealed unsafe partial class Renderer3D
         return _anisotropy;
     }
 
-    /// <summary>The texture of an image put on a material or given to a slot, uploaded the first time it is drawn in this context.</summary>
-    uint ImageTexture(Image3D image)
+    readonly UploadTime _uploads = new();
+    /// <summary>Something went to the GPU outside of a frame: Skia has to read the state of the context again.</summary>
+    bool _touched;
+
+    /// <summary>Hands over the texture of an image as far as this frame has time; true = it can be drawn.</summary>
+    bool ImageSoon(Image3D image) => ImageSoon(image, false);
+
+    bool ImageSoon(Image3D image, bool now)
     {
         if (!_images.TryGetValue(image, out var gpu))
+            _images.AddOrUpdate(image, gpu = new GpuImage());
+        while (gpu.Row < image.Height)
         {
-            gpu = new GpuImage { Texture = Texture(image) };
-            _images.AddOrUpdate(image, gpu);
+            if (!now && !_uploads.Left())
+                return false;
+            _touched = true;
+            Texture(image, ref gpu.Texture, ref gpu.Row);
+            _uploads.Done();
+        }
+
+        return true;
+    }
+
+    /// <summary>The texture of an image put on a material or given to a slot, uploaded before the first frame that draws it in this context.</summary>
+    uint ImageTexture(Image3D image)
+    {
+        if (!_images.TryGetValue(image, out var gpu) || gpu.Row < image.Height)
+        {
+            ImageSoon(image, true);
+            _images.TryGetValue(image, out gpu);
         }
         return gpu.Texture;
     }
@@ -1176,65 +1236,97 @@ internal sealed unsafe partial class Renderer3D
         return t;
     }
 
-    static GpuModel Upload(Scene3D scene)
+    static GpuModel Begin(Scene3D scene)
     {
-        var model = new GpuModel { Textures = new uint[scene.Images.Length], Vaos = new uint[scene.Meshes.Length][], Counts = new int[scene.Meshes.Length][],
-            Elements = new uint[scene.Meshes.Length][], Lods = scene.Meshes.Select(m => new LodBuffer[m.Length]).ToArray() };
-        for (var i = 0; i < scene.Images.Length; i++)
-            model.Textures[i] = Texture(scene.Images[i]);
-        for (var m = 0; m < scene.Meshes.Length; m++)
+        var model = new GpuModel
         {
-            var primitives = scene.Meshes[m];
-            model.Vaos[m] = new uint[primitives.Length];
-            model.Counts[m] = new int[primitives.Length];
-            model.Elements[m] = new uint[primitives.Length];
-            for (var k = 0; k < primitives.Length; k++)
-            {
-                var p = primitives[k];
-                uint vao;
-                Gl.glGenVertexArrays(1, &vao);
-                Gl.glBindVertexArray(vao);
-                if (p.TargetCount > 0)
-                {
-                    uint id;
-                    Gl.glGenTextures(1, &id);
-                    Gl.glActiveTexture(TEXTURE0 + MorphUnit);
-                    Gl.glBindTexture(TEXTURE_2D, id);
-                    fixed (Vector4* ptr = p.Deltas)
-                        Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA32F, 2048, p.Deltas.Length / 2048, 0, RGBA, FLOAT, ptr);
-                    Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)NEAREST);
-                    Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)NEAREST);
-                    Gl.glBindTexture(TEXTURE_2D, 0);
-                    Gl.glActiveTexture(TEXTURE0);
-                    (model.Morph ??= new())[p] = id;
-                }
-                Attribute(0, p.Positions, 3);
-                Attribute(1, p.Normals, 3);
-                Attribute(2, p.Uvs, 2);
-                Attribute(3, p.Joints, 4);
-                Attribute(4, p.Weights, 4);
-                Attribute(5, p.OutlineDirections(), 3);
-                Attribute(6, p.Tangents, 4);
-                Attribute(7, p.Colors, 4);
-                Attribute(8, p.NormalMetalUvs, 4);
-                Attribute(9, p.EmissionOcclusionUvs, 4);
-                model.Elements[m][k] = Buffer(ELEMENT_ARRAY_BUFFER, p.Indices);
-                Gl.glBindVertexArray(0);
-                model.Vaos[m][k] = vao;
-                model.Counts[m][k] = p.Indices.Length;
-            }
-        }
-        Lod3D.Start(scene);
+            Textures = new uint[scene.Images.Length],
+            Vaos = scene.Meshes.Select(m => new uint[m.Length]).ToArray(),
+            Counts = scene.Meshes.Select(m => new int[m.Length]).ToArray(),
+            Elements = scene.Meshes.Select(m => new uint[m.Length]).ToArray(),
+            Lods = scene.Meshes.Select(m => new LodBuffer[m.Length]).ToArray(),
+        };
+        model.Skip(scene);
         return model;
+    }
+
+    /// <summary>The next piece of a model: some rows of a picture, or a surface.</summary>
+    static void Upload(Scene3D scene, GpuModel model)
+    {
+        if (model.Image < scene.Images.Length)
+        {
+            if (Texture(scene.Images[model.Image], ref model.Textures[model.Image], ref model.Row))
+                (model.Image, model.Row) = (model.Image + 1, 0);
+        }
+        else
+        {
+            var (m, k) = (model.Mesh, model.Surface);
+            var p = scene.Meshes[m][k];
+            uint vao;
+            Gl.glGenVertexArrays(1, &vao);
+            Gl.glBindVertexArray(vao);
+            if (p.TargetCount > 0)
+            {
+                uint id;
+                Gl.glGenTextures(1, &id);
+                Gl.glActiveTexture(TEXTURE0 + MorphUnit);
+                Gl.glBindTexture(TEXTURE_2D, id);
+                fixed (Vector4* ptr = p.Deltas)
+                    Gl.glTexImage2D(TEXTURE_2D, 0, (int)RGBA32F, 2048, p.Deltas.Length / 2048, 0, RGBA, FLOAT, ptr);
+                Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)NEAREST);
+                Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)NEAREST);
+                Gl.glBindTexture(TEXTURE_2D, 0);
+                Gl.glActiveTexture(TEXTURE0);
+                (model.Morph ??= new())[p] = id;
+            }
+            Attribute(0, p.Positions, 3);
+            Attribute(1, p.Normals, 3);
+            Attribute(2, p.Uvs, 2);
+            Attribute(3, p.Joints, 4);
+            Attribute(4, p.Weights, 4);
+            Attribute(5, p.OutlineDirections(), 3);
+            Attribute(6, p.Tangents, 4);
+            Attribute(7, p.Colors, 4);
+            Attribute(8, p.NormalMetalUvs, 4);
+            Attribute(9, p.EmissionOcclusionUvs, 4);
+            model.Elements[m][k] = Buffer(ELEMENT_ARRAY_BUFFER, p.Indices);
+            Gl.glBindVertexArray(0);
+            model.Vaos[m][k] = vao;
+            model.Counts[m][k] = p.Indices.Length;
+            model.Next(scene);
+        }
+
+        if (model.Complete(scene))
+            Lod3D.Start(scene);
+    }
+
+    /// <summary>Hands over a model as far as this frame has time; true = it can be drawn.</summary>
+    bool ModelSoon(Scene3D scene) => ModelSoon(scene, false);
+
+    bool ModelSoon(Scene3D scene, bool now)
+    {
+        if (!_models.TryGetValue(scene, out var model))
+            _models.AddOrUpdate(scene, model = Begin(scene));
+        while (!model.Complete(scene))
+        {
+            if (!now && !_uploads.Left())
+                return false;
+            _touched = true;
+            Upload(scene, model);
+            _uploads.Done();
+        }
+
+        return true;
     }
 
     GpuModel Model(Scene3D scene)
     {
-        if (!_models.TryGetValue(scene, out var model))
+        if (!_models.TryGetValue(scene, out var model) || !model.Complete(scene))
         {
-            model = Upload(scene);
-            _models.AddOrUpdate(scene, model);
+            ModelSoon(scene, true);
+            _models.TryGetValue(scene, out model);
         }
+
         return model;
     }
 
@@ -1548,6 +1640,9 @@ internal sealed unsafe partial class Renderer3D
         {
             if (style.Pick != null)
                 Picks.Taken = false;
+            if (_touched)
+                gr.ResetContext();
+            _touched = false;
             return target.Ready.HasPicture ? target.Image : null;
         }
 
@@ -1561,22 +1656,12 @@ internal sealed unsafe partial class Renderer3D
                     foreach (var m in items[o].Materials)
                         readsMaterial |= ReadsMaterialImage(m.Shaders);
             units = Math3D.ChildImages(shaders.Images.Count, readsMaterial, glass ? ChildUnits - 1 : ChildUnits);
-            foreach (var (_, image) in shaders.Images)
-                ImageTexture(image.Pixels);
         }
-        for (var o = 0; o < count; o++)
-            if (items[o].Materials != null)
-                foreach (var m in items[o].Materials)
-                {
-                    if (m.Image != null)
-                        ImageTexture(m.Image.Pixels);
-                }
+
         if (floor)
             GroundProgram(grid);
         if (style.Blobs is { Corners: > 0 } && _blobProgram == 0)
             BlobProgram();
-        for (var o = 0; o < count; o++)
-            Model(items[o].Scene);
         // A panorama read without its blurred levels gets them drawn now, before the frame is bound (it draws with its own).
         EnvTextures(style.Env);
         // Bloom: the scene in half floats (light brighter than white kept), the passes after it make the control's texture.

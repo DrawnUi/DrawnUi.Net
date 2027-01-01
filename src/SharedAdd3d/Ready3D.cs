@@ -74,6 +74,33 @@ internal sealed class Ready3D
         return true;
     }
 
+    /// <summary>
+    /// Asks for the models and pictures of these items, and the pictures the shaders of the view read:
+    /// <paramref name="model"/> and <paramref name="picture"/> hand over what this frame has time for and say if it is
+    /// all there. Before the programs or after them, never while a frame is being drawn.
+    /// </summary>
+    public void Uploads(RenderItem[] items, int count, in RenderStyle style, Func<Scene3D, bool> model, Func<Image3D, bool> picture)
+    {
+        if (style.Shaders != null)
+            foreach (var (_, image) in style.Shaders.Images)
+                if (!picture(image.Pixels))
+                    FrameLate();
+        for (var o = 0; o < count; o++)
+        {
+            // A crowd: one model, asked for once.
+            var all = o > 0 && ReferenceEquals(items[o - 1].Scene, items[o].Scene) ? !_modelLate : model(items[o].Scene);
+            _modelLate = !all;
+            if (items[o].Materials != null)
+                foreach (var m in items[o].Materials)
+                    if (m.Image != null)
+                        all &= picture(m.Image.Pixels);
+            if (!all)
+                Late(o);
+        }
+    }
+
+    bool _modelLate;
+
     /// <summary>The last program asked for: a crowd asks for the same one object after object.</summary>
     Slots _asked;
 
@@ -147,4 +174,60 @@ internal sealed class Ready3D
     static readonly System.Collections.Concurrent.ConcurrentDictionary<int, bool[]> Hidden = new();
 
     static bool[] All(int nodes) => Hidden.GetOrAdd(nodes, static n => Enumerable.Repeat(true, n).ToArray());
+}
+
+/// <summary>
+/// The time a renderer takes of a frame to hand models and pictures to the GPU: a few milliseconds, the rest follows in
+/// the next frames while their control waits for them (<see cref="Ready3D"/>). Shared by all views of a canvas.
+/// </summary>
+internal sealed class UploadTime
+{
+    // 120 frames a second leave 8.3 ms: 3 for this, and a pause that tells the next frame from the next view.
+    static readonly long Portion = System.Diagnostics.Stopwatch.Frequency * 3 / 1000, Pause = System.Diagnostics.Stopwatch.Frequency * 4 / 1000;
+    long _start, _last;
+
+    /// <summary>Tests that look at the first frame: everything goes into it.</summary>
+    internal static bool Whole;
+
+    /// <summary>One more piece goes into this frame.</summary>
+    public bool Left()
+    {
+        if (Whole)
+            return true;
+        var now = System.Diagnostics.Stopwatch.GetTimestamp();
+        if (now - _last > Pause)
+            _start = _last = now;
+        return now - _start < Portion;
+    }
+
+    /// <summary>A piece went over.</summary>
+    public void Done() => _last = System.Diagnostics.Stopwatch.GetTimestamp();
+
+    /// <summary>The rows of a picture in one piece: 2 MB, about a millisecond on a phone.</summary>
+    public static int Rows(Image3D image, int from) => Math.Min(image.Height - from, Math.Max(1, (1 << 21) / (image.Width * 4)));
+}
+
+/// <summary>How much of a model is on the GPU: its pictures in order, the one under way by rows, then its surfaces.</summary>
+internal abstract class Uploaded3D
+{
+    // ponytail: a surface goes over in one piece; split its streams if one of several million points ever shows.
+    public int Image, Row, Mesh, Surface;
+
+    public bool Complete(Scene3D scene) => Image >= scene.Images.Length && Mesh >= scene.Meshes.Length;
+
+    /// <summary>To the next surface, past meshes without any.</summary>
+    public void Next(Scene3D scene)
+    {
+        if (++Surface < scene.Meshes[Mesh].Length)
+            return;
+        Surface = 0;
+        Mesh++;
+        Skip(scene);
+    }
+
+    public void Skip(Scene3D scene)
+    {
+        while (Mesh < scene.Meshes.Length && scene.Meshes[Mesh].Length == 0)
+            Mesh++;
+    }
 }
