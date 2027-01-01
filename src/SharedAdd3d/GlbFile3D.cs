@@ -161,7 +161,7 @@ public sealed unsafe partial class World3DGl
         return Imported(result, length, copies);
     }
 
-    /// <summary>A map from an image file: PNG, JPEG, WebP, or KTX2 with the package DrawnUi.Add3d.Ktx2,
+    /// <summary>A map from an image file: PNG, JPEG, or KTX2 with the package DrawnUi.Add3d.Ktx2,
     /// which stays compressed on the GPU with the mipmaps it brings. For a material without this map yet.</summary>
     public void SetMapFile(int index, Map slot, byte[] file, bool repeat = true)
     {

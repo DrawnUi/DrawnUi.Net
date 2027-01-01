@@ -793,8 +793,37 @@ internal sealed partial class Scene3D
     {
         if (encoded == null || encoded.Length == 0)
             return null;
+        if (StraightPixels(encoded) is { } straight)
+            return straight;
+
         using var image = SKImage.FromEncodedData(encoded);
         return ImagePixels(image);
+    }
+
+    /// <summary>
+    /// A picture with transparency, its colors as the file holds them: read through an image, a fully transparent pixel
+    /// turns black and darkens the edge next to it. Null for one without transparency, or turned by its camera
+    /// orientation, which only the image applies.
+    /// </summary>
+    static Image3D StraightPixels(byte[] encoded)
+    {
+        using var data = SKData.CreateCopy(encoded);
+        using var codec = SKCodec.Create(data);
+        if (codec == null || codec.Info.AlphaType == SKAlphaType.Opaque || codec.EncodedOrigin != SKEncodedOrigin.TopLeft)
+            return null;
+
+        var info = new SKImageInfo(codec.Info.Width, codec.Info.Height, SKColorType.Rgba8888, SKAlphaType.Unpremul);
+        var pixels = new Image3D(info.Width, info.Height);
+        SKCodecResult result;
+        unsafe
+        {
+            fixed (byte* p = pixels.Rgba)
+                result = codec.GetPixels(info, (IntPtr)p);
+        }
+
+        GC.KeepAlive(pixels);
+        // A cut-off file shows what it has, as the image does.
+        return result is SKCodecResult.Success or SKCodecResult.IncompleteInput or SKCodecResult.ErrorInInput ? pixels : null;
     }
 
     /// <summary>An image's pixels as unpremultiplied RGBA; null when it has none on the CPU (a GPU-only image).</summary>

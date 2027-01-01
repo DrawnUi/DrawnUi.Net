@@ -48,7 +48,7 @@ public sealed unsafe partial class World3DGl
 
     int _pictures;
 
-    /// <summary>A picture for ParticleSheet3D from an image file: PNG, WebP or JPEG, or KTX2 with the package
+    /// <summary>A picture for ParticleSheet3D from an image file: PNG or JPEG, or KTX2 with the package
     /// DrawnUi.Add3d.Ktx2. Returns its handle; call it in Build.</summary>
     public int AddPicture(byte[] file)
     {

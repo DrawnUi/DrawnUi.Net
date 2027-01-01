@@ -4,6 +4,12 @@ Reviewed 2026-12-21 · Lead3D · Development checkouts
 
 Use this register to answer what exists, where it works and what is missing. For setup and measurements see [Alpha audit](Add3d-alpha.md), [native bridge](World3D-native.md), [model and scene checks](Add3d-parity.md) and Rust drawnui-add3d/WORLD3D.md. Rust and .NET refer to add3d-alpha working trees including local changes. Coast refers to web-seo and local builds. React refers to DrawnUi.React/add3d/src/index.ts. No row certifies package availability. Check exact release tag before writing installation claims.
 
+## After the alpha, in this order
+
+1. No frame waits for the driver: an app prepares exactly the programs its page draws with, also with shadows and for models with a skeleton (`ShaderSet` cannot name those two yet), and a loading screen keeps moving meanwhile. First start today, every program new to the driver: 3D watch on Intel with OpenGL 14 to 19 s, Slots page on iPhone 16 Pro single frames up to 675 ms in .NET and 133 ms in Rust. One proposal for .NET and Rust.
+2. A shader the GPU refuses takes only its own objects away, the rest of the world keeps drawing.
+3. WebP in World3D and in Rust's Texture3D: needs a decoder, measure the library size first.
+
 ## Reading the register
 
 - **Core** means established functionality in source. **Alpha** means development implementation. **Local** includes work outside current pushed Alpha snapshot. **Sample** means app code demonstrates a result. **Open** means requested scope remains unverified or incomplete.
