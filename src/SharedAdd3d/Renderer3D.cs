@@ -2752,8 +2752,8 @@ internal sealed unsafe partial class Renderer3D
                             // camera's move only; a new object: where it is now, no blur).
                             var camera = CameraBefore;
                             var before = skinned ? camera
-                                : item.Before != null && i < item.Before.Length ? item.Before[i] * camera
-                                : model * _viewProj;
+                                : item.Before != null && i < item.Before.Length ? Math3D.Multiply(in item.Before[i], in camera)
+                                : Math3D.Multiply(in model, in _viewProj);
                             Gl.glUniformMatrix4fv(u.Before, 1, 0, (float*)&before);
                         }
                         // Blended surfaces leave the move and depth of what is under them.

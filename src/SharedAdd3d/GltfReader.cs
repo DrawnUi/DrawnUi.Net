@@ -260,10 +260,7 @@ internal sealed partial class Scene3D
             _scene = scene;
             scene.Animations = Array("animations").Select(ReadAnimation).ToArray();
             scene.Finish();
-            // Every surface goes to the GPU with them: worked out here, where a file is read, not in the frame that first draws it.
-            foreach (var mesh in scene.Meshes)
-                foreach (var surface in mesh)
-                    surface.OutlineDirections();
+            scene.PrepareOutlines();
             return scene;
         }
 

@@ -291,7 +291,7 @@ public partial class SkiaScene3D
         m.M42 = o.Y * m.M22 - o.Y * m.M32 + o.Y;
         m.M43 = o.Y * m.M23 - o.Y * m.M33;
 #else
-        m.Translation = Vector3.TransformNormal(new Vector3(-o.X, o.Y, -o.Y), m) + new Vector3(o.X, o.Y, 0);
+        m.Translation = Math3D.TransformNormal(new Vector3(-o.X, o.Y, -o.Y), m) + new Vector3(o.X, o.Y, 0);
 #endif
         return m;
     }
@@ -363,7 +363,7 @@ public partial class SkiaScene3D
             var up = Math.Clamp((lo.Z - z) / (2 * r), 0, 1);
             var radius = r * 1.6f * (1 - 0.4f * up);
             // Under its foot: the field point it stands on.
-            var at = Vector3.Transform(new Vector3(o.X, o.Y, z), groundToWorld);
+            var at = Math3D.Transform(new Vector3(o.X, o.Y, z), groundToWorld);
             if (frustum.Outside(at, radius * 1.5f))
                 continue;
             _blobs.Push(o.X, o.Y, radius, s.Shadows.Ground * 1.6f * (1 - up));
@@ -402,7 +402,7 @@ public partial class SkiaScene3D
         // goes along an object's tilted up.
         var groundToWorld = GroundToWorld();
         var s = Surface;
-        var shadows = Shadows3D.Of(s.Shaders.Lights, Vector3.TransformNormal(Shadows3D.OwnLight, FieldSpace(box.First)), box.Lo, box.Hi, s.Shadows.Soft, s.Shadows.Ground, groundToWorld, w, h,
+        var shadows = Shadows3D.Of(s.Shaders.Lights, Math3D.TransformNormal(Shadows3D.OwnLight, FieldSpace(box.First)), box.Lo, box.Hi, s.Shadows.Soft, s.Shadows.Ground, groundToWorld, w, h,
             s.Shadows.Reach, viewProj);
         if (shadows != null)
             shadows.Grid = Programs3D.ShadowGridOf(s.Shadows.Samples ?? Add3dSettings.ShadowSamples);

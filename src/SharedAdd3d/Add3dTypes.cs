@@ -133,10 +133,10 @@ internal readonly record struct Shafts(bool Seen, Vector2 Sun, Vector3 Color, fl
             if (l.Kind != LightKind.Directional)
                 continue;
             // The rays shine toward the light's direction: the sun is the other way, at the end of the view.
-            var toward = -Vector3.TransformNormal(l.Direction, toWorld);
+            var toward = -Math3D.TransformNormal(l.Direction, toWorld);
             if (toward.LengthSquared() > 0)
                 toward = Vector3.Normalize(toward);
-            var clip = Vector4.Transform(new Vector4(toward, 0), viewProj);
+            var clip = Math3D.Transform(new Vector4(toward, 0), viewProj);
             if (clip.W <= 1e-4f || s.Strength <= 0)
                 return default;
             var ndc = new Vector2(clip.X, clip.Y) / clip.W;
@@ -185,8 +185,8 @@ internal readonly record struct Mirror(Matrix4x4 Matrix, Vector4 Plane, Vector2 
     {
         var reflect = Matrix4x4.CreateScale(1, 1, -1) * Matrix4x4.CreateTranslation(0, 0, 2 * lo.Z);
         var c = (lo + hi) * 0.5f;
-        var foot = Vector3.Transform(new Vector3(c.X, c.Y, lo.Z), groundToWorld);
-        var up = Vector3.Transform(new Vector3(c.X, c.Y, hi.Z), groundToWorld) - foot;
+        var foot = Math3D.Transform(new Vector3(c.X, c.Y, lo.Z), groundToWorld);
+        var up = Math3D.Transform(new Vector3(c.X, c.Y, hi.Z), groundToWorld) - foot;
         var n = Vector3.Cross(new Vector3(groundToWorld.M11, groundToWorld.M12, groundToWorld.M13), new Vector3(groundToWorld.M21, groundToWorld.M22, groundToWorld.M23));
         n = n.LengthSquared() > 1e-12f ? Vector3.Normalize(n) : up.LengthSquared() > 0 ? Vector3.Normalize(up) : Vector3.UnitZ;
         if (Vector3.Dot(n, up) < 0)
@@ -219,7 +219,7 @@ public readonly record struct Camera3D(Vector3 Position, Vector3 LookAt, float F
     public Camera3D Follow(Vector3 target, Vector3 offset, float seconds, float stiffness)
     {
         var k = 1 - MathF.Exp(-MathF.Max(stiffness, 0) * MathF.Max(seconds, 0));
-        return this with { Position = Vector3.Lerp(Position, target + offset, k), LookAt = Vector3.Lerp(LookAt, target, k) };
+        return this with { Position = Math3D.Lerp(Position, target + offset, k), LookAt = Math3D.Lerp(LookAt, target, k) };
     }
 
     /// <summary>The scene seen through it at this width / height.</summary>
@@ -661,7 +661,7 @@ internal readonly struct Frustum3D
                 pose = item.Pose[node];
             (center, radius) = p.Sphere;
         }
-        var at = Math3D.CenterOf(center, pose);
+        var at = Math3D.Transform(center, pose);
         var r = -radius * Math3D.MaxScale(pose);
         static float D(Vector4 plane, Vector3 at) => plane.X * at.X + plane.Y * at.Y + plane.Z * at.Z + plane.W;
         return D(_left, at) >= r && D(_right, at) >= r && D(_bottom, at) >= r && D(_top, at) >= r && D(_near, at) >= r && D(_far, at) >= r;
@@ -702,8 +702,8 @@ internal readonly struct Frustum3D
             (lo, hi) = (new(float.MaxValue), new(float.MinValue));
             for (var j = 0; j < skin.Joints.Length; j++)
             {
-                var m = skin.InverseBind[j] * item.Pose[skin.Joints[j]];
-                var at = Vector3.Transform(c, m);
+                Math3D.Multiply(in skin.InverseBind[j], in item.Pose[skin.Joints[j]], out var m);
+                var at = Math3D.Transform(c, m);
                 var rj = r * MathF.Max(new Vector3(m.M11, m.M12, m.M13).Length(), MathF.Max(new Vector3(m.M21, m.M22, m.M23).Length(), new Vector3(m.M31, m.M32, m.M33).Length()));
                 lo = Vector3.Min(lo, at - new Vector3(rj));
                 hi = Vector3.Max(hi, at + new Vector3(rj));
@@ -746,7 +746,7 @@ internal static class Math3D
     {
         if (!Matrix4x4.Invert(viewProj, out var inverse))
             return new Vector4(0, 0, 1, 0);
-        var e = Vector4.Transform(new Vector4(0, 0, 1, 0), inverse);
+        var e = Math3D.Transform(new Vector4(0, 0, 1, 0), inverse);
         if (MathF.Abs(e.W) > 1e-6f)
             return new Vector4(e.X / e.W, e.Y / e.W, e.Z / e.W, 1);
         var toward = new Vector3(-e.X, -e.Y, -e.Z);
@@ -770,15 +770,45 @@ internal static class Math3D
     /// <summary>Mixes <paramref name="v"/> into hash <paramref name="h"/> (FNV-1a step).</summary>
     public static int Mix(int h, int v) => (h ^ v) * 16777619;
 
-    // Avoid emulated SIMD for the per-surface bounds and LOD tests in the browser.
-    internal static Vector3 CenterOf(Vector3 c, in Matrix4x4 m) =>
-#if BROWSER
-        new(c.X * m.M11 + c.Y * m.M21 + c.Z * m.M31 + m.M41,
-            c.X * m.M12 + c.Y * m.M22 + c.Z * m.M32 + m.M42,
-            c.X * m.M13 + c.Y * m.M23 + c.Z * m.M33 + m.M43);
-#else
-        Vector3.Transform(c, m);
-#endif
+    // Written out in floats, as Multiply below: Vector3.Transform, TransformNormal, Lerp and the products of
+    // matrices and quaternions call float.MultiplyAddEstimate, which iOS runs in .NET 11's interpreter.
+    // The browser has no vector hardware for them either. Use these in everything that runs per frame or per vertex.
+
+    /// <summary>A point moved by <paramref name="m"/>, as <see cref="Vector3.Transform(Vector3, Matrix4x4)"/>.</summary>
+    public static Vector3 Transform(Vector3 p, in Matrix4x4 m) =>
+        new(p.X * m.M11 + p.Y * m.M21 + p.Z * m.M31 + m.M41,
+            p.X * m.M12 + p.Y * m.M22 + p.Z * m.M32 + m.M42,
+            p.X * m.M13 + p.Y * m.M23 + p.Z * m.M33 + m.M43);
+
+    /// <summary>A direction turned by <paramref name="m"/>.</summary>
+    public static Vector3 TransformNormal(Vector3 v, in Matrix4x4 m) =>
+        new(v.X * m.M11 + v.Y * m.M21 + v.Z * m.M31,
+            v.X * m.M12 + v.Y * m.M22 + v.Z * m.M32,
+            v.X * m.M13 + v.Y * m.M23 + v.Z * m.M33);
+
+    /// <summary>A row vector times <paramref name="m"/>.</summary>
+    public static Vector4 Transform(Vector4 v, in Matrix4x4 m) =>
+        new(v.X * m.M11 + v.Y * m.M21 + v.Z * m.M31 + v.W * m.M41,
+            v.X * m.M12 + v.Y * m.M22 + v.Z * m.M32 + v.W * m.M42,
+            v.X * m.M13 + v.Y * m.M23 + v.Z * m.M33 + v.W * m.M43,
+            v.X * m.M14 + v.Y * m.M24 + v.Z * m.M34 + v.W * m.M44);
+
+    /// <inheritdoc cref="Multiply(in Matrix4x4, in Matrix4x4, out Matrix4x4)"/>
+    public static Matrix4x4 Multiply(in Matrix4x4 a, in Matrix4x4 b)
+    {
+        Multiply(in a, in b, out var r);
+        return r;
+    }
+
+    public static Vector3 Lerp(Vector3 a, Vector3 b, float t) =>
+        new(a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t, a.Z + (b.Z - a.Z) * t);
+
+    /// <summary><paramref name="a"/> times <paramref name="b"/>: the turn b, then the turn a.</summary>
+    public static Quaternion Multiply(Quaternion a, Quaternion b) =>
+        new(a.X * b.W + b.X * a.W + (a.Y * b.Z - a.Z * b.Y),
+            a.Y * b.W + b.Y * a.W + (a.Z * b.X - a.X * b.Z),
+            a.Z * b.W + b.Z * a.W + (a.X * b.Y - a.Y * b.X),
+            a.W * b.W - (a.X * b.X + a.Y * b.Y + a.Z * b.Z));
 
     internal static float Length3(float x, float y, float z) =>
 #if BROWSER
@@ -892,7 +922,7 @@ internal static class Math3D
     /// <summary>A point through a projective matrix, divided by w.</summary>
     public static Vector3 Project(in Matrix4x4 m, Vector3 p)
     {
-        var v = Vector4.Transform(new Vector4(p, 1), m);
+        var v = Math3D.Transform(new Vector4(p, 1), m);
         return new Vector3(v.X, v.Y, v.Z) / v.W;
     }
 }
@@ -1084,8 +1114,8 @@ internal sealed class Shadows3D
                 var turn = Matrix4x4.CreateLookAt(Vector3.Zero, -l, Up(l));
                 Matrix4x4.Invert(turn, out var back);
                 var texel = 2 * r / map;
-                var c = Vector3.Transform(at, turn);
-                at = Vector3.Transform(new Vector3(MathF.Round(c.X / texel) * texel, MathF.Round(c.Y / texel) * texel, c.Z), back);
+                var c = Math3D.Transform(at, turn);
+                at = Math3D.Transform(new Vector3(MathF.Round(c.X / texel) * texel, MathF.Round(c.Y / texel) * texel, c.Z), back);
             }
             // Back far enough toward the light to keep every caster of the model in the map.
             var distance = MathF.Max(r * 3, Vector3.Dot(center - at, l) + radius + r * 0.5f);
@@ -1154,21 +1184,21 @@ internal sealed class Shadows3D
         var eye = new Vector3(e.X, e.Y, e.Z);
         Vector3 At(float x, float y, float z)
         {
-            var p = Vector4.Transform(new Vector4(x, y, z, 1), inverse);
+            var p = Math3D.Transform(new Vector4(x, y, z, 1), inverse);
             return new Vector3(p.X, p.Y, p.Z) / p.W;
         }
         var ahead = At(0, 0, 1) - eye;
         ahead = ahead.LengthSquared() > 0 ? Vector3.Normalize(ahead) : Vector3.Zero;
         float Depth(Vector3 p) => Vector3.Dot(p - eye, ahead);
         var end = MathF.Min(reach, Depth(At(0, 0, 1)));
-        var center = Vector3.Transform(eye + ahead * end * 0.5f, field);
+        var center = Math3D.Transform(eye + ahead * end * 0.5f, field);
         var radius = 0f;
         foreach (var (x, y) in new[] { (-1f, -1f), (1f, -1f), (1f, 1f), (-1f, 1f) })
         {
             Vector3 n = At(x, y, -1), f = At(x, y, 1);
             var t = Math.Clamp((end - Depth(n)) / MathF.Max(Depth(f) - Depth(n), 1e-6f), 0, 1);
-            radius = MathF.Max(radius, Vector3.Distance(Vector3.Transform(n, field), center));
-            radius = MathF.Max(radius, Vector3.Distance(Vector3.Transform(Vector3.Lerp(n, f, t), field), center));
+            radius = MathF.Max(radius, Vector3.Distance(Math3D.Transform(n, field), center));
+            radius = MathF.Max(radius, Vector3.Distance(Math3D.Transform(Math3D.Lerp(n, f, t), field), center));
         }
         return (center, radius);
     }

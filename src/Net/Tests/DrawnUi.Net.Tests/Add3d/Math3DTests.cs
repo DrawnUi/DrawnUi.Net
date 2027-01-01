@@ -37,6 +37,32 @@ public class Math3DTests
     }
 
     [Fact]
+    public void Written_out_transforms_match_the_framework()
+    {
+        var random = new Random(5);
+        float Next() => (float)(random.NextDouble() * 4 - 2);
+        void Same(Vector4 expected, Vector4 actual)
+        {
+            for (var i = 0; i < 4; i++)
+                Assert.True(MathF.Abs(expected[i] - actual[i]) <= 1e-5f * 32, $"{expected} vs {actual}");
+        }
+
+        for (var i = 0; i < 100; i++)
+        {
+            var m = new Matrix4x4(Next(), Next(), Next(), Next(), Next(), Next(), Next(), Next(), Next(), Next(), Next(), Next(), Next(), Next(), Next(), Next());
+            var v = new Vector4(Next(), Next(), Next(), Next());
+            var (a, b) = (new Vector3(v.X, v.Y, v.Z), new Vector3(Next(), Next(), Next()));
+            var (p, q) = (Quaternion.Normalize(new Quaternion(a, 0.3f)), Quaternion.Normalize(new Quaternion(b, 1)));
+            Same(Vector4.Transform(v, m), Math3D.Transform(v, m));
+            Same(new Vector4(Vector3.Transform(a, m), 0), new Vector4(Math3D.Transform(a, m), 0));
+            Same(new Vector4(Vector3.TransformNormal(a, m), 0), new Vector4(Math3D.TransformNormal(a, m), 0));
+            Same(new Vector4(Vector3.Lerp(a, b, 0.3f), 0), new Vector4(Math3D.Lerp(a, b, 0.3f), 0));
+            var (expected, actual) = (p * q, Math3D.Multiply(p, q));
+            Same(new Vector4(expected.X, expected.Y, expected.Z, expected.W), new Vector4(actual.X, actual.Y, actual.Z, actual.W));
+        }
+    }
+
+    [Fact]
     public void A_posed_scene_is_the_same_as_with_the_matrix_operator()
     {
         var scene = Scene3D.Shared(Add3dAssets.Dragon, out _);

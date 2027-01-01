@@ -224,7 +224,7 @@ internal sealed partial class Scene3D
     public Vector3 BoundsMin, BoundsMax;
     /// <summary>The box around the model at rest and through all its animations: what a viewer's camera fits.</summary>
     public Vector3 PlayMin, PlayMax;
-    (Vector3 Min, Vector3 Max)?[] _animationBounds;
+    (Vector3 Min, Vector3 Max)[] _animationBounds;
     /// <summary>The most joints any skin has.</summary>
     public int MaxJoints;
 
@@ -286,10 +286,44 @@ internal sealed partial class Scene3D
         Order = Enumerable.Range(0, Nodes.Length).OrderBy(i => depth[i]).ToArray();
         MaxJoints = Skins.Length == 0 ? 0 : Skins.Max(s => s.Joints.Length);
         (BoundsMin, BoundsMax) = RestBounds(-1);
-        _animationBounds = new (Vector3, Vector3)?[Animations.Length];
+        _animationBounds = new (Vector3, Vector3)[Animations.Length];
+        _profiles = new Profile3D[Animations.Length];
         (PlayMin, PlayMax) = (BoundsMin, BoundsMax);
+        Extent(-1, _restProfile = NewProfile());
         for (var a = 0; a < Animations.Length; a++)
-            (PlayMin, PlayMax) = Union((PlayMin, PlayMax), AnimationBounds(a));
+        {
+            // The outline comes with the box: every pose is worked out once, here, not again in the frame that first
+            // shows the model.
+            _animationBounds[a] = Extent(a, _profiles[a] = NewProfile());
+            (PlayMin, PlayMax) = Union((PlayMin, PlayMax), _animationBounds[a]);
+        }
+    }
+
+    Task _outlines;
+
+    /// <summary>What a worker prepares of the model is there: it can go to the GPU without work left for the frame.</summary>
+    internal bool Prepared => _outlines is not { IsCompleted: false };
+
+    /// <summary>
+    /// The outline directions of every surface, which go to the GPU with it: on a worker when the model is read on the
+    /// UI thread (a file given as bytes). The browser has one thread: there each surface makes its own as it is uploaded.
+    /// </summary>
+    internal void PrepareOutlines()
+    {
+        if (OperatingSystem.IsBrowser())
+            return;
+        // A small model takes less than handing it over.
+        if (Thread.CurrentThread.IsThreadPoolThread || Meshes.Sum(m => m.Sum(p => p.Positions.Length)) < 4000)
+            Outlines();
+        else
+            _outlines = Task.Run(Outlines);
+    }
+
+    void Outlines()
+    {
+        foreach (var mesh in Meshes)
+            foreach (var surface in mesh)
+                surface.OutlineDirections();
     }
 
     /// <summary>
@@ -508,7 +542,7 @@ internal sealed partial class Scene3D
         {
             var m = pose[node];
             for (var v = 0; v < primitive.Positions.Length; v++)
-                result[v] = Vector3.Transform(primitive.Position(v, weights), m);
+                result[v] = Math3D.Transform(primitive.Position(v, weights), m);
             return;
         }
 
@@ -530,7 +564,7 @@ internal sealed partial class Scene3D
             {
                 var k = (int)joint;
                 if (k >= 0 && k < count)
-                    total += Vector3.Transform(at, joints[k]) * weight;
+                    total += Math3D.Transform(at, joints[k]) * weight;
             }
         }
     }
@@ -567,7 +601,7 @@ internal sealed partial class Scene3D
         else
         {
             var m = pose[hitNode];
-            (a, b, c) = (Vector3.Transform(primitive.Positions[ia], m), Vector3.Transform(primitive.Positions[ib], m), Vector3.Transform(primitive.Positions[ic], m));
+            (a, b, c) = (Math3D.Transform(primitive.Positions[ia], m), Math3D.Transform(primitive.Positions[ib], m), Math3D.Transform(primitive.Positions[ic], m));
         }
         var n = Vector3.Cross(b - a, c - a);
         n = n.LengthSquared() > 0 ? Vector3.Normalize(n) : Vector3.UnitZ;
@@ -626,8 +660,8 @@ internal sealed partial class Scene3D
                     if (!Matrix4x4.Invert(pose[i], out var inverse))
                         continue;
                     primitive.Tree ??= RayTree.Build(primitive.Positions, primitive.Indices);
-                    if (primitive.Tree.Hit(primitive.Positions, primitive.Indices, Vector3.Transform(from, inverse),
-                            Vector3.TransformNormal(dir, inverse), ref distance, anyHit, ref hitTriangle))
+                    if (primitive.Tree.Hit(primitive.Positions, primitive.Indices, Math3D.Transform(from, inverse),
+                            Math3D.TransformNormal(dir, inverse), ref distance, anyHit, ref hitTriangle))
                     {
                         hitNode = i;
                         hitPrimitive = p;
@@ -669,9 +703,8 @@ internal sealed partial class Scene3D
     static (Vector3, Vector3) Union((Vector3 Min, Vector3 Max) a, (Vector3 Min, Vector3 Max) b) =>
         (Vector3.Min(a.Min, b.Min), Vector3.Max(a.Max, b.Max));
 
-    /// <summary>The box around the model through one animation (sampled), worked out once.</summary>
-    public (Vector3 Min, Vector3 Max) AnimationBounds(int animation) =>
-        _animationBounds[animation] ??= RestBounds(animation);
+    /// <summary>The box around the model through one animation (sampled), worked out as the model is read.</summary>
+    public (Vector3 Min, Vector3 Max) AnimationBounds(int animation) => _animationBounds[animation];
 
     /// <summary>
     /// The box around the model at rest (<paramref name="animation"/> -1), or through one animation of the file (a
@@ -724,16 +757,7 @@ internal sealed partial class Scene3D
     /// <summary>The outline of the model turned around its vertical axis, at rest (-1) or through one animation.</summary>
     internal Profile3D ProfileOf(int animation)
     {
-        if (animation < 0)
-        {
-            if (_restProfile == null)
-                Extent(-1, _restProfile = NewProfile());
-            return _restProfile;
-        }
-        _profiles ??= new Profile3D[Animations.Length];
-        if (_profiles[animation] == null)
-            Extent(animation, _profiles[animation] = NewProfile());
-        return _profiles[animation];
+        return animation < 0 ? _restProfile : _profiles[animation];
     }
 
     Profile3D NewProfile()

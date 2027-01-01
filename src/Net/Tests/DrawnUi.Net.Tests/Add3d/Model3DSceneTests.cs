@@ -286,4 +286,29 @@ public class Model3DSceneTests
                 return false;
         return true;
     }
+
+    /// <summary>A file given as bytes on the UI thread: what needs every vertex is made on a worker, and no frame asks before it is there.</summary>
+    [Fact]
+    public void A_model_read_on_the_ui_thread_is_prepared_on_a_worker()
+    {
+        Scene3D scene = null;
+        var all = new List<Primitive3D>();
+        var ui = new Thread(() =>
+        {
+            scene = Scene3D.Shared((byte[])Add3dAssets.Dragon.Clone(), out _);
+            all.AddRange(scene.Meshes.SelectMany(m => m));
+        });
+        ui.Start();
+        ui.Join();
+
+        Assert.True(SpinWait.SpinUntil(() => scene.Prepared, 10_000));
+        Assert.All(all, p => Assert.NotNull(p.OutlineNormals));
+        // The camera's outline of every animation came with the file too.
+        for (var a = -1; a < scene.Animations.Length; a++)
+        {
+            var points = new List<Vector2>();
+            scene.ProfileOf(a).Points(points);
+            Assert.NotEmpty(points);
+        }
+    }
 }

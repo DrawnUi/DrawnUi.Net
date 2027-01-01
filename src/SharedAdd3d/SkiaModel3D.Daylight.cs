@@ -289,7 +289,7 @@ public partial class SkiaModel3D
         {
             var (lo, hi) = Shadows3D.Moved(field, _scene.BoundsMin, _scene.BoundsMax);
             Matrix4x4.Invert(field, out var toWorld);
-            shadows = Shadows3D.Of(s.Shaders.Lights, Vector3.TransformNormal(Shadows3D.OwnLight, field), lo, hi, s.Shadows.Soft, s.Shadows.Ground, toWorld, w, h,
+            shadows = Shadows3D.Of(s.Shaders.Lights, Math3D.TransformNormal(Shadows3D.OwnLight, field), lo, hi, s.Shadows.Soft, s.Shadows.Ground, toWorld, w, h,
                 s.Shadows.Reach, s.Shadows.Reach > 0 ? ViewCamera(w, h) : default);
             shadows.Grid = Programs3D.ShadowGridOf(s.Shadows.Samples ?? Add3dSettings.ShadowSamples);
         }

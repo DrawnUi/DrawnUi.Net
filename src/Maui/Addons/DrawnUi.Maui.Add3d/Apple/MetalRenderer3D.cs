@@ -2733,7 +2733,7 @@ internal sealed unsafe class MetalRenderer3D
         if (!(style.Velocity && view.Map < 0 && view.Pick == 0))
             return Matrix4x4.Identity;
         var camera = style.Before is { } b ? (view.Mirror is { } m ? m.Matrix * b : b) : view.ViewProj;
-        return skinned ? camera : item.Before != null && node < item.Before.Length ? item.Before[node] * camera : model * view.ViewProj;
+        return skinned ? camera : item.Before != null && node < item.Before.Length ? Math3D.Multiply(in item.Before[node], in camera) : Math3D.Multiply(in model, in view.ViewProj);
     }
 
     /// <summary>The surface would join the group of the surface before (<see cref="InstanceKey"/>'s fields, the turn's last row ignored).</summary>

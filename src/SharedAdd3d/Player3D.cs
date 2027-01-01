@@ -171,7 +171,7 @@ internal sealed class Player3D
                     ref var l = ref local[i];
                     var o = old[i];
                     var target = l.Morph;
-                    l = new NodeTransform(Vector3.Lerp(o.T, l.T, w), Quaternion.Slerp(o.R, l.R, w), Vector3.Lerp(o.S, l.S, w));
+                    l = new NodeTransform(Math3D.Lerp(o.T, l.T, w), Quaternion.Slerp(o.R, l.R, w), Math3D.Lerp(o.S, l.S, w));
                     if (Morph != null)
                         for (int j = 0; j < 8; j++) l.Morph[j] = o.Morph[j] + w * (target[j] - o.Morph[j]);
                 }
@@ -214,9 +214,9 @@ internal sealed class Player3D
                     continue;
                 ref var l = ref local[i];
                 var (f, c) = (first[i], now[i]);
-                var turn = Quaternion.Slerp(Quaternion.Identity, Quaternion.Inverse(f.R) * c.R, w);
+                var turn = Quaternion.Slerp(Quaternion.Identity, Math3D.Multiply(Quaternion.Inverse(f.R), c.R), w);
                 var weights = l.Morph;
-                l = new NodeTransform(l.T + (c.T - f.T) * w, Quaternion.Normalize(l.R * turn), l.S + (c.S - f.S) * w);
+                l = new NodeTransform(l.T + (c.T - f.T) * w, Quaternion.Normalize(Math3D.Multiply(l.R, turn)), l.S + (c.S - f.S) * w);
                 if (Morph != null)
                     for (int j = 0; j < 8; j++) l.Morph[j] = weights[j] + w * (c.Morph[j] - f.Morph[j]);
             }
@@ -232,7 +232,7 @@ internal sealed class Player3D
                 ref var l = ref local[i];
                 var c = now[i];
                 var weights = l.Morph;
-                l = new NodeTransform(Vector3.Lerp(l.T, c.T, w), Quaternion.Slerp(l.R, c.R, w), Vector3.Lerp(l.S, c.S, w));
+                l = new NodeTransform(Math3D.Lerp(l.T, c.T, w), Quaternion.Slerp(l.R, c.R, w), Math3D.Lerp(l.S, c.S, w));
                 if (Morph != null)
                     for (int j = 0; j < 8; j++) l.Morph[j] = weights[j] + w * (c.Morph[j] - weights[j]);
             }

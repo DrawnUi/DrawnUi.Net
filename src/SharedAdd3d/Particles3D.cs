@@ -483,15 +483,15 @@ public sealed record Particles3D
             var toward = Vector3.Cross(right, up);
             if (Fall is { } fall)
             {
-                var along = Unit(Vector3.TransformNormal(-fall, toWorld), up);
+                var along = Unit(Math3D.TransformNormal(-fall, toWorld), up);
                 var side = Unit(Vector3.Cross(along, toward), right);
                 // the same turn as right and up, so the quad faces the camera
                 if (Vector3.Dot(Vector3.Cross(side, along), toward) < 0)
                     side = -side;
                 (right, up) = (side, along);
             }
-            var r = Vector3.TransformNormal(right, toMesh) * Half.X;
-            var u = Vector3.TransformNormal(up, toMesh) * Half.Y;
+            var r = Math3D.TransformNormal(right, toMesh) * Half.X;
+            var u = Math3D.TransformNormal(up, toMesh) * Half.Y;
             Set("iParticleRight", r.X, r.Y, r.Z);
             Set("iParticleUp", u.X, u.Y, u.Z);
         }

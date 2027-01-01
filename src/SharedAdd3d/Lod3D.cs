@@ -161,7 +161,7 @@ internal static class Lod3D
         var clipW = vp.M44;
         if (vp.M14 != 0 || vp.M24 != 0 || vp.M34 != 0)
         {
-            var c = Math3D.CenterOf(p.Sphere.Center, pose);
+            var c = Math3D.Transform(p.Sphere.Center, pose);
             clipW += c.X * vp.M14 + c.Y * vp.M24 + c.Z * vp.M34;
         }
         var perUnit = 0.5f * MathF.Max(w * Math3D.Length3(vp.M11, vp.M21, vp.M31), h * Math3D.Length3(vp.M12, vp.M22, vp.M32)) / MathF.Max(MathF.Abs(clipW), 1e-6f);

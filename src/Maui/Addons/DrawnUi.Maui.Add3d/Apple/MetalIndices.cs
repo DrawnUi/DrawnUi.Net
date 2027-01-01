@@ -1,3 +1,5 @@
+using System.Buffers;
+
 namespace DrawnUi.Add3d;
 
 /// <summary>Index packing at Metal mesh upload. Original triangle order stays available to order-sensitive passes.</summary>
@@ -21,10 +23,30 @@ internal static class MetalIndices
     {
         if (source.Length < 384 || source.Length % 3 != 0)
             return false;
-        var remaining = new int[vertices];
+        // Pooled: big arrays made here started a garbage collection in the frame that uploads a big model.
+        var counts = ArrayPool<int>.Shared.Rent(vertices * 2 + 1 + source.Length);
+        var marks = ArrayPool<bool>.Shared.Rent(source.Length / 3);
+        var open = ArrayPool<ushort>.Shared.Rent(source.Length);
+        try
+        {
+            return Reorder(source, output, vertices, counts, marks.AsSpan(0, source.Length / 3), open);
+        }
+        finally
+        {
+            ArrayPool<int>.Shared.Return(counts);
+            ArrayPool<bool>.Shared.Return(marks);
+            ArrayPool<ushort>.Shared.Return(open);
+        }
+    }
+
+    static bool Reorder(ReadOnlySpan<ushort> source, Span<ushort> output, int vertices, Span<int> counts, Span<bool> emitted, Span<ushort> stack)
+    {
+        var remaining = counts[..vertices];
+        remaining.Clear();
+        emitted.Clear();
         foreach (var v in source)
             remaining[v]++;
-        var starts = new int[vertices + 1];
+        var starts = counts.Slice(vertices, vertices + 1);
         int total = 0;
         for (var i = 0; i < vertices; i++)
         {
@@ -32,12 +54,10 @@ internal static class MetalIndices
             starts[i] = total;
         }
         starts[vertices] = total;
-        var faces = new int[source.Length];
+        var faces = counts.Slice(vertices * 2 + 1, source.Length);
         for (var i = source.Length - 1; i >= 0; i--)
             faces[--starts[source[i]]] = i / 3;
         // After filling backwards starts[v] is the start of vertex v's range.
-        var emitted = new bool[source.Length / 3];
-        var stack = new ushort[source.Length];
         int top = 0, written = 0;
         for (var seed = 0; seed < emitted.Length; seed++)
         {
@@ -80,9 +100,9 @@ internal static class MetalIndices
         return written == source.Length && Misses(output[..written], remaining) < Misses(source, remaining);
     }
 
-    static int Misses(ReadOnlySpan<ushort> indices, int[] last)
+    static int Misses(ReadOnlySpan<ushort> indices, Span<int> last)
     {
-        Array.Fill(last, -33);
+        last.Fill(-33);
         int misses = 0;
         foreach (var v in indices)
             if (misses - last[v] > 32)

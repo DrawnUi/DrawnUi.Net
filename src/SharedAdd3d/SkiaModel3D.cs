@@ -667,7 +667,7 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         if (w <= 0 || h <= 0)
             return null;
         var camera = ViewCamera(w, h);
-        var clip = Vector4.Transform(new Vector4(point, 1), camera);
+        var clip = Math3D.Transform(new Vector4(point, 1), camera);
         if (clip.W <= 1e-6f)
             return null;
         float fx = (clip.X / clip.W + 1) * 0.5f, fy = (1 - clip.Y / clip.W) * 0.5f;

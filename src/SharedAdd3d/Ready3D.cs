@@ -91,7 +91,7 @@ internal sealed class Ready3D
         for (var o = 0; o < count; o++)
         {
             // A crowd: one model, asked for once.
-            var all = o > 0 && ReferenceEquals(items[o - 1].Scene, items[o].Scene) ? !_modelLate : model(items[o].Scene);
+            var all = o > 0 && ReferenceEquals(items[o - 1].Scene, items[o].Scene) ? !_modelLate : items[o].Scene.Prepared && model(items[o].Scene);
             _modelLate = !all;
             if (items[o].Materials != null)
                 foreach (var m in items[o].Materials)
