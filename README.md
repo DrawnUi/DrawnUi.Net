@@ -1,6 +1,6 @@
 ﻿# DrawnUI for .NET
 
-![DrawnUI for .NET: the Hello app in WPF windows and in .NET MAUI on Android phones](.github/images/banner.png)
+![DrawnUI for .NET: the Hello app in WPF windows and in .NET MAUI on Android phones](https://raw.githubusercontent.com/DrawnUi/DrawnUi.Net/main/.github/images/banner.png)
 
 ![NuGet DrawnUi.Net](https://img.shields.io/nuget/v/DrawnUi.Net.svg)
 ![License](https://img.shields.io/github/license/DrawnUi/DrawnUi.Net.svg)
@@ -76,7 +76,7 @@ Please star ⭐ if you like it!
 * Create games: `DrawnUi.Maui.Game`, `DrawnUi.Blazor.Game`, `DrawnUi.Web.Game`, `DrawnUi.OpenTk.Game`, `DrawnUi.Wpf.Game`.
 * Real 3D models inside your screens: `DrawnUi.Maui.Add3d`, `DrawnUi.Blazor.Add3d`, `DrawnUi.Web.Add3d`, `DrawnUi.Wpf.Add3d`, `DrawnUi.OpenTk.Add3d` - see [3D](https://drawnui.net/articles/add3d.html).
 * .NET MAUI only: `DrawnUi.MauiGraphics`
-* .NET MAUI only: `DrawnUi.Maui.MapsUi` - maps with OpenStreetMap tiles, see its [README](src/Maui/Addons/DrawnUi.Maui.MapsUi/README.md).
+* .NET MAUI only: `DrawnUi.Maui.MapsUi` - maps with OpenStreetMap tiles, see its [README](https://github.com/DrawnUi/DrawnUi.Net/blob/main/src/Maui/Addons/DrawnUi.Maui.MapsUi/README.md).
 * .NET MAUI only: `DrawnUi.Maui.Camera` - [Separate repo](https://github.com/taublast/DrawnUi.Maui.Camera).
 
 ---
@@ -105,6 +105,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
   * A long press belongs to a finger that rests: once a finger has moved 16 points, it only scrolls or drags. Works the same on phones and in browser
   * Hold a row for a moment, then drag it: the drag stays with that row
   * Lists keep their place when rows are added or removed at the top, and rows take their right places at once after an insert, a replacement or a removal; snapping lists come to rest on an item, and ScrollToIndex works before the first frame too
+  * ScrollToIndex puts a row exactly in the middle or at the end of the view, also in a scroll with a Header
   * `ScrollToTop` and `ScrollToBottom` go to the first and last item of lists of any size
   * Lists with rows of different heights reach their last row, also when a row changes its size on screen, and a list pulled past its edge springs back
   * SkiaScroll with a Header or Footer: a tap always goes to the control you see at that place
