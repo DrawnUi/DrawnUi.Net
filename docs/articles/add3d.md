@@ -565,7 +565,7 @@ model.set_material_clearcoat("paint", None); // back to what the file had
 
 An HDR panorama lights your model and shows in its reflections. Add soft boxes to it, as a photographer would:
 
-# [C#](#tab/csharp)
+In C#:
 
 ```csharp
 model.Environment = new Environment3D(EnvironmentImage.FromHdr(studioHdr, 1024,
@@ -574,8 +574,6 @@ model.Environment = new Environment3D(EnvironmentImage.FromHdr(studioHdr, 1024,
     new StudioPanel(Longitude: 120, Elevation: 20, Width: 12, Height: 60, Radiance: new(3, 3.2f, 3.6f), Feather: 3),
 ]));
 ```
-
----
 
 Sizes and angles are in degrees, seen from the model. `Radiance` is the light of the panel: 1 is white, more is brighter than white.
 
