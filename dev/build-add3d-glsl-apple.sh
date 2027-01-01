@@ -23,6 +23,8 @@ trap 'git -C "$rust" worktree remove --force "$work"' EXIT
 # Its own target folder: a target-dir shared in ~/.cargo/config.toml would put the libraries elsewhere.
 export CARGO_TARGET_DIR="$work/target"
 export CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 CARGO_PROFILE_RELEASE_PANIC=unwind
+# No folder of this Mac in the library (from 0ffc0609 on).
+[ -f "$work/dev/remap-paths.sh" ] && source "$work/dev/remap-paths.sh"
 for t in $targets; do
     (cd "$work" && cargo rustc -p drawnui-add3d-glsl --release --target "$t" --crate-type staticlib)
 done

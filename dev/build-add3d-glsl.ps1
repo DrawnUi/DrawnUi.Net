@@ -33,6 +33,8 @@ foreach ($k in $set.Keys) { $saved[$k] = [Environment]::GetEnvironmentVariable($
 try {
     Push-Location $work
     # The repo's .cargo/config.toml links Android libraries for 16 KB pages.
+    # No folder of this PC in the library (from 0ffc0609 on).
+    if (Test-Path dev\remap-paths.ps1) { . .\dev\remap-paths.ps1 }
     $targets = $Abis | ForEach-Object { "-t"; $_ }
     cargo ndk @targets --platform 26 -o $out build -p drawnui-add3d-glsl --release
     if ($LASTEXITCODE) { throw "cargo ndk failed" }
