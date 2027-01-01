@@ -15,6 +15,11 @@ internal static unsafe class Glsl3D
 {
 #if IOS || MACCATALYST || MACOS
     public const string Library = "__Internal";
+#elif ADD3D_ONE_LIBRARY
+
+    // Android packages: the library World3D is in translates for the model viewer too.
+    public const string Library = "drawnui_add3d";
+
 #else
     public const string Library = "drawnui_add3d_glsl";
 #endif

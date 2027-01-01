@@ -45,7 +45,7 @@ try {
             $entries=@($zip.Entries | Where-Object FullName -Like "lib/$net-android*/DrawnUi.Maui.Add3d.aar")
             if($entries.Count -ne 1){throw "Expected 1 Android archive for $net"}
             $aar=[IO.Compression.ZipArchive]::new($entries[0].Open(),[IO.Compression.ZipArchiveMode]::Read)
-            try {Assert-PackageEntry $aar 'jni/arm64-v8a/libdrawnui_add3d.so' $Add3DWorldAndroidArm64}
+            try {Assert-PackageEntry $aar 'jni/arm64-v8a/libdrawnui_add3d.so' $Add3DWorldAndroidArm64; if($aar.Entries | Where-Object Name -eq 'libdrawnui_add3d_glsl.so'){throw 'The shader translator is in libdrawnui_add3d.so already: pack with all four Add3DWorldAndroid* properties'}}
             finally {$aar.Dispose()}
         }
     }

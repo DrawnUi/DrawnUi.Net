@@ -123,6 +123,12 @@ Verified on Apple M1 with macOS 27.2.1, macOS SDK 26.5, rustc 1.94.1, .NET SDK 1
 
 The separate `--window` check uses a 640×400 point AppKit window on macOS arm64. It shows a near and far cube, caps visibility at 5 world units, then resets the cap to `null`. The orange cube should disappear and return while the green cube stays visible. Each stage lasts four seconds. The host checks for 2, 1 and 2 visible draws with `Camera.Far` fixed at 100. The offscreen check also samples the corresponding pixels.
 
+## Android libraries
+
+`dev/net-world-android.ps1 -Abis arm64-v8a,armeabi-v7a,x86_64,x86` in DrawnUi.Rust builds `libdrawnui_add3d.so` for each ABI without symbols into `target/net-world-android/lib/<abi>` and keeps the same build with symbols in `symbols/<abi>`. Keep both with every release: `ndk-stack -sym symbols/<abi> -dump crash.txt` reads a crash report.
+
+The library also translates the shaders of SkiaModel3D and SkiaScene3D (`dui_glsl_translate`). When all four `Add3DWorldAndroid*` properties are set, as for every package, the add-on uses it and leaves `libdrawnui_add3d_glsl.so` out. A build for one ABI says so with `-p:Add3DOneLibrary=true`. A build from source without the World3D library keeps the small one. Needs a library of DrawnUi.Rust with `dui_glsl_translate` in it: `llvm-nm -D libdrawnui_add3d.so | grep dui_glsl`.
+
 ## Android OpenGL ES
 
 Where the canvas draws with OpenGL ES (no Vulkan on the device, `UseVulkan = false`, or Vulkan failed while the app ran), create the world with `dui_world_create_gles_v1` during paint, on the canvas's render thread with its context current. Draw with `dui_world_frame_gles_v1`, same arguments as `dui_world_frame_v1`; it returns the texture name. Warm up with `dui_world_warmup_v1`. Reset Skia's context after each frame. Free on the same thread, or call `dui_world_abandon_v1` when the context is gone. `SkiaWorld3D` does all of this by itself. Native libraries need Rust 7db094a or later.
