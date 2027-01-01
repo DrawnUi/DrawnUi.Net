@@ -11,7 +11,7 @@ rendering engine on [SkiaSharp](https://github.com/mono/SkiaSharp) that works al
 WPF, WinUI 3, OpenTK, Blazor and WebAssembly, or a native .NET app for Android, iOS or Mac. Compose it in C# code,
 XAML or Razor, the way you already work.
 
-**.NET 9 apps:** use the 1.10.9.x packages, which target .NET 9 and .NET 10. Version 1.11 and later target .NET 10 and .NET 11.
+**.NET 9 apps:** use [1.10.9.20](https://github.com/DrawnUi/DrawnUi.Net/releases/tag/1.10.9.20), which targets .NET 9 and .NET 10. Version 1.11 and later target .NET 10 and .NET 11.
 
 **Try in browser:**
 
