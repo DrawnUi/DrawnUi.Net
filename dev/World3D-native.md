@@ -322,9 +322,9 @@ world.SetAmbientOcclusion(new AmbientOcclusion3D(Radius: .6f, Intensity: 1));
 - The opaque scene is drawn once more at half size, depth only, before the frame; three small passes work out and smooth the shade, and each material reads it while it draws. Glass, particles and marks give no shade.
 - It sees what the camera sees: a wall hidden behind an edge gives none.
 - It fades out where the radius is only a few pixels on screen, so open ground stays clean to the horizon.
-- Measured in Full HD on an Intel Arc in a small street scene: about 0.65 ms without MSAA, about 1.6 ms with MSAA 4x. Meant for High and Ultra on desktop.
+- Measured in Full HD on an Intel Arc in a small street scene: about 0.65 ms without MSAA, about 1.6 ms with MSAA 4x. Off by default on every platform: the app decides where to turn it on. Measure it on a phone first.
 - Off, no shader and no pass is made for it, and the picture is the same to the pixel. Set it before the shaders warm up; `WorldFeatures3D` switches it at run time.
-- OpenGL and WebGL2 draw it. Metal and Vulkan draw the scene without it.
+- Draws the same on OpenGL, WebGL2, Vulkan and Metal.
 
 ### HDR frame
 
@@ -341,8 +341,8 @@ world.SetPostProcessing(new(Bloom: .35f));
 - Exposure and balance other than their defaults give another picture than without HDR, because they now work on light. Tune them with HDR on.
 - How bright a lamp is comes from `SetEmissive(index, color, strength)`: 10 to 30 for lamps and headlights.
 - A shader of your own keeps drawing as before: what it writes up to 1 stays as it is.
-- Cost in Full HD on an Intel Arc with bloom on: about 0.2 to 0.3 ms without MSAA, 1.1 to 1.5 ms with MSAA 4x. It takes twice the memory for the frame. Meant for High and Ultra on desktop.
-- Set it before the shaders warm up; `WorldFeatures3D` switches it at run time. OpenGL and WebGL2 draw it; Metal, Vulkan and graphics chips without float targets draw the scene without it.
+- Cost in Full HD on an Intel Arc with bloom on: about 0.2 to 0.3 ms without MSAA, 1.1 to 1.5 ms with MSAA 4x. It takes twice the memory for the frame. Off by default on every platform: the app decides where to turn it on. Measure it on a phone first.
+- Set it before the shaders warm up; `WorldFeatures3D` switches it at run time. Draws the same on OpenGL, WebGL2, Vulkan and Metal; a graphics chip without float targets draws the scene without it.
 
 ### Sharpening the finished picture
 
@@ -373,8 +373,8 @@ world.SetNearShadows(near: 13, middle: 50);
 - Each map fades into the next over its outer fifth, so there is no line where they meet. Shadows also start closer to what casts them, as the bias shrinks with the texels.
 - Tall things far up toward the sun keep their shadow in every map.
 - All maps have the resolution and the filter of the far one. A map whose casters, sun and place did not change is kept; while the camera moves the near ones are drawn every frame, with only the objects they reach.
-- Cost in Full HD with MSAA 4x and maps of 2048 on an Intel Arc: about 1 to 1.5 ms with a still camera, 2.1 to 2.8 ms while it moves (105 shadow draws more). Meant for High and Ultra on desktop.
-- Fog, light shafts and shaders of your own read the far map, as before. Set the widths before the shaders warm up; `WorldFeatures3D` switches them at run time. OpenGL and WebGL2 draw them; Metal and Vulkan keep the one map.
+- Cost in Full HD with MSAA 4x and maps of 2048 on an Intel Arc: about 1 to 1.5 ms with a still camera, 2.1 to 2.8 ms while it moves (105 shadow draws more). Off by default on every platform: the app decides where to turn it on. Measure it on a phone first.
+- Fog, light shafts and shaders of your own read the far map, as before. Set the widths before the shaders warm up; `WorldFeatures3D` switches them at run time. They draw the same on OpenGL, WebGL2, Vulkan and Metal.
 
 ### Models read ahead and KTX2 maps
 
