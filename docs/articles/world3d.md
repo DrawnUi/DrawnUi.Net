@@ -288,6 +288,8 @@ Snow on a roof, moss on a wall, a hologram: give a material a look of its own wi
 
 Here snow settles on whatever faces up:
 
+# [.NET](#tab/net)
+
 ```csharp
 world.SetMaterialShader(roof, new MaterialShader3D("""
     uniform float cover;
@@ -303,6 +305,32 @@ world.SetUniform(roof, "cover", .8f);
 ```
 
 Change `cover` in `Frame`, and the roof turns white while you watch. Pass `null` instead of a shader to bring the standard look back.
+
+# [Rust](#tab/rust)
+
+```rust
+use drawnui_add3d::world::{Material3D, MaterialShader3D, Shading, Uniform};
+
+const SNOW: &str = "
+uniform float cover;
+
+void surface(inout Surface3D s) {
+    float settled = smoothstep(.55, .8, s.normal.y) * cover;
+    s.color = mix(s.color, float3(.85, .9, 1.), settled);
+    s.roughness = mix(s.roughness, .7, settled);
+}";
+
+let roof = Material3D {
+    shading: Shading::MetallicRoughness,
+    uniforms: [("cover".to_string(), Uniform::Float(0.8))].into(),
+    shader: Some(MaterialShader3D::new([SNOW])),
+    ..Default::default()
+};
+```
+
+Change `cover` in the material's `uniforms`, and the roof turns white while you watch. Set `shader` to `None` to bring the standard look back.
+
+---
 
 Write one or more of these functions. What you leave out costs nothing.
 
@@ -320,10 +348,10 @@ Declare what you read as a uniform:
 
 - **The point:** `float3 iPosition`, `float3 iNormal`, `float2 iUV`, `float3 iViewDirection`.
 - **The scene:** `float iTime`, `float3 iEye`, `float3 iSun`, `float3 iSunColor`.
-- **Your values:** `SetUniform` for one material, `SetSceneUniform` for every material that declares the name, such as wind or snow for the whole world.
-- **Your pictures:** `uniform shader moss;` reads the picture from `world.SetMap(wall, "moss", mossTexture)`. Coordinates go from 0 to 1: `moss.eval(iUV)`.
+- **Your values:** `SetUniform` (`uniforms` in Rust) for one material, `SetSceneUniform` (`scene_uniforms`) for every material that declares the name, such as wind or snow for the whole world.
+- **Your pictures:** `uniform shader moss;` reads the picture from `world.SetMap(wall, "moss", mossTexture)`, in Rust from the material's `textures`. Coordinates go from 0 to 1: `moss.eval(iUV)`.
 
-Write numbers with a decimal point where a float is meant: `2.` instead of `2`. A mistake in the text throws with its line number. Call `Check()` on the shader to find it while the app loads.
+Write numbers with a decimal point where a float is meant: `2.` instead of `2`. In .NET a mistake in the text throws with its line number, and Rust writes it to the log. Call `Check()` (`check()`) on the shader to find it while the app loads.
 
 To write 2D effects and shaders for `SkiaModel3D`, see [SkSL shaders on 3D surfaces](add3d.md#sksl-shaders-on-3d-surfaces).
 
