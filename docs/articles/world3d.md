@@ -16,7 +16,7 @@ A small harbour: water, a lighthouse and a boat that circles it. `Build` makes t
 using System.Numerics;
 using DrawnUi.Add3d;
 
-int lighthouse = 0, boat = 0;
+int boat = 0;
 
 new SkiaWorld3D
 {
@@ -27,20 +27,21 @@ new SkiaWorld3D
     {
         world.SetLighting(
             sun: new(-.6f, .8f, .5f),              // where the sun is
-            radiance: new(2.2f, 1.9f, 1.6f),
-            sky: new(.5f, .7f, 1f),
-            ground: new(.25f, .25f, .3f),
+            radiance: new(1.3f, 1.1f, .85f),
+            sky: new(.22f, .32f, .48f),
+            ground: new(.12f, .12f, .14f),
             clear: new(.35f, .6f, .85f),           // background
             shadowSize: 1024,
             span: 16);
 
         world.Add(Mesh3D.Cylinder(8, .1f), new(.01f, .16f, .24f), roughness: .25f);
-        lighthouse = world.Add(Mesh3D.Cylinder(.5f, 3), new(.9f, .88f, .82f));
+        world.Add(Mesh3D.Lathe(
+            [(0, 0), (.6f, 0), (.35f, 2.6f), (.52f, 2.7f), (.52f, 2.8f), (.26f, 2.8f), (.26f, 3.2f), (0, 3.5f)], 48),
+            new(.8f, .76f, .68f));
         boat = world.Add(Mesh3D.RoundedCuboid(.6f, .4f, 1.4f, .15f), new(.8f, .08f, .04f));
     },
     Frame = (view, seconds) =>
     {
-        view.Transforms[lighthouse] = Matrix4x4.CreateTranslation(0, 1.5f, 0);
         view.Transforms[boat] = Matrix4x4.CreateTranslation(3.5f, .2f, 0)
             * Matrix4x4.CreateRotationY(-seconds * .4f);
     }
@@ -48,7 +49,7 @@ new SkiaWorld3D
 .UpdateNonStop()
 ```
 
-`Add` returns the number of the object, and `Transforms[number]` is its place in the world. Colors are linear: 0 is black, 1 is full light. `seconds` is the running time of the scene.
+`Mesh3D.Lathe` turns a profile of radius and height into the tower. `Add` returns the number of the object, and `Transforms[number]` is its place in the world. What you don't place stays in the center, like the water and the lighthouse. Colors are linear: 0 is black, 1 is full light. `seconds` is the running time of the scene.
 
 `UpdateNonStop` keeps the picture moving. Leave it out for a still scene, and call `Update()` when something changes. A browser app also needs `<Add3DEnableWorld>true</Add3DEnableWorld>` in its project file.
 
@@ -85,7 +86,7 @@ fox.Animator!.Play(fox.Animator.Clip("Run")!.Value);
 
 // in Frame
 view.World!.AdvanceAnimations(elapsed);            // seconds since the last frame
-view.Transforms[fox.Root] = Matrix4x4.CreateTranslation(0, 0, -3);
+view.Transforms[fox.Root] = Matrix4x4.CreateTranslation(-3, 0, 1);
 ```
 
 `PlayOnce` plays a clip and returns, `Hold` stays on its last frame, and `Blend` mixes another clip in. `fox.Clips` lists the names in the file.
@@ -113,7 +114,7 @@ The sun of `SetLighting` stays yours: choose a direction that fits the picture.
 ```csharp
 // in Build
 rain = world.AddRain(Vector3.Zero, new Rain3D(Count: 4000, Wind: new Vector2(1.5f, 0)));
-world.AddParticles(new(0, 3.2f, 0), new ParticleSystem3D(
+world.AddParticles(new(0, 3.4f, 0), new ParticleSystem3D(
     Count: 120,
     Extent: new(.1f, 0, .1f),
     Velocity: new(0, .6f, 0),
@@ -124,8 +125,9 @@ world.AddParticles(new(0, 3.2f, 0), new ParticleSystem3D(
     EndSize: .7f,
     Color: new(.9f, .9f, .9f, .25f)));
 
-// in Frame: rain follows the camera
-view.World!.SetRainState(rain, view.Camera.Position, seconds);
+// in Frame: rain follows the camera, drops land at height 0
+var eye = view.Camera.Position;
+view.World!.SetRainState(rain, new(eye.X, 0, eye.Z), seconds);
 ```
 
 ## Parts that move together
