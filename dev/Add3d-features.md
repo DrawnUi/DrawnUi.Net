@@ -9,6 +9,8 @@ Use this register to answer what exists, where it works and what is missing. For
 1. No frame waits for the driver: an app prepares exactly the programs its page draws with, also with shadows and for models with a skeleton (`ShaderSet` cannot name those two yet), and a loading screen keeps moving meanwhile. First start today, every program new to the driver: 3D watch on Intel with OpenGL 14 to 19 s, Slots page on iPhone 16 Pro single frames up to 675 ms in .NET and 133 ms in Rust. One proposal for .NET and Rust.
 2. A shader the GPU refuses takes only its own objects away, the rest of the world keeps drawing.
 3. WebP in World3D and in Rust's Texture3D: needs a decoder, measure the library size first.
+4. World3D on Linux ARM64: the OpenTK package has the World3D library for x64 only. Needs a Skia archive and a build for ARM64.
+5. macOS with OpenTK writes once per start "unit 0 ... is unloadable and bound to sampler type (Float)": one draw binds no usable picture on unit 0. Pictures are right on both check pages. Find which sampler and give it a 1 x 1 picture.
 
 ## Reading the register
 
@@ -136,6 +138,17 @@ Use this register to answer what exists, where it works and what is missing. For
 - Wet street on BV8800: one start of 30 showed the street after 2.7 s (usually 0.5 to 0.8 s), cause not known.
 
 ## Host evidence
+
+11.0.1 from 8565cfecb (1 January 2027), packages only. Page one: model with shadows, walking characters, small world. Page two: World3D effects (skinned copies, glass, picture particles, mark, soft shadows), transparent picture edges clean.
+
+| Where | Page one | Page two |
+|---|---|---|
+| Windows x64, Intel Arc: WPF, OpenTK, WinUI 3 (.NET 10 and 11), MAUI | passed | passed |
+| Linux x64 (WSL, Mesa 23.2): OpenTK | passed | passed |
+| macOS, OpenTK, arm64, OpenGL 4.1 | passed | passed |
+| Chromium 151, Firefox 162, WebKit 26.5 on Windows | passed with Blazor | passed with pure Wasm |
+
+Never run: Windows ARM64, 32-bit Android, real Linux PC. iPhone and Android with this build: open.
 
 | Feature | Stage | Rust | C# | Evidence and limits |
 |---|---|---|---|---|
