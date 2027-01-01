@@ -123,7 +123,7 @@ It checks your machine, builds the app in Rust (or C# or React, if you ask for i
 
   * Submenus: `PopupWindowOptions.Beside` opens a popup next to the menu line it belongs to, or on its other side where the screen ends. The menu keeps its lines in place while its submenu is open
   * ScrollToIndex puts a row exactly in the middle or at the end of the view, also in a scroll with a Header
-  * MAUI on Android: the Vulkan canvas keeps drawing when a GPU driver interrupts a wait
+  * Android, with and without MAUI: the Vulkan canvas keeps drawing when a GPU driver interrupts a wait
 
 ### 1.11.0.15
 
