@@ -501,7 +501,10 @@ namespace DrawnUi.Draw
 
         readonly Dictionary<float, SKMaskFilter> _shadowMasks = new();
 
-        /// <summary>The blur of a solid fill's shadow, one per sigma in use (null for no blur).</summary>
+        /// <summary>The fill's gradient covers the whole shape; a Background brush is not looked into.</summary>
+        bool HasOpaqueGradient() => Background is not GradientBrush && FillGradient?.IsOpaque == true;
+
+        /// <summary>The blur of a fill's shadow, one per sigma in use (null for no blur).</summary>
         SKMaskFilter GetShadowMask(float sigma)
         {
             if (sigma <= 0)
@@ -868,16 +871,18 @@ namespace DrawnUi.Draw
                     }
                 }
 
-                // The fill with its shadow under it. A solid fill takes a blurred copy of its shape (a mask filter,
-                // Skia's fast path for rects and rounded rects); a drop-shadow image filter gives the same pixels but
-                // blurs a whole layer, the most expensive part of a raster-cached card. Gradient, blend-mode and
-                // color-filter fills keep the image filter: their shadow follows the fill's alpha.
+                // The fill with its shadow under it. A solid fill or an opaque gradient takes a blurred copy of its
+                // shape (a mask filter, Skia's fast path for rects and rounded rects); a drop-shadow image filter gives
+                // the same pixels but blurs a whole layer, the most expensive part of a raster-cached card. Gradients
+                // with see-through parts, blend-mode and color-filter fills keep the image filter: their shadow follows
+                // the fill's alpha.
                 void PaintShadowPass(SkiaShadow shadow)
                 {
                     if (!SetupBackgroundPaint(RenderingPaint, rectBackground))
                         return;
 
-                    if (RenderingPaint.Shader != null || RenderingPaint.BlendMode != SKBlendMode.SrcOver
+                    var gradient = RenderingPaint.Shader;
+                    if ((gradient != null && !HasOpaqueGradient()) || RenderingPaint.BlendMode != SKBlendMode.SrcOver
                         || RenderingPaint.ColorFilter != null)
                     {
                         SetupShadow(RenderingPaint, shadow, RenderingScale);
@@ -886,6 +891,7 @@ namespace DrawnUi.Draw
                     }
 
                     RenderingPaint.ImageFilter = null;
+                    RenderingPaint.Shader = null;
                     var fill = RenderingPaint.Color;
                     var color = GetShadowColor(shadow).ToSKColor();
                     RenderingPaint.Color = color.WithAlpha((byte)Math.Round(color.Alpha * fill.Alpha / 255.0));
@@ -898,6 +904,7 @@ namespace DrawnUi.Draw
 
                     RenderingPaint.MaskFilter = null;
                     RenderingPaint.Color = fill;
+                    RenderingPaint.Shader = gradient;
                     if (!shadow.ShadowOnly)
                         PaintBackgroundShape();
                 }

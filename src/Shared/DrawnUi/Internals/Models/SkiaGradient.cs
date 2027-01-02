@@ -109,6 +109,27 @@ public partial class SkiaGradient : BindableObject, ICloneable, IComparable, ICo
     public int Version => _version;
     private int _version;
 
+    /// <summary>
+    /// Every pixel it paints is fully opaque: no see-through color, no opacity, nothing left unpainted outside its
+    /// ends (Decal) or its cone (Conical).
+    /// </summary>
+    internal bool IsOpaque
+    {
+        get
+        {
+            if (TileMode == SKShaderTileMode.Decal || Type == GradientType.Conical || Opacity < 1f || Colors == null)
+                return false;
+
+            foreach (var color in Colors)
+            {
+                if (color == null || color.Alpha < 1f)
+                    return false;
+            }
+
+            return true;
+        }
+    }
+
     public int CompareTo(object obj)
     {
         if (obj is null)
