@@ -154,11 +154,11 @@ internal sealed unsafe class VulkanRenderer3D
         public LodBuffer[][] Lods;
     }
 
-    /// <summary>A primitive's levels of detail: their indices in one buffer, per level its offset and count.</summary>
+    /// <summary>A primitive's levels of detail in one buffer: per level the offsets of its streams and indices (as <see cref="GpuModel.Offsets"/>) and its index count.</summary>
     sealed class LodBuffer
     {
         public ulong Buffer, Memory;
-        public ulong[] Offsets;
+        public ulong[][] Offsets;
         public int[] Counts;
     }
 
@@ -492,19 +492,16 @@ internal sealed unsafe class VulkanRenderer3D
             return null;
         ulong total = 0;
         foreach (var l in levels)
-            total += (ulong)l.Indices.Length * 4 + 16;
-        var buffer = HostBuffer(total, BUFFER_USAGE_INDEX_BUFFER_BIT, out var memory, out var mapped);
-        var lod = new LodBuffer { Buffer = buffer, Memory = memory, Offsets = new ulong[levels.Length], Counts = new int[levels.Length] };
+            total += BytesOf(l.Surface);
+        var buffer = HostBuffer(total, BUFFER_USAGE_VERTEX_BUFFER_BIT | BUFFER_USAGE_INDEX_BUFFER_BIT, out var memory, out var mapped);
         ulong at = 0;
-        for (var l = 0; l < levels.Length; l++)
+        return model.Lods[mesh][prim] = new LodBuffer
         {
-            var indices = levels[l].Indices;
-            fixed (uint* src = indices)
-                Buffer.MemoryCopy(src, mapped + at, indices.Length * 4L, indices.Length * 4L);
-            (lod.Offsets[l], lod.Counts[l]) = (at, indices.Length);
-            at = (at + (ulong)indices.Length * 4 + 15) & ~15ul;
-        }
-        return model.Lods[mesh][prim] = lod;
+            Buffer = buffer,
+            Memory = memory,
+            Offsets = Array.ConvertAll(levels, l => Write(l.Surface, mapped, ref at)),
+            Counts = Array.ConvertAll(levels, l => l.Surface.Indices.Length),
+        };
     }
 
     void FreeTexture(GpuTexture texture)
@@ -1960,16 +1957,63 @@ internal sealed unsafe class VulkanRenderer3D
 
     static ulong Align16(ulong v) => (v + 15) & ~15ul;
 
+    static ulong BytesOf(Primitive3D p)
+    {
+        var n = (ulong)p.Positions.Length;
+        return Align16(n * 12) * 3 + Align16(n * 8) + Align16(n * 16) * 3 + Align16((ulong)p.Indices.Length * 4) + (p.HasOwnStreams ? Align16(n * 16) * OwnStreams : 0);
+    }
+
+    /// <summary>Writes a surface's vertices and triangles from <paramref name="at"/> on; the offsets of its streams (<see cref="GpuModel.Offsets"/>).</summary>
+    static ulong[] Write(Primitive3D p, byte* mapped, ref ulong at)
+    {
+        var next = at;
+        // Streams a primitive lacks get the values GL's generic attributes give (uv, joints and tangents 0, weight 1
+        // on the first joint).
+        ulong Put<T>(T[] data, int count, T fill) where T : unmanaged
+        {
+            var start = next;
+            var dst = (T*)(mapped + start);
+            if (data != null && data.Length == count)
+                fixed (T* src = data)
+                    Buffer.MemoryCopy(src, dst, (long)count * sizeof(T), (long)count * sizeof(T));
+            else
+                for (var i = 0; i < count; i++)
+                    dst[i] = fill;
+            next = Align16(start + (ulong)(count * sizeof(T)));
+            return start;
+        }
+
+        var n = p.Positions.Length;
+        ulong[] offsets =
+        [
+            Put(p.Positions, n, Vector3.Zero),
+            Put(p.Normals, n, Vector3.Zero),
+            Put(p.Uvs, n, Vector2.Zero),
+            Put(p.Joints, n, Vector4.Zero),
+            Put(p.Weights, n, new Vector4(1, 0, 0, 0)),
+            Put(p.OutlineDirections(), n, Vector3.Zero),
+            Put(p.Tangents, n, Vector4.Zero),
+            Put(p.Indices, p.Indices.Length, 0u),
+        ];
+        if (p.HasOwnStreams)
+            offsets =
+            [
+                .. offsets,
+                Put(p.Colors, n, Vector4.One),
+                Put(p.NormalMetalUvs, n, Vector4.Zero),
+                Put(p.EmissionOcclusionUvs, n, Vector4.Zero),
+            ];
+        at = next;
+        return offsets;
+    }
+
     /// <summary>A model's room on the device: all its vertex and index data goes into one buffer.</summary>
     GpuModel Begin(Scene3D scene)
     {
         ulong total = 0;
         foreach (var primitives in scene.Meshes)
         foreach (var p in primitives)
-        {
-            var n = (ulong)p.Positions.Length;
-            total += Align16(n * 12) * 3 + Align16(n * 8) + Align16(n * 16) * 3 + Align16((ulong)p.Indices.Length * 4) + (p.HasOwnStreams ? Align16(n * 16) * OwnStreams : 0);
-        }
+            total += BytesOf(p);
 
         var model = new GpuModel
         {
@@ -1994,44 +2038,9 @@ internal sealed unsafe class VulkanRenderer3D
         }
         else
         {
-            // Streams a primitive lacks get the values GL's generic attributes give (uv, joints and tangents 0, weight 1
-            // on the first joint).
-            ulong Put<T>(T[] data, int count, T fill) where T : unmanaged
-            {
-                var start = model.At;
-                var dst = (T*)(model.Mapped + start);
-                if (data != null && data.Length == count)
-                    fixed (T* src = data)
-                        Buffer.MemoryCopy(src, dst, (long)count * sizeof(T), (long)count * sizeof(T));
-                else
-                    for (var i = 0; i < count; i++)
-                        dst[i] = fill;
-                model.At = Align16(start + (ulong)(count * sizeof(T)));
-                return start;
-            }
-
             var (m, k) = (model.Mesh, model.Surface);
             var p = scene.Meshes[m][k];
-            var n = p.Positions.Length;
-            model.Offsets[m][k] = new[]
-            {
-                Put(p.Positions, n, Vector3.Zero),
-                Put(p.Normals, n, Vector3.Zero),
-                Put(p.Uvs, n, Vector2.Zero),
-                Put(p.Joints, n, Vector4.Zero),
-                Put(p.Weights, n, new Vector4(1, 0, 0, 0)),
-                Put(p.OutlineDirections(), n, Vector3.Zero),
-                Put(p.Tangents, n, Vector4.Zero),
-                Put(p.Indices, p.Indices.Length, 0u),
-            };
-            if (p.HasOwnStreams)
-                model.Offsets[m][k] =
-                [
-                    .. model.Offsets[m][k],
-                    Put(p.Colors, n, Vector4.One),
-                    Put(p.NormalMetalUvs, n, Vector4.Zero),
-                    Put(p.EmissionOcclusionUvs, n, Vector4.Zero),
-                ];
+            model.Offsets[m][k] = Write(p, model.Mapped, ref model.At);
             model.Counts[m][k] = p.Indices.Length;
             if (p.TargetCount > 0)
             {
@@ -3879,10 +3888,12 @@ internal sealed unsafe class VulkanRenderer3D
                 vkCmdDraw(cb, d.Count == 0 ? 4 : d.Count, 1, 0, 0);
                 continue;
             }
-            var streams = d.Model.Offsets[d.Mesh][d.Primitive];
+            var lod = d.Level > 0 ? d.Model.Lods[d.Mesh][d.Primitive] : null;
+            var streams = lod?.Offsets[d.Level - 1] ?? d.Model.Offsets[d.Mesh][d.Primitive];
+            var vertices = lod?.Buffer ?? d.Model.Buffer;
             for (var a = 0; a < Streams; a++)
             {
-                buffers[a] = d.Model.Buffer;
+                buffers[a] = vertices;
                 offsets[a] = streams[a];
             }
             var bindings = Streams + 1u;
@@ -3892,7 +3903,7 @@ internal sealed unsafe class VulkanRenderer3D
                 bindings = Streams + OwnStreams;
                 for (var a = Streams; a < Streams + OwnStreams; a++)
                 {
-                    buffers[a] = d.Model.Buffer;
+                    buffers[a] = vertices;
                     offsets[a] = streams[a + 1];
                 }
             }
@@ -3903,14 +3914,8 @@ internal sealed unsafe class VulkanRenderer3D
             }
 
             vkCmdBindVertexBuffers(cb, 0, bindings, buffers, offsets);
-            if (d.Level > 0 && d.Model.Lods[d.Mesh][d.Primitive] is { } lod)
-            {
-                vkCmdBindIndexBuffer(cb, lod.Buffer, lod.Offsets[d.Level - 1], INDEX_TYPE_UINT32);
-                vkCmdDrawIndexed(cb, (uint)lod.Counts[d.Level - 1], d.Copies, 0, 0, 0);
-                continue;
-            }
-            vkCmdBindIndexBuffer(cb, d.Model.Buffer, streams[Streams], INDEX_TYPE_UINT32);
-            vkCmdDrawIndexed(cb, (uint)d.Model.Counts[d.Mesh][d.Primitive], d.Copies, 0, 0, 0);
+            vkCmdBindIndexBuffer(cb, vertices, streams[Streams], INDEX_TYPE_UINT32);
+            vkCmdDrawIndexed(cb, (uint)(lod?.Counts[d.Level - 1] ?? d.Model.Counts[d.Mesh][d.Primitive]), d.Copies, 0, 0, 0);
         }
     }
 

@@ -187,10 +187,11 @@ internal sealed unsafe class MetalRenderer3D
         public LodBuffer[][] Lods;
     }
 
-    /// <summary>A primitive's levels of detail: their indices in one buffer, per level its offset and count.</summary>
+    /// <summary>A primitive's levels of detail in one buffer: per level the offsets of its streams (as <see cref="GpuModel.Offsets"/>) and its indices.</summary>
     sealed class LodBuffer
     {
         public IMTLBuffer Buffer;
+        public nuint[][] Offsets;
         public IndexRange[] Indices;
     }
 
@@ -361,15 +362,21 @@ internal sealed unsafe class MetalRenderer3D
             return null;
         nuint total = 0;
         foreach (var l in levels)
-            total += (nuint)l.Indices.Length * 4 + 32;
+            total += BytesOf(l.Surface);
         var buffer = _mtl.CreateBuffer(total, MTLResourceOptions.StorageModeShared);
         var mapped = (byte*)buffer.Contents;
-        var lod = new LodBuffer { Buffer = buffer, Indices = new IndexRange[levels.Length] };
+        var lod = new LodBuffer { Buffer = buffer, Offsets = new nuint[levels.Length][], Indices = new IndexRange[levels.Length] };
         nuint at = 0;
         for (var l = 0; l < levels.Length; l++)
-            lod.Indices[l] = UploadIndices(mapped, ref at, p.Positions.Length, levels[l].Indices);
+        {
+            var surface = levels[l].Surface;
+            lod.Offsets[l] = Write(surface, mapped, ref at);
+            lod.Indices[l] = UploadIndices(mapped, ref at, surface.Positions.Length, surface.Indices);
+        }
+
         return model.Lods[mesh][prim] = lod;
     }
+
     Frustum3D _frustum;
     Matrix4x4 _frustumOf;
     bool _frustumMade;
@@ -1369,16 +1376,62 @@ internal sealed unsafe class MetalRenderer3D
 
     static nuint AlignUp(nuint v) => (v + 15) & ~(nuint)15;
 
+    static nuint BytesOf(Primitive3D p)
+    {
+        var n = (nuint)p.Positions.Length;
+        return AlignUp(n * 12) * 3 + AlignUp(n * 8) + AlignUp(n * 16) * 3 + AlignUp((nuint)p.Indices.Length * 4 + 2) + (p.HasOwnStreams ? AlignUp(n * 16) * (nuint)OwnBuffers.Length : 0);
+    }
+
+    /// <summary>Writes a surface's vertices from <paramref name="at"/> on; the offsets of its streams (<see cref="GpuModel.Offsets"/>).</summary>
+    static nuint[] Write(Primitive3D p, byte* mapped, ref nuint at)
+    {
+        var next = at;
+        // Streams a primitive lacks get the values GL's generic attributes give (uv and joints 0, weight 1 on the first
+        // joint, tangent w 0 = none).
+        nuint Put<T>(T[] data, int count, T fill) where T : unmanaged
+        {
+            var start = next;
+            var dst = (T*)(mapped + start);
+            if (data != null && data.Length == count)
+                fixed (T* src = data)
+                    System.Buffer.MemoryCopy(src, dst, (long)count * sizeof(T), (long)count * sizeof(T));
+            else
+                for (var i = 0; i < count; i++)
+                    dst[i] = fill;
+            next = AlignUp(start + (nuint)(count * sizeof(T)));
+            return start;
+        }
+
+        var n = p.Positions.Length;
+        nuint[] offsets =
+        [
+            Put(p.Positions, n, Vector3.Zero),
+            Put(p.Normals, n, Vector3.Zero),
+            Put(p.Uvs, n, Vector2.Zero),
+            Put(p.Joints, n, Vector4.Zero),
+            Put(p.Weights, n, new Vector4(1, 0, 0, 0)),
+            Put(p.OutlineDirections(), n, Vector3.Zero),
+            Put(p.Tangents, n, Vector4.Zero),
+        ];
+        if (p.HasOwnStreams)
+            offsets =
+            [
+                .. offsets,
+                Put(p.Colors, n, Vector4.One),
+                Put(p.NormalMetalUvs, n, Vector4.Zero),
+                Put(p.EmissionOcclusionUvs, n, Vector4.Zero),
+            ];
+        at = next;
+        return offsets;
+    }
+
     /// <summary>A model's room on the device: all its vertex and index data goes into one buffer.</summary>
     GpuModel Begin(Scene3D scene)
     {
         nuint total = 0;
         foreach (var primitives in scene.Meshes)
         foreach (var p in primitives)
-        {
-            var n = (nuint)p.Positions.Length;
-            total += AlignUp(n * 12) * 3 + AlignUp(n * 8) + AlignUp(n * 16) * 3 + AlignUp((nuint)p.Indices.Length * 4 + 2) + (p.HasOwnStreams ? AlignUp(n * 16) * (nuint)OwnBuffers.Length : 0);
-        }
+            total += BytesOf(p);
 
         var model = new GpuModel
         {
@@ -1403,44 +1456,10 @@ internal sealed unsafe class MetalRenderer3D
         else
         {
             var mapped = (byte*)model.Buffer.Contents;
-            // Streams a primitive lacks get the values GL's generic attributes give (uv and joints 0, weight 1 on the first
-            // joint, tangent w 0 = none).
-            nuint Put<T>(T[] data, int count, T fill) where T : unmanaged
-            {
-                var start = model.At;
-                var dst = (T*)(mapped + start);
-                if (data != null && data.Length == count)
-                    fixed (T* src = data)
-                        System.Buffer.MemoryCopy(src, dst, (long)count * sizeof(T), (long)count * sizeof(T));
-                else
-                    for (var i = 0; i < count; i++)
-                        dst[i] = fill;
-                model.At = AlignUp(start + (nuint)(count * sizeof(T)));
-                return start;
-            }
-
             var (m, k) = (model.Mesh, model.Surface);
             var p = scene.Meshes[m][k];
-            var n = p.Positions.Length;
-            model.Offsets[m][k] = new[]
-            {
-                Put(p.Positions, n, Vector3.Zero),
-                Put(p.Normals, n, Vector3.Zero),
-                Put(p.Uvs, n, Vector2.Zero),
-                Put(p.Joints, n, Vector4.Zero),
-                Put(p.Weights, n, new Vector4(1, 0, 0, 0)),
-                Put(p.OutlineDirections(), n, Vector3.Zero),
-                Put(p.Tangents, n, Vector4.Zero),
-            };
-            if (p.HasOwnStreams)
-                model.Offsets[m][k] =
-                [
-                    .. model.Offsets[m][k],
-                    Put(p.Colors, n, Vector4.One),
-                    Put(p.NormalMetalUvs, n, Vector4.Zero),
-                    Put(p.EmissionOcclusionUvs, n, Vector4.Zero),
-                ];
-            model.Indices[m][k] = UploadIndices(mapped, ref model.At, n, p.Indices);
+            model.Offsets[m][k] = Write(p, mapped, ref model.At);
+            model.Indices[m][k] = UploadIndices(mapped, ref model.At, p.Positions.Length, p.Indices);
             if (p.TargetCount > 0)
                 (model.Morph ??= new())[p] = UploadDeltas(p.Deltas);
             model.Next(scene);
@@ -3034,16 +3053,18 @@ internal sealed unsafe class MetalRenderer3D
                 encoder.DrawPrimitives(MTLPrimitiveType.TriangleStrip, 0, d.Count == 0 ? 4 : d.Count);
                 continue;
             }
-            var streams = d.Model.Offsets[d.Mesh][d.Primitive];
+            var lod = d.Level > 0 ? d.Model.Lods[d.Mesh][d.Primitive] : null;
+            var streams = lod?.Offsets[d.Level - 1] ?? d.Model.Offsets[d.Mesh][d.Primitive];
+            var vertices = lod?.Buffer ?? d.Model.Buffer;
             // Ground and blob draws overwrite slot zero, so rebind after either.
-            if (first || last.Model != d.Model || last.Mesh != d.Mesh || last.Primitive != d.Primitive)
+            if (first || last.Model != d.Model || last.Mesh != d.Mesh || last.Primitive != d.Primitive || last.Level != d.Level)
                 for (var a = 0; a < Streams; a++)
-                    encoder.SetVertexBuffer(d.Model.Buffer, streams[a], (nuint)a);
+                    encoder.SetVertexBuffer(vertices, streams[a], (nuint)a);
             var instBuffer = d.Stream == null ? uniforms : InstanceBuffer(slotFrame, d.Stream);
             if (d.Program.OwnStreams)
             {
                 for (var a = 0; a < OwnBuffers.Length; a++)
-                    encoder.SetVertexBuffer(d.Model.Buffer, streams[Streams + a], (nuint)OwnBuffers[a]);
+                    encoder.SetVertexBuffer(vertices, streams[Streams + a], (nuint)OwnBuffers[a]);
                 instBound = false;
             }
             else if (!instBound || !ReferenceEquals(instBuffer, lastInstBuffer))
@@ -3056,11 +3077,9 @@ internal sealed unsafe class MetalRenderer3D
                 encoder.SetVertexBufferOffset(d.Instances, Streams);
                 lastInst = d.Instances;
             }
-            var lod = d.Level > 0 ? d.Model.Lods[d.Mesh][d.Primitive] : null;
             var range = lod == null ? d.Model.Indices[d.Mesh][d.Primitive] : lod.Indices[d.Level - 1];
             var offset = d.Blend || d.Pick != 0 || d.Cut ? range.Offset : range.OpaqueOffset;
-            var indices = lod?.Buffer ?? d.Model.Buffer;
-            encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)range.Count, range.Type, indices, offset,
+            encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)range.Count, range.Type, vertices, offset,
                 d.SeparateDraws ? 1u : d.Copies);
             if (d.SeparateDraws)
             {
@@ -3068,7 +3087,7 @@ internal sealed unsafe class MetalRenderer3D
                 {
                     lastInst += InstanceStride;
                     encoder.SetVertexBufferOffset(lastInst, Streams);
-                    encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)range.Count, range.Type, indices, offset, 1);
+                    encoder.DrawIndexedPrimitives(MTLPrimitiveType.Triangle, (nuint)range.Count, range.Type, vertices, offset, 1);
                 }
             }
         }

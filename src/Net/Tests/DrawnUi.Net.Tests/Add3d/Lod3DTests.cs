@@ -26,9 +26,15 @@ public class Lod3DTests
             var expected = Simplify3D.Simplify(original, positions, attributes, [0.5f, 0.5f, 0.5f, 1, 1],
                 count / 6 * 3, 1, out var relative);
             error = MathF.Max(error, relative * Simplify3D.Scale(positions));
-            Assert.Equal(expected, level.Indices);
+            var surface = level.Surface;
+            Assert.Equal(expected.Select(v => mesh.Positions[v]), surface.Indices.Select(v => surface.Positions[v]));
+            Assert.Equal(expected.Select(v => mesh.Normals[v]), surface.Indices.Select(v => surface.Normals[v]));
+            Assert.Equal(expected.Select(v => mesh.Uvs[v]), surface.Indices.Select(v => surface.Uvs[v]));
+            // only the vertices it uses, in the order it uses them
+            Assert.Equal(expected.Distinct().Count(), surface.Positions.Length);
+            Assert.Equal(Enumerable.Range(0, surface.Positions.Length).Select(v => (uint)v), surface.Indices.Distinct());
             Assert.Equal(error, level.Error);
-            count = level.Indices.Length;
+            count = surface.Indices.Length;
         }
     }
 

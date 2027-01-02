@@ -116,4 +116,52 @@ public class SceneCompositionGpuTests
         var back = Green();
         Assert.True(Math.Abs(back.Left - all.Left) < 20 && Math.Abs(back.Right - all.Right) < 20, $"cleared {back} vs {all}");
     }
+
+    [Fact]
+    public void A_level_of_detail_draws_its_own_vertices()
+    {
+        GLFWProvider.CheckForMainThread = false;
+        using var window = new NativeWindow(new NativeWindowSettings {
+            StartVisible = false, StartFocused = false, ClientSize = new(128, 128),
+            API = ContextAPI.OpenGL, APIVersion = new Version(3, 3), Profile = ContextProfile.Core });
+        window.MakeCurrent();
+        using var gr = GRContext.CreateGl();
+        var render = typeof(SkiaScene3D).GetMethod("Render", BindingFlags.NonPublic | BindingFlags.Instance)!;
+
+        (SkiaScene3D Layer, Scene3D Scene) Ball()
+        {
+            var layer = new SkiaScene3D().Model("ball", new Model3D().Part("ball", Mesh3D.Sphere(0.6f), Colors.Orange));
+            layer.Camera = new Camera3D(new Vector3(0, 0, 30), Vector3.Zero, 40, 0.1f, 100);
+            Assert.True(layer.AddXyz("a", "ball", new Vector3(-3, 0, 0)));
+            Assert.True(layer.AddXyz("b", "ball", new Vector3(3, 2, 0)));
+            var models = (System.Collections.IList)typeof(SkiaScene3D).GetField("_models", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(layer)!;
+            return (layer, (Scene3D)SceneOf(models[0]!));
+        }
+
+        static object SceneOf(object entry) =>
+            entry.GetType().GetProperty("Scene")?.GetValue(entry) ?? entry.GetType().GetField("Scene")!.GetValue(entry)!;
+
+        byte[] Draw(SkiaScene3D layer)
+        {
+            var image = (SKImage)render.Invoke(layer, new object[] { gr, 128, 128, 1f })!;
+            gr.ResetContext();
+            using var bitmap = new SKBitmap(128, 128, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(image.ReadPixels(bitmap.Info, bitmap.GetPixels(), bitmap.RowBytes, 0, 0));
+            return bitmap.Bytes;
+        }
+
+        var (layer, scene) = Ball();
+        var full = Draw(Ball().Layer);
+        layer.PrepareLevelsAsync("ball").Wait();
+        var small = Draw(layer);
+        Assert.NotEqual(full, small);
+
+        // The same picture as a model made of that level alone.
+        Assert.Contains(scene.Meshes[0][0].Levels, level =>
+        {
+            var (alone, whole) = Ball();
+            whole.Meshes[0][0] = level.Surface;
+            return Draw(alone).AsSpan().SequenceEqual(small);
+        });
+    }
 }

@@ -4,17 +4,51 @@ using System.Numerics;
 namespace DrawnUi.Add3d;
 
 /// <summary>
-/// Levels of detail: simpler index lists of a model's primitives for when it is small on screen, made off the frame
-/// once the model is drawn (<see cref="Simplify3D"/>). A level keeps the primitive's vertices and drops triangles, so
-/// it draws from the same vertex buffers with its own indices. Same as DrawnUI for Rust's lod.rs.
+/// Levels of detail: simpler versions of a model's primitives for when it is small on screen, made off the frame
+/// once the model is drawn (<see cref="Simplify3D"/>). Same as DrawnUI for Rust's lod.rs.
 /// </summary>
 internal static class Lod3D
 {
-    /// <summary>One simpler version of a primitive: its triangles and how far, at most, its surface moved, in mesh units.</summary>
+    /// <summary>One simpler version of a primitive: its triangles with the vertices they use, and how far, at most, its surface moved, in mesh units.</summary>
     public sealed class Level
     {
-        public uint[] Indices;
+        public Primitive3D Surface;
         public float Error;
+    }
+
+    /// <summary>
+    /// These triangles of a rigid primitive with only the vertices they use, in the order they use them. GPUs shade
+    /// vertices in blocks of neighbours: a few picked out of the full model's shade most of the others for nothing
+    /// (Mali-G57: 2000 barrels in 19 ms instead of 31).
+    /// </summary>
+    static Primitive3D Pick(Primitive3D p, uint[] triangles)
+    {
+        var at = new Dictionary<uint, uint>();
+        var used = new List<uint>();
+        var indices = Array.ConvertAll(triangles, v =>
+        {
+            if (!at.TryGetValue(v, out var i))
+            {
+                at[v] = i = (uint)used.Count;
+                used.Add(v);
+            }
+            return i;
+        });
+
+        T[] Of<T>(T[] data) => data?.Length == p.Positions.Length ? used.ConvertAll(v => data[v]).ToArray() : data;
+        return new Primitive3D
+        {
+            Positions = Of(p.Positions),
+            Normals = Of(p.Normals),
+            Uvs = Of(p.Uvs),
+            OutlineNormals = Of(p.OutlineDirections()),
+            Tangents = Of(p.Tangents),
+            Colors = Of(p.Colors),
+            NormalMetalUvs = Of(p.NormalMetalUvs),
+            EmissionOcclusionUvs = Of(p.EmissionOcclusionUvs),
+            Indices = indices,
+            Material = p.Material,
+        };
     }
 
     /// <summary>Levels per primitive, each about half the triangles of the one before.</summary>
@@ -90,7 +124,7 @@ internal static class Lod3D
                 break;
             // Choose walks levels in order. Numerical noise must not lower a later threshold.
             var previous = made.Count == 0 ? 0 : made[^1].Error;
-            made.Add(new Level { Indices = indices, Error = MathF.Max(previous, error * scale) });
+            made.Add(new Level { Surface = Pick(p, indices), Error = MathF.Max(previous, error * scale) });
             from = indices;
         }
         return made.ToArray();
