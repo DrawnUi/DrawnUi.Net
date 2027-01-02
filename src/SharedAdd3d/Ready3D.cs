@@ -5,8 +5,9 @@ namespace DrawnUi.Add3d;
 
 /// <summary>
 /// What a control may draw while the GPU driver still builds some of its programs, so no frame waits for the driver:
-/// an object shown for the first time is left out until its programs are there; when something already on screen needs
-/// a new program, the control keeps its last picture until then. The control asks for frames while
+/// an object shown for the first time is left out until its programs are there; one already on screen keeps its look
+/// until the program or the picture of its new one is there, while everything goes on moving; when that look cannot be
+/// drawn either (new lights, another antialiasing), the control keeps its last picture. The control asks for frames while
 /// <see cref="Waiting"/> and stops when everything is built.
 /// </summary>
 internal sealed class Ready3D
@@ -31,6 +32,29 @@ internal sealed class Ready3D
     internal sealed class Seen
     {
         public long Picture;
+        /// <summary>The look of that picture, and the model it belongs to.</summary>
+        public MaterialOverride[] Shown;
+        public Scene3D Scene;
+        /// <summary>The look before that one, to write the next one into.</summary>
+        public MaterialOverride[] Spare;
+        /// <summary>This frame draws it in that look: its new one is not there yet.</summary>
+        public bool Keeps;
+
+        /// <summary>
+        /// A material to change: in a look of its own while the one it is drawn in is on screen (see <see cref="Shown"/>),
+        /// so that one can still be drawn.
+        /// </summary>
+        public ref MaterialOverride Change(ref MaterialOverride[] materials, int index)
+        {
+            if (ReferenceEquals(materials, Shown))
+            {
+                var next = Spare != null && Spare.Length == materials.Length && !ReferenceEquals(Spare, Shown) ? Spare : new MaterialOverride[materials.Length];
+                materials.CopyTo(next, 0);
+                (materials, Spare) = (next, null);
+            }
+
+            return ref materials[index];
+        }
     }
 
     readonly List<int> _late = new();
@@ -79,18 +103,86 @@ internal sealed class Ready3D
         if (_frameLate)
             return false;
         foreach (var o in _late)
-            if (items[o].Seen.Picture == _picture)
+            if (items[o].Seen.Picture == _picture && !items[o].Seen.Keeps)
                 return false;
         _picture++;
         for (var o = 0; o < count; o++)
-            items[o].Seen.Picture = _picture;
+        {
+            var seen = items[o].Seen;
+            seen.Picture = _picture;
+            if (!ReferenceEquals(seen.Shown, items[o].Materials))
+                (seen.Spare, seen.Shown) = (seen.Shown, items[o].Materials);
+            seen.Scene = items[o].Scene;
+        }
+
         foreach (var o in _late)
         {
+            if (items[o].Seen.Keeps)
+                continue;
             items[o].Seen.Picture = 0;
             items[o].Hidden = All(items[o].Scene.Nodes.Length);
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// After everything of the frame was asked for, before <see cref="End"/>: an object on screen that waits for its new
+    /// look is given the one of the last picture, if <paramref name="drawable"/> says that can be drawn in this frame.
+    /// </summary>
+    public void KeepLooks<T>(RenderItem[] items, ref T drawable) where T : struct, IDrawable
+    {
+        foreach (var o in _late)
+            items[o].Seen.Keeps = false;
+        if (_frameLate)
+            return;
+        foreach (var o in _late)
+        {
+            ref var item = ref items[o];
+            var (seen, wanted) = (item.Seen, item.Materials);
+            if (seen.Keeps || seen.Picture != _picture || seen.Shown == null || ReferenceEquals(seen.Shown, wanted) || !ReferenceEquals(seen.Scene, item.Scene))
+                continue;
+            item.Materials = seen.Shown;
+            seen.Keeps = drawable.Ready(item);
+            if (!seen.Keeps)
+                item.Materials = wanted;
+        }
+    }
+
+    internal interface IDrawable
+    {
+        /// <summary>The programs, the model and the pictures of this item are there.</summary>
+        bool Ready(in RenderItem item);
+    }
+
+    /// <summary>Vulkan and Metal: what <see cref="Surfaces"/> and <see cref="Uploads"/> ask for, for one item.</summary>
+    readonly struct Drawable(Ready3D ready, RenderStyle style, Slots slots, bool shadowed, Func<Slots, Draws, bool> soon, Func<Scene3D, bool> model,
+        Func<Image3D, bool> picture) : IDrawable
+    {
+        public bool Ready(in RenderItem item) => ready.SurfacesOf(item, style, slots, shadowed, soon) && UploadsOf(item, model, picture);
+    }
+
+    public void KeepLooks(RenderItem[] items, in RenderStyle style, Slots slots, bool shadowed, Func<Slots, Draws, bool> soon, Func<Scene3D, bool> model,
+        Func<Image3D, bool> picture)
+    {
+        if (_late.Count == 0)
+            return;
+        var drawable = new Drawable(this, style, slots, shadowed, soon, model, picture);
+        KeepLooks(items, ref drawable);
+    }
+
+    /// <summary>The model and the pictures on the materials of one item are there.</summary>
+    internal static bool UploadsOf(in RenderItem item, Func<Scene3D, bool> model, Func<Image3D, bool> picture) =>
+        item.Scene.Prepared && model(item.Scene) & PicturesOf(item, picture);
+
+    static bool PicturesOf(in RenderItem item, Func<Image3D, bool> picture)
+    {
+        var all = true;
+        if (item.Materials != null)
+            foreach (var m in item.Materials)
+                if (m.Image != null)
+                    all &= picture(m.Image.Pixels);
+        return all;
     }
 
     /// <summary>
@@ -109,11 +201,7 @@ internal sealed class Ready3D
             // A crowd: one model, asked for once.
             var all = o > 0 && ReferenceEquals(items[o - 1].Scene, items[o].Scene) ? !_modelLate : items[o].Scene.Prepared && model(items[o].Scene);
             _modelLate = !all;
-            if (items[o].Materials != null)
-                foreach (var m in items[o].Materials)
-                    if (m.Image != null)
-                        all &= picture(m.Image.Pixels);
-            if (!all)
+            if (!(all & PicturesOf(items[o], picture)))
                 Late(o);
         }
     }
@@ -132,41 +220,44 @@ internal sealed class Ready3D
     {
         _asked = null;
         for (var o = 0; o < count; o++)
-        {
-            var scene = items[o].Scene;
-            var all = true;
-            foreach (var (index, skinned, surface) in scene.Looks)
-            {
-                var material = index >= 0 && index < scene.Materials.Length ? scene.Materials[index] : null;
-                var changed = items[o].Materials != null && index >= 0 && index < items[o].Materials.Length ? items[o].Materials[index] : default;
-                if (changed.Hidden)
-                    continue;
-                var keyed = KeyOf(scene, material, changed, skinned, surface, slots, true, true, out _, out var finish, out var glass);
-                var blend = (material?.Blend ?? false) || keyed[Slot.Alpha] != null || Finish3D.GlassOf(material, changed).X > 0;
-                // Blended surfaces cast no shadow.
-                var others = (shadowed && !blend ? Draws.Shadow : 0) | (style.Pick != null ? Draws.Pick : 0);
-                var sides = material?.DoubleSided ?? false ? Draws.DoubleSided : 0;
-                // Shadow maps and picks draw without a finish and without glass.
-                var plain = finish == default && !glass;
-                var draws = (blend ? Draws.Blended : Draws.Opaque) | (plain ? others : 0) | sides;
-                if (!ReferenceEquals(keyed, _asked) || draws != _askedDraws)
-                {
-                    if (soon(keyed, draws))
-                        (_asked, _askedDraws) = (keyed, draws);
-                    else
-                        all = false;
-                }
+            if (!SurfacesOf(items[o], style, slots, shadowed, soon))
+                Late(o);
+    }
 
-                // A mirror floor's image and the outline show glass as a usual surface.
-                if (glass && (style.Mirror != null || style.Outline > 0))
-                    all &= soon(KeyOf(scene, material, changed, skinned, surface, slots, true, false, out _, out _, out _), Draws.Blended | sides);
-                if (!plain && others != 0)
-                    all &= soon(KeyOf(scene, material, changed, skinned, surface, slots, false, false, out _, out _, out _), others | sides);
+    bool SurfacesOf(in RenderItem item, in RenderStyle style, Slots slots, bool shadowed, Func<Slots, Draws, bool> soon)
+    {
+        var scene = item.Scene;
+        var all = true;
+        foreach (var (index, skinned, surface) in scene.Looks)
+        {
+            var material = index >= 0 && index < scene.Materials.Length ? scene.Materials[index] : null;
+            var changed = item.Materials != null && index >= 0 && index < item.Materials.Length ? item.Materials[index] : default;
+            if (changed.Hidden)
+                continue;
+            var keyed = KeyOf(scene, material, changed, skinned, surface, slots, true, true, out _, out var finish, out var glass);
+            var blend = (material?.Blend ?? false) || keyed[Slot.Alpha] != null || Finish3D.GlassOf(material, changed).X > 0;
+            // Blended surfaces cast no shadow.
+            var others = (shadowed && !blend ? Draws.Shadow : 0) | (style.Pick != null ? Draws.Pick : 0);
+            var sides = material?.DoubleSided ?? false ? Draws.DoubleSided : 0;
+            // Shadow maps and picks draw without a finish and without glass.
+            var plain = finish == default && !glass;
+            var draws = (blend ? Draws.Blended : Draws.Opaque) | (plain ? others : 0) | sides;
+            if (!ReferenceEquals(keyed, _asked) || draws != _askedDraws)
+            {
+                if (soon(keyed, draws))
+                    (_asked, _askedDraws) = (keyed, draws);
+                else
+                    all = false;
             }
 
-            if (!all)
-                Late(o);
+            // A mirror floor's image and the outline show glass as a usual surface.
+            if (glass && (style.Mirror != null || style.Outline > 0))
+                all &= soon(KeyOf(scene, material, changed, skinned, surface, slots, true, false, out _, out _, out _), Draws.Blended | sides);
+            if (!plain && others != 0)
+                all &= soon(KeyOf(scene, material, changed, skinned, surface, slots, false, false, out _, out _, out _), others | sides);
         }
+
+        return all;
     }
 
     /// <summary>

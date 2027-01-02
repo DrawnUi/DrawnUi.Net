@@ -311,4 +311,21 @@ public class Model3DSceneTests
             Assert.NotEmpty(points);
         }
     }
+
+    [Theory]
+    [InlineData(1, 1, 0)]
+    [InlineData(3, 1, 2)]
+    [InlineData(4, 2, 5)]
+    [InlineData(7, 3, 20)]
+    [InlineData(7, 3, 9)]
+    public void The_lowest_alpha_of_a_picture_is_found_wherever_it_is(int width, int height, int at)
+    {
+        var rgba = new byte[width * height * 4];
+        for (var i = 0; i < rgba.Length; i++)
+            rgba[i] = (byte)(i % 4 == 3 ? 255 : 0);
+        Assert.Equal(255, new Image3D(width, height, rgba).MinAlpha);
+
+        rgba[at * 4 + 3] = 37;
+        Assert.Equal(37, new Image3D(width, height, rgba).MinAlpha);
+    }
 }

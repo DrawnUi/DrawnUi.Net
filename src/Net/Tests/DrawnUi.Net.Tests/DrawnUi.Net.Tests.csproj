@@ -36,7 +36,7 @@
              out, Add3d/Renderer3D.Headless.cs draws nothing -->
         <Compile Include="..\..\..\Maui\Tests\World3DSmoke\PostScene.cs" Link="Add3d\PostScene.cs" />
         <Compile Include="..\..\..\Maui\Addons\DrawnUi.Maui.Add3d\Apple\MetalIndices.cs" Link="Add3d\MetalIndices.cs" />
-        <Compile Include="..\..\..\SharedAdd3d\*.cs" Exclude="..\..\..\SharedAdd3d\Renderer3D*.cs;..\..\..\SharedAdd3d\Gl.cs" LinkBase="SharedAdd3d" />
+        <Compile Include="..\..\..\SharedAdd3d\*.cs" Exclude="..\..\..\SharedAdd3d\Renderer3D*.cs;..\..\..\SharedAdd3d\Gl.cs;..\..\..\SharedAdd3d\KeptPrograms.cs" LinkBase="SharedAdd3d" />
         <None Include="..\..\..\Shared\Samples\Add3dGallery.Shared\Assets\*.glb" Link="Assets\Add3d\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 

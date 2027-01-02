@@ -252,6 +252,43 @@ public class FastStartTests
         Assert.True(Lit(150), "the new one came");
     }
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(3)]
+    public void Only_the_object_that_changes_waits_for_its_new_look(int count)
+    {
+        var scene = new SkiaScene3D { HorizontalOptions = LayoutOptions.Fill, VerticalOptions = LayoutOptions.Fill, Look = Look.Flat, Tilt = 0 };
+        scene.Model("red", new Model3D().Part("ball", Mesh3D.Sphere(1), Colors.Red));
+        // several: drawn as copies of one model, the changed one on its own
+        for (var i = 0; i < count; i++)
+            scene.Add("a" + i, "red", 50, 130 - i, 60);
+        scene.Model("other", new Model3D().Part("ball", Mesh3D.Sphere(1), Colors.Red));
+        scene.Add("b", "other", 150, 130, 60);
+        using var screen = new Screen(scene);
+        screen.Frame();
+        screen.UntilAtRest();
+        Assert.True(Red(screen.At(50, 100)) && Red(screen.At(150, 100)));
+
+        Renderer3D.Busy = true;
+        scene.SetMaterialColorShader("b", "ball", Blue);
+        for (var i = 0; i < 5; i++)
+        {
+            // everything moves on: the others, and the changed one in the look it had
+            for (var k = 0; k < count; k++)
+                scene.SetPosition("a" + k, 50, 130 - k - i * 15);
+            scene.SetPosition("b", 150, 130 - i * 15);
+            screen.Frame();
+            Assert.True(Red(screen.At(50, 100 - i * 15)), $"frame {i}: {screen.At(50, 100 - i * 15)}");
+            Assert.True(Red(screen.At(150, 100 - i * 15)), $"frame {i}: {screen.At(150, 100 - i * 15)}");
+        }
+
+        Assert.False(Red(screen.At(50, 120)));
+        Assert.True(screen.Canvas.IsDirty, "the next frame is asked for");
+        Renderer3D.Busy = false;
+        Assert.InRange(screen.UntilAtRest(), 1, 20);
+        Assert.True(Red(screen.At(50, 40)) && IsBlue(screen.At(150, 40)), $"{screen.At(50, 40)} {screen.At(150, 40)}");
+    }
+
     [Fact]
     public void Only_programs_that_draw_are_built()
     {

@@ -33,6 +33,9 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
     sealed class Object3D
     {
         public readonly Ready3D.Seen Seen = new();
+
+        /// <summary>A material to change.</summary>
+        public ref MaterialOverride MaterialAt(int material) => ref Seen.Change(ref Materials, material);
         public string Name;
         public ModelEntry Model;
         public InstancedMesh3D Batch;
@@ -441,8 +444,8 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         var i = o.Model.Scene.MaterialNamed(material);
         if (i < 0)
             return false;
-        o.Materials[i].HasColor = color != null;
-        o.Materials[i].Color = color != null ? Math3D.Linear(color) : default;
+        o.MaterialAt(i).HasColor = color != null;
+        o.MaterialAt(i).Color = color != null ? Math3D.Linear(color) : default;
         Update();
         return true;
     }
@@ -458,7 +461,7 @@ public partial class SkiaScene3D : SkiaControl, IPrefetch3D
         var i = o.Model.Scene.MaterialNamed(material);
         if (i < 0)
             return false;
-        o.Materials[i].Image = image;
+        o.MaterialAt(i).Image = image;
         Update();
         return true;
     }

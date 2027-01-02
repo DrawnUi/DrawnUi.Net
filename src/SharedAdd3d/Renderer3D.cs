@@ -881,6 +881,17 @@ internal sealed unsafe partial class Renderer3D
         }
     }
 
+    readonly struct KeptLook(Renderer3D renderer, Slots slots, bool casts) : Ready3D.IDrawable
+    {
+        // As one of several copies and alone: which of them it is drawn as depends on its neighbors.
+        public bool Ready(in RenderItem item)
+        {
+            var own = casts && !item.Blob && item.Key != Particles3D.Key;
+            return renderer.SurfacesSoon(item, slots, false, own) & renderer.SurfacesSoon(item, slots, true, own)
+                && Ready3D.UploadsOf(item, renderer._modelSoon, renderer._imageSoon);
+        }
+    }
+
     bool SurfacesSoon(in RenderItem item, Slots slots, bool copies, bool casts)
     {
         var scene = item.Scene;
@@ -1761,6 +1772,12 @@ internal sealed unsafe partial class Renderer3D
                 _touched = true;
                 target.Ready.FrameLate();
             }
+        }
+
+        if (!target.Ready.Complete)
+        {
+            var drawable = new KeptLook(this, slots, style.Shadows is { Casters.Length: > 0 });
+            target.Ready.KeepLooks(items, ref drawable);
         }
 
         if (!target.Ready.End(items, count))

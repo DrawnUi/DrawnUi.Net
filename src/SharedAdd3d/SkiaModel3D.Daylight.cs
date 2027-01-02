@@ -145,7 +145,7 @@ public partial class SkiaModel3D
         var i = _scene?.MaterialNamed(material) ?? -1;
         if (i < 0)
             return false;
-        Surface3D.SetMaterialSlot(ref _materials[i], slot, sksl);
+        Surface3D.SetMaterialSlot(ref MaterialAt(i), slot, sksl);
         Surface.Error = null;
         Changed();
         return true;

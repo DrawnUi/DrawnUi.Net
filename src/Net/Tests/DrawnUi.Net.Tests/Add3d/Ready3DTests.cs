@@ -87,6 +87,70 @@ public class Ready3DTests
     }
 
     [Fact]
+    public void An_object_keeps_its_look_until_the_new_one_is_there()
+    {
+        var ready = new Ready3D();
+        var scene = Scene(new Material3D());
+        var seen = new Ready3D.Seen();
+        var look = new MaterialOverride[1];
+        var image = new Image3D(1, 1, [1, 2, 3, 255]);
+        bool coatBuilt = false, imageThere = false, plainBuilt = true;
+        RenderItem[] items = null;
+        bool Frame()
+        {
+            items = [Item(scene) with { Seen = seen, Materials = look }, Item(scene)];
+            bool Soon(Slots s, Ready3D.Draws _) => s.Equals(Slots.Empty) ? plainBuilt : coatBuilt;
+            bool Picture(Image3D i) => imageThere;
+            ready.Begin();
+            ready.Surfaces(items, 2, default, Slots.Empty, false, Soon);
+            ready.Uploads(items, 2, default, _ => true, Picture);
+            ready.KeepLooks(items, default, Slots.Empty, false, Soon, _ => true, Picture);
+            return ready.End(items, 2);
+        }
+
+        Assert.True(Frame() && !ready.Waiting);
+        var first = look;
+
+        // its program is not built: the frame goes on with the look it had
+        seen.Change(ref look, 0).Clearcoat = new Vector2(1, .1f);
+        Assert.NotSame(first, look);
+        Assert.True(Frame() && ready.Waiting);
+        Assert.Same(first, items[0].Materials);
+        Assert.False(items[0].Hidden[0]);
+        Assert.Null(items[0].Materials[0].Clearcoat);
+
+        // one more change before it is there goes into the same new look
+        var wanted = look;
+        seen.Change(ref look, 0).Roughness = .5f;
+        Assert.Same(wanted, look);
+        coatBuilt = true;
+        Assert.True(Frame() && !ready.Waiting);
+        Assert.Same(wanted, items[0].Materials);
+
+        // the next look is written into the array of the first one: no garbage while a color moves
+        seen.Change(ref look, 0).Image = new Texture3D(image);
+        Assert.Same(first, look);
+        Assert.NotNull(look[0].Clearcoat);
+        Assert.True(Frame() && ready.Waiting);
+        Assert.Same(wanted, items[0].Materials);
+
+        // the old look cannot be drawn either: the last picture stays
+        coatBuilt = false;
+        Assert.False(Frame());
+        Assert.Same(look, items[0].Materials);
+        coatBuilt = imageThere = true;
+        Assert.True(Frame() && !ready.Waiting);
+        Assert.Same(look, items[0].Materials);
+
+        // everything gone (another GPU context): it appears anew, in its new look only
+        seen.Change(ref look, 0).Clearcoat = null;
+        ready.Forget();
+        plainBuilt = false;
+        Assert.True(Frame());
+        Assert.True(items[0].Hidden[0]);
+    }
+
+    [Fact]
     public void A_refused_shader_is_told_for_the_slots_it_was_set_on()
     {
         var slots = new Slots();

@@ -1,6 +1,8 @@
 #nullable disable
 using System.Buffers;
 using System.Numerics;
+using System.Runtime.InteropServices;
+using System.Runtime.Intrinsics;
 using System.Runtime.CompilerServices;
 
 namespace DrawnUi.Add3d;
@@ -149,7 +151,21 @@ internal sealed unsafe class Image3D
                 return _minAlpha;
             var min = 255;
             var rgba = Rgba;
-            for (var i = 3; i < rgba.Length && min > 0; i += 4)
+            var i = 3;
+            // Sixteen bytes at a time, the colors raised to 255: what is left is the alphas' minimum.
+            var wide = MemoryMarshal.Cast<byte, Vector128<byte>>(rgba);
+            if (Vector128.IsHardwareAccelerated && wide.Length > 0)
+            {
+                var colors = Vector128.Create(0x00FFFFFFu).AsByte();
+                var low = Vector128<byte>.AllBitsSet;
+                foreach (var texels in wide)
+                    low = Vector128.Min(low, texels | colors);
+                for (var k = 3; k < 16; k += 4)
+                    min = Math.Min(min, low.GetElement(k));
+                i += wide.Length * 16;
+            }
+
+            for (; i < rgba.Length && min > 0; i += 4)
                 min = Math.Min(min, rgba[i]);
             GC.KeepAlive(this);
             return _minAlpha = min;

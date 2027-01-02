@@ -44,6 +44,9 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
     float _shownYaw = float.NaN, _shownPitch, _shownZoom;
     readonly RenderItem[] _items = new RenderItem[1 + Particles3D.MaxKinds];
     readonly Ready3D.Seen _seen = new();
+
+    /// <summary>A material to change.</summary>
+    ref MaterialOverride MaterialAt(int material) => ref _seen.Change(ref _materials, material);
     readonly Before3D _before = new();
     bool _hiddenDirty = true;
     ActionOnTickAnimator _loop;
@@ -760,8 +763,8 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         var i = _scene?.MaterialNamed(name) ?? -1;
         if (i < 0)
             return false;
-        _materials[i].HasColor = color != null;
-        _materials[i].Color = color != null ? Math3D.Linear(color) : default;
+        MaterialAt(i).HasColor = color != null;
+        MaterialAt(i).Color = color != null ? Math3D.Linear(color) : default;
         Update();
         return true;
     }
@@ -776,7 +779,7 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         var i = _scene?.MaterialNamed(name) ?? -1;
         if (i < 0)
             return false;
-        _materials[i].Image = image;
+        MaterialAt(i).Image = image;
         Update();
         return true;
     }
@@ -790,8 +793,8 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         var i = _scene?.MaterialNamed(name) ?? -1;
         if (i < 0)
             return false;
-        _materials[i].HasRoughness = roughness.HasValue;
-        _materials[i].Roughness = Math.Clamp(roughness ?? 1, 0, 1);
+        MaterialAt(i).HasRoughness = roughness.HasValue;
+        MaterialAt(i).Roughness = Math.Clamp(roughness ?? 1, 0, 1);
         Update();
         return true;
     }
@@ -802,7 +805,7 @@ public partial class SkiaModel3D : SkiaControl, IPrefetch3D
         var i = _scene?.MaterialNamed(name) ?? -1;
         if (i < 0)
             return false;
-        _materials[i].Hidden = !visible;
+        MaterialAt(i).Hidden = !visible;
         Update();
         return true;
     }

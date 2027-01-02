@@ -54,9 +54,8 @@ public partial class SkiaModel3D
     public bool SetMaterialTransmission(string material, (float Amount, float Ior, float Thickness)? value)
     {
         int i = _scene?.MaterialNamed(material) ?? -1;
-        var overrides = _materials;
         if (i < 0) return false;
-        overrides[i].Transmission = value is { } v ? Finish3D.Glass(v.Amount, v.Ior, v.Thickness) : null;
+        MaterialAt(i).Transmission = value is { } v ? Finish3D.Glass(v.Amount, v.Ior, v.Thickness) : null;
         Update();
         return true;
     }
@@ -65,9 +64,8 @@ public partial class SkiaModel3D
     public bool SetMaterialClearcoat(string material, (float Strength, float Roughness)? value)
     {
         int i = _scene?.MaterialNamed(material) ?? -1;
-        var overrides = _materials;
         if (i < 0) return false;
-        overrides[i].Clearcoat = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.Roughness), true) : null;
+        MaterialAt(i).Clearcoat = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.Roughness), true) : null;
         Update();
         return true;
     }
@@ -76,9 +74,8 @@ public partial class SkiaModel3D
     public bool SetMaterialAnisotropy(string material, (float Strength, float RotationRadians)? value)
     {
         int i = _scene?.MaterialNamed(material) ?? -1;
-        var overrides = _materials;
         if (i < 0) return false;
-        overrides[i].Anisotropy = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.RotationRadians), false) : null;
+        MaterialAt(i).Anisotropy = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.RotationRadians), false) : null;
         Update();
         return true;
     }
@@ -105,9 +102,8 @@ public partial class SkiaScene3D
     {
         if (!_byName.TryGetValue(name, out var o) || o.Batch != null) return false;
         int i = o.Model.Scene.MaterialNamed(material);
-        var overrides = o.Materials;
         if (i < 0) return false;
-        overrides[i].Transmission = value is { } v ? Finish3D.Glass(v.Amount, v.Ior, v.Thickness) : null;
+        o.MaterialAt(i).Transmission = value is { } v ? Finish3D.Glass(v.Amount, v.Ior, v.Thickness) : null;
         Update();
         return true;
     }
@@ -117,9 +113,8 @@ public partial class SkiaScene3D
     {
         if (!_byName.TryGetValue(name, out var o) || o.Batch != null) return false;
         int i = o.Model.Scene.MaterialNamed(material);
-        var overrides = o.Materials;
         if (i < 0) return false;
-        overrides[i].Clearcoat = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.Roughness), true) : null;
+        o.MaterialAt(i).Clearcoat = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.Roughness), true) : null;
         Update();
         return true;
     }
@@ -129,9 +124,8 @@ public partial class SkiaScene3D
     {
         if (!_byName.TryGetValue(name, out var o) || o.Batch != null) return false;
         int i = o.Model.Scene.MaterialNamed(material);
-        var overrides = o.Materials;
         if (i < 0) return false;
-        overrides[i].Anisotropy = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.RotationRadians), false) : null;
+        o.MaterialAt(i).Anisotropy = value is { } v ? Finish3D.Clamp(new Vector2(v.Strength, v.RotationRadians), false) : null;
         Update();
         return true;
     }

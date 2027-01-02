@@ -629,6 +629,7 @@ internal sealed unsafe class MetalRenderer3D
                 return null;
             }
 
+            ready.KeepLooks(items, s, slots, casting > 0, _soon, _modelSoon, _imageSoon);
             if (!ready.End(items, count))
             {
                 if (s.Pick != null)
@@ -871,8 +872,12 @@ internal sealed unsafe class MetalRenderer3D
         var programs = mirror ? _mirrorPrograms : _programs;
         if (programs.TryGetValue(slots, out var program))
             return program;
-        var (vs, fs, _) = Programs3D.MetalTexts(slots, mirror);
-        program = Build(vs, fs, slots[Slot.Alpha] != null, 0);
+        // The texts are put together on that thread too.
+        program = Build(() =>
+        {
+            var (vs, fs, _) = Programs3D.MetalTexts(slots, mirror);
+            return (vs, fs);
+        }, slots[Slot.Alpha] != null, 0);
         programs[slots] = program;
         return program;
     }
@@ -1041,13 +1046,17 @@ internal sealed unsafe class MetalRenderer3D
     /// surface's, 1 the shadow floor's (their pipelines are made as frames ask for them), 2 a pass after the scene into
     /// a level, 3 the last one into the control's image (with their one pipeline).
     /// </summary>
-    Program Build(string vs, string fs, bool blend, int prebuild)
+    Program Build(string vs, string fs, bool blend, int prebuild) => Build(() => (vs, fs), blend, prebuild);
+
+    Program Build(Func<(string Vs, string Fs)> texts, bool blend, int prebuild)
     {
-        var program = new Program { Blend = blend, OwnStreams = vs.Contains("#define DUI_MAP_UV", StringComparison.Ordinal) };
+        var program = new Program { Blend = blend };
         program.Built = Task.Run(() =>
         {
             try
             {
+                var (vs, fs) = texts();
+                program.OwnStreams = vs.Contains("#define DUI_MAP_UV", StringComparison.Ordinal);
                 // the default filter here: 4 taps (2 per side), unless the program carries its own count
                 if (Taps4 && !Programs3D.HasShadowGrid(fs))
                     fs = fs.Replace("#version 300 es", "#version 300 es\n" + Programs3D.ShadowGridDefines(2).TrimEnd('\n'));

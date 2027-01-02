@@ -19,7 +19,7 @@
   <ItemGroup Condition="'$(WorldMetalPackageVersion)' == ''">
     <ProjectReference Include="../../Addons/DrawnUi.Net.Game/DrawnUi.Net.Game.csproj" />
     <PackageReference Include="SkiaSharp.NativeAssets.macOS" Version="4.159.0" />
-    <Compile Include="../../../SharedAdd3d/*.cs" Exclude="../../../SharedAdd3d/Renderer3D*.cs;../../../SharedAdd3d/Gl.cs" />
+    <Compile Include="../../../SharedAdd3d/*.cs" Exclude="../../../SharedAdd3d/Renderer3D*.cs;../../../SharedAdd3d/Gl.cs;../../../SharedAdd3d/KeptPrograms.cs" />
     <!-- Only the Model/Scene and window presentation hooks are headless. World3D draws on Metal. -->
     <Compile Include="../DrawnUi.Net.Tests/Add3d/Renderer3D.Headless.cs" />
     <Compile Include="../../../Blazor/Samples/IslesBlazor/GlobalUsings.cs" />

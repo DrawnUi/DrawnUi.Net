@@ -261,6 +261,12 @@ internal sealed partial class Scene3D
             scene.Animations = Array("animations").Select(ReadAnimation).ToArray();
             scene.Finish();
             scene.PrepareOutlines();
+            // The first frame asks whether a texel can cut a surface away: known here, on the thread that reads the file.
+            if (!OperatingSystem.IsBrowser())
+                foreach (var material in scene.Materials)
+                    if (material.Texture >= 0 && material.Texture < scene.Images.Length)
+                        _ = scene.Images[material.Texture].MinAlpha;
+
             return scene;
         }
 
