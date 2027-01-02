@@ -47,7 +47,7 @@ internal sealed unsafe partial class Renderer3D
         /// blur) and its depth (ambient occlusion); two half floats for either, four for both.
         /// </summary>
         public uint Second;
-        /// <summary>The scene's depth buffer copied into a texture, from which <see cref="Second"/> is filled in its own frame (0 = the surfaces write it).</summary>
+        /// <summary>The scene's depth buffer copied into a texture, from which <see cref="Second"/> is filled in its own frame; with motion blur the depth it is drawn with there (0 = the surfaces write it with their color).</summary>
         public uint DepthFrame, DepthTexture, SecondFrame;
         /// <summary>Motion blur's images: the blurred scene (half size), the largest move per block, per tile and per tile's neighbourhood.</summary>
         public Level Blurred, Blocks, Tiles, Near;
@@ -374,7 +374,7 @@ internal sealed unsafe partial class Renderer3D
         var format = SecondFormat(motion, ao || shafts || readDepth);
         if (format != 0 && fromBuffer)
         {
-            var level = FloatLevel(w, h, RG16F, RG);
+            var level = format == RGBA16F ? FloatLevel(w, h, RGBA16F, RGBA) : FloatLevel(w, h, RG16F, RG);
             (post.SecondFrame, post.Second) = (level.Frame, level.Texture);
             (post.DepthFrame, post.DepthTexture) = ShadowMap(w);
             Gl.glBindTexture(TEXTURE_2D, post.DepthTexture);
@@ -383,6 +383,12 @@ internal sealed unsafe partial class Renderer3D
             Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)NEAREST);
             Gl.glTexParameteri(TEXTURE_2D, TEXTURE_COMPARE_MODE, 0);
             Gl.glBindTexture(TEXTURE_2D, 0);
+            if (motion)
+            {
+                // Drawn by the surfaces themselves, with this depth.
+                Gl.glBindFramebuffer(FRAMEBUFFER, post.SecondFrame);
+                Gl.glFramebufferTexture2D(FRAMEBUFFER, DEPTH_ATTACHMENT, TEXTURE_2D, post.DepthTexture, 0);
+            }
         }
         else if (format != 0)
         {
@@ -574,7 +580,7 @@ internal sealed unsafe partial class Renderer3D
     /// </summary>
     void PostPasses(Post3D p, PostChain3D chain, DepthOfField? lens, ShaderInputs shaders, Bloom? glowAsked, MotionBlur? blur, AmbientOcclusion? ao, float aoRadius, in Matrix4x4 inverse, Shafts? shafts, ToneMapping tone, float exposure, uint output, bool aa)
     {
-        PostPrograms(glowAsked != null, blur != null, ao != null, shafts != null, p.DepthFrame != 0);
+        PostPrograms(glowAsked != null, blur != null, ao != null, shafts != null, p.DepthFrame != 0 && !p.Motion);
         var bloom = glowAsked ?? default;
         var n = glowAsked != null ? p.Down.Length : 0;
         var radius = Math.Clamp(bloom.Radius, 0, 1);
@@ -596,7 +602,7 @@ internal sealed unsafe partial class Renderer3D
             Gl.glActiveTexture(TEXTURE0 + unit);
             Gl.glBindTexture(TEXTURE_2D, texture);
         }
-        if (p.DepthFrame != 0)
+        if (p.DepthFrame != 0 && !p.Motion)
         {
             Gl.glUseProgram(_postDepth);
             Gl.glBindFramebuffer(FRAMEBUFFER, p.SecondFrame);

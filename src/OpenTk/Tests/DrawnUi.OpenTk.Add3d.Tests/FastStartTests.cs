@@ -391,6 +391,82 @@ public class FastStartTests
         Assert.True(apart.Average() < .5 && apart.Count(d => d > 8) < 200, $"most {apart.Max()}, over 8: {apart.Count(d => d > 8)}, mean {apart.Average():0.000}");
     }
 
+    /// <summary>
+    /// Motion blur on ANGLE: the surfaces' moves are drawn on their own, into the same image the surfaces write together
+    /// with their color elsewhere. Solid, see-through, cut out, with a skeleton, several copies, over a mirror floor.
+    /// </summary>
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public unsafe void On_angle_the_moves_are_drawn_on_their_own_and_are_the_same(bool depth, bool mirror)
+    {
+        (float[] Moves, SKColor[] Picture) Draw(bool angle)
+        {
+            var holes = new Image3D(64, 64);
+            for (var i = 0; i < 64 * 64; i++)
+                new byte[] { 255, 160, 40, (byte)((i % 64 / 8 + i / 64 / 8) % 2 * 255) }.CopyTo(holes.Rgba.Slice(i * 4, 4));
+            var scene = new SkiaScene3D
+            {
+                HorizontalOptions = LayoutOptions.Fill,
+                VerticalOptions = LayoutOptions.Fill,
+                Tilt = 30,
+                Antialias = false,
+                MirrorFloor = mirror ? new MirrorFloor() : null,
+            };
+            scene.Model("ball", new Model3D().Part("ball", Mesh3D.Sphere(1), Colors.Red));
+            scene.Model("glass", new Model3D().Part("ball", Mesh3D.Sphere(1), Colors.SkyBlue.WithAlpha(.4f)));
+            scene.Model("crate", new Model3D().Part("crate", Mesh3D.Cuboid(1, 1, 1), Colors.White));
+            scene.Model("mob", File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "fixtures", "mob.glb")));
+            for (var i = 0; i < 3; i++)
+                scene.Add("ball" + i, "ball", 30 + i * 30, 60, 30);
+            scene.Add("glass", "glass", 60, 90, 50);
+            scene.Add("crate", "crate", 140, 90, 50);
+            scene.SetMaterialImage("crate", "crate", new Texture3D(holes));
+            scene.Add("mob", "mob", 90, 180, 70);
+            scene.SetPlaying(false);
+            using var screen = new Screen(scene);
+            screen.Frame();
+            var renderer = screen.Renderer();
+            typeof(Renderer3D).GetField("_angleD3d", Any)!.SetValue(renderer, angle);
+            scene.MotionBlur = new MotionBlur();
+            if (depth)
+                scene.AmbientOcclusion = new AmbientOcclusion(.5f, 1.5f);
+            screen.UntilAtRest();
+            foreach (var (name, x, y) in new[] { ("ball0", 36, 64), ("ball1", 60, 52), ("glass", 70, 94), ("crate", 150, 84), ("mob", 100, 176) })
+                scene.SetPosition(name, x, y);
+            screen.Frame();
+
+            var target = (RenderTarget)typeof(SkiaScene3D).GetField("_target", Any)!.GetValue(scene)!;
+            var post = target.Post!;
+            var image = (uint)post.GetType().GetField("Second", Any)!.GetValue(post)!;
+            Assert.Equal(angle, (uint)post.GetType().GetField("SecondFrame", Any)!.GetValue(post)! != 0);
+            foreach (DictionaryEntry e in (IDictionary)typeof(Renderer3D).GetField("_movesPrograms", Any)!.GetValue(renderer)!)
+                Assert.Null(e.Value!.GetType().GetProperty("Error")!.GetValue(e.Value));
+            var moves = new float[200 * 200 * 4];
+            uint frame;
+            Gl.glGenFramebuffers(1, &frame);
+            Gl.glBindFramebuffer(0x8D40, frame);
+            Gl.glFramebufferTexture2D(0x8D40, 0x8CE0, 0x0DE1, image, 0);
+            fixed (float* p = moves)
+                Gl.glReadPixels(0, 0, 200, 200, 0x1908, 0x1406, p);
+            Gl.glBindFramebuffer(0x8D40, 0);
+            Gl.glDeleteFramebuffers(1, &frame);
+
+            var surface = (SKSurface)typeof(CanvasHost).GetField("_surface", Any)!.GetValue(typeof(Screen).GetField("_host", Any)!.GetValue(screen))!;
+            using var shown = surface.Snapshot();
+            using var pixels = new SKBitmap(200, 200, SKColorType.Rgba8888, SKAlphaType.Premul);
+            Assert.True(shown.ReadPixels(pixels.Info, pixels.GetPixels(), pixels.RowBytes, 0, 0));
+            return (moves, pixels.Pixels);
+        }
+
+        var (apart, together) = (Draw(true), Draw(false));
+        Assert.True(together.Moves.Where((_, i) => i % 4 < 2).Count(v => MathF.Abs(v) > .005f) > 1000, "things moved");
+        var wrong = apart.Moves.Zip(together.Moves, (a, b) => MathF.Abs(a - b)).Count(d => d > 1e-4f);
+        Assert.True(wrong == 0, $"{wrong} values differ");
+        Assert.Equal(together.Picture, apart.Picture);
+    }
+
     /// <summary>A wall whose own file brings the picture, or one that gets it from the app.</summary>
     static SkiaModel3D Wall(bool ofTheFile)
     {

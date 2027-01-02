@@ -95,6 +95,9 @@ internal sealed unsafe partial class Renderer3D
         /// <summary>It writes no color (<see cref="DepthOf"/>), and the one of this program that does not.</summary>
         public bool DepthOnly;
         public Program3D Depth;
+        /// <summary>It writes only the scene's second image (<see cref="MovesOf"/>), and the one of this program that does.</summary>
+        public bool MovesOnly;
+        public Program3D Moves;
         /// <summary>When the driver got it (0 = not yet).</summary>
         public long Started;
         public bool Ready;
@@ -657,7 +660,7 @@ internal sealed unsafe partial class Renderer3D
         return programs[slots] = program;
     }
 
-    static Program3D One(Program3D p) => new() { Slots = p.Slots, Mirror = p.Mirror, One = true, Blend = p.Blend, DepthOnly = p.DepthOnly };
+    static Program3D One(Program3D p) => new() { Slots = p.Slots, Mirror = p.Mirror, One = true, Blend = p.Blend, DepthOnly = p.DepthOnly, MovesOnly = p.MovesOnly };
 
     readonly Dictionary<(Slots, bool), Program3D> _depthPrograms = new();
 
@@ -685,6 +688,32 @@ internal sealed unsafe partial class Renderer3D
         }
 
         return p.Depth.Error == null ? p.Depth : p;
+    }
+
+    readonly Dictionary<(Slots, bool, bool), Program3D> _movesPrograms = new();
+
+    /// <summary>
+    /// The program that draws the surfaces of <paramref name="p"/> into the second image alone: how far they moved and
+    /// their depth. ANGLE builds a shader for its first color target ahead, and again inside the first draw into two: there
+    /// the surfaces write their color, and this image is drawn on its own.
+    /// </summary>
+    Program3D MovesOf(Program3D p)
+    {
+        if (p.Moves == null)
+        {
+            var slots = p.Slots.Variant(p.Slots.Skinned, 0);
+            if (!_movesPrograms.TryGetValue((slots, p.Morph, p.Mirror), out var moves))
+            {
+                moves = new Program3D { Slots = slots, Mirror = p.Mirror, One = p.Morph, Morph = p.Morph, Blend = p.Blend, MovesOnly = true };
+                if (!p.Morph && SideBySide)
+                    moves.Single = One(moves);
+                _movesPrograms[(slots, p.Morph, p.Mirror)] = moves;
+            }
+
+            p.Moves = moves;
+        }
+
+        return p.Moves.Error == null ? p.Moves : p;
     }
 
     bool? _sideBySide;
@@ -742,6 +771,10 @@ internal sealed unsafe partial class Renderer3D
                 vs = vs.Replace("#version 300 es\n", "#version 300 es\n#define DUI_MORPH\n");
             if (p.DepthOnly)
                 fs = fs.Replace("layout(location=0) out vec4 o_color;", "vec4 o_color;").Replace("layout(location=1) out vec4 o_velocity;", "vec4 o_velocity;");
+            if (p.MovesOnly)
+                // Cut surfaces keep their holes; nothing after them is needed here, and the compiler drops it.
+                fs = fs.Replace("layout(location=0) out vec4 o_color;", "vec4 o_color;").Replace("layout(location=1) out vec4 o_velocity;", "layout(location=0) out vec4 o_velocity;")
+                    .Replace("if (u_pick == 3) { o_color = vec4(0.0); return; }", "o_color = vec4(0.0); return;");
             p.Decls = decls;
             p.Started = System.Diagnostics.Stopwatch.GetTimestamp();
             p.Id = Link(WithJoints(vs, GlJoints()), fs, out p.Vs, out p.Fs);
@@ -918,6 +951,8 @@ internal sealed unsafe partial class Renderer3D
                 ready = Soon(program = Fallback(keyed), many, own);
             if (casts)
                 ready &= Soon(DepthOf(program), many, own);
+            if (_movesApart && !program.Blend && !(material?.Blend ?? false))
+                ready &= Soon(MovesOf(program), many, own);
             all &= ready;
             if (ready && !morph && !own)
                 (_askedSlots, _askedMany, _askedCasts) = (keyed, many, casts);
@@ -1750,8 +1785,9 @@ internal sealed unsafe partial class Renderer3D
         if (hdr)
             style.Samples = Math.Min(style.Samples, Add3dSettings.HdrSamples);
         // ANGLE builds a shader for its first target only (see DepthOf): there the depth is read from the depth buffer
-        // after the scene, and the surfaces keep one target. Motion blur needs the surfaces to write their move.
-        var fromBuffer = hdr && !motion && AngleD3d;
+        // after the scene, or with motion blur drawn on its own with the surfaces' moves, and they keep one target.
+        var fromBuffer = hdr && AngleD3d;
+        _movesApart = fromBuffer && motion;
         var second = fromBuffer ? 0 : SecondFormat(motion, ao || shafts || readDepth);
 
         Programs(target, items, count, style, slots, grid, floor);
@@ -1811,9 +1847,13 @@ internal sealed unsafe partial class Renderer3D
         EnsureTarget(gr, target, w, h, style.Samples, hdr, second, down);
         var post = EnsurePost(target, hdr, motion, ao, shafts, w, h, readDepth, fromBuffer);
         if (hdr && post == null)
+        {
             EnsureTarget(gr, target, w, h, style.Samples = asked.Samples, hdr = motion = ao = shafts = false, second = 0);
+            _movesApart = false;
+        }
+
         style.Hdr = hdr;
-        style.Velocity = motion;
+        style.Velocity = motion && !_movesApart;
         style.SecondOut = second == 0 ? 0 : RenderStyle.Second(motion, ao || shafts || (hdr && readDepth));
         var frame = target.MsaaFrame != 0 ? target.MsaaFrame : post?.Frame ?? target.Frame;
         // The slots' children sample through the child sampler on units 1..; a child without an image reads the unit after them (empty).
@@ -1934,6 +1974,9 @@ internal sealed unsafe partial class Renderer3D
             }
             Gl.glActiveTexture(TEXTURE0);
         }
+        if (_movesApart)
+            DrawMoves(post, items, count, style, viewProj, camera.Eye, units, imageSize, slots, ao || shafts || readDepth, frame);
+
         // The mirror floor first: the scene mirrored across the floor (its winding turned), faded, over nothing.
         var mirrored = false;
         if (style.Mirror is { } mirrorFloor && mirrorFloor.ViewProj(viewProj, out var mirrorVp))
@@ -2088,7 +2131,7 @@ internal sealed unsafe partial class Renderer3D
         Gl.glDepthMask(1);
         // Nothing reads the depth after the scene, nor the samples once resolved: a tiling GPU then never writes them to memory.
         var spent = stackalloc uint[] { DEPTH_ATTACHMENT, COLOR_ATTACHMENT0, COLOR_ATTACHMENT1 };
-        if (post is { DepthFrame: not 0 })
+        if (post is { DepthFrame: not 0, Motion: false })
         {
             Gl.glBindFramebuffer(READ_FRAMEBUFFER, frame);
             Gl.glBindFramebuffer(DRAW_FRAMEBUFFER, post.DepthFrame);
@@ -2291,6 +2334,28 @@ internal sealed unsafe partial class Renderer3D
     /// One draw of every item through one view: Kind 0 = the frame, 1-2 = a pick (one pixel, see the fragment shader's
     /// pick block), 3 = a shadow map (opaque surfaces only, depth).
     /// </summary>
+    /// <summary>The surfaces write their color alone now: their moves are drawn by themselves (<see cref="MovesOf"/>).</summary>
+    bool _movesApart;
+
+    /// <summary>The second image by itself: the same surfaces at the same places, the nearest one's move and depth.</summary>
+    void DrawMoves(Post3D post, RenderItem[] items, int count, RenderStyle style, in Matrix4x4 viewProj, Vector4 eye, uint units, Vector2 imageSize, Slots slots, bool depth, uint frame)
+    {
+        style.Velocity = true;
+        style.SecondOut = RenderStyle.Second(true, depth);
+        Gl.glBindFramebuffer(FRAMEBUFFER, post.SecondFrame);
+        Gl.glClearColor(0, 0, 0, 0);
+        Gl.glClear(COLOR_BUFFER_BIT | DEPTH_BUFFER_BIT);
+        if (style.Mirror is { } floor && floor.ViewProj(viewProj, out var mirrored))
+        {
+            Gl.glFrontFace(CW);
+            new Pass(this, style, mirrored, Eye(mirrored), post.W, post.H, units, imageSize, slots) { Mirror = floor, MovesOnly = true }.Run(items, count);
+            Gl.glFrontFace(CCW);
+        }
+
+        new Pass(this, style, viewProj, eye, post.W, post.H, units, imageSize, slots) { MovesOnly = true }.Run(items, count);
+        Gl.glBindFramebuffer(FRAMEBUFFER, frame);
+    }
+
     sealed class Pass
     {
         readonly Renderer3D _r;
@@ -2314,6 +2379,8 @@ internal sealed unsafe partial class Renderer3D
         public List<(int Item, int Node, int Primitive)> Surfaces;
         /// <summary>The mirror floor's pass: the view mirrored across the floor; null = any other pass.</summary>
         public Mirror? Mirror;
+        /// <summary>The opaque surfaces into the second image alone (<see cref="MovesOf"/>).</summary>
+        public bool MovesOnly;
         Program3D _current;
         bool _outlinePass;
         /// <summary>The step that writes depth only, before the lit one (<see cref="Prepass"/>).</summary>
@@ -2456,7 +2523,7 @@ internal sealed unsafe partial class Renderer3D
             _vao = 0;
             _mapsModel = null;
             var first = Kind == 0 && _style.Outline > 0 ? 0 : 1;
-            var last = Kind == 3 ? 1 : 2;
+            var last = Kind == 3 || MovesOnly ? 1 : 2;
             for (var pass = first; pass <= last; pass++)
             {
                 _outlinePass = pass == 0;
@@ -2472,7 +2539,7 @@ internal sealed unsafe partial class Renderer3D
                 }
                 // Equal surfaces of several objects: one instanced draw, led by the first of them.
                 _batched = !NoInstancing && !_style.DisableAutoInstance && !(_outlinePass && _style.OutlineTarget != null) && !blendPass && (Kind == 0 || Kind == 3) && Batch(items, count);
-                if (Prepass && pass == 1 && Kind == 0 && Mirror == null)
+                if (Prepass && pass == 1 && Kind == 0 && Mirror == null && !MovesOnly)
                 {
                     _depthOnly = true;
                     Gl.glColorMask(0, 0, 0, 0);
@@ -2512,7 +2579,7 @@ internal sealed unsafe partial class Renderer3D
             {
                 var morph = r.MorphProgram(keyed, r._mirrorScene);
                 if (morph.Error == null)
-                    return Kind == 3 ? r.DepthOf(morph) : morph;
+                    return Kind == 3 ? r.DepthOf(morph) : MovesOnly && !morph.Blend ? r.MovesOf(morph) : morph;
             }
 
             // A crowd asks for the same variant surface after surface: the last answer is kept for the pass.
@@ -2524,6 +2591,8 @@ internal sealed unsafe partial class Renderer3D
                     _lastProgram = r.Fallback(keyed);
                 if (Kind == 3)
                     _lastProgram = r.DepthOf(_lastProgram);
+                else if (MovesOnly && !_lastProgram.Blend)
+                    _lastProgram = r.MovesOf(_lastProgram);
             }
 
             return _lastProgram;
@@ -2887,7 +2956,7 @@ internal sealed unsafe partial class Renderer3D
                     var maps = 0;
                     if (Kind == 0 && material != null && ReferenceEquals(_mapsModel, gpu) && ReferenceEquals(_mapsMaterial, material))
                         maps = _maps;
-                    else if (Kind == 0 && material != null)
+                    else if (Kind == 0 && material != null && !MovesOnly)
                     {
                         int Map(uint unit, int imageIndex)
                         {

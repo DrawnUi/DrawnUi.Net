@@ -26,6 +26,7 @@
     </ItemGroup>
     <ItemGroup>
         <Compile Include="../../../Maui/Tests/World3DSmoke/PostScene.cs" Link="PostScene.cs" />
+        <None Include="../../../Shared/Samples/Add3dGallery.Shared/Assets/mob.glb" Link="fixtures/mob.glb" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
     <PropertyGroup Condition="'$(WorldBridge)' != ''">
         <DefineConstants>$(DefineConstants);WORLD_BRIDGE</DefineConstants>
