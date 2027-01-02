@@ -592,15 +592,46 @@ internal sealed unsafe partial class Renderer3D
         Gl.glUniform4fv(at, 1, (float*)&value);
     }
 
-    static uint Link(string vs, string fs, out uint v, out uint f)
+#if !BROWSER
+    /// <summary>Programs handed to the driver and not checked yet, with the file each is kept in (<see cref="KeptPrograms"/>).</summary>
+    readonly Dictionary<uint, string> _keep = new();
+#endif
+
+    uint Link(string vs, string fs, out uint v, out uint f)
     {
+#if !BROWSER
+        var kept = KeptPrograms.Find(vs, fs, out var file);
+        if (kept != 0)
+        {
+            v = f = 0;
+            _keep.Remove(kept);
+            return kept;
+        }
+
+#endif
         v = Shader(VERTEX_SHADER, vs);
         f = Shader(FRAGMENT_SHADER, fs);
         var program = Gl.glCreateProgram();
         Gl.glAttachShader(program, v);
         Gl.glAttachShader(program, f);
         Gl.glLinkProgram(program);
+#if !BROWSER
+        if (file != null)
+            _keep[program] = file;
+#endif
         return program;
+    }
+
+    /// <summary>The program is built and the driver took it; waits for the driver.</summary>
+    bool Linked(uint program)
+    {
+        int ok;
+        Gl.glGetProgramiv(program, LINK_STATUS, &ok);
+#if !BROWSER
+        if (_keep.Remove(program, out var file) && ok != 0)
+            KeptPrograms.Save(program, file);
+#endif
+        return ok != 0;
     }
 
     // Keep ordinary draws on their existing program. Only animated surfaces fetch deltas.
@@ -905,12 +936,10 @@ internal sealed unsafe partial class Renderer3D
         return all;
     }
 
-    static Program3D Finish(Program3D p)
+    Program3D Finish(Program3D p)
     {
         p.Ready = true;
-        int ok;
-        Gl.glGetProgramiv(p.Id, LINK_STATUS, &ok);
-        if (ok == 0)
+        if (!Linked(p.Id))
         {
             p.Error = Failed(p.Vs) ?? Failed(p.Fs) ?? "the program did not link";
             Super.Log($"[SkiaModel3D] shader: {p.Error}");
@@ -1109,9 +1138,7 @@ internal sealed unsafe partial class Renderer3D
     (uint Program, Uniforms U, int ToWorld, int Value, uint Vao, uint Vbo) FloorProgram(string vsText, string fsText, string value)
     {
         var program = PassProgram(vsText, fsText, out var vs, out var fs);
-        int ok;
-        Gl.glGetProgramiv(program, LINK_STATUS, &ok);
-        if (ok == 0)
+        if (!Linked(program))
             Super.Log($"[SkiaModel3D] shader: {Failed(vs) ?? Failed(fs) ?? "the ground program did not link"}");
         uint vao, vbo;
         Gl.glGenVertexArrays(1, &vao);

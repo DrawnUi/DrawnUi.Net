@@ -122,9 +122,7 @@ internal sealed unsafe partial class Renderer3D
         if (_envPrefilter == 0)
         {
             _envPrefilter = PassProgram(PostVs, EnvPrefilterFs, out var v, out var f);
-            int ok;
-            Gl.glGetProgramiv(_envPrefilter, LINK_STATUS, &ok);
-            if (ok == 0)
+            if (!Linked(_envPrefilter))
             {
                 Super.Log($"[SkiaModel3D] environment prefilter shader: {Failed(v) ?? Failed(f) ?? "did not link"}");
                 _noPrefilter = true;
@@ -203,9 +201,7 @@ internal sealed unsafe partial class Renderer3D
         if (_envBack == 0)
         {
             _envBack = PassProgram(PostVs, EnvBackgroundFs, out var v, out var f);
-            int ok;
-            Gl.glGetProgramiv(_envBack, LINK_STATUS, &ok);
-            if (ok == 0)
+            if (!Linked(_envBack))
                 Super.Log($"[SkiaModel3D] environment shader: {Failed(v) ?? Failed(f) ?? "did not link"}");
             (_envBackEnv, _envBackLook, _envBackInverse) = (Location(_envBack, "u_env"), Location(_envBack, "u_env_look"), Location(_envBack, "u_inverse"));
             (_envBackHdr, _envBackTone, _envBackExposure) = (Location(_envBack, "u_hdr"), Location(_envBack, "u_tone"), Location(_envBack, "u_exposure"));
@@ -507,9 +503,7 @@ internal sealed unsafe partial class Renderer3D
         uint Make(string fs)
         {
             var id = PassProgram(PostVs, fs, out var v, out var f);
-            int ok;
-            Gl.glGetProgramiv(id, LINK_STATUS, &ok);
-            if (ok == 0)
+            if (!Linked(id))
                 Super.Log($"[SkiaModel3D] post shader: {Failed(v) ?? Failed(f) ?? "did not link"}");
             return id;
         }

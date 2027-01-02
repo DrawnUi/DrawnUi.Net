@@ -114,6 +114,9 @@ internal static unsafe class Gl
     static delegate* unmanaged<nint, void> _glDeleteSync;
     static delegate* unmanaged<uint, nint, nint, uint, void*> _glMapBufferRange;
     static delegate* unmanaged<uint, byte> _glUnmapBuffer;
+    static delegate* unmanaged<uint> _glGetError;
+    static delegate* unmanaged<uint, int, int*, uint*, void*, void> _glGetProgramBinary;
+    static delegate* unmanaged<uint, uint, void*, int, void> _glProgramBinary;
 
     static Gl()
     {
@@ -122,6 +125,10 @@ internal static unsafe class Gl
         Desktop = !version.StartsWith("OpenGL ES", StringComparison.Ordinal);
 
         _glCreateShader = (delegate* unmanaged<uint, uint>)Load("glCreateShader");
+        _glGetError = (delegate* unmanaged<uint>)Load("glGetError");
+        // OpenGL ES 3 and OpenGL 4.1: null on an older one, where KeptPrograms does not call them.
+        _glGetProgramBinary = (delegate* unmanaged<uint, int, int*, uint*, void*, void>)OpenTK.Windowing.GraphicsLibraryFramework.GLFW.GetProcAddress("glGetProgramBinary");
+        _glProgramBinary = (delegate* unmanaged<uint, uint, void*, int, void>)OpenTK.Windowing.GraphicsLibraryFramework.GLFW.GetProcAddress("glProgramBinary");
         _glShaderSource = (delegate* unmanaged<uint, int, byte**, int*, void>)Load("glShaderSource");
         _glCompileShader = (delegate* unmanaged<uint, void>)Load("glCompileShader");
         _glGetShaderiv = (delegate* unmanaged<uint, uint, int*, void>)Load("glGetShaderiv");
@@ -337,6 +344,9 @@ internal static unsafe class Gl
     public static void glDeleteSync(nint sync) => _glDeleteSync(sync);
     public static void* glMapBufferRange(uint target, nint offset, nint length, uint access) => _glMapBufferRange(target, offset, length, access);
     public static byte glUnmapBuffer(uint target) => _glUnmapBuffer(target);
+    public static uint glGetError() => _glGetError();
+    public static void glGetProgramBinary(uint program, int size, int* length, uint* format, void* binary) => _glGetProgramBinary(program, size, length, format, binary);
+    public static void glProgramBinary(uint program, uint format, void* binary, int length) => _glProgramBinary(program, format, binary, length);
 #else
     /// <summary>GL ES 3 / WebGL2: the shaders are GLSL ES 300 as written.</summary>
     public static readonly bool Desktop = false;
@@ -412,6 +422,11 @@ internal static unsafe class Gl
 #else
     [DllImport(Lib)] public static extern void* glMapBufferRange(uint target, nint offset, nint length, uint access);
     [DllImport(Lib)] public static extern byte glUnmapBuffer(uint target);
+#if !BROWSER
+    [DllImport(Lib)] public static extern uint glGetError();
+    [DllImport(Lib)] public static extern void glGetProgramBinary(uint program, int size, int* length, uint* format, void* binary);
+    [DllImport(Lib)] public static extern void glProgramBinary(uint program, uint format, void* binary, int length);
+#endif
 #endif
     [DllImport(Lib)] public static extern void glEnable(uint cap);
     [DllImport(Lib)] public static extern void glDisable(uint cap);
