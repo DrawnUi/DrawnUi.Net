@@ -761,9 +761,15 @@ internal sealed unsafe class MetalRenderer3D
         cb.Commit();
     }
 
+    /// <summary>
+    /// The depth format of the shadow maps. Shadow edges are smooth only where the GPU filters the comparison:
+    /// every GPU does it in 16 bits, in 32 bits the Macs and the iPhones from A17 Pro on.
+    /// </summary>
+    MTLPixelFormat ShadowFormat => _mtl.GetSupports32BitFloatFiltering() ? MTLPixelFormat.Depth32Float : MTLPixelFormat.Depth16Unorm;
+
     IMTLTexture DepthMap(int size)
     {
-        var info = MTLTextureDescriptor.CreateTexture2DDescriptor(MTLPixelFormat.Depth32Float, (nuint)size, (nuint)size, false);
+        var info = MTLTextureDescriptor.CreateTexture2DDescriptor(ShadowFormat, (nuint)size, (nuint)size, false);
         info.Usage = MTLTextureUsage.RenderTarget | MTLTextureUsage.ShaderRead;
         info.StorageMode = MTLStorageMode.Private;
         return _mtl.CreateTexture(info);
@@ -1138,7 +1144,7 @@ internal sealed unsafe class MetalRenderer3D
             // A shadow map keeps the fragment stage for what cut slots and masks cut away; it writes no color.
             FragmentFunction = kind == 7 ? null : program.Fs,
             VertexDescriptor = post ? null : kind is 2 or 6 ? _groundLayout : program.OwnStreams ? _ownLayout : _layout,
-            DepthAttachmentPixelFormat = post ? MTLPixelFormat.Invalid : MTLPixelFormat.Depth32Float,
+            DepthAttachmentPixelFormat = post ? MTLPixelFormat.Invalid : shadow ? ShadowFormat : MTLPixelFormat.Depth32Float,
             RasterSampleCount = (nuint)(shadow || post || kind == 3 ? 1 : samples),
         };
         var color = info.ColorAttachments[0];
@@ -2834,8 +2840,8 @@ internal sealed unsafe class MetalRenderer3D
                 using var maps = cb.CreateRenderCommandEncoder(t.ShadowMaps[k].Pass);
                 maps.SetViewport(new MTLViewport(0, 0, t.ShadowSize, t.ShadowSize, 0, 1));
                 // A shadow map keeps the surfaces' depth a little behind, the sun's by as much as Vulkan's and GL's maps:
-                // a step of a 32-bit float is 2^-26 where the sun sees the model, of Vulkan's 16 bits 2^-16.
-                maps.SetDepthBias(casters[k].ViewProj.M34 == 0 ? 4096 : 4, 1.5f, 0);
+                // a step of a 32-bit float is 2^-26 where the sun sees the model, of 16 bits (Vulkan's maps) 2^-16.
+                maps.SetDepthBias(casters[k].ViewProj.M34 == 0 && ShadowFormat == MTLPixelFormat.Depth32Float ? 4096 : 4, 1.5f, 0);
                 DrawAll(maps, frame, k, 0, 1);
                 maps.EndEncoding();
             }

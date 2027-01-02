@@ -38,7 +38,7 @@ internal sealed unsafe partial class Renderer3D
     const uint ARRAY_BUFFER = 0x8892, ELEMENT_ARRAY_BUFFER = 0x8893, STATIC_DRAW = 0x88E4, DYNAMIC_DRAW = 0x88E8, STREAM_DRAW = 0x88E0;
     const uint FLOAT = 0x1406, UNSIGNED_BYTE = 0x1401, UNSIGNED_INT = 0x1405;
     const uint TEXTURE_2D = 0x0DE1, RGBA = 0x1908, RGBA8 = 0x8058, DEPTH_COMPONENT = 0x1902;
-    const uint FRAMEBUFFER = 0x8D40, RENDERBUFFER = 0x8D41, COLOR_ATTACHMENT0 = 0x8CE0, DEPTH_ATTACHMENT = 0x8D00, DEPTH_COMPONENT24 = 0x81A6;
+    const uint FRAMEBUFFER = 0x8D40, RENDERBUFFER = 0x8D41, COLOR_ATTACHMENT0 = 0x8CE0, DEPTH_ATTACHMENT = 0x8D00, DEPTH_COMPONENT24 = 0x81A6, DEPTH_COMPONENT16 = 0x81A5;
     const uint DEPTH_TEST = 0x0B71, CULL_FACE = 0x0B44, BLEND = 0x0BE2, SCISSOR_TEST = 0x0C11, STENCIL_TEST = 0x0B90, POLYGON_OFFSET_FILL = 0x8037;
     const uint TRIANGLES = 0x0004, TRIANGLE_FAN = 0x0006, TRIANGLE_STRIP = 0x0005, LESS = 0x0201, LEQUAL = 0x0203, BACK = 0x0405, FRONT = 0x0404, CCW = 0x0901;
     const uint ONE = 1, ONE_MINUS_SRC_ALPHA = 0x0303, ONE_MINUS_DST_ALPHA = 0x0305, CW = 0x0900, TEXTURE0 = 0x84C0, UNPACK_ALIGNMENT = 0x0CF5;
@@ -158,6 +158,28 @@ internal sealed unsafe partial class Renderer3D
 
 #if BROWSER
     /// <summary>
+    /// Shadow maps in 16-bit depth instead of 24: the browsers of iPhone and iPad, where the phones up to A16
+    /// compare a finer map without smoothing (small steps along shadow edges). 16 bits are smooth on all.
+    /// </summary>
+    static readonly bool CoarseShadows = OnIos();
+
+    static bool OnIos()
+    {
+        try
+        {
+            using var navigator = System.Runtime.InteropServices.JavaScript.JSHost.GlobalThis.GetPropertyAsJSObject("navigator");
+            var agent = navigator?.GetPropertyAsString("userAgent") ?? "";
+            // An iPad asking for desktop sites says MacIntel, with touch points.
+            return agent.Contains("iPhone") || agent.Contains("iPad")
+                || navigator?.GetPropertyAsString("platform") == "MacIntel" && navigator.GetPropertyAsInt32("maxTouchPoints") > 1;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
     /// The context is ANGLE on Direct3D. WebGL masks GL_RENDERER ("WebKit WebGL"): the browser's unmasked renderer
     /// (WEBGL_debug_renderer_info) tells it, read from a context of its own.
     /// </summary>
@@ -178,6 +200,8 @@ internal sealed unsafe partial class Renderer3D
         }
     }
 #else
+    const bool CoarseShadows = false;
+
     /// <summary>The context is ANGLE on Direct3D (GL_RENDERER "ANGLE (... Direct3D11 ...)").</summary>
     bool AngleD3d => _angleD3d ??= System.Runtime.InteropServices.Marshal.PtrToStringAnsi((nint)Gl.glGetString(0x1F01))?.Contains("Direct3D") == true;
 #endif
@@ -1107,7 +1131,7 @@ internal sealed unsafe partial class Renderer3D
         uint depth;
         Gl.glGenTextures(1, &depth);
         Gl.glBindTexture(TEXTURE_2D, depth);
-        Gl.glTexImage2D(TEXTURE_2D, 0, (int)DEPTH_COMPONENT24, size, size, 0, DEPTH_COMPONENT, UNSIGNED_INT, null);
+        Gl.glTexImage2D(TEXTURE_2D, 0, (int)(CoarseShadows ? DEPTH_COMPONENT16 : DEPTH_COMPONENT24), size, size, 0, DEPTH_COMPONENT, UNSIGNED_INT, null);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MIN_FILTER, (int)LINEAR);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_MAG_FILTER, (int)LINEAR);
         Gl.glTexParameteri(TEXTURE_2D, TEXTURE_WRAP_S, (int)CLAMP_TO_EDGE);
@@ -1848,7 +1872,7 @@ internal sealed unsafe partial class Renderer3D
                 {
                     // The sun's maps keep 24 bits here and 16 on Vulkan: its 4 steps are 4 x 256 of these. A spot's
                     // depth is not even along its way, there the smallest offset stays.
-                    Gl.glPolygonOffset(1.5f, casters[k].ViewProj.M34 == 0 ? 1024 : 4);
+                    Gl.glPolygonOffset(1.5f, casters[k].ViewProj.M34 == 0 && !CoarseShadows ? 1024 : 4);
                     Gl.glBindFramebuffer(FRAMEBUFFER, target.ShadowFrames[k]);
                     Gl.glViewport(0, 0, map, map);
                     Gl.glClear(DEPTH_BUFFER_BIT);
