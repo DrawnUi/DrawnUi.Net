@@ -144,7 +144,6 @@ internal sealed unsafe partial class Renderer3D
     Matrix4x4 _frameVp;
     int _frameW, _frameH;
 
-    /// <summary>A primitive's levels of detail on the GPU, uploaded the first time they are asked for once made; null before.</summary>
     /// <summary>The most indices a surface's level may have to be drawn instanced on ANGLE (Direct3D), as in DrawnUI for Rust.</summary>
     // ponytail: one cut between the two measured meshes (1700 fine, 9000 slow); measure more GPUs to move it.
     const int AngleBatchMax = 4096;
@@ -201,13 +200,16 @@ internal sealed unsafe partial class Renderer3D
     bool AngleD3d => _angleD3d ??= System.Runtime.InteropServices.Marshal.PtrToStringAnsi((nint)Gl.glGetString(0x1F01))?.Contains("Direct3D") == true;
 #endif
 
-    static (uint Vao, int Count)[] LodOf(GpuModel model, int mesh, int prim, Primitive3D p)
+    /// <summary>A primitive's levels of detail on the GPU, uploaded the first time they are asked for once made; null before, and while a picture has no time left for them.</summary>
+    (uint Vao, int Count)[] LodOf(GpuModel model, int mesh, int prim, Primitive3D p)
     {
         if (model.Lods[mesh][prim] is { } done)
             return done;
-        if (p.Levels is not { Length: > 0 } levels)
+        if (p.Levels is not { Length: > 0 } levels || !_levelUploads.Level())
             return null;
-        return model.Lods[mesh][prim] = Array.ConvertAll(levels, l => (Surface(l.Surface), l.Surface.Indices.Length));
+        var lods = Array.ConvertAll(levels, l => (Surface(l.Surface), l.Surface.Indices.Length));
+        _levelUploads.Done();
+        return model.Lods[mesh][prim] = lods;
     }
 
     /// <summary>One renderer per GL context: two canvases (each with its own context, maybe its own thread) never share GL objects.</summary>
@@ -1299,6 +1301,9 @@ internal sealed unsafe partial class Renderer3D
     }
 
     readonly UploadTime _uploads = new();
+
+    /// <summary>For levels of detail, apart from the models: a crowd is drawn in them from its first picture on.</summary>
+    readonly UploadTime _levelUploads = new();
     /// <summary>Something went to the GPU outside of a frame: Skia has to read the state of the context again.</summary>
     bool _touched;
 
@@ -1906,6 +1911,7 @@ internal sealed unsafe partial class Renderer3D
         _jointAt.Clear();
         _jointFloats = _jointSent = 0;
         (_frameVp, _frameW, _frameH) = (viewProj, w, h);
+        _levelUploads.Frame();
         var camera = new Pass(this, style, viewProj, Eye(viewProj), w, h, units, imageSize, slots);
 
         // Shadows first: each casting light's depth map, the objects seen from the light.
@@ -2408,7 +2414,7 @@ internal sealed unsafe partial class Renderer3D
                 // Uploading unbinds the current vertex array.
                 _vao = 0;
             }
-            return LodOf(gpu, mesh, prim, p) != null ? level : 0;
+            return _r.LodOf(gpu, mesh, prim, p) != null ? level : 0;
         }
 
         public RenderTarget GlassTarget;
@@ -2627,7 +2633,7 @@ internal sealed unsafe partial class Renderer3D
                         var level = LevelOf(item, i, p, k, skinned, gpu, node.Mesh);
                         // On ANGLE (Direct3D) an instanced draw of a dense mesh costs more than the same copies drawn one at
                         // a time (Intel Arc, 5000 barrels of 9000 indices: 22 vs 60 fps; at 1700 indices instanced holds 60).
-                        if (r.AngleD3d && (level > 0 ? LodOf(gpu, node.Mesh, k, p)[level - 1].Count : gpu.Counts[node.Mesh][k]) > AngleBatchMax)
+                        if (r.AngleD3d && (level > 0 ? r.LodOf(gpu, node.Mesh, k, p)[level - 1].Count : gpu.Counts[node.Mesh][k]) > AngleBatchMax)
                             continue;
                         var key = new BatchKey(scene, node.Mesh, k, level, program, cut, changed.HasRoughness ? changed.Roughness : float.NaN, changed.Clearcoat, changed.Anisotropy, changed.Image,
                             (program.Ready ? program : program.Single ?? program).U.MaterialImage >= 0 ? color : default, skinned ? node.Skin : -1, item.Mouse,

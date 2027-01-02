@@ -353,12 +353,12 @@ internal sealed unsafe class MetalRenderer3D
         return new IndexRange(count, MTLIndexType.UInt16, start, opaque);
     }
 
-    /// <summary>A primitive's levels of detail on the device, uploaded the first time they are asked for once made; null before.</summary>
+    /// <summary>A primitive's levels of detail on the device, uploaded the first time they are asked for once made; null before, and while a picture has no time left for them.</summary>
     LodBuffer LodOf(GpuModel model, int mesh, int prim, Primitive3D p)
     {
         if (model.Lods[mesh][prim] is { } done)
             return done;
-        if (p.Levels is not { Length: > 0 } levels)
+        if (p.Levels is not { Length: > 0 } levels || !_levelUploads.Level())
             return null;
         nuint total = 0;
         foreach (var l in levels)
@@ -374,6 +374,7 @@ internal sealed unsafe class MetalRenderer3D
             lod.Indices[l] = UploadIndices(mapped, ref at, surface.Positions.Length, surface.Indices);
         }
 
+        _levelUploads.Done();
         return model.Lods[mesh][prim] = lod;
     }
 
@@ -588,6 +589,7 @@ internal sealed unsafe class MetalRenderer3D
         if (_failed)
             return null;
         (_frameVp, _frameW, _frameH) = (viewProj, w, h);
+        _levelUploads.Frame();
         try
         {
             if (device.Handle != _device)
@@ -1472,6 +1474,9 @@ internal sealed unsafe class MetalRenderer3D
     /// <summary>The queue of this frame, for the mipmaps of what is uploaded.</summary>
     IMTLCommandQueue _uploadQueue;
     readonly UploadTime _uploads = new();
+
+    /// <summary>For levels of detail, apart from the models: a crowd is drawn in them from its first picture on.</summary>
+    readonly UploadTime _levelUploads = new();
     Func<Scene3D, bool> _modelSoon;
     Func<Image3D, bool> _imageSoon;
 

@@ -343,6 +343,17 @@ internal sealed class UploadTime
     /// <summary>A piece went over.</summary>
     public void Done() => _last = System.Diagnostics.Stopwatch.GetTimestamp();
 
+    bool _wait;
+
+    /// <summary>A new picture begins.</summary>
+    public void Frame() => _wait = false;
+
+    /// <summary>
+    /// The levels of detail of one more surface go into this picture. Once some had to wait, all others wait too: every
+    /// pass of a picture draws a surface in the same level.
+    /// </summary>
+    public bool Level() => !_wait && !(_wait = !Left());
+
     /// <summary>The rows of a picture in one piece: 2 MB, about a millisecond on a phone.</summary>
     public static int Rows(Image3D image, int from) => Math.Min(image.Height - from, Math.Max(1, (1 << 21) / (image.Width * 4)));
 }
